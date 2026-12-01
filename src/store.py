@@ -39,6 +39,21 @@ CREATE TABLE IF NOT EXISTS raw_items (
     PRIMARY KEY (source_id, external_id)
 );
 
+CREATE TABLE IF NOT EXISTS infos (
+    id          TEXT PRIMARY KEY,
+    title       TEXT NOT NULL,
+    description TEXT,
+    category    TEXT,
+    city        TEXT,
+    source_id   TEXT,
+    source_name TEXT,
+    url         TEXT,
+    posted_at   TEXT,
+    first_seen  TEXT,
+    last_seen   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_infos_posted ON infos(posted_at);
+
 CREATE TABLE IF NOT EXISTS sources_meta (
     source_id  TEXT PRIMARY KEY,
     name       TEXT,
@@ -184,7 +199,39 @@ class Store:
         self.conn.execute(
             "DELETE FROM raw_items WHERE fetched_at < ?",
             ((util.now_minsk().date() - timedelta(days=max(30, past_days))).isoformat(),))
+        info_cutoff = util.now_minsk().replace(hour=0, minute=0, second=0,
+                                               microsecond=0).isoformat()
+        self.conn.execute(
+            "DELETE FROM infos WHERE posted_at < ? AND posted_at <> ''",
+            ((util.now_minsk() - timedelta(days=45)).isoformat(),))
         return cur.rowcount
+
+    # -------------------------------------------------------- 重要信息（法规/交规/封路/检查）
+    def upsert_info(self, info, source):
+        iid = util.sha1(util.norm_key(info.get("title", ""))[:70],
+                        util.norm_key(info.get("description", ""))[:80])[:20]
+        now = util.iso_now()
+        row = self.conn.execute("SELECT id FROM infos WHERE id=?", (iid,)).fetchone()
+        if row:
+            self.conn.execute(
+                "UPDATE infos SET last_seen=?, url=COALESCE(NULLIF(url,''), ?),"
+                " posted_at=COALESCE(NULLIF(posted_at,''), ?) WHERE id=?",
+                (now, info.get("url"), info.get("posted_at"), iid))
+            return iid, False
+        self.conn.execute(
+            "INSERT INTO infos(id,title,description,category,city,source_id,"
+            "source_name,url,posted_at,first_seen,last_seen)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (iid, info["title"], info.get("description"), info.get("category"),
+             info.get("city"), source["id"], source.get("name"),
+             info.get("url"), info.get("posted_at"), now, now))
+        return iid, True
+
+    def list_infos(self, limit=120):
+        rows = self.conn.execute(
+            "SELECT * FROM infos ORDER BY posted_at DESC, last_seen DESC LIMIT ?",
+            (limit,)).fetchall()
+        return [dict(r) for r in rows]
 
     # -------------------------------------------------------- 来源状态
 

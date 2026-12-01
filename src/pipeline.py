@@ -75,7 +75,7 @@ def update(cfg, only=None, quiet=False):
     if not sources:
         raise SystemExit("没有启用的来源，请在 config/config.json 的 sources 里添加")
 
-    total_new = total_kept = 0
+    total_new = total_kept = total_info = 0
     for idx, src in enumerate(sources, 1):
         name = src.get("name") or src["id"]
         util.log(f"[{idx}/{len(sources)}] {name} <{src.get('type')}>")
@@ -87,7 +87,7 @@ def update(cfg, only=None, quiet=False):
             continue
 
         ref_dt = util.now_minsk()
-        kept = new = 0
+        kept = new = info_new = 0
         for raw in items:
             try:
                 if raw.get("posted_at"):
@@ -100,27 +100,50 @@ def update(cfg, only=None, quiet=False):
             except Exception as e:  # noqa: BLE001
                 util.log(f"    ! 解析异常: {e}")
                 continue
-            if not ev:
+            if ev:
+                kept += 1
+                try:
+                    _, created = st.upsert_event(ev, src)
+                    if created:
+                        new += 1
+                except Exception as e:  # noqa: BLE001
+                    util.log(f"    ! 入库异常: {e}")
                 continue
-            kept += 1
-            try:
-                _, created = st.upsert_event(ev, src)
-                if created:
-                    new += 1
-            except Exception as e:  # noqa: BLE001
-                util.log(f"    ! 入库异常: {e}")
+            # 不是活动 → 看是否能归入「重要信息」（法规/交规/封路/检查）
+            text = raw.get("text") or ""
+            if src.get("type") == "telegram" and text:
+                try:
+                    cat = extract.classify_info(text, ref_dt)
+                    if cat:
+                        title = extract.strip_age(extract.make_title(text))
+                        if title:
+                            _, created = st.upsert_info({
+                                "title": title,
+                                "description": util.one_line(extract.clean_text(text), 700),
+                                "category": cat,
+                                "city": dates.extract_city(text, src.get("city")),
+                                "url": raw.get("url"),
+                                "posted_at": ref_dt.isoformat(timespec="seconds"),
+                            }, src)
+                            if created:
+                                info_new += 1
+                except Exception as e:  # noqa: BLE001
+                    util.log(f"    ! 信息入库异常: {e}")
         st.save_source_meta(src, True, fetched=len(items), kept=kept)
         st.conn.commit()
 
         total_new += new
         total_kept += kept
-        util.log(f"    抓取 {len(items)} 条 -> 识别活动 {kept} 条，新增 {new} 条")
+        total_info += info_new
+        util.log(f"    抓取 {len(items)} 条 -> 识别活动 {kept} 条，"
+                 f"重要信息 {info_new} 条，新增活动 {new} 条")
 
     pruned = st.prune(int(settings.get("purge_past_days", 90)))
     if pruned:
         util.log(f"清理过期活动 {pruned} 条")
     st2 = st.stats()
-    util.log(f"完成：库内共 {st2['total']} 个活动，未来 {st2['upcoming']} 个；本次新增 {total_new}")
+    util.log(f"完成：库内共 {st2['total']} 个活动，未来 {st2['upcoming']} 个；"
+             f"本次新增活动 {total_new}，重要信息 {total_info}")
     st.close()
     return total_new
 
@@ -135,7 +158,8 @@ def build(cfg):
         from_date=(today - timedelta(days=1)).isoformat(),
         to_date=(today + timedelta(days=days_ahead)).isoformat(),
     )
-    out = build_site.render(cfg, events, st.sources_meta())
+    infos = st.list_infos(int(settings.get("infos_limit", 120)))
+    out = build_site.render(cfg, events, st.sources_meta(), infos)
     st.close()
     util.log(f"网站已生成：{out}")
     return out

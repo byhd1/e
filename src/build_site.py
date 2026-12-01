@@ -59,10 +59,11 @@ def _apply_filters(events, settings):
     return kept
 
 
-def render(cfg, events, sources_meta):
+def render(cfg, events, sources_meta, infos=None):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
     events = _apply_filters(events, settings)
+    infos = infos or []
 
     # ---- 翻译活动标题（结果带缓存，不会重复请求） ----
     tr_cfg = settings.get("translation") or {}
@@ -73,6 +74,7 @@ def render(cfg, events, sources_meta):
         from .translate import Translator
         tr = Translator(settings)
         titles = [e.get("title") or "" for e in events]
+        titles += [i.get("title") or "" for i in infos]
         titles = [t for t in titles if t]
         if tr.enabled and titles:
             all_tr = tr.translate_all(titles, [v[0] for v in lang_map.values()])
@@ -120,6 +122,30 @@ def render(cfg, events, sources_meta):
                 row["t" + suffix] = v
         rows.append(row)
 
+    # ---- 重要信息（法规/交规/封路/检查） ----
+    info_rows = []
+    seen_info = set()
+    for it in infos:
+        title = it.get("title") or ""
+        key = util.norm_key(title)[:32]
+        if key in seen_info:
+            continue
+        seen_info.add(key)
+        row = {
+            "id": it.get("id", ""),
+            "t": title,
+            "cat": it.get("category") or "law",
+            "c": it.get("city") or "",
+            "d": (it.get("posted_at") or "")[:10],
+            "u": it.get("url") or "",
+            "s": it.get("source_name") or "",
+        }
+        for short, (_full, suffix) in lang_map.items():
+            v = (translated.get(short) or {}).get(title)
+            if v:
+                row["t" + suffix] = v
+        info_rows.append(row)
+
     src_rows = []
     for m in sources_meta:
         src_rows.append({
@@ -149,6 +175,7 @@ def render(cfg, events, sources_meta):
             .replace("__UPCOMING__", str(upcoming))
             .replace("__SRC_COUNT__", str(len(src_rows)))
             .replace("__EVENTS_JSON__", _json_for_script(rows))
+            .replace("__INFOS_JSON__", _json_for_script(info_rows))
             .replace("__FEATURED_JSON__", _json_for_script(featured))
             .replace("__SOURCES_JSON__", _json_for_script(src_rows)))
 
