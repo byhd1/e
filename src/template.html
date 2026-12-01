@@ -217,11 +217,11 @@
   <div class="wrap">
     <div class="hero-bar">
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
-        <button type="button" data-lang="zh">中文</button>
         <button type="button" data-lang="ru">Рус</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="si">සිං</button>
         <button type="button" data-lang="hi">हिं</button>
+        <button type="button" data-lang="zh">中文</button>
       </div>
     </div>
     <div class="hero-top">
@@ -257,6 +257,13 @@
       <a class="qlink" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
         🚆 <span data-i18n="trainTickets">Железнодорожные билеты</span>
         <span class="arrow">↗</span>
+      </a>
+      <a class="qlink" href="https://pravo.by/pravovaya-informatsiya/normativnye-dokumenty/kodeksy-respubliki-belarus/" target="_blank" rel="noopener noreferrer">
+        📜 <span data-i18n="lawLink">Законодательство Беларуси</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="qlink" href="mailto:leimo724@gmail.com">
+        ✉️ <span data-i18n="feedback">Обратная связь</span>
       </a>
     </div>
   </section>
@@ -316,6 +323,48 @@
   var HI_MONTHS = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई",
                    "अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 
+  // 城市名多语言对照（俄语为原文）
+  var CITY_NAMES = {
+    "Минск":       {zh:"明斯克",       en:"Minsk",       si:"මින්ස්ක්",        hi:"मिन्स्क"},
+    "Брест":       {zh:"布列斯特",     en:"Brest",       si:"බ්‍රෙස්ට්",       hi:"ब्रेस्ट"},
+    "Гродно":      {zh:"格罗德诺",     en:"Grodno",      si:"ග්‍රොඩ්නෝ",       hi:"ग्रोड्नो"},
+    "Витебск":     {zh:"维捷布斯克",   en:"Vitebsk",     si:"විටෙබ්ස්ක්",      hi:"विटेब्स्क"},
+    "Гомель":      {zh:"戈梅利",       en:"Gomel",       si:"ගොමෙල්",          hi:"गोमेल"},
+    "Могилёв":     {zh:"莫吉廖夫",     en:"Mogilev",     si:"මොගිලෙව්",        hi:"मोगिलेव"},
+    "Могилев":     {zh:"莫吉廖夫",     en:"Mogilev",     si:"මොගිලෙව්",        hi:"मोगिलेव"},
+    "Барановичи":  {zh:"巴拉诺维奇",   en:"Baranovichi", si:"බරනොවිචි",        hi:"बरानोविची"},
+    "Бобруйск":    {zh:"博布鲁伊斯克", en:"Bobruisk",    si:"බොබ්‍රුයිස්ක්",   hi:"बोब्रुइस्क"},
+    "Пинск":       {zh:"平斯克",       en:"Pinsk",       si:"පින්ස්ක්",        hi:"पिंस्क"},
+    "Орша":        {zh:"奥尔沙",       en:"Orsha",       si:"ඕර්ෂා",           hi:"ओरशा"},
+    "Речица":      {zh:"列奇察",       en:"Rechitsa",    si:"රෙචිට්සා",       hi:"रेचित्सा"},
+    "Молодечно":   {zh:"莫洛杰奇诺",   en:"Molodechno",  si:"මොලොඩෙච්නෝ",     hi:"मोलोडेच्नो"},
+    "Жлобин":      {zh:"日洛宾",       en:"Zhlobin",     si:"ෂ්ලොබින්",        hi:"झ्लोबिन"},
+    "Мозырь":      {zh:"莫济里",       en:"Mozyr",       si:"මොසීර්",          hi:"मोज़िर"},
+    "Полоцк":      {zh:"波洛茨克",     en:"Polotsk",     si:"පොලොට්ස්ක්",      hi:"पोलोत्स्क"},
+    "Новополоцк":  {zh:"新波洛茨克",   en:"Novopolotsk", si:"නොවොපොලොට්ස්ක්",  hi:"नोवोपोलोत्स्क"},
+    "Слуцк":       {zh:"斯卢茨克",     en:"Slutsk",      si:"ස්ලුට්ස්ක්",      hi:"स्लुत्स्क"},
+    "Кобрин":      {zh:"科布林",       en:"Kobrin",      si:"කොබ්‍රින්",       hi:"कोब्रिन"},
+    "Лида":        {zh:"利达",         en:"Lida",        si:"ලීඩා",            hi:"लीडा"},
+    "Борисов":     {zh:"鲍里索夫",     en:"Borisov",     si:"බොරිසොව්",       hi:"बोरिसोव"},
+    "Браслав":     {zh:"布拉斯拉夫",   en:"Braslav",     si:"බ්‍රස්ලාව්",      hi:"ब्रास्लाव"},
+    "Солигорск":   {zh:"索利戈尔斯克", en:"Soligorsk",   si:"සොලිගොර්ස්ක්",    hi:"सोलिगोर्स्क"},
+    "Светлогорск": {zh:"斯韦特洛戈尔斯克", en:"Svetlogorsk", si:"ස්වෙත්ලොගොර්ස්ක්", hi:"स्वेत्लोगोर्स्क"},
+    "Осиповичи":   {zh:"奥西波维奇",   en:"Osipovichi",  si:"ඔසිපොවිචි",      hi:"ओसिपोविची"}
+  };
+  function cityLabel(c){
+    if(!c) return "";
+    if(LANG === "ru") return c;
+    var m = CITY_NAMES[c];
+    return (m && m[LANG]) || c;
+  }
+  function cityHaystack(c){
+    if(!c) return "";
+    var m = CITY_NAMES[c];
+    var parts = [c];
+    if(m){ for(var k in m){ parts.push(m[k]); } }
+    return parts.join(" ");
+  }
+
   // 俄语名词变格：1 событие / 2 события / 5 событий
   function EVENT_WORD_RU(n){
     var n10 = n % 10, n100 = n % 100;
@@ -336,6 +385,8 @@
       all: "全部", today: "今天", tomorrow: "明天", week: "未来 7 天", month: "未来 30 天",
       free: "免费", paid: "收费", unlabeled: "未标注",
       trainTickets: "火车票 / 铁路（pass.rw.by）",
+      lawLink: "白俄罗斯法律（pravo.by）",
+      feedback: "意见反馈",
       exportCsv: "导出 CSV ↓",
       filtered: "已筛选 / 共 {n} 个未来活动",
       emptyTitle: "没有匹配的活动",
@@ -368,6 +419,8 @@
       all: "Все", today: "Сегодня", tomorrow: "Завтра", week: "7 дней", month: "30 дней",
       free: "Бесплатно", paid: "Платно", unlabeled: "Не указано",
       trainTickets: "Железнодорожные билеты",
+      lawLink: "Законодательство Беларуси",
+      feedback: "Обратная связь",
       exportCsv: "Скачать CSV ↓",
       filtered: "фильтр / всего {n}",
       emptyTitle: "Ничего не найдено",
@@ -401,6 +454,8 @@
       all: "All", today: "Today", tomorrow: "Tomorrow", week: "Next 7 days", month: "Next 30 days",
       free: "Free", paid: "Paid", unlabeled: "Unlabeled",
       trainTickets: "Train tickets",
+      lawLink: "Belarusian legislation",
+      feedback: "Feedback",
       exportCsv: "Download CSV ↓",
       filtered: "filtered / {n} upcoming in total",
       emptyTitle: "No matching events",
@@ -434,6 +489,8 @@
       all: "සියල්ල", today: "අද", tomorrow: "හෙට", week: "ඉදිරි දින 7", month: "ඉදිරි දින 30",
       free: "නොමිලේ", paid: "ගාස්තු සහිත", unlabeled: "සඳහන් නැත",
       trainTickets: "දුම්රිය ටිකට්",
+      lawLink: "බෙලරුස් නීති",
+      feedback: "ප්‍රතිචාර",
       exportCsv: "CSV බාගන්න ↓",
       filtered: "පෙරහන / මුළු {n}",
       emptyTitle: "ගැලපෙන උත්සව නැත",
@@ -467,6 +524,8 @@
       all: "सभी", today: "आज", tomorrow: "कल", week: "अगले 7 दिन", month: "अगले 30 दिन",
       free: "मुफ़्त", paid: "शुल्क सहित", unlabeled: "अज्ञात",
       trainTickets: "ट्रेन टिकट",
+      lawLink: "बेलारूस का कानून",
+      feedback: "प्रतिक्रिया",
       exportCsv: "CSV डाउनलोड करें ↓",
       filtered: "फ़िल्टर / कुल {n}",
       emptyTitle: "कोई मेल खाता कार्यक्रम नहीं",
@@ -501,7 +560,7 @@
       var p = new URLSearchParams(window.location.search);
       var q = (p.get("lang")||"").toLowerCase();
       if(DATA[q]) return q;
-      var saved = localStorage.getItem("be_lang");
+      var saved = localStorage.getItem("be_lang_v2");
       if(DATA[saved]) return saved;
     }catch(e){}
     return DEFAULT_LANG;
@@ -559,7 +618,7 @@
 
   EV.forEach(function(e){
     e._end = e.e || e.d;
-    e._hay = norm([e.t, e.tz, e.te, e.thi, e.tsi, e.v, e.a, e.c, e.ds, e.s].join(" "));
+    e._hay = norm([e.t, e.tz, e.te, e.thi, e.tsi, e.v, e.a, cityHaystack(e.c), e.ds, e.s].join(" "));
     e._future = e._end >= TODAY_ISO;
   });
   UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
@@ -654,7 +713,7 @@
   }
   function renderCityChips(){
     var cities=Object.keys(cityCount).sort(function(a,b){return cityCount[b]-cityCount[a];});
-    var items=[{k:"all",label:t("all"),n:null}].concat(cities.map(function(c){return {k:c,label:c,n:cityCount[c]};}));
+    var items=[{k:"all",label:t("all"),n:null}].concat(cities.map(function(c){return {k:c,label:cityLabel(c),n:cityCount[c]};}));
     chipsHTML(document.getElementById("cityChips"), items, state.city, function(k){
       state.city=k; renderAll();
     });
@@ -671,7 +730,7 @@
     else if(LANG==="hi" && e.thi) ttl = e.thi;
     else if(LANG==="si" && e.tsi) ttl = e.tsi;
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
-    var place = [e.v, e.c].filter(Boolean).join(" · ");
+    var place = [e.v, cityLabel(e.c)].filter(Boolean).join(" · ");
     var addr = e.a ? '<span class="clamp" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(e.a)+"</span>" : "";
     var venue = place ? '<span class="clamp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>'+esc(place)+"</span>" : "";
     var price = "";
@@ -806,7 +865,7 @@
     var l = b.getAttribute("data-lang");
     if(!DATA[l] || l===LANG) return;
     LANG = l;
-    try{ localStorage.setItem("be_lang", l); }catch(e){}
+    try{ localStorage.setItem("be_lang_v2", l); }catch(e){}
     renderAll();
   });
 

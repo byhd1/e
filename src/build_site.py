@@ -28,9 +28,41 @@ def _weekday_cn(date_str):
         return ""
 
 
+def _apply_filters(events, settings):
+    """人工审核机制：按配置里的关键词/标题/来源黑名单过滤活动。"""
+    filt = settings.get("filters") or {}
+    block_kw = [str(k).lower() for k in (filt.get("block_keywords") or []) if k]
+    block_titles = [str(k).lower() for k in (filt.get("block_titles") or []) if k]
+    block_sources = {str(s) for s in (filt.get("block_sources") or [])}
+    kept, blocked = [], []
+    for e in events:
+        blob = ((e.get("title") or "") + " " + (e.get("description") or "")).lower()
+        src_ids = {s for s in (e.get("sources") or "").split(",") if s}
+        reason = None
+        if block_sources & src_ids:
+            reason = "来源黑名单"
+        elif any(k in blob for k in block_kw):
+            reason = "关键词黑名单"
+        elif any(t in blob for t in block_titles):
+            reason = "标题黑名单"
+        if reason:
+            blocked.append({"title": e.get("title"), "reason": reason,
+                            "source": e.get("source_name")})
+            continue
+        kept.append(e)
+    if blocked:
+        util.log(f"审核过滤：已隐藏 {len(blocked)} 条不符合的活动")
+        try:
+            util.save_json(util.DATA_DIR / "rejected.json", blocked[:300])
+        except Exception:
+            pass
+    return kept
+
+
 def render(cfg, events, sources_meta):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
+    events = _apply_filters(events, settings)
 
     # ---- 翻译活动标题（结果带缓存，不会重复请求） ----
     tr_cfg = settings.get("translation") or {}
