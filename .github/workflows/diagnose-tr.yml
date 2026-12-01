@@ -1,0 +1,18 @@
+name: diagnose-translate
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test
+        run: |
+          echo "=== Google translate (ru->zh) ==="
+          curl -sS -m 20 -A "Mozilla/5.0" "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=zh-CN&dt=t&q=%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82%20%D0%B2%20%D1%84%D0%B8%D0%BB%D0%B0%D1%80%D0%BC%D0%BE%D0%BD%D0%B8%D0%B8" | head -c 400; echo
+          echo "=== Google translate (ru->si) ==="
+          curl -sS -m 20 -A "Mozilla/5.0" "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=si&dt=t&q=%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82" | head -c 400; echo
+          echo "=== Google translate (ru->hi) ==="
+          curl -sS -m 20 -A "Mozilla/5.0" "https://translate.googleapis.com/translate_a/single?client=gtx&sl=ru&tl=hi&dt=t&q=%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D1%80%D1%82" | head -c 400; echo
+          echo "=== MyMemory ==="
+          curl -sS -m 20 "https://api.mymemory.translated.net/get?q=Hello%20world&langpair=en|ru" | head -c 400; echo
+          echo "=== LibreTranslate ==="
+          curl -sS -m 20 -X POST "https://libretranslate.com/translate" -H "Content-Type: application/json" -d '{"q":"Hello","source":"en","target":"ru","format":"text"}' | head -c 400; echo
