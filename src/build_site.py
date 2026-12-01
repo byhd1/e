@@ -84,6 +84,12 @@ def render(cfg, events, sources_meta):
     except Exception as e:  # noqa: BLE001
         util.log(f"翻译跳过：{e}")
 
+    # ---- 特色来源（例如自己的学校频道），前端会显示成独立筛选选项 ----
+    featured = []
+    for s in cfg.get("sources", []):
+        if s.get("featured"):
+            featured.append({"id": s["id"], "name": s.get("name") or s["id"]})
+
     rows = []
     for e in events:
         cat = e.get("category") or "other"
@@ -104,6 +110,7 @@ def render(cfg, events, sources_meta):
             "f": e.get("is_free"),
             "u": e.get("url") or "",
             "s": e.get("source_name") or "",
+            "sid": e.get("sources") or "",
             "ds": (e.get("description") or "")[:700],
             "wd": _weekday_cn(e.get("date", "")),
         }
@@ -142,6 +149,7 @@ def render(cfg, events, sources_meta):
             .replace("__UPCOMING__", str(upcoming))
             .replace("__SRC_COUNT__", str(len(src_rows)))
             .replace("__EVENTS_JSON__", _json_for_script(rows))
+            .replace("__FEATURED_JSON__", _json_for_script(featured))
             .replace("__SOURCES_JSON__", _json_for_script(src_rows)))
 
     index_path = util.SITE_DIR / "index.html"

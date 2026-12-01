@@ -252,6 +252,7 @@
       <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
+      <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
     </div>
     <div class="quick-links">
       <a class="qlink" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
@@ -304,12 +305,14 @@
 
 <script id="events-data" type="application/json">__EVENTS_JSON__</script>
 <script id="sources-data" type="application/json">__SOURCES_JSON__</script>
+<script id="featured-data" type="application/json">__FEATURED_JSON__</script>
 <script>
 (function(){
   "use strict";
 
   var EV = JSON.parse(document.getElementById("events-data").textContent || "[]");
   var SRC = JSON.parse(document.getElementById("sources-data").textContent || "[]");
+  var FEATURED = JSON.parse(document.getElementById("featured-data").textContent || "[]");
   var GEN_TIME = document.body.getAttribute("data-gen") || "";
   var DEFAULT_LANG = "ru";
 
@@ -381,7 +384,7 @@
       minskTime: "明斯克时间",
       futureEvents: "未来活动", totalEvents: "收录总数", sources: "数据来源",
       searchPh: "搜索活动、场馆、地址或城市…（支持俄语/中文）",
-      labelTime: "时间", labelCat: "类别", labelCity: "城市", labelPrice: "费用",
+      labelTime: "时间", labelCat: "类别", labelCity: "城市", labelPrice: "费用", labelSource: "来源",
       all: "全部", today: "今天", tomorrow: "明天", week: "未来 7 天", month: "未来 30 天",
       free: "免费", paid: "收费", unlabeled: "未标注",
       trainTickets: "火车票 / 铁路（pass.rw.by）",
@@ -415,7 +418,7 @@
       minskTime: "время Минска",
       futureEvents: "Ближайшие", totalEvents: "Всего", sources: "Источников",
       searchPh: "Поиск по названию, площадке, адресу или городу…",
-      labelTime: "Время", labelCat: "Категория", labelCity: "Город", labelPrice: "Цена",
+      labelTime: "Время", labelCat: "Категория", labelCity: "Город", labelPrice: "Цена", labelSource: "Источник",
       all: "Все", today: "Сегодня", tomorrow: "Завтра", week: "7 дней", month: "30 дней",
       free: "Бесплатно", paid: "Платно", unlabeled: "Не указано",
       trainTickets: "Железнодорожные билеты",
@@ -450,7 +453,7 @@
       minskTime: "Minsk time",
       futureEvents: "Upcoming", totalEvents: "In database", sources: "Sources",
       searchPh: "Search events, venues, addresses or cities…",
-      labelTime: "When", labelCat: "Category", labelCity: "City", labelPrice: "Price",
+      labelTime: "When", labelCat: "Category", labelCity: "City", labelPrice: "Price", labelSource: "Source",
       all: "All", today: "Today", tomorrow: "Tomorrow", week: "Next 7 days", month: "Next 30 days",
       free: "Free", paid: "Paid", unlabeled: "Unlabeled",
       trainTickets: "Train tickets",
@@ -485,7 +488,7 @@
       minskTime: "මින්ස්ක් වේලාවෙන්",
       futureEvents: "ඉදිරි උත්සව", totalEvents: "මුළු ගණන", sources: "මූලාශ්‍ර",
       searchPh: "උත්සවය, ස්ථානය, ලිපිනය හෝ නගරය සොයන්න…",
-      labelTime: "වේලාව", labelCat: "වර්ගය", labelCity: "නගරය", labelPrice: "ගාස්තුව",
+      labelTime: "වේලාව", labelCat: "වර්ගය", labelCity: "නගරය", labelPrice: "ගාස්තුව", labelSource: "මූලාශ්‍රය",
       all: "සියල්ල", today: "අද", tomorrow: "හෙට", week: "ඉදිරි දින 7", month: "ඉදිරි දින 30",
       free: "නොමිලේ", paid: "ගාස්තු සහිත", unlabeled: "සඳහන් නැත",
       trainTickets: "දුම්රිය ටිකට්",
@@ -520,7 +523,7 @@
       minskTime: "मिन्स्क समय",
       futureEvents: "आगामी", totalEvents: "कुल", sources: "स्रोत",
       searchPh: "कार्यक्रम, स्थल, पता या शहर खोजें…",
-      labelTime: "समय", labelCat: "श्रेणी", labelCity: "शहर", labelPrice: "शुल्क",
+      labelTime: "समय", labelCat: "श्रेणी", labelCity: "शहर", labelPrice: "शुल्क", labelSource: "स्रोत",
       all: "सभी", today: "आज", tomorrow: "कल", week: "अगले 7 दिन", month: "अगले 30 दिन",
       free: "मुफ़्त", paid: "शुल्क सहित", unlabeled: "अज्ञात",
       trainTickets: "ट्रेन टिकट",
@@ -576,7 +579,7 @@
     return c[cat] || c.other;
   }
 
-  var state = {q:"", date:"all", cat:"all", city:"all", free:"all"};
+  var state = {q:"", date:"all", cat:"all", city:"all", free:"all", src:"all"};
   (function initFromURL(){
     try{
       var p = new URLSearchParams(window.location.search);
@@ -585,6 +588,7 @@
       if(p.get("cat")) state.cat = p.get("cat");
       if(p.get("city")) state.city = p.get("city");
       if(p.get("free")) state.free = p.get("free");
+      if(p.get("src")) state.src = p.get("src");
     }catch(e){}
   })();
 
@@ -650,6 +654,10 @@
       var fv = (e.f===null||e.f===undefined) ? "u" : String(e.f);
       if(fv!==state.free) return false;
     }
+    if(state.src!=="all"){
+      var sids = String(e.sid||"").split(",");
+      if(sids.indexOf(state.src)<0) return false;
+    }
     if(state.q){
       var toks = norm(state.q).split(/\s+/).filter(Boolean);
       for(var i=0;i<toks.length;i++){ if(e._hay.indexOf(toks[i])<0) return false; }
@@ -699,6 +707,21 @@
       state.cat=k; renderAll();
     });
   }
+  function renderSrcChips(){
+    var el = document.getElementById("srcChips");
+    var row = document.getElementById("srcRow");
+    if(!el || !row) return;
+    if(!FEATURED.length){ row.style.display = "none"; return; }
+    row.style.display = "";
+    var items=[{k:"all",label:t("all"),n:UPCOMING_TOTAL}];
+    FEATURED.forEach(function(f){
+      var n = EV.filter(function(e){
+        return e._future && String(e.sid||"").split(",").indexOf(f.id)>=0;
+      }).length;
+      items.push({k:f.id,label:"🎓 "+f.name,n:n});
+    });
+    chipsHTML(el, items, state.src, function(k){ state.src=k; renderAll(); });
+  }
   function renderFreeChips(){
     var nf = EV.filter(function(e){return e._future && e.f===1;}).length;
     var np = EV.filter(function(e){return e._future && e.f===0;}).length;
@@ -738,6 +761,10 @@
     else if(e.p) price = '<span class="price">'+esc(e.p)+"</span>";
     else if(e.f===0) price = '<span class="price">'+esc(t("paid"))+"</span>";
     var desc = e.ds ? '<p class="card-desc">'+esc(e.ds)+"</p>" : "";
+    var isFeat = FEATURED.some(function(f){
+      return String(e.sid||"").split(",").indexOf(f.id)>=0;
+    });
+    var srcName = (isFeat ? "🎓 " : "") + (e.s || "");
     return '<article class="card" data-id="'+esc(e.id)+'">'
       + '<a class="card-title"'+titleAttr+'>'+esc(ttl)+"</a>"
       + '<div class="card-info">'
@@ -747,7 +774,7 @@
       + desc
       + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
       + price
-      + '<span class="src" title="'+esc(e.s)+'">'+esc(e.s)+"</span></div>"
+      + '<span class="src" title="'+esc(srcName)+'">'+esc(srcName)+"</span></div>"
       + "</article>";
   }
 
@@ -759,6 +786,7 @@
       if(state.cat!=="all") p.set("cat", state.cat);
       if(state.city!=="all") p.set("city", state.city);
       if(state.free!=="all") p.set("free", state.free);
+      if(state.src!=="all") p.set("src", state.src);
       if(LANG!==DEFAULT_LANG) p.set("lang", LANG);
       var qs = p.toString();
       history.replaceState(null, "", qs ? "?"+qs : window.location.pathname);
@@ -767,7 +795,7 @@
 
   function renderAll(){
     recount();
-    renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips();
+    renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips(); renderSrcChips();
     applyStatic();
     var rows = EV.filter(matches);
     rows.sort(function(a,b){
