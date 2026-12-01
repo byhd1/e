@@ -1,1 +1,670 @@
-<!doctype html><html><head><meta charset="utf-8"><title>正在部署…</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;text-align:center;padding:60px 20px"><h2>正在首次构建活动日历…</h2><p>GitHub Actions 正在抓取活动，几分钟后刷新本页即可。</p></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白俄罗斯活动日历</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --line:#e6e9ef; --accent:#2563eb; --accent-2:#1d4ed8; --soft:#eef4ff;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.18);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","Noto Sans SC",Roboto,Arial,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------------- hero ---------------- */
+  .hero{
+    background:radial-gradient(1200px 400px at 15% -10%, #2f56d6 0%, transparent 55%),
+               linear-gradient(135deg,#0b1220 0%,#15224a 55%,#1b2f6b 100%);
+    color:#fff; padding:22px 0 78px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:22px 22px; pointer-events:none;
+  }
+  .hero-bar{display:flex;justify-content:flex-end;position:relative;z-index:3;margin-bottom:10px}
+  .lang-switch{
+    display:flex;gap:3px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:3px;
+  }
+  .lang-switch button{
+    border:0;background:transparent;color:#c7d2fe;cursor:pointer;
+    font:600 12.5px/1 inherit;font-family:inherit;padding:6px 11px;border-radius:7px;
+    transition:background .15s,color .15s;
+  }
+  .lang-switch button:hover{background:rgba(255,255,255,.12);color:#fff}
+  .lang-switch button.on{background:#fff;color:#1e293b}
+  .hero-top{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
+  .hero h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:.2px;font-weight:750}
+  .hero .sub{margin:0;color:#b9c6e6;font-size:13.5px}
+  .hero-stats{display:flex;gap:10px}
+  .stat{
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14);
+    border-radius:12px; padding:9px 16px; min-width:92px; backdrop-filter:blur(6px);
+  }
+  .stat b{display:block;font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;color:#b9c6e6;letter-spacing:.3px}
+
+  /* ---------------- controls ---------------- */
+  .controls{position:relative;z-index:2;margin-top:-42px}
+  .searchbox{
+    display:flex;align-items:center;gap:10px;background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:0 14px;
+    box-shadow:var(--shadow); height:54px;
+  }
+  .searchbox svg{flex:0 0 auto;color:var(--muted)}
+  .searchbox input{
+    flex:1;border:0;outline:0;font-size:16px;background:transparent;color:var(--ink);
+    font-family:inherit; height:100%;
+  }
+  .searchbox input::placeholder{color:#9aa6b8}
+  .searchbox kbd{
+    font:12px/1 ui-monospace,Consolas,monospace;color:#8592a8;border:1px solid var(--line);
+    border-bottom-width:2px;border-radius:6px;padding:4px 7px;background:#fafbfc;
+  }
+  .clear{display:none;border:0;background:#eef1f6;color:#5b6b85;border-radius:8px;
+         width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1}
+  .clear.show{display:block}
+
+  .filter-rows{margin-top:14px;background:var(--card);border:1px solid var(--line);
+               border-radius:14px;padding:6px 14px;box-shadow:var(--shadow)}
+  .frow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1f3f7;min-width:0}
+  .frow:last-child{border-bottom:0}
+  .flabel{flex:0 0 52px;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:1px;scrollbar-width:none;min-width:0}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475569;
+    border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;white-space:nowrap;
+    transition:all .15s ease; font-family:inherit;
+  }
+  .chip:hover{border-color:#c7d2fe;color:var(--accent-2);background:#f8faff}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip .n{opacity:.6;font-size:11.5px;margin-left:4px}
+
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+            margin:18px 2px 10px;color:var(--muted);font-size:13px}
+  .meta-row b{color:var(--ink);font-weight:650}
+  .meta-row a{color:var(--accent);font-weight:600}
+  .meta-row a:hover{text-decoration:underline}
+
+  /* ---------------- list ---------------- */
+  .day-group{margin-bottom:26px}
+  .day-head{display:flex;align-items:baseline;gap:9px;margin:0 2px 11px}
+  .dh-date{font-size:17px;font-weight:750;letter-spacing:.2px}
+  .dh-wd{font-size:12.5px;color:#fff;background:linear-gradient(135deg,#3b82f6,#2563eb);
+         padding:2px 8px;border-radius:6px;font-weight:600}
+  .dh-count{font-size:12.5px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:15px 16px 13px;box-shadow:0 1px 2px rgba(15,23,42,.03);
+    transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;
+    display:flex;flex-direction:column;gap:9px;position:relative;
+  }
+  .card:hover{transform:translateY(-2px);border-color:#d3dcef;box-shadow:var(--shadow)}
+  .card-title{font-size:15.5px;font-weight:660;line-height:1.4;letter-spacing:.1px}
+  .card-title:hover{color:var(--accent-2)}
+  .card-info{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:#475569}
+  .card-info .ico{width:13px;height:13px;vertical-align:-2px;margin-right:4px;opacity:.65}
+  .card-info .clamp{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card-desc{margin:0;font-size:13px;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;
+             -webkit-box-orient:vertical;overflow:hidden}
+  .card-desc:empty{display:none}
+  .card-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;
+             border-top:1px dashed #eef1f6;flex-wrap:wrap}
+  .pill{font-size:11.5px;border-radius:999px;padding:2px 9px;font-weight:600;letter-spacing:.2px}
+  .src{font-size:11.5px;color:#94a3b8;margin-left:auto;max-width:55%;overflow:hidden;
+       text-overflow:ellipsis;white-space:nowrap}
+  .price{font-size:12px;font-weight:700;color:#0f766e;background:#ecfdf5;
+         border:1px solid #ccfbf1;border-radius:8px;padding:2px 8px;white-space:nowrap}
+
+  /* category colors */
+  .cat-concert{background:#f5f3ff;color:#6d28d9;border:1px solid #ede9fe}
+  .cat-theater{background:#fdf2f8;color:#be185d;border:1px solid #fce7f3}
+  .cat-exhibition{background:#ecfeff;color:#0e7490;border:1px solid #cffafe}
+  .cat-festival{background:#fffbeb;color:#b45309;border:1px solid #fef3c7}
+  .cat-fair{background:#f7fee7;color:#4d7c0f;border:1px solid #ecfccb}
+  .cat-cinema{background:#fef2f2;color:#b91c1c;border:1px solid #fee2e2}
+  .cat-excursion{background:#f0fdfa;color:#0f766e;border:1px solid #ccfbf1}
+  .cat-masterclass{background:#eef2ff;color:#4338ca;border:1px solid #e0e7ff}
+  .cat-kids{background:#fff7ed;color:#c2410c;border:1px solid #ffedd5}
+  .cat-sport{background:#f0fdf4;color:#15803d;border:1px solid #dcfce7}
+  .cat-party{background:#fdf4ff;color:#a21caf;border:1px solid #fae8ff}
+  .cat-standup{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+  .cat-quiz{background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe}
+  .cat-show{background:#faf5ff;color:#7e22ce;border:1px solid #f3e8ff}
+  .cat-meeting{background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
+  .cat-other{background:#f8fafc;color:#64748b;border:1px solid #eef2f7}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--muted)}
+  .empty .big{font-size:34px;margin-bottom:10px}
+  .empty b{color:var(--ink)}
+
+  footer{margin-top:40px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  details summary{cursor:pointer;font-weight:600;color:#475569;outline:none}
+  table.src{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px;background:#fff;
+            border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.src th,table.src td{padding:7px 10px;text-align:left;border-bottom:1px solid #f1f3f7}
+  table.src th{background:#fafbfc;color:#64748b;font-weight:600}
+  table.src tr:last-child td{border-bottom:0}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.idle{background:#94a3b8}
+  .fine{margin-top:14px;line-height:1.7}
+
+  @media (max-width:720px){
+    .hero{padding:16px 0 70px}
+    .hero h1{font-size:22px}
+    .hero-stats{width:100%}
+    .stat{flex:1;min-width:0}
+    .grid{grid-template-columns:1fr}
+    .frow{flex-direction:column;align-items:flex-start;gap:6px}
+    .flabel{flex:none;font-size:11.5px}
+    .searchbox kbd{display:none}
+  }
+</style>
+</head>
+<body data-gen="2026-12-01 23:30">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-bar">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="ru">Рус</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="hero-top">
+      <div>
+        <h1 id="siteTitle">白俄罗斯活动日历</h1>
+        <p class="sub" id="subLine"></p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>1</b><span data-i18n="futureEvents">未来活动</span></div>
+        <div class="stat"><b>1</b><span data-i18n="totalEvents">收录总数</span></div>
+        <div class="stat"><b>6</b><span data-i18n="sources">数据来源</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls">
+    <div class="searchbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="" autocomplete="off">
+      <kbd>/</kbd>
+      <button class="clear" id="clearBtn" title="Clear">✕</button>
+    </div>
+    <div class="filter-rows">
+      <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
+    </div>
+  </section>
+
+  <div class="meta-row">
+    <div id="countLine"></div>
+    <a href="events.csv" download id="csvLink">导出 CSV ↓</a>
+  </div>
+
+  <div id="list"></div>
+  <div id="empty" class="empty" hidden>
+    <div class="big">🔍</div>
+    <div id="emptyTitle">没有匹配的活动</div>
+    <div style="margin-top:6px" id="emptySub"></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <details>
+    <summary id="srcSummary">查看数据来源状态</summary>
+    <table class="src">
+      <thead><tr>
+        <th data-i18n="thSource">来源</th>
+        <th data-i18n="thType">类型</th>
+        <th data-i18n="thLastRun">最近运行</th>
+        <th data-i18n="thFetched">抓取</th>
+        <th data-i18n="thKept">识别活动</th>
+        <th data-i18n="thTotal">库内活动</th>
+      </tr></thead>
+      <tbody id="srcBody"></tbody>
+    </table>
+  </details>
+  <p class="fine" id="fine1"></p>
+  <p class="fine" id="fine2"></p>
+</footer>
+
+<script id="events-data" type="application/json">[{"id":"2a8ee5bb9267e7134bd0","t":"В Минске готовят масштабное интерактивное космическое приключение!","d":"2026-12-19","e":"","tm":"","v":"","a":"ул. Маяковского, 129","c":"Минск","cat":"concert","p":"","u":"https://t.me/minsk_gl/21217","s":"Минск · городские новости (Telegram)","ds":"🚀 В Минске готовят масштабное интерактивное космическое приключение! Дети будут спасать Новый год прямо из зрительного зала! С 19 декабря по 4 января в большом зале «Минскконцерт» пройдёт новогодний интерактивный спектакль «Приключения Алисы в космосе: Миссия Новый год», где маленькие зрители станут настоящими участниками сказочной истории! 🌟 Здесь дети — не просто зрители! Спектакль интерактивный, поэтому вместе со сказочными героями им предстоит преодолеть множество испытаний и спасти Новый год! Что ждёт маленьких космонавтов? 🪐 Космобол — огромные надувные планеты, с которыми дети играют прямо из зала; ✨ Космические загадки и волшебные испытания, которые предстоит пройти вместе с героями;","wd":"周六"}]</script>
+<script id="sources-data" type="application/json">[{"name":"Беларусь · главные новости (Telegram)","type":"telegram","ok":1,"last_run":"2026-12-01 23:30","fetched":31,"kept":0,"total":0,"error":""},{"name":"Витебск · БРСМ (Telegram)","type":"telegram","ok":1,"last_run":"2026-12-01 23:30","fetched":17,"kept":0,"total":0,"error":""},{"name":"Витебск · городские новости (Telegram)","type":"telegram","ok":1,"last_run":"2026-12-01 23:29","fetched":31,"kept":0,"total":0,"error":""},{"name":"ГЦК «Витебск» 维捷布斯克国家文化中心","type":"site","ok":0,"last_run":"2026-12-01 23:29","fetched":0,"kept":0,"total":0,"error":"HTTP 403 https://gck.by/"},{"name":"Минск · городские новости (Telegram)","type":"telegram","ok":1,"last_run":"2026-12-01 23:29","fetched":34,"kept":1,"total":1,"error":""},{"name":"Национальный олимпийский стадион «Динамо»","type":"site","ok":1,"last_run":"2026-12-01 23:30","fetched":1,"kept":1,"total":1,"error":""}]</script>
+<script>
+(function(){
+  "use strict";
+
+  var EV = JSON.parse(document.getElementById("events-data").textContent || "[]");
+  var SRC = JSON.parse(document.getElementById("sources-data").textContent || "[]");
+  var GEN_TIME = document.body.getAttribute("data-gen") || "";
+  var DEFAULT_LANG = "zh";
+
+  // =============================== 三语字典 ===============================
+  var RU_MONTHS = ["января","февраля","марта","апреля","мая","июня","июля",
+                   "августа","сентября","октября","ноября","декабря"];
+  var EN_MONTHS = ["January","February","March","April","May","June","July",
+                   "August","September","October","November","December"];
+
+  // 俄语名词变格：1 событие / 2 события / 5 событий
+  function EVENT_WORD_RU(n){
+    var n10 = n % 10, n100 = n % 100;
+    if(n10 === 1 && n100 !== 11) return "событие";
+    if(n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return "события";
+    return "событий";
+  }
+
+  var DATA = {
+    zh: {
+      siteTitle: "白俄罗斯活动日历",
+      subtitle: "自动汇总场馆官网与 Telegram 公开频道",
+      updated: "更新于",
+      minskTime: "明斯克时间",
+      futureEvents: "未来活动", totalEvents: "收录总数", sources: "数据来源",
+      searchPh: "搜索活动、场馆、地址或城市…（支持俄语/中文）",
+      labelTime: "时间", labelCat: "类别", labelCity: "城市",
+      all: "全部", today: "今天", tomorrow: "明天", week: "未来 7 天", month: "未来 30 天",
+      exportCsv: "导出 CSV ↓",
+      filtered: "已筛选 / 共 {n} 个未来活动",
+      emptyTitle: "没有匹配的活动",
+      emptySub: "试试换个关键词，或点「全部」重置筛选",
+      unitDay: function(n){ return n + " 个活动"; },
+      count: function(n){ return "共 " + n + " 个活动"; },
+      tbd: "时间待定", multiDay: "全天/多日",
+      typeSite: "网站", typeTelegram: "Telegram",
+      srcSummary: "查看数据来源状态（{n} 个）",
+      thSource: "来源", thType: "类型", thLastRun: "最近运行",
+      thFetched: "抓取", thKept: "识别活动", thTotal: "库内活动",
+      fine1: "本页由本地程序自动生成，数据抓取自各场馆官网与 Telegram 公开频道，可能存在遗漏或时间变动，<b>请以来源页面为准</b>。",
+      fine2: "页面完全离线可用，无需联网；重新运行 <code>run.bat</code> 即可刷新数据。",
+      cats: {
+        concert:"音乐会", theater:"戏剧", exhibition:"展览", festival:"节庆", fair:"集市",
+        cinema:"电影", excursion:"导览", masterclass:"课程/讲座", kids:"亲子", sport:"体育",
+        party:"派对", standup:"脱口秀", quiz:"问答", show:"演出/秀", meeting:"见面会", other:"其他"
+      },
+      weekdays: ["周日","周一","周二","周三","周四","周五","周六"],
+      fmtDate: function(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
+    },
+    ru: {
+      siteTitle: "Календарь событий Беларуси",
+      subtitle: "Автоматическая сводка с сайтов площадок и публичных каналов Telegram",
+      updated: "Обновлено",
+      minskTime: "время Минска",
+      futureEvents: "Ближайшие", totalEvents: "Всего", sources: "Источников",
+      searchPh: "Поиск по названию, площадке, адресу или городу…",
+      labelTime: "Время", labelCat: "Категория", labelCity: "Город",
+      all: "Все", today: "Сегодня", tomorrow: "Завтра", week: "7 дней", month: "30 дней",
+      exportCsv: "Скачать CSV ↓",
+      filtered: "фильтр / всего {n}",
+      emptyTitle: "Ничего не найдено",
+      emptySub: "Попробуйте другой запрос или нажмите «Все»",
+      unitDay: function(n){ return n + " " + EVENT_WORD_RU(n); },
+      count: function(n){ return "Найдено " + n + " " + EVENT_WORD_RU(n); },
+      tbd: "Время уточняется", multiDay: "Весь день / несколько дней",
+      typeSite: "Сайт", typeTelegram: "Telegram",
+      srcSummary: "Статус источников ({n})",
+      thSource: "Источник", thType: "Тип", thLastRun: "Последний запуск",
+      thFetched: "Собрано", thKept: "Событий", thTotal: "В базе",
+      fine1: "Страница сгенерирована локальной программой; данные собраны с сайтов площадок и публичных каналов Telegram. Возможны пропуски и изменения — <b>уточняйте на сайте источника</b>.",
+      fine2: "Страница работает офлайн; запустите <code>run.bat</code>, чтобы обновить данные.",
+      cats: {
+        concert:"Концерт", theater:"Спектакль", exhibition:"Выставка", festival:"Фестиваль",
+        fair:"Ярмарка", cinema:"Кино", excursion:"Экскурсия", masterclass:"Мастер-класс",
+        kids:"Детям", sport:"Спорт", party:"Вечеринка", standup:"Стендап",
+        quiz:"Квиз", show:"Шоу", meeting:"Встреча", other:"Другое"
+      },
+      weekdays: ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],
+      fmtDate: function(d){ return d.getDate()+" "+RU_MONTHS[d.getMonth()]; }
+    },
+    en: {
+      siteTitle: "Belarus Events Calendar",
+      subtitle: "Auto-aggregated from venue websites and public Telegram channels",
+      updated: "Updated",
+      minskTime: "Minsk time",
+      futureEvents: "Upcoming", totalEvents: "In database", sources: "Sources",
+      searchPh: "Search events, venues, addresses or cities…",
+      labelTime: "When", labelCat: "Category", labelCity: "City",
+      all: "All", today: "Today", tomorrow: "Tomorrow", week: "Next 7 days", month: "Next 30 days",
+      exportCsv: "Download CSV ↓",
+      filtered: "filtered / {n} upcoming in total",
+      emptyTitle: "No matching events",
+      emptySub: "Try another keyword or tap <b>All</b> to reset filters",
+      unitDay: function(n){ return n + " event" + (n === 1 ? "" : "s"); },
+      count: function(n){ return n + " event" + (n === 1 ? "" : "s") + " found"; },
+      tbd: "Time TBD", multiDay: "All day / multi-day",
+      typeSite: "Website", typeTelegram: "Telegram",
+      srcSummary: "Source status ({n})",
+      thSource: "Source", thType: "Type", thLastRun: "Last run",
+      thFetched: "Fetched", thKept: "Events", thTotal: "In DB",
+      fine1: "This page is generated by a local program. Data is aggregated from venue websites and public Telegram channels; there may be omissions or changes — <b>please verify with the source page</b>.",
+      fine2: "The page works offline; run <code>run.bat</code> to refresh the data.",
+      cats: {
+        concert:"Concert", theater:"Theatre", exhibition:"Exhibition", festival:"Festival",
+        fair:"Fair", cinema:"Cinema", excursion:"Tour", masterclass:"Workshop",
+        kids:"Kids", sport:"Sports", party:"Party", standup:"Stand-up",
+        quiz:"Quiz", show:"Show", meeting:"Meetup", other:"Other"
+      },
+      weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+      fmtDate: function(d){ return EN_MONTHS[d.getMonth()]+" "+d.getDate(); }
+    }
+  };
+
+  var CAT_ORDER = ["concert","theater","exhibition","festival","fair","cinema","show",
+                   "standup","party","kids","masterclass","excursion","sport","quiz",
+                   "meeting","other"];
+
+  // =============================== 语言 ===============================
+  var LANG = (function(){
+    try{
+      var p = new URLSearchParams(window.location.search);
+      var q = (p.get("lang")||"").toLowerCase();
+      if(DATA[q]) return q;
+      var saved = localStorage.getItem("be_lang");
+      if(DATA[saved]) return saved;
+      var nav = (navigator.language || "zh").toLowerCase();
+      if(nav.indexOf("ru") === 0) return "ru";
+      if(nav.indexOf("en") === 0) return "en";
+    }catch(e){}
+    return DEFAULT_LANG;
+  })();
+  function t(k){ return (DATA[LANG] && DATA[LANG][k]) || (DATA.zh[k] || ""); }
+  function tf(k, vars){
+    var s = t(k);
+    for(var key in vars){ s = s.split("{"+key+"}").join(vars[key]); }
+    return s;
+  }
+  function catLabel(cat){
+    var c = (DATA[LANG] && DATA[LANG].cats) || DATA.zh.cats;
+    return c[cat] || c.other;
+  }
+
+  var state = {q:"", date:"all", cat:"all", city:"all"};
+  (function initFromURL(){
+    try{
+      var p = new URLSearchParams(window.location.search);
+      if(p.get("q")) state.q = p.get("q");
+      if(p.get("date")) state.date = p.get("date");
+      if(p.get("cat")) state.cat = p.get("cat");
+      if(p.get("city")) state.city = p.get("city");
+    }catch(e){}
+  })();
+
+  // =============================== utils ===============================
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function safeUrl(u){
+    u = String(u||"").trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+  function norm(s){ return String(s||"").toLowerCase().replace(/ё/g,"е"); }
+  function pad(n){ return n<10?"0"+n:""+n; }
+  function isoDate(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+  function parseDate(s){
+    var p = String(s).split("-");
+    return new Date(+p[0], +p[1]-1, +p[2]);
+  }
+  function fmtDate(s){ return t("fmtDate") ? DATA[LANG].fmtDate(parseDate(s)) : s; }
+  function fmtWeekday(s){ return (DATA[LANG].weekdays)[parseDate(s).getDay()]; }
+
+  var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+  var TODAY_ISO = isoDate(TODAY);
+  var TOMORROW_ISO = isoDate(addDays(TODAY,1));
+  var IN7_ISO = isoDate(addDays(TODAY,6));
+  var IN30_ISO = isoDate(addDays(TODAY,29));
+  var UPCOMING_TOTAL = 0;
+
+  EV.forEach(function(e){
+    e._end = e.e || e.d;
+    e._hay = norm([e.t,e.v,e.a,e.c,e.ds,e.s].join(" "));
+    e._future = e._end >= TODAY_ISO;
+  });
+  UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
+
+  // =============================== 筛选 ===============================
+  function dateOptions(){
+    return [
+      {k:"all", label:t("all")},
+      {k:"today", label:t("today")},
+      {k:"tomorrow", label:t("tomorrow")},
+      {k:"week", label:t("week")},
+      {k:"month", label:t("month")}
+    ];
+  }
+  function inDateRange(e){
+    var k = state.date;
+    if(k==="all") return true;
+    if(k==="today") return e.d<=TODAY_ISO && e._end>=TODAY_ISO;
+    if(k==="tomorrow") return e.d<=TOMORROW_ISO && e._end>=TOMORROW_ISO;
+    if(k==="week") return e._end>=TODAY_ISO && e.d<=IN7_ISO;
+    if(k==="month") return e._end>=TODAY_ISO && e.d<=IN30_ISO;
+    return true;
+  }
+  function matches(e){
+    if(!inDateRange(e)) return false;
+    if(state.cat!=="all" && e.cat!==state.cat) return false;
+    if(state.city!=="all" && (e.c||"")!==state.city) return false;
+    if(state.q){
+      var toks = norm(state.q).split(/\s+/).filter(Boolean);
+      for(var i=0;i<toks.length;i++){ if(e._hay.indexOf(toks[i])<0) return false; }
+    }
+    return true;
+  }
+
+  // =============================== 筛选条 ===============================
+  var catCount = {}, cityCount = {};
+  function recount(){
+    catCount = {}; cityCount = {};
+    EV.forEach(function(e){
+      if(!e._future) return;
+      catCount[e.cat]=(catCount[e.cat]||0)+1;
+      var c=e.c||""; if(c) cityCount[c]=(cityCount[c]||0)+1;
+    });
+  }
+  function chipsHTML(el, items, cur, onPick){
+    el.innerHTML = items.map(function(it){
+      var on = it.k===cur ? " on" : "";
+      var n = it.n!=null ? '<span class="n">'+it.n+"</span>" : "";
+      return '<button class="chip'+on+'" data-k="'+esc(it.k)+'">'+esc(it.label)+n+"</button>";
+    }).join("");
+    el.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click", function(){ onPick(b.getAttribute("data-k")); });
+    });
+  }
+  function renderDateChips(){
+    var items = dateOptions().map(function(o){
+      var n=null;
+      if(o.k==="all") n=UPCOMING_TOTAL;
+      else { var save=state.date; state.date=o.k;
+             n=EV.filter(function(e){return e._future&&inDateRange(e);}).length;
+             state.date=save; }
+      return {k:o.k,label:o.label,n:n};
+    });
+    chipsHTML(document.getElementById("dateChips"), items, state.date, function(k){
+      state.date=k; renderAll();
+    });
+  }
+  function renderCatChips(){
+    var items=[{k:"all",label:t("all"),n:UPCOMING_TOTAL}];
+    CAT_ORDER.forEach(function(k){
+      if(catCount[k]) items.push({k:k,label:catLabel(k),n:catCount[k]});
+    });
+    chipsHTML(document.getElementById("catChips"), items, state.cat, function(k){
+      state.cat=k; renderAll();
+    });
+  }
+  function renderCityChips(){
+    var cities=Object.keys(cityCount).sort(function(a,b){return cityCount[b]-cityCount[a];});
+    var items=[{k:"all",label:t("all"),n:null}].concat(cities.map(function(c){return {k:c,label:c,n:cityCount[c]};}));
+    chipsHTML(document.getElementById("cityChips"), items, state.city, function(k){
+      state.city=k; renderAll();
+    });
+  }
+
+  // =============================== 列表 ===============================
+  function cardHTML(e){
+    var url = safeUrl(e.u);
+    var titleAttr = url ? ' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"' : "";
+    var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
+    var place = [e.v, e.c].filter(Boolean).join(" · ");
+    var addr = e.a ? '<span class="clamp" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(e.a)+"</span>" : "";
+    var venue = place ? '<span class="clamp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>'+esc(place)+"</span>" : "";
+    var price = e.p ? '<span class="price">'+esc(e.p)+"</span>" : "";
+    var desc = e.ds ? '<p class="card-desc">'+esc(e.ds)+"</p>" : "";
+    return '<article class="card" data-id="'+esc(e.id)+'">'
+      + '<a class="card-title"'+titleAttr+'>'+esc(e.t)+"</a>"
+      + '<div class="card-info">'
+      +   '<span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+esc(timeTxt)+"</span>"
+      +   venue + addr
+      + "</div>"
+      + desc
+      + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
+      + price
+      + '<span class="src" title="'+esc(e.s)+'">'+esc(e.s)+"</span></div>"
+      + "</article>";
+  }
+
+  function syncURL(){
+    try{
+      var p = new URLSearchParams();
+      if(state.q) p.set("q", state.q);
+      if(state.date!=="all") p.set("date", state.date);
+      if(state.cat!=="all") p.set("cat", state.cat);
+      if(state.city!=="all") p.set("city", state.city);
+      if(LANG!==DEFAULT_LANG) p.set("lang", LANG);
+      var qs = p.toString();
+      history.replaceState(null, "", qs ? "?"+qs : window.location.pathname);
+    }catch(e){}
+  }
+
+  function renderAll(){
+    recount();
+    renderDateChips(); renderCatChips(); renderCityChips();
+    applyStatic();
+    var rows = EV.filter(matches);
+    rows.sort(function(a,b){
+      if(a.d!==b.d) return a.d<b.d?-1:1;
+      var ta=a.tm||"99:99", tb=b.tm||"99:99";
+      return ta<tb?-1:(ta>tb?1:0);
+    });
+    var groups=[], idx={};
+    rows.forEach(function(e){
+      if(idx[e.d]==null){ idx[e.d]=groups.length; groups.push({d:e.d, items:[]}); }
+      groups[idx[e.d]].items.push(e);
+    });
+    var html = groups.map(function(g){
+      return '<section class="day-group"><h2 class="day-head">'
+        + '<span class="dh-date">'+fmtDate(g.d)+"</span>"
+        + '<span class="dh-wd">'+fmtWeekday(g.d)+"</span>"
+        + '<span class="dh-count">'+DATA[LANG].unitDay(g.items.length)+"</span></h2>"
+        + '<div class="grid">'+g.items.map(cardHTML).join("")+"</div></section>";
+    }).join("");
+
+    document.getElementById("list").innerHTML = html;
+    var countLine = DATA[LANG].count(rows.length);
+    var active = state.q || state.date!=="all" || state.cat!=="all" || state.city!=="all";
+    if(active) countLine += ' <span style="color:#94a3b8">(' + tf("filtered", {n:UPCOMING_TOTAL}) + ")</span>";
+    document.getElementById("countLine").innerHTML = countLine;
+    document.getElementById("empty").hidden = rows.length>0;
+    renderSources();
+    syncURL();
+  }
+
+  // =============================== 静态文案 ===============================
+  function applyStatic(){
+    document.title = t("siteTitle");
+    try{ document.documentElement.lang = ({zh:"zh-CN", ru:"ru", en:"en"})[LANG] || "zh-CN"; }catch(e){}
+    document.getElementById("siteTitle").textContent = t("siteTitle");
+    document.getElementById("subLine").textContent =
+      t("subtitle") + " · " + t("updated") + " " + GEN_TIME + " (" + t("minskTime") + ")";
+    document.getElementById("q").placeholder = t("searchPh");
+    document.getElementById("csvLink").textContent = t("exportCsv");
+    document.getElementById("emptyTitle").textContent = t("emptyTitle");
+    document.getElementById("emptySub").innerHTML = t("emptySub");
+    document.getElementById("fine1").innerHTML = t("fine1");
+    document.getElementById("fine2").innerHTML = t("fine2");
+    document.getElementById("srcSummary").textContent = tf("srcSummary", {n:SRC.length});
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(k) el.textContent = t(k);
+    });
+    var sw = document.getElementById("langSwitch");
+    if(sw) sw.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-lang")===LANG);
+    });
+  }
+
+  // =============================== 来源状态 ===============================
+  function renderSources(){
+    var body = document.getElementById("srcBody");
+    if(!SRC.length){ body.innerHTML = '<tr><td colspan="6">-</td></tr>'; return; }
+    body.innerHTML = SRC.map(function(s){
+      var cls = s.ok===1?"ok":(s.ok===0?"err":"idle");
+      var typeTxt = s.type==="telegram" ? t("typeTelegram") : t("typeSite");
+      return "<tr><td>"+esc(s.name)+"</td><td>"+esc(typeTxt)+"</td>"
+        + "<td>"+esc(s.last_run)+"</td>"+"<td>"+s.fetched+"</td><td>"+s.kept+"</td><td>"+s.total+"</td></tr>";
+    }).join("");
+    body.querySelectorAll("tr").forEach(function(tr,i){
+      var s=SRC[i]; if(!s) return;
+      var cls = s.ok===1?"ok":(s.ok===0?"err":"idle");
+      tr.children[0].innerHTML = '<span class="dot '+cls+'" title="'+esc(s.error||"OK")+'"></span>'+tr.children[0].innerHTML;
+    });
+  }
+
+  // =============================== 交互 ===============================
+  var input = document.getElementById("q");
+  var clearBtn = document.getElementById("clearBtn");
+  input.value = state.q || "";
+  clearBtn.classList.toggle("show", !!input.value);
+  var timer=null;
+  input.addEventListener("input", function(){
+    clearBtn.classList.toggle("show", !!input.value);
+    clearTimeout(timer);
+    timer = setTimeout(function(){ state.q = input.value.trim(); renderAll(); }, 120);
+  });
+  input.addEventListener("keydown", function(ev){
+    if(ev.key==="Escape"){ input.value=""; state.q=""; clearBtn.classList.remove("show"); renderAll(); }
+  });
+  clearBtn.addEventListener("click", function(){
+    input.value=""; state.q=""; clearBtn.classList.remove("show"); input.focus(); renderAll();
+  });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key==="/" && document.activeElement!==input){ ev.preventDefault(); input.focus(); }
+  });
+  document.getElementById("langSwitch").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-lang]");
+    if(!b) return;
+    var l = b.getAttribute("data-lang");
+    if(!DATA[l] || l===LANG) return;
+    LANG = l;
+    try{ localStorage.setItem("be_lang", l); }catch(e){}
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
