@@ -141,7 +141,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--token", help="GitHub 个人访问令牌（ghp_...）")
     ap.add_argument("--token-file", help="从文件读取 token")
-    ap.add_argument("--repo", default="belarus-events", help="仓库名")
+    ap.add_argument("--repo", default="e", help="仓库名")
     ap.add_argument("--private", action="store_true", help="建私有仓库（私有仓库不能用免费 Pages）")
     ap.add_argument("--no-dispatch", action="store_true", help="只配置，不立刻触发构建")
     args = ap.parse_args()
