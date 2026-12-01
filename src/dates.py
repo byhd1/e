@@ -221,21 +221,22 @@ def extract_datetimes(text, ref_dt):
             found.append((m.start(), ds, de))
             spans.append((m.start(), m.end()))
 
-    # 1b) 重复月份的区间："С 3 декабря по 11 декабря" / "с 2 декабря до 4 февраля"
+    # 1b) 重复月份的区间："С 3 декабря по 11 декабря" / "с 5 Декабря 2026 по 28 Января 2027"
     range2 = re.compile(
-        r"\bс\s+(\d{1,2})\s*(" + MONTH_RE + r")\s*(?:по|до)\s+(\d{1,2})\s*(" + MONTH_RE + r")"
-        r"(?:\s+(\d{4}))?", re.UNICODE)
+        r"\bс\s+(\d{1,2})\s*(" + MONTH_RE + r")(?:\s+(\d{4}))?\s*(?:по|до)\s+"
+        r"(\d{1,2})\s*(" + MONTH_RE + r")(?:\s+(\d{4}))?", re.UNICODE)
     for m in range2.finditer(low):
         d1, m1n = int(m.group(1)), month_num(m.group(2))
-        d2, m2n = int(m.group(3)), month_num(m.group(4))
+        d2, m2n = int(m.group(4)), month_num(m.group(5))
         if not (m1n and m2n) or not (1 <= d1 <= 31 and 1 <= d2 <= 31):
             continue
-        yr = int(m.group(5)) if m.group(5) else None
-        y1, _ = _infer_year(m1n, d1, ref, yr)
+        y1o = int(m.group(3)) if m.group(3) else None
+        y2o = int(m.group(6)) if m.group(6) else None
+        y1, _ = _infer_year(m1n, d1, ref, y1o)
         ds = _mk_date(y1, m1n, d1)
-        de = _mk_date(y1, m2n, d2)
+        de = _mk_date(y2o or y1, m2n, d2)
         if de and ds and de < ds:
-            de = _mk_date(y1 + 1, m2n, d2)
+            de = _mk_date((y2o or y1) + 1, m2n, d2)
         if ds:
             found.append((m.start(), ds, de))
             spans.append((m.start(), m.end()))

@@ -30,6 +30,7 @@ INCLUDE_DIRS = ["src", "config", ".github", "tools"]
 INCLUDE_FILES = [
     "README.md", ".gitignore", "requirements.txt", "run.py",
     "run.bat", "share.bat", "_python.bat", "发布到公网.md", "GitHub自动更新.md",
+    "data/translations.json",
 ]
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
                   ".github/workflows/update.yml"]

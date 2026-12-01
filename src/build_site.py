@@ -32,14 +32,35 @@ def render(cfg, events, sources_meta):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
 
+    # ---- 翻译活动标题（结果带缓存，不会重复请求） ----
+    tr_cfg = settings.get("translation") or {}
+    lang_map = {"zh": ("zh-CN", "z"), "en": ("en", "e"), "hi": ("hi", "hi"),
+                "si": ("si", "si")}
+    translated = {}
+    try:
+        from .translate import Translator
+        tr = Translator(settings)
+        titles = [e.get("title") or "" for e in events]
+        titles = [t for t in titles if t]
+        if tr.enabled and titles:
+            all_tr = tr.translate_all(titles, [v[0] for v in lang_map.values()])
+            for short, (full, _suffix) in lang_map.items():
+                translated[short] = all_tr.get(full) or {}
+            tr.save()
+            util.log(f"翻译：本次处理 {tr.used} 字符，缓存 "
+                     f"{len(tr.cache)} 条")
+    except Exception as e:  # noqa: BLE001
+        util.log(f"翻译跳过：{e}")
+
     rows = []
     for e in events:
         cat = e.get("category") or "other"
         if cat not in CAT_LABELS:
             cat = "other"
-        rows.append({
+        title = e.get("title", "")
+        row = {
             "id": e.get("id", ""),
-            "t": e.get("title", ""),
+            "t": title,
             "d": e.get("date", "")[:10],
             "e": (e.get("end_date") or "")[:10],
             "tm": e.get("time") or "",
@@ -48,11 +69,17 @@ def render(cfg, events, sources_meta):
             "c": e.get("city") or "",
             "cat": cat,
             "p": e.get("price") or "",
+            "f": e.get("is_free"),
             "u": e.get("url") or "",
             "s": e.get("source_name") or "",
             "ds": (e.get("description") or "")[:700],
             "wd": _weekday_cn(e.get("date", "")),
-        })
+        }
+        for short, (_full, suffix) in lang_map.items():
+            v = (translated.get(short) or {}).get(title)
+            if v:
+                row["t" + suffix] = v
+        rows.append(row)
 
     src_rows = []
     for m in sources_meta:
@@ -105,14 +132,15 @@ def _json_for_script(obj):
 
 
 def _write_csv(path, rows):
-    headers = ["日期", "星期", "时间", "结束日期", "城市", "场馆", "地址",
-               "类别", "活动", "票价", "来源", "链接", "简介"]
+    hdr = ["日期", "星期", "时间", "结束日期", "城市", "场馆", "地址",
+           "类别", "活动", "票价", "免费/收费", "来源", "链接", "简介"]
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(headers)
+        w.writerow(hdr)
         for r in rows:
             w.writerow([
                 r["d"], r["wd"], r["tm"], r["e"], r["c"], r["v"], r["a"],
-                CAT_LABELS.get(r["cat"], r["cat"]), r["t"], r["p"], r["s"],
-                r["u"], r["ds"],
+                CAT_LABELS.get(r["cat"], r["cat"]), r["t"], r["p"],
+                {1: "免费", 0: "收费"}.get(r.get("f"), "未标注"),
+                r["s"], r["u"], r["ds"],
             ])

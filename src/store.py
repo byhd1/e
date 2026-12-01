@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS events (
     end_date     TEXT,
     time         TEXT,
     price        TEXT,
+    is_free      INTEGER,       -- 1=免费 0=收费 NULL=未标注
     url          TEXT,
     sources      TEXT,          -- 提供该活动的来源 id，逗号分隔
     source_name  TEXT,
@@ -60,6 +61,11 @@ class Store:
         self.conn = sqlite3.connect(self.path)
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        # 老库补字段（第一次升级时执行）
+        try:
+            self.conn.execute("ALTER TABLE events ADD COLUMN is_free INTEGER")
+        except sqlite3.OperationalError:
+            pass
         self.conn.commit()
 
     @contextmanager
@@ -125,11 +131,13 @@ class Store:
             " address=COALESCE(NULLIF(address,''), ?),"
             " time=COALESCE(NULLIF(time,''), ?),"
             " price=COALESCE(NULLIF(price,''), ?),"
+            " is_free=COALESCE(is_free, ?),"
             " url=COALESCE(NULLIF(url,''), ?),"
             " city=COALESCE(NULLIF(city,''), ?)"
             " WHERE id=?",
             (now, merged, ev.get("description"), ev.get("venue"),
              ev.get("address"), ev.get("time"), ev.get("price"),
+             ev.get("is_free"),
              ev.get("url"), ev.get("city"), eid))
 
     def upsert_event(self, ev, source):
@@ -145,11 +153,12 @@ class Store:
             return near, False
         self.conn.execute(
             "INSERT INTO events(id,title,description,category,city,venue,address,date,"
-            "end_date,time,price,url,sources,source_name,posted_at,first_seen,last_seen)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "end_date,time,price,is_free,url,sources,source_name,posted_at,first_seen,last_seen)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (eid, ev["title"], ev.get("description"), ev.get("category"),
              ev.get("city"), ev.get("venue"), ev.get("address"), ev["date"],
-             ev.get("end_date"), ev.get("time"), ev.get("price"), ev.get("url"),
+             ev.get("end_date"), ev.get("time"), ev.get("price"),
+             ev.get("is_free"), ev.get("url"),
              source["id"], source.get("name"), ev.get("posted_at"), now, now))
         return eid, True
 

@@ -4,7 +4,20 @@
     "site_subtitle": "自动汇总场馆官网与 Telegram 公开频道",
     "days_ahead": 180,
     "purge_past_days": 90,
-    "tg_pages": 2
+    "tg_pages": 2,
+    "translation": {
+      "enabled": true,
+      "provider": "mymemory",
+      "source": "ru",
+      "langs": [
+        "zh-CN",
+        "en",
+        "hi",
+        "si"
+      ],
+      "max_chars_per_run": 20000,
+      "email": ""
+    }
   },
   "sources": [
     {
@@ -35,7 +48,8 @@
       "url": "https://t.me/vitebsk",
       "city": "Витебск",
       "pages": 2,
-      "enabled": true
+      "enabled": true,
+      "price_hint": "free"
     },
     {
       "id": "tg-minsk-gl",
@@ -44,7 +58,8 @@
       "url": "https://t.me/minsk_gl",
       "city": "Минск",
       "pages": 2,
-      "enabled": true
+      "enabled": true,
+      "price_hint": "free"
     },
     {
       "id": "tg-vsumasherov",
@@ -53,7 +68,8 @@
       "url": "https://t.me/vsumasherov",
       "city": "Витебск",
       "pages": 3,
-      "enabled": true
+      "enabled": true,
+      "price_hint": "free"
     },
     {
       "id": "tg-belaglav",
@@ -61,7 +77,8 @@
       "type": "telegram",
       "url": "https://t.me/belaglav",
       "pages": 3,
-      "enabled": true
+      "enabled": true,
+      "price_hint": "free"
     },
     {
       "id": "stadium-dinamo",
@@ -114,6 +131,107 @@
           "url": "@href"
         }
       }
+    },
+    {
+      "id": "tg-gomel",
+      "name": "Гомель · городские новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/gomel",
+      "city": "Гомель",
+      "pages": 2,
+      "enabled": true,
+      "price_hint": "free"
+    },
+    {
+      "id": "tg-brest-gl",
+      "name": "Брест · городские новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/brest_gl",
+      "city": "Брест",
+      "pages": 2,
+      "enabled": true,
+      "price_hint": "free"
+    },
+    {
+      "id": "tg-grodno",
+      "name": "Гродно · городские новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/grodno",
+      "city": "Гродно",
+      "pages": 2,
+      "enabled": true,
+      "price_hint": "free"
+    },
+    {
+      "id": "tg-mogilev",
+      "name": "Могилёв · городские новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/mogilev",
+      "city": "Могилёв",
+      "pages": 2,
+      "enabled": true,
+      "price_hint": "free"
+    },
+    {
+      "id": "bresttheatre",
+      "name": "Брестский академический театр драмы",
+      "type": "site",
+      "url": "https://bresttheatre.info/",
+      "city": "Брест",
+      "venue": "Брестский академический театр драмы",
+      "default_category": "theater",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//div[contains(@class,'item-afisha')]",
+        "fields": {
+          "title": ".//*[contains(@class,'title-afisha')]",
+          "date_text": ".//*[contains(@class,'date')]",
+          "url": ".//*[contains(@class,'read-more')]/@href"
+        }
+      },
+      "price_hint": "paid"
+    },
+    {
+      "id": "grodno-drama",
+      "name": "Гродненский областной драматический театр",
+      "type": "site",
+      "url": "https://drama-grodno.by/affiche/",
+      "city": "Гродно",
+      "venue": "Гродненский областной драматический театр",
+      "default_category": "theater",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//li[contains(@class,'event')]",
+        "fields": {
+          "title": ".//*[contains(@class,'heading')]",
+          "date_text": ".//*[contains(@class,'date')]",
+          "time_text": ".//*[contains(@class,'event__column')]",
+          "url": ".//*[contains(@class,'link-button')]/@href"
+        }
+      },
+      "price_hint": "paid"
+    },
+    {
+      "id": "tska",
+      "name": "Театр-студия киноактёра (Минск)",
+      "type": "site",
+      "url": "https://tska.by/",
+      "city": "Минск",
+      "venue": "Театр-студия киноактёра",
+      "default_category": "theater",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'cmsmasters_slider_project_inner')]",
+        "fields": {
+          "title": ".//*[contains(@class,'cmsmasters_slider_project_title')]",
+          "date_text": ".//*[contains(@class,'cmsmasters_slider_project_short_info')]",
+          "url": ".//*[contains(@class,'cmsmasters_slider_post_read_more')]/@href"
+        }
+      },
+      "price_hint": "paid"
     }
   ]
 }

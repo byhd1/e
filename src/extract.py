@@ -195,6 +195,40 @@ def strip_age(t):
     return out or t
 
 
+def classify_price(price, text=""):
+    """0=收费, 1=免费, None=未标注。"""
+    blob = f"{price or ''} {text or ''}".lower()
+    if re.search(r"бесплат|вход\s+свободн|свободн\w*\s+вход|free\s+admission", blob):
+        return 1
+    p = (price or "").strip().lower()
+    if p:
+        nums = re.findall(r"\d+(?:[.,]\d+)?", p)
+        vals = []
+        for n in nums:
+            try:
+                vals.append(float(n.replace(",", ".")))
+            except ValueError:
+                continue
+        if any(v > 0 for v in vals):
+            return 0
+        if vals:
+            return 1
+    return None
+
+
+def is_free_event(price, text, source=None):
+    """优先用价格文本判断；判断不出时用来源配置的 price_hint。"""
+    v = classify_price(price, text)
+    if v is not None:
+        return v
+    hint = (source or {}).get("price_hint")
+    if hint == "free":
+        return 1
+    if hint == "paid":
+        return 0
+    return None
+
+
 def clean_price(price):
     if not price:
         return None
@@ -305,6 +339,9 @@ def build_event(raw, source, ref_dt=None):
         "end_date": primary.get("end_date"),
         "time": time_val,
         "price": clean_price(raw.get("price")),
+        "is_free": is_free_event(raw.get("price"),
+                                 (raw.get("title") or "") + " " + (raw.get("text") or ""),
+                                 source),
         "url": raw.get("url") or source.get("url"),
         "posted_at": raw.get("posted_at"),
     }

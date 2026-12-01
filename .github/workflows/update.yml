@@ -49,5 +49,7 @@ jobs:
           # GitHub 因为 60 天没有提交而自动停用定时任务
           date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/.last-updated
           git add docs
+          # 翻译缓存（跨天复用，避免重复调用翻译接口）
+          if [ -f data/translations.json ]; then git add data/translations.json; fi
           git commit -m "auto: 更新活动数据 $(date -u +%Y-%m-%d)" || echo "没有变化，跳过提交"
           git push

@@ -129,6 +129,7 @@
        text-overflow:ellipsis;white-space:nowrap}
   .price{font-size:12px;font-weight:700;color:#0f766e;background:#ecfdf5;
          border:1px solid #ccfbf1;border-radius:8px;padding:2px 8px;white-space:nowrap}
+  .price.free{color:#15803d;background:#f0fdf4;border-color:#bbf7d0}
 
   /* category colors */
   .cat-concert{background:#f5f3ff;color:#6d28d9;border:1px solid #ede9fe}
@@ -184,6 +185,8 @@
         <button type="button" data-lang="zh">中文</button>
         <button type="button" data-lang="ru">Рус</button>
         <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="si">සිං</button>
+        <button type="button" data-lang="hi">हिं</button>
       </div>
     </div>
     <div class="hero-top">
@@ -213,6 +216,7 @@
       <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
     </div>
   </section>
 
@@ -264,6 +268,10 @@
                    "августа","сентября","октября","ноября","декабря"];
   var EN_MONTHS = ["January","February","March","April","May","June","July",
                    "August","September","October","November","December"];
+  var SIN_MONTHS = ["ජනවාරි","පෙබරවාරි","මාර්තු","අප්‍රේල්","මැයි","ජූනි","ජූලි",
+                    "අගෝස්තු","සැප්තැම්බර්","ඔක්තෝබර්","නොවැම්බර්","දෙසැම්බර්"];
+  var HI_MONTHS = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई",
+                   "अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 
   // 俄语名词变格：1 событие / 2 события / 5 событий
   function EVENT_WORD_RU(n){
@@ -281,8 +289,9 @@
       minskTime: "明斯克时间",
       futureEvents: "未来活动", totalEvents: "收录总数", sources: "数据来源",
       searchPh: "搜索活动、场馆、地址或城市…（支持俄语/中文）",
-      labelTime: "时间", labelCat: "类别", labelCity: "城市",
+      labelTime: "时间", labelCat: "类别", labelCity: "城市", labelPrice: "费用",
       all: "全部", today: "今天", tomorrow: "明天", week: "未来 7 天", month: "未来 30 天",
+      free: "免费", paid: "收费", unlabeled: "未标注",
       exportCsv: "导出 CSV ↓",
       filtered: "已筛选 / 共 {n} 个未来活动",
       emptyTitle: "没有匹配的活动",
@@ -311,8 +320,9 @@
       minskTime: "время Минска",
       futureEvents: "Ближайшие", totalEvents: "Всего", sources: "Источников",
       searchPh: "Поиск по названию, площадке, адресу или городу…",
-      labelTime: "Время", labelCat: "Категория", labelCity: "Город",
+      labelTime: "Время", labelCat: "Категория", labelCity: "Город", labelPrice: "Цена",
       all: "Все", today: "Сегодня", tomorrow: "Завтра", week: "7 дней", month: "30 дней",
+      free: "Бесплатно", paid: "Платно", unlabeled: "Не указано",
       exportCsv: "Скачать CSV ↓",
       filtered: "фильтр / всего {n}",
       emptyTitle: "Ничего не найдено",
@@ -342,8 +352,9 @@
       minskTime: "Minsk time",
       futureEvents: "Upcoming", totalEvents: "In database", sources: "Sources",
       searchPh: "Search events, venues, addresses or cities…",
-      labelTime: "When", labelCat: "Category", labelCity: "City",
+      labelTime: "When", labelCat: "Category", labelCity: "City", labelPrice: "Price",
       all: "All", today: "Today", tomorrow: "Tomorrow", week: "Next 7 days", month: "Next 30 days",
+      free: "Free", paid: "Paid", unlabeled: "Unlabeled",
       exportCsv: "Download CSV ↓",
       filtered: "filtered / {n} upcoming in total",
       emptyTitle: "No matching events",
@@ -365,6 +376,70 @@
       },
       weekdays: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
       fmtDate: function(d){ return EN_MONTHS[d.getMonth()]+" "+d.getDate(); }
+    },
+    si: {
+      siteTitle: "බෙලරුස් උත්සව දින දර්ශනය",
+      subtitle: "ස්ථාන වෙබ් අඩවි සහ පොදු Telegram නාලිකා වලින් ස්වයංක්‍රීයව එකතු කරන ලදී",
+      updated: "යාවත්කාලීන කළේ",
+      minskTime: "මින්ස්ක් වේලාවෙන්",
+      futureEvents: "ඉදිරි උත්සව", totalEvents: "මුළු ගණන", sources: "මූලාශ්‍ර",
+      searchPh: "උත්සවය, ස්ථානය, ලිපිනය හෝ නගරය සොයන්න…",
+      labelTime: "වේලාව", labelCat: "වර්ගය", labelCity: "නගරය", labelPrice: "ගාස්තුව",
+      all: "සියල්ල", today: "අද", tomorrow: "හෙට", week: "ඉදිරි දින 7", month: "ඉදිරි දින 30",
+      free: "නොමිලේ", paid: "ගාස්තු සහිත", unlabeled: "සඳහන් නැත",
+      exportCsv: "CSV බාගන්න ↓",
+      filtered: "පෙරහන / මුළු {n}",
+      emptyTitle: "ගැලපෙන උත්සව නැත",
+      emptySub: "වෙනත් වචනයක් උත්සාහ කරන්න හෝ <b>සියල්ල</b> ක්ලික් කරන්න",
+      unitDay: function(n){ return "උත්සව " + n; },
+      count: function(n){ return "උත්සව " + n + "ක් හමු විය"; },
+      tbd: "වේලාව තහවුරු නැත", multiDay: "දින පුරා / දින කිහිපයක්",
+      typeSite: "වෙබ් අඩවිය", typeTelegram: "Telegram",
+      srcSummary: "මූලාශ්‍ර තත්ත්වය ({n})",
+      thSource: "මූලාශ්‍රය", thType: "වර්ගය", thLastRun: "අවසන් ධාවනය",
+      thFetched: "ලබාගත්", thKept: "උත්සව", thTotal: "දත්ත ගබඩාවේ",
+      fine1: "මෙම පිටුව ස්වයංක්‍රීයව ජනනය වේ. දත්ත ස්ථාන වෙබ් අඩවි සහ පොදු Telegram නාලිකා වලින් ලබාගෙන ඇත; මඟහැරීම් හෝ වෙනස්කම් තිබිය හැක — <b>මූලාශ්‍ර පිටුවෙන් තහවුරු කරගන්න</b>.",
+      fine2: "පිටුව නොබැඳිව ක්‍රියා කරයි; දත්ත යාවත්කාලීන කිරීමට <code>run.bat</code> ධාවනය කරන්න.",
+      cats: {
+        concert:"සංගීත ප්‍රසංගය", theater:"නාට්‍ය", exhibition:"ප්‍රදර්ශනය", festival:"උත්සවය",
+        fair:"ජාත්‍රාව", cinema:"සිනමාව", excursion:"චාරිකාව", masterclass:"වැඩමුළුව",
+        kids:"ළමයින් සඳහා", sport:"ක්‍රීඩා", party:"සාදය", standup:"ස්ටෑන්ඩ් අප්",
+        quiz:"ප්‍රශ්නාවලිය", show:"විකට ප්‍රසංගය", meeting:"හමුවීම", other:"වෙනත්"
+      },
+      weekdays: ["ඉරිදා","සඳුදා","අඟහරුවාදා","බදාදා","බ්‍රහස්පතින්දා","සිකුරාදා","සෙනසුරාදා"],
+      fmtDate: function(d){ return SIN_MONTHS[d.getMonth()] + " " + d.getDate(); }
+    },
+    hi: {
+      siteTitle: "बेलारूस कार्यक्रम कैलेंडर",
+      subtitle: "स्थलों की वेबसाइटों और सार्वजनिक Telegram चैनलों से स्वतः एकत्रित",
+      updated: "अद्यतन",
+      minskTime: "मिन्स्क समय",
+      futureEvents: "आगामी", totalEvents: "कुल", sources: "स्रोत",
+      searchPh: "कार्यक्रम, स्थल, पता या शहर खोजें…",
+      labelTime: "समय", labelCat: "श्रेणी", labelCity: "शहर", labelPrice: "शुल्क",
+      all: "सभी", today: "आज", tomorrow: "कल", week: "अगले 7 दिन", month: "अगले 30 दिन",
+      free: "मुफ़्त", paid: "शुल्क सहित", unlabeled: "अज्ञात",
+      exportCsv: "CSV डाउनलोड करें ↓",
+      filtered: "फ़िल्टर / कुल {n}",
+      emptyTitle: "कोई मेल खाता कार्यक्रम नहीं",
+      emptySub: "कोई और शब्द आज़माएँ या <b>सभी</b> पर टैप करें",
+      unitDay: function(n){ return n + " कार्यक्रम"; },
+      count: function(n){ return n + " कार्यक्रम मिले"; },
+      tbd: "समय अभी तय नहीं", multiDay: "पूरा दिन / कई दिन",
+      typeSite: "वेबसाइट", typeTelegram: "Telegram",
+      srcSummary: "स्रोत स्थिति ({n})",
+      thSource: "स्रोत", thType: "प्रकार", thLastRun: "पिछला रन",
+      thFetched: "प्राप्त", thKept: "कार्यक्रम", thTotal: "डेटाबेस में",
+      fine1: "यह पेज स्थानीय प्रोग्राम द्वारा बनाया गया है। डेटा स्थलों की वेबसाइटों और सार्वजनिक Telegram चैनलों से लिया गया है; कुछ छूट या बदलाव हो सकते हैं — <b>कृपया स्रोत पेज पर पुष्टि करें</b>।",
+      fine2: "पेज ऑफ़लाइन काम करता है; डेटा ताज़ा करने के लिए <code>run.bat</code> चलाएँ।",
+      cats: {
+        concert:"संगीत कार्यक्रम", theater:"नाटक", exhibition:"प्रदर्शनी", festival:"महोत्सव",
+        fair:"मेला", cinema:"सिनेमा", excursion:"भ्रमण", masterclass:"कार्यशाला",
+        kids:"बच्चों के लिए", sport:"खेल", party:"पार्टी", standup:"स्टैंड-अप",
+        quiz:"क्विज़", show:"शो", meeting:"मुलाकात", other:"अन्य"
+      },
+      weekdays: ["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],
+      fmtDate: function(d){ return HI_MONTHS[d.getMonth()] + " " + d.getDate(); }
     }
   };
 
@@ -397,7 +472,7 @@
     return c[cat] || c.other;
   }
 
-  var state = {q:"", date:"all", cat:"all", city:"all"};
+  var state = {q:"", date:"all", cat:"all", city:"all", free:"all"};
   (function initFromURL(){
     try{
       var p = new URLSearchParams(window.location.search);
@@ -405,6 +480,7 @@
       if(p.get("date")) state.date = p.get("date");
       if(p.get("cat")) state.cat = p.get("cat");
       if(p.get("city")) state.city = p.get("city");
+      if(p.get("free")) state.free = p.get("free");
     }catch(e){}
   })();
 
@@ -438,7 +514,7 @@
 
   EV.forEach(function(e){
     e._end = e.e || e.d;
-    e._hay = norm([e.t,e.v,e.a,e.c,e.ds,e.s].join(" "));
+    e._hay = norm([e.t, e.tz, e.te, e.thi, e.tsi, e.v, e.a, e.c, e.ds, e.s].join(" "));
     e._future = e._end >= TODAY_ISO;
   });
   UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
@@ -466,6 +542,10 @@
     if(!inDateRange(e)) return false;
     if(state.cat!=="all" && e.cat!==state.cat) return false;
     if(state.city!=="all" && (e.c||"")!==state.city) return false;
+    if(state.free!=="all"){
+      var fv = (e.f===null||e.f===undefined) ? "u" : String(e.f);
+      if(fv!==state.free) return false;
+    }
     if(state.q){
       var toks = norm(state.q).split(/\s+/).filter(Boolean);
       for(var i=0;i<toks.length;i++){ if(e._hay.indexOf(toks[i])<0) return false; }
@@ -515,6 +595,18 @@
       state.cat=k; renderAll();
     });
   }
+  function renderFreeChips(){
+    var nf = EV.filter(function(e){return e._future && e.f===1;}).length;
+    var np = EV.filter(function(e){return e._future && e.f===0;}).length;
+    var nu = EV.filter(function(e){return e._future && (e.f===null||e.f===undefined);}).length;
+    var items=[{k:"all",label:t("all"),n:UPCOMING_TOTAL},
+               {k:"1",label:t("free"),n:nf},
+               {k:"0",label:t("paid"),n:np},
+               {k:"u",label:t("unlabeled"),n:nu}];
+    chipsHTML(document.getElementById("freeChips"), items, state.free, function(k){
+      state.free=k; renderAll();
+    });
+  }
   function renderCityChips(){
     var cities=Object.keys(cityCount).sort(function(a,b){return cityCount[b]-cityCount[a];});
     var items=[{k:"all",label:t("all"),n:null}].concat(cities.map(function(c){return {k:c,label:c,n:cityCount[c]};}));
@@ -527,14 +619,23 @@
   function cardHTML(e){
     var url = safeUrl(e.u);
     var titleAttr = url ? ' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"' : "";
+    // 按当前语言选择已翻译的标题（没有翻译就显示俄语原文）
+    var ttl = e.t;
+    if(LANG==="zh" && e.tz) ttl = e.tz;
+    else if(LANG==="en" && e.te) ttl = e.te;
+    else if(LANG==="hi" && e.thi) ttl = e.thi;
+    else if(LANG==="si" && e.tsi) ttl = e.tsi;
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
     var place = [e.v, e.c].filter(Boolean).join(" · ");
     var addr = e.a ? '<span class="clamp" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(e.a)+"</span>" : "";
     var venue = place ? '<span class="clamp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>'+esc(place)+"</span>" : "";
-    var price = e.p ? '<span class="price">'+esc(e.p)+"</span>" : "";
+    var price = "";
+    if(e.f===1) price = '<span class="price free">'+esc(t("free"))+"</span>";
+    else if(e.p) price = '<span class="price">'+esc(e.p)+"</span>";
+    else if(e.f===0) price = '<span class="price">'+esc(t("paid"))+"</span>";
     var desc = e.ds ? '<p class="card-desc">'+esc(e.ds)+"</p>" : "";
     return '<article class="card" data-id="'+esc(e.id)+'">'
-      + '<a class="card-title"'+titleAttr+'>'+esc(e.t)+"</a>"
+      + '<a class="card-title"'+titleAttr+'>'+esc(ttl)+"</a>"
       + '<div class="card-info">'
       +   '<span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+esc(timeTxt)+"</span>"
       +   venue + addr
@@ -553,6 +654,7 @@
       if(state.date!=="all") p.set("date", state.date);
       if(state.cat!=="all") p.set("cat", state.cat);
       if(state.city!=="all") p.set("city", state.city);
+      if(state.free!=="all") p.set("free", state.free);
       if(LANG!==DEFAULT_LANG) p.set("lang", LANG);
       var qs = p.toString();
       history.replaceState(null, "", qs ? "?"+qs : window.location.pathname);
@@ -561,7 +663,7 @@
 
   function renderAll(){
     recount();
-    renderDateChips(); renderCatChips(); renderCityChips();
+    renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips();
     applyStatic();
     var rows = EV.filter(matches);
     rows.sort(function(a,b){

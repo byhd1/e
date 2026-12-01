@@ -1,5 +1,6 @@
-# 本地数据库和生成产物
-data/
+# 本地数据库和生成产物（翻译缓存要提交，供 GitHub 复用）
+data/*
+!data/translations.json
 site/
 preview.png
 preview-en.png
