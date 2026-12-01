@@ -12,14 +12,14 @@
     --radius:14px;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
   body{
     background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","Noto Sans SC",Roboto,Arial,sans-serif;
     font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;width:100%}
 
   /* ---------------- hero ---------------- */
   .hero{
@@ -81,7 +81,7 @@
   .frow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1f3f7;min-width:0}
   .frow:last-child{border-bottom:0}
   .flabel{flex:0 0 52px;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
-  .chips{display:flex;gap:7px;overflow-x:auto;padding:1px;scrollbar-width:none;min-width:0}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:1px;scrollbar-width:none;min-width:0;max-width:100%;flex:1 1 auto}
   .chips::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475569;
@@ -92,7 +92,7 @@
   .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
   .chip .n{opacity:.6;font-size:11.5px;margin-left:4px}
 
-  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
             margin:18px 2px 10px;color:var(--muted);font-size:13px}
   .meta-row b{color:var(--ink);font-weight:650}
   .meta-row a{color:var(--accent);font-weight:600}
@@ -105,7 +105,7 @@
   .dh-wd{font-size:12.5px;color:#fff;background:linear-gradient(135deg,#3b82f6,#2563eb);
          padding:2px 8px;border-radius:6px;font-weight:600}
   .dh-count{font-size:12.5px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;align-items:start;max-width:100%}
 
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -157,6 +157,7 @@
   details summary{cursor:pointer;font-weight:600;color:#475569;outline:none}
   table.src{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px;background:#fff;
             border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .src-wrap{overflow-x:auto;max-width:100%}
   table.src th,table.src td{padding:7px 10px;text-align:left;border-bottom:1px solid #f1f3f7}
   table.src th{background:#fafbfc;color:#64748b;font-weight:600}
   table.src tr:last-child td{border-bottom:0}
@@ -164,15 +165,49 @@
   .dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.idle{background:#94a3b8}
   .fine{margin-top:14px;line-height:1.7}
 
+  /* 火车票等外部链接 */
+  .quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .qlink{display:inline-flex;align-items:center;gap:6px;background:var(--card);
+         border:1px solid var(--line);border-radius:10px;padding:8px 13px;
+         font-size:13px;color:#334155;box-shadow:0 1px 2px rgba(15,23,42,.03);
+         transition:border-color .15s,color .15s,background .15s}
+  .qlink:hover{border-color:#c7d2fe;color:var(--accent-2);background:#f8faff}
+  .qlink .arrow{opacity:.5;font-size:11px}
+
   @media (max-width:720px){
-    .hero{padding:16px 0 70px}
-    .hero h1{font-size:22px}
-    .hero-stats{width:100%}
-    .stat{flex:1;min-width:0}
-    .grid{grid-template-columns:1fr}
-    .frow{flex-direction:column;align-items:flex-start;gap:6px}
-    .flabel{flex:none;font-size:11.5px}
+    .wrap{padding:0 12px}
+    .hero{padding:14px 0 64px}
+    .hero h1{font-size:21px;margin-bottom:5px}
+    .hero .sub{font-size:12px;line-height:1.45}
+    .lang-switch button{padding:5px 8px;font-size:11.5px}
+    .hero-top{gap:14px}
+    .hero-stats{gap:7px}
+    .stat{flex:1;min-width:0;padding:7px 10px}
+    .stat b{font-size:18px}
+    .stat span{font-size:10.5px}
+    .controls{margin-top:-38px}
+    .searchbox{height:48px;padding:0 12px}
+    .searchbox input{font-size:15px}
     .searchbox kbd{display:none}
+    .filter-rows{padding:2px 12px;margin-top:10px}
+    .frow{flex-direction:column;align-items:stretch;gap:5px;padding:7px 0}
+    .flabel{flex:none;font-size:11px;letter-spacing:.4px}
+    /* 手机上筛选标签自动换行，不再横向截断 */
+    .chips{flex-wrap:wrap;overflow:visible;width:100%;gap:6px}
+    .chip{padding:5px 11px;font-size:12.5px}
+    .meta-row{margin:14px 2px 8px;font-size:12.5px}
+    .grid{grid-template-columns:1fr;gap:10px}
+    .day-group{margin-bottom:20px}
+    .day-head{gap:7px}
+    .dh-date{font-size:15.5px}
+    .card{padding:13px 14px 11px;border-radius:12px}
+    .card-title{font-size:14.5px}
+    .card-info{font-size:12.5px}
+    .card-desc{font-size:12.5px}
+    .quick-links{margin-top:10px}
+    .qlink{padding:7px 11px;font-size:12.5px}
+    footer{padding:20px 0 30px}
+    table.src{font-size:11.5px}
   }
 </style>
 </head>
@@ -218,6 +253,12 @@
       <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
     </div>
+    <div class="quick-links">
+      <a class="qlink" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
+        🚆 <span data-i18n="trainTickets">Железнодорожные билеты</span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
   </section>
 
   <div class="meta-row">
@@ -236,6 +277,7 @@
 <footer class="wrap">
   <details>
     <summary id="srcSummary">查看数据来源状态</summary>
+    <div class="src-wrap">
     <table class="src">
       <thead><tr>
         <th data-i18n="thSource">来源</th>
@@ -247,6 +289,7 @@
       </tr></thead>
       <tbody id="srcBody"></tbody>
     </table>
+    </div>
   </details>
   <p class="fine" id="fine1"></p>
   <p class="fine" id="fine2"></p>
@@ -261,7 +304,7 @@
   var EV = JSON.parse(document.getElementById("events-data").textContent || "[]");
   var SRC = JSON.parse(document.getElementById("sources-data").textContent || "[]");
   var GEN_TIME = document.body.getAttribute("data-gen") || "";
-  var DEFAULT_LANG = "zh";
+  var DEFAULT_LANG = "ru";
 
   // =============================== 三语字典 ===============================
   var RU_MONTHS = ["января","февраля","марта","апреля","мая","июня","июля",
@@ -292,6 +335,7 @@
       labelTime: "时间", labelCat: "类别", labelCity: "城市", labelPrice: "费用",
       all: "全部", today: "今天", tomorrow: "明天", week: "未来 7 天", month: "未来 30 天",
       free: "免费", paid: "收费", unlabeled: "未标注",
+      trainTickets: "火车票 / 铁路（pass.rw.by）",
       exportCsv: "导出 CSV ↓",
       filtered: "已筛选 / 共 {n} 个未来活动",
       emptyTitle: "没有匹配的活动",
@@ -323,6 +367,7 @@
       labelTime: "Время", labelCat: "Категория", labelCity: "Город", labelPrice: "Цена",
       all: "Все", today: "Сегодня", tomorrow: "Завтра", week: "7 дней", month: "30 дней",
       free: "Бесплатно", paid: "Платно", unlabeled: "Не указано",
+      trainTickets: "Железнодорожные билеты",
       exportCsv: "Скачать CSV ↓",
       filtered: "фильтр / всего {n}",
       emptyTitle: "Ничего не найдено",
@@ -355,6 +400,7 @@
       labelTime: "When", labelCat: "Category", labelCity: "City", labelPrice: "Price",
       all: "All", today: "Today", tomorrow: "Tomorrow", week: "Next 7 days", month: "Next 30 days",
       free: "Free", paid: "Paid", unlabeled: "Unlabeled",
+      trainTickets: "Train tickets",
       exportCsv: "Download CSV ↓",
       filtered: "filtered / {n} upcoming in total",
       emptyTitle: "No matching events",
@@ -387,6 +433,7 @@
       labelTime: "වේලාව", labelCat: "වර්ගය", labelCity: "නගරය", labelPrice: "ගාස්තුව",
       all: "සියල්ල", today: "අද", tomorrow: "හෙට", week: "ඉදිරි දින 7", month: "ඉදිරි දින 30",
       free: "නොමිලේ", paid: "ගාස්තු සහිත", unlabeled: "සඳහන් නැත",
+      trainTickets: "දුම්රිය ටිකට්",
       exportCsv: "CSV බාගන්න ↓",
       filtered: "පෙරහන / මුළු {n}",
       emptyTitle: "ගැලපෙන උත්සව නැත",
@@ -419,6 +466,7 @@
       labelTime: "समय", labelCat: "श्रेणी", labelCity: "शहर", labelPrice: "शुल्क",
       all: "सभी", today: "आज", tomorrow: "कल", week: "अगले 7 दिन", month: "अगले 30 दिन",
       free: "मुफ़्त", paid: "शुल्क सहित", unlabeled: "अज्ञात",
+      trainTickets: "ट्रेन टिकट",
       exportCsv: "CSV डाउनलोड करें ↓",
       filtered: "फ़िल्टर / कुल {n}",
       emptyTitle: "कोई मेल खाता कार्यक्रम नहीं",
@@ -455,9 +503,6 @@
       if(DATA[q]) return q;
       var saved = localStorage.getItem("be_lang");
       if(DATA[saved]) return saved;
-      var nav = (navigator.language || "zh").toLowerCase();
-      if(nav.indexOf("ru") === 0) return "ru";
-      if(nav.indexOf("en") === 0) return "en";
     }catch(e){}
     return DEFAULT_LANG;
   })();

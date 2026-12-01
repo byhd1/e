@@ -1,7 +1,7 @@
 {
   "settings": {
-    "site_title": "白俄罗斯活动日历",
-    "site_subtitle": "自动汇总场馆官网与 Telegram 公开频道",
+    "site_title": "Календарь событий Беларуси",
+    "site_subtitle": "Автоматическая сводка с сайтов площадок и публичных каналов Telegram",
     "days_ahead": 180,
     "purge_past_days": 90,
     "tg_pages": 2,
