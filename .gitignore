@@ -1,0 +1,12 @@
+# 本地数据库和生成产物
+data/
+site/
+preview.png
+preview-en.png
+发布包.zip
+github_token.txt
+.github_token.txt
+
+# Python
+__pycache__/
+*.pyc

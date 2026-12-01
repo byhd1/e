@@ -1,0 +1,87 @@
+{
+  "settings": {
+    "site_title": "白俄罗斯活动日历",
+    "site_subtitle": "自动汇总场馆官网与 Telegram 公开频道",
+    "days_ahead": 180,
+    "purge_past_days": 90,
+    "tg_pages": 2
+  },
+  "sources": [
+    {
+      "id": "gck-by",
+      "name": "ГЦК «Витебск» 维捷布斯克国家文化中心",
+      "type": "site",
+      "url": "https://gck.by/",
+      "city": "Витебск",
+      "default_category": "concert",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'poster-main')]",
+        "fields": {
+          "title": ".//*[contains(@class,'poster-title')]",
+          "date_text": ".//*[contains(@class,'poster-date')]",
+          "time_text": ".//*[contains(@class,'poster-time')]",
+          "venue": ".//*[contains(@class,'poster-place')]",
+          "price": ".//*[contains(@class,'poster-price')]",
+          "url": "ancestor::a/@href"
+        }
+      }
+    },
+    {
+      "id": "tg-vitebsk",
+      "name": "Витебск · городские новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/vitebsk",
+      "city": "Витебск",
+      "pages": 2,
+      "enabled": true
+    },
+    {
+      "id": "tg-minsk-gl",
+      "name": "Минск · городские новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/minsk_gl",
+      "city": "Минск",
+      "pages": 2,
+      "enabled": true
+    },
+    {
+      "id": "tg-vsumasherov",
+      "name": "Витебск · БРСМ (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/vsumasherov",
+      "city": "Витебск",
+      "pages": 3,
+      "enabled": true
+    },
+    {
+      "id": "tg-belaglav",
+      "name": "Беларусь · главные новости (Telegram)",
+      "type": "telegram",
+      "url": "https://t.me/belaglav",
+      "pages": 3,
+      "enabled": true
+    },
+    {
+      "id": "stadium-dinamo",
+      "name": "Национальный олимпийский стадион «Динамо»",
+      "type": "site",
+      "url": "https://stadium-dinamo.by/ru/kalendar-sobytij",
+      "city": "Минск",
+      "venue": "Стадион «Динамо»",
+      "address": "ул. Кирова, 8/6",
+      "default_category": "sport",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//div[contains(concat(' ', normalize-space(@class), ' '), ' event ')]",
+        "fields": {
+          "title": ".//h4",
+          "date_text": ".//div[contains(concat(' ', normalize-space(@class), ' '), ' time ')]",
+          "url": ".//h4//a/@href"
+        }
+      }
+    }
+  ]
+}

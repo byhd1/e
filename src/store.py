@@ -1,0 +1,210 @@
+# -*- coding: utf-8 -*-
+"""SQLite 存储 + 跨来源去重。"""
+import json
+import sqlite3
+from contextlib import contextmanager
+
+from . import util
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS events (
+    id           TEXT PRIMARY KEY,
+    title        TEXT NOT NULL,
+    description  TEXT,
+    category     TEXT,
+    city         TEXT,
+    venue        TEXT,
+    address      TEXT,
+    date         TEXT NOT NULL,
+    end_date     TEXT,
+    time         TEXT,
+    price        TEXT,
+    url          TEXT,
+    sources      TEXT,          -- 提供该活动的来源 id，逗号分隔
+    source_name  TEXT,
+    posted_at    TEXT,
+    first_seen   TEXT,
+    last_seen    TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_events_date ON events(date);
+CREATE INDEX IF NOT EXISTS idx_events_city ON events(city);
+
+CREATE TABLE IF NOT EXISTS raw_items (
+    source_id   TEXT,
+    external_id TEXT,
+    url         TEXT,
+    posted_at   TEXT,
+    fetched_at  TEXT,
+    PRIMARY KEY (source_id, external_id)
+);
+
+CREATE TABLE IF NOT EXISTS sources_meta (
+    source_id  TEXT PRIMARY KEY,
+    name       TEXT,
+    type       TEXT,
+    url        TEXT,
+    last_run   TEXT,
+    last_ok    INTEGER,
+    last_error TEXT,
+    fetched    INTEGER DEFAULT 0,
+    kept       INTEGER DEFAULT 0,
+    total      INTEGER DEFAULT 0
+);
+"""
+
+
+class Store:
+    def __init__(self, path=None):
+        util.ensure_dirs()
+        self.path = str(path or (util.DATA_DIR / "events.db"))
+        self.conn = sqlite3.connect(self.path)
+        self.conn.row_factory = sqlite3.Row
+        self.conn.executescript(SCHEMA)
+        self.conn.commit()
+
+    @contextmanager
+    def tx(self):
+        try:
+            yield self.conn
+            self.conn.commit()
+        except Exception:
+            self.conn.rollback()
+            raise
+
+    # -------------------------------------------------------- 原始条目
+
+    def raw_seen(self, source_id, external_id):
+        cur = self.conn.execute(
+            "SELECT 1 FROM raw_items WHERE source_id=? AND external_id=? LIMIT 1",
+            (source_id, external_id))
+        return cur.fetchone() is not None
+
+    def mark_raw(self, source_id, external_id, url=None, posted_at=None):
+        self.conn.execute(
+            "INSERT OR IGNORE INTO raw_items(source_id, external_id, url, posted_at, fetched_at)"
+            " VALUES (?,?,?,?,?)",
+            (source_id, external_id, url, posted_at, util.iso_now()))
+
+    # -------------------------------------------------------- 事件
+
+    def event_id(self, ev):
+        return util.sha1(
+            util.norm_key(ev.get("title", ""))[:70],
+            ev.get("date", ""),
+            ev.get("time") or "",
+            util.norm_key(ev.get("city") or ev.get("venue") or "")[:40],
+        )[:20]
+
+    def _find_near_dup(self, ev):
+        """同一天、标题相同、但一方缺少时间的事件，视为同一活动。"""
+        rows = self.conn.execute(
+            "SELECT id,title,time FROM events WHERE date=? AND IFNULL(city,'')=?",
+            (ev.get("date"), ev.get("city") or "")).fetchall()
+        want = util.norm_key(ev.get("title", ""))[:70]
+        if not want:
+            return None
+        for r in rows:
+            if util.norm_key(r["title"])[:70] != want:
+                continue
+            if r["time"] == (ev.get("time") or "") or not r["time"] or not ev.get("time"):
+                return r["id"]
+        return None
+
+    def _merge_into(self, eid, ev, source):
+        now = util.iso_now()
+        cur = self.conn.execute("SELECT sources FROM events WHERE id=?", (eid,))
+        row = cur.fetchone()
+        old_sources = [s for s in ((row["sources"] or "").split(",") if row else []) if s]
+        if source["id"] not in old_sources:
+            old_sources.append(source["id"])
+        merged = ",".join(old_sources)
+        self.conn.execute(
+            "UPDATE events SET last_seen=?, sources=?,"
+            " description=COALESCE(NULLIF(description,''), ?),"
+            " venue=COALESCE(NULLIF(venue,''), ?),"
+            " address=COALESCE(NULLIF(address,''), ?),"
+            " time=COALESCE(NULLIF(time,''), ?),"
+            " price=COALESCE(NULLIF(price,''), ?),"
+            " url=COALESCE(NULLIF(url,''), ?),"
+            " city=COALESCE(NULLIF(city,''), ?)"
+            " WHERE id=?",
+            (now, merged, ev.get("description"), ev.get("venue"),
+             ev.get("address"), ev.get("time"), ev.get("price"),
+             ev.get("url"), ev.get("city"), eid))
+
+    def upsert_event(self, ev, source):
+        eid = self.event_id(ev)
+        now = util.iso_now()
+        row = self.conn.execute("SELECT id FROM events WHERE id=?", (eid,)).fetchone()
+        if row:
+            self._merge_into(eid, ev, source)
+            return eid, False
+        near = self._find_near_dup(ev)
+        if near:
+            self._merge_into(near, ev, source)
+            return near, False
+        self.conn.execute(
+            "INSERT INTO events(id,title,description,category,city,venue,address,date,"
+            "end_date,time,price,url,sources,source_name,posted_at,first_seen,last_seen)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (eid, ev["title"], ev.get("description"), ev.get("category"),
+             ev.get("city"), ev.get("venue"), ev.get("address"), ev["date"],
+             ev.get("end_date"), ev.get("time"), ev.get("price"), ev.get("url"),
+             source["id"], source.get("name"), ev.get("posted_at"), now, now))
+        return eid, True
+
+    def list_events(self, from_date=None, to_date=None, limit=5000):
+        q = "SELECT * FROM events WHERE 1=1"
+        args = []
+        if from_date:
+            q += " AND (COALESCE(end_date, date) >= ?)"
+            args.append(from_date)
+        if to_date:
+            q += " AND date <= ?"
+            args.append(to_date)
+        q += " ORDER BY date ASC, time ASC LIMIT ?"
+        args.append(limit)
+        return [dict(r) for r in self.conn.execute(q, args).fetchall()]
+
+    def prune(self, past_days=90):
+        """删除很久以前的旧活动，避免库无限增长。"""
+        from datetime import timedelta
+        cutoff = (util.now_minsk().date() - timedelta(days=past_days)).isoformat()
+        cur = self.conn.execute(
+            "DELETE FROM events WHERE COALESCE(end_date, date) < ?", (cutoff,))
+        self.conn.execute(
+            "DELETE FROM raw_items WHERE fetched_at < ?",
+            ((util.now_minsk().date() - timedelta(days=max(30, past_days))).isoformat(),))
+        return cur.rowcount
+
+    # -------------------------------------------------------- 来源状态
+
+    def save_source_meta(self, source, ok, error=None, fetched=0, kept=0):
+        total = self.conn.execute(
+            "SELECT COUNT(*) c FROM events WHERE sources LIKE ?",
+            (f"%{source['id']}%",)).fetchone()["c"]
+        self.conn.execute(
+            "INSERT INTO sources_meta(source_id,name,type,url,last_run,last_ok,last_error,"
+            "fetched,kept,total) VALUES (?,?,?,?,?,?,?,?,?,?)"
+            " ON CONFLICT(source_id) DO UPDATE SET"
+            " name=excluded.name, type=excluded.type, url=excluded.url,"
+            " last_run=excluded.last_run, last_ok=excluded.last_ok,"
+            " last_error=excluded.last_error, fetched=excluded.fetched,"
+            " kept=excluded.kept, total=excluded.total",
+            (source["id"], source.get("name"), source.get("type"), source.get("url"),
+             util.iso_now(), 1 if ok else 0, error, fetched, kept, total))
+
+    def sources_meta(self):
+        return [dict(r) for r in self.conn.execute(
+            "SELECT * FROM sources_meta ORDER BY name").fetchall()]
+
+    def stats(self):
+        total = self.conn.execute("SELECT COUNT(*) c FROM events").fetchone()["c"]
+        today = util.now_minsk().date().isoformat()
+        upcoming = self.conn.execute(
+            "SELECT COUNT(*) c FROM events WHERE COALESCE(end_date,date) >= ?",
+            (today,)).fetchone()["c"]
+        return {"total": total, "upcoming": upcoming}
+
+    def close(self):
+        self.conn.close()

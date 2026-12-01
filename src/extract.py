@@ -1,0 +1,305 @@
+# -*- coding: utf-8 -*-
+"""从原始抓取结果中判定"是不是活动"，并归一化成统一事件结构。
+
+Telegram 新闻频道最大的噪声来源：里面有大量非活动新闻（事故、天气、物价…），
+所以先做关键词打分判定，再抽日期时间场馆地址。
+"""
+import re
+import unicodedata
+
+from . import dates, util
+
+# 活动类型关键词表
+CATEGORY_WORDS = [
+    ("concert", ["концерт", "выступ", "оркестр", "ансамбл", "солист", "вокал",
+                 "песн", "музыкальн", "симфони", "джаз", "рок-", "фестиваль бард"]),
+    ("theater", ["спектакл", "постановк", "премьер", "театр", "драм", "актёр",
+                 "актер", "сценическ", "мюзикл", "балет", "опер"]),
+    ("exhibition", ["выставк", "экспозиц", "вернисаж", "картин", "фотовыставк",
+                    "инсталляц", "музейн"]),
+    ("festival", ["фестивал", "биеннале", "форум", "праздник", "карнавал"]),
+    ("fair", ["ярмарк", "маркет", "распродаж", "гастрономическ"]),
+    ("cinema", ["кинопоказ", "показ фильма", "премьера фильма", "кинолектор",
+                "кинозал", "документальн"]),
+    ("excursion", ["экскурси", "прогулк", "обзорн", "тур выходного дня"]),
+    ("masterclass", ["мастер-класс", "мастер класс", "лекци", "семинар",
+                     "воркшоп", "тренинг", "заняти"]),
+    ("kids", ["для детей", "детск", "утренник", "ёлка", "елка", "малыш"]),
+    ("sport", ["турнир", "соревнован", "матч", "забег", "чемпионат", "спартакиад"]),
+    ("party", ["вечеринк", "дискотек", " dj", "пати", "танцпол"]),
+    ("standup", ["стендап", "stand-up", "stand up", "юморин", "комик"]),
+    ("quiz", ["квиз", "викторин", "интеллектуальн"]),
+    ("show", ["шоу", "цирк", "мюзикл"]),
+    ("meeting", ["встреч", "презентац", "автограф", "творческий вечер", "поэтическ"]),
+]
+
+# 明显不是活动的新词语境
+NEGATIVE_WORDS = [
+    "дтп", "погиб", "пострадал", "задержан", "милици", "прокуратур", "спасател",
+    "пожар", "авари", "тариф", "жкх", "ремонт дорог", "погод", "курс доллар",
+    "санкци", "выбор", "назначен", "уволен", "банкрот", "уголовн", "штраф",
+    "эпидем", "ковид", "орви", "грипп", "гололёд", "снегопад", "пробки",
+    "дефицит", "подорожал", "подешевел", "кредит", "субсиди", "перепись",
+    "налог", "шторм", "ветер", "заморозк", "урожай", "безработиц",
+]
+
+JUNK_PHRASES = [
+    "подписывайтесь", "подписаться", "подписывайся", "присоединяйтесь",
+    "реклама", "рекламодател", "по вопросам рекламы", "читайте также",
+    "смотрите также", "больше новостей", "наш канал", "наш чат",
+    "достоверно", "источник:", "источник :", "перейти на сайт",
+]
+
+# 过去时报道（"прошёл/состоялась/победил"）不是"即将发生的活动"
+PAST_REPORT_RE = re.compile(
+    r"(прош[её]л|прошла|прошли|прошло|состоял(ся|ась|ось|ись)|отгремел|"
+    r"завершил|завершилась|подвели\s+итог|побывал|посетил|"
+    r"сразил|победил|завоевал|одержал|выиграл|проиграл|"
+    r"встретил(ся|ась|ись)|провел|провёл|провели|выступил|"
+    r"наградил|обсудил|подписал|вручил|открыл[аи]?\s|"
+    r"стал[аи]?\s+(?:победител|призёр|призер|лучш)|"
+    r"итоги|результаты|награжден|награждён)", re.I)
+FUTURE_RE = re.compile(
+    r"(состоится|состоятся|пройд[её]т|пройдут|приглаша|жд[её]м|билет|"
+    r"анонсир|откроется|начн[её]тся|стартует|расписание|регистрация|"
+    r"запись\s+на|открыт[ао]\s+запись)", re.I)
+# 白俄罗斯境外举办的活动（"в Казани"、"в Москве"…）不算本日历的内容
+FOREIGN_RE = re.compile(
+    r"(в\s+казан|в\s+москв|в\s+петербург|в\s+росси|в\s+польш|в\s+литв|"
+    r"в\s+латви|в\s+эстони|в\s+украин|в\s+германи|в\s+турци|в\s+дуба|"
+    r"в\s+казахстан|в\s+армени|в\s+грузи|в\s+израил|в\s+кита|в\s+итали|"
+    r"в\s+испани|в\s+франци|в\s+финлянд|в\s+швеци|в\s+норвеги)", re.I)
+HASHTAG_RE = re.compile(r"#[\w\-]+")
+URL_RE = re.compile(r"(?:https?://|t\.me/)\S+")
+AGE_RE = re.compile(r"\s*\(?\b\d{1,2}\s*\+\)?\s*$")
+EMOJI_LEAD_RE = re.compile(r"^[\s\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D\u20E3]+")
+DASH_SPLIT_RE = re.compile(r"\s+[—–-]\s+")
+
+
+def _norm_low(text):
+    return (text or "").lower().replace("ё", "е")
+
+
+def detect_category(text):
+    low = _norm_low(text)
+    scores = {}
+    for cat, words in CATEGORY_WORDS:
+        s = sum(1 for w in words if w in low)
+        if s:
+            scores[cat] = s
+    if not scores:
+        return None, 0
+    cat = max(scores, key=scores.get)
+    return cat, scores[cat]
+
+
+def negativity(text):
+    low = _norm_low(text)
+    return sum(1 for w in NEGATIVE_WORDS if w in low)
+
+
+def is_junk(text):
+    low = _norm_low(text)
+    return any(p in low for p in JUNK_PHRASES)
+
+
+def is_likely_event(text, ref_dt, min_score=1):
+    """粗判定：是否是"活动公告"，不是新闻。"""
+    if not text or len(text) < 15:
+        return False, None
+    low = _norm_low(text)
+    if any(p in low for p in JUNK_PHRASES) and len(low) < 80:
+        return False, None
+    if FOREIGN_RE.search(low) and not dates.extract_city(text):
+        return False, None
+    cat, score = detect_category(text)
+    has_time = bool(dates.extract_times(text))
+    has_date = bool(dates.extract_datetimes(text, ref_dt))
+    neg = negativity(text)
+    if neg >= 2:
+        return False, cat
+    # 已发生的事件报道（"прошёл концерт"）不是即将到来的活动
+    past = bool(PAST_REPORT_RE.search(low))
+    future = bool(FUTURE_RE.search(low))
+    if past and not future:
+        return False, cat
+    if not (has_time or has_date):
+        return False, cat
+    if has_time and has_date and cat:
+        return True, cat
+    if cat and score >= 2 and (has_time or has_date) and neg == 0:
+        return True, cat
+    # 有明确"活动动词 + 日期时间"
+    if re.search(r"(состоится|пройд[её]т|приглаша\w+|жд[её]м вас|билет\w+)", low) \
+            and (has_time or has_date) and neg == 0:
+        return True, cat
+    return False, cat
+
+
+def clean_text(text):
+    """去掉订阅尾巴、链接、话题标签。"""
+    t = text or ""
+    lines = []
+    for line in t.split("\n"):
+        low = _norm_low(line)
+        if any(p in low for p in JUNK_PHRASES) and len(line) < 120:
+            continue
+        line = URL_RE.sub("", line)
+        line = HASHTAG_RE.sub("", line)
+        line = line.strip(" ·•|")
+        if line:
+            lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def strip_leading_symbols(s):
+    """去掉标题开头的 emoji / 符号 / 空白。"""
+    if not s:
+        return s
+    i = 0
+    while i < len(s):
+        ch = s[i]
+        if ch.isspace() or unicodedata.category(ch) in ("So", "Sk", "Cs", "Cn"):
+            i += 1
+            continue
+        break
+    return s[i:].strip()
+
+
+def make_title(text, fallback=None):
+    t = clean_text(text)
+    if not t:
+        return fallback
+    lines = [l.strip() for l in t.split("\n") if l.strip()]
+    if not lines:
+        return fallback
+    title = strip_leading_symbols(lines[0])
+    if len(title) < 18 and len(lines) > 1:
+        nxt = strip_leading_symbols(lines[1])
+        if nxt and len(title) + len(nxt) < 150:
+            title = f"{title} {nxt}"
+    # 一句话标题：如果首行太长，截到第一个句号/感叹号
+    if len(title) > 120:
+        m = re.split(r"(?<=[.!?])\s", title)
+        title = m[0] if m else title
+    return util.one_line(title, 160)
+
+
+def strip_age(t):
+    """去掉标题末尾的年龄分级，如 '6+'、'(12+)'。"""
+    if not t:
+        return t
+    out = AGE_RE.sub("", t).strip()
+    return out or t
+
+
+def clean_price(price):
+    if not price:
+        return None
+    p = util.one_line(price, 80)
+    p = re.sub(r"\s*-\s*", "–", p)
+    p = p.replace("BYN", "BYN").replace("byn", "BYN")
+    p = re.sub(r"\s{2,}", " ", p).strip(" ,;")
+    if not p or re.fullmatch(r"[\d\s.]+", p):
+        return p or None
+    return p
+
+
+def clean_address(addr):
+    if not addr:
+        return None
+    a = util.one_line(addr, 120)
+    a = re.sub(r"\s*,\s*", ", ", a).strip(" ,;")
+    return a or None
+
+
+# ---------------------------------------------------------------- 归一化
+
+def build_event(raw, source, ref_dt=None):
+    """把采集器原始条目转成统一事件；不是活动则返回 None。"""
+    ref_dt = ref_dt or util.now_minsk()
+    kind = raw.get("kind", "raw")
+
+    # 站点已结构化的条目
+    if kind == "event":
+        title = strip_age(make_title(raw.get("title") or ""))
+        if not title or not raw.get("date"):
+            return None
+        cat, _ = detect_category(raw.get("title") or "")
+        return {
+            "title": title,
+            "description": util.one_line(clean_text(raw.get("description") or ""), 1200),
+            "category": cat or source.get("default_category") or "other",
+            "city": dates.extract_city(raw.get("title") or "", raw.get("city")) or raw.get("city"),
+            "venue": raw.get("venue"),
+            "address": clean_address(raw.get("address")),
+            "date": raw.get("date"),
+            "end_date": raw.get("end_date"),
+            "time": raw.get("time"),
+            "price": clean_price(raw.get("price")),
+            "url": raw.get("url") or source.get("url"),
+            "posted_at": raw.get("posted_at"),
+        }
+
+    # 站点列表页文字 / Telegram 帖子
+    text = raw.get("text") or ""
+    title_field = raw.get("title")
+    date_field = raw.get("date_text") or ""
+    time_field = raw.get("time_text") or ""
+
+    if source.get("type") == "telegram":
+        ok, cat_hint = is_likely_event(text, ref_dt)
+        if not ok:
+            return None
+    else:
+        cat_hint = None
+
+    # 日期：优先用站点给的日期字段，其次从正文解析
+    combined = " ".join(x for x in [date_field, time_field] if x)
+    cands = dates.extract_datetimes(combined, ref_dt) if combined else []
+    if not cands:
+        cands = dates.extract_datetimes(text, ref_dt)
+    if not cands:
+        return None
+    if combined.strip():
+        primary = dates.pick_primary(cands, ref_dt)
+    else:
+        primary = dates.pick_primary(cands, ref_dt)
+    if not primary:
+        return None
+
+    time_val = primary.get("time")
+    if not time_val and time_field:
+        t2 = dates.extract_times(time_field)
+        if t2:
+            time_val = t2[0][0]
+
+    body = clean_text(text) if text else ""
+    title = strip_age(make_title(title_field or text, fallback=raw.get("title")))
+    if not title:
+        return None
+
+    cat, _ = detect_category(" ".join([title, text]))
+    city = dates.extract_city(text, raw.get("city")) or raw.get("city")
+    venue = raw.get("venue") or dates.extract_venue(text)
+    address = raw.get("address") or dates.extract_address(text)
+    desc = body
+    if title and desc.startswith(title[:40]):
+        desc = desc[len(title):].lstrip(" .:—-")
+    if not desc:
+        desc = " ".join(x for x in [raw.get("description") or "", ""] if x).strip()
+
+    return {
+        "title": title,
+        "description": util.one_line(desc, 1200),
+        "category": cat_hint or cat or source.get("default_category") or "other",
+        "city": city,
+        "venue": venue,
+        "address": clean_address(address),
+        "date": primary["date"],
+        "end_date": primary.get("end_date"),
+        "time": time_val,
+        "price": clean_price(raw.get("price")),
+        "url": raw.get("url") or source.get("url"),
+        "posted_at": raw.get("posted_at"),
+    }

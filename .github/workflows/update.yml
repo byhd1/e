@@ -1,0 +1,53 @@
+name: 更新白俄罗斯活动日历
+
+on:
+  # 每天 UTC 04:00（明斯克时间 07:00）自动运行
+  schedule:
+    - cron: "0 4 * * *"
+  # 也可以在 Actions 页手动点 Run workflow
+  workflow_dispatch:
+
+# 需要提交 docs/ 目录来更新 Pages，所以要有写权限
+permissions:
+  contents: write
+
+concurrency:
+  group: update-events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 抓取活动并生成网站
+        run: python run.py all
+
+      - name: 同步到 docs（GitHub Pages 发布目录）
+        run: |
+          mkdir -p docs
+          cp -f site/index.html docs/index.html
+          cp -f site/events.csv docs/events.csv
+          cp -f site/data.json docs/data.json
+          touch docs/.nojekyll
+
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 时间戳保证每天都有一条提交：既作为"最后运行时间"，也避免
+          # GitHub 因为 60 天没有提交而自动停用定时任务
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/.last-updated
+          git add docs
+          git commit -m "auto: 更新活动数据 $(date -u +%Y-%m-%d)" || echo "没有变化，跳过提交"
+          git push

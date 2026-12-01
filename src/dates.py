@@ -1,0 +1,363 @@
+# -*- coding: utf-8 -*-
+"""俄语/白俄语 日期、时间、场馆、地址解析。
+
+核心入口：
+    extract_datetimes(text, ref_dt) -> List[dict]
+    extract_venue(text) / extract_address(text) / extract_city(text, hint)
+
+ref_dt 用带时区的 datetime（Europe/Minsk）。
+"""
+import re
+from datetime import datetime, timedelta
+
+from . import util
+
+# ---------------------------------------------------------------- 词表
+
+MONTH_STEMS = [
+    ("январ", 1), ("феврал", 2), ("март", 3), ("апрел", 4), ("ма", 5),
+    ("июн", 6), ("июл", 7), ("август", 8), ("сентябр", 9), ("октябр", 10),
+    ("ноябр", 11), ("декабр", 12),
+]
+# 单独的 "ма" 词干会误匹配太多，用完整词形表处理五月
+MAY_FORMS = ("май", "мая", "маю", "маем", "мае")
+
+MONTH_RE = (
+    r"(?:январ[а-яё]*|феврал[а-яё]*|март[а-яё]*|апрел[а-яё]*|ма[йяюе]|"
+    r"июн[а-яё]*|июл[а-яё]*|август[а-яё]*|сентябр[а-яё]*|октябр[а-яё]*|"
+    r"ноябр[а-яё]*|декабр[а-яё]*)"
+)
+
+WEEKDAYS = [
+    (r"понед[а-яё]*", 0), (r"вторн[а-яё]*", 1), (r"сред[а-яё]*", 2),
+    (r"четверг[а-яё]*", 3), (r"пятниц[а-яё]*", 4), (r"суббот[а-яё]*", 5),
+    (r"воскресень[а-яё]*", 6),
+]
+WEEKDAY_RE = "|".join(f"({p})" for p, _ in WEEKDAYS)
+
+REL_DAYS = [
+    (r"послезавтра", 2), (r"\bзавтра\b", 1), (r"\bсегодня\b", 0),
+    (r"\bсегодняшн[а-яё]*\b", 0),
+]
+
+CITIES = [
+    "Минск", "Витебск", "Гомель", "Брест", "Гродно", "Могилёв", "Могилев",
+    "Бобруйск", "Барановичи", "Борисов", "Пинск", "Орша", "Мозырь",
+    "Солигорск", "Новополоцк", "Полоцк", "Молодечно", "Жодино",
+    "Светлогорск", "Речица", "Лида", "Слоним", "Кобрин", "Волковыск",
+    "Кричев", "Дзержинск", "Смолевичи", "Фаниполь", "Заславль", "Логойск",
+    "Слуцк", "Жлобин", "Калинковичи", "Рогачёв", "Горки", "Осиповичи",
+    "Берёза", "Ивацевичи", "Лунинец", "Столин", "Пружаны", "Скидель",
+    "Ошмяны", "Сморгонь", "Поставы", "Глубокое", "Верхнедвинск",
+    "Докшицы", "Лепель", "Чашники", "Бешенковичи", "Шумилино",
+    "Городок", "Дубровно", "Лиозно", "Толочин", "Браслав", "Миоры",
+    "Шарковщина", "Ушачи", "Россоны", "Ветрино", "Костюковичи",
+    "Климовичи", "Чаусы", "Шклов", "Кировск", "Кличев", "Быхов",
+    "Славгород", "Круглое", "Белыничи", "Хотимск", "Краснополье",
+    "Горецкий", "Мстиславль", "Ельск", "Наровля", "Хойники", "Брагин",
+    "Рогачев", "Житковичи", "Петриков", "Октябрьский", "Копыль",
+    "Клецк", "Крупки", "Березино", "Червень", "Пуховичи", "Марьина Горка",
+    "Воложин", "Ивье", "Новогрудок", "Дятлово", "Щучин", "Мосты",
+    "Вороново", "Березовка", "Свислочь", "Зельва", "Дятлово",
+    "Жабинка", "Каменец", "Малорита", "Дрогичин", "Столинский",
+    "Ляховичи", "Ганцевичи", "Иваново", "Телеханы",
+]
+CITY_CANON = {}
+for c in CITIES:
+    CITY_CANON[c.lower().replace("ё", "е")] = c.replace("Могилев", "Могилёв")
+_CITY_ALT = {"минск": "Минск", "витебск": "Витебск"}
+
+# 场馆类关键词
+VENUE_KEY = (
+    r"(?:концертн\w*\s+зал\w*|филармони\w+|театр\w*|дворец\w*|дом\s+культуры|"
+    r"клуб\w*|галере\w+|музе\w+|центр\w*\s+культур\w+|библиотек\w+|"
+    r"кинотеатр\w*|цирк\w*|арт-?пространств\w*|(?<![а-яё])кз(?![а-яё]))"
+)
+VENUE_RE = re.compile(
+    r"((?:[А-ЯЁ][а-яё\-]+\s+){0,3}(?i:" + VENUE_KEY + r"[\w\-]*)"
+    r"(?:\s+(?:им(?:ени)?\.?\s*)?[А-ЯЁ][а-яё\-]+(?:а|я|ы|и|у)?)?"
+    r"(?:\s*[«\"][^»\"]{2,60}[»\"])?)",
+    re.UNICODE,
+)
+ADDRESS_RE = re.compile(
+    r"((?:ул\.|улица|пр-?т\.?|проспект|пр\.|пл\.|площадь|пер\.|переулок|"
+    r"наб\.|набережная|шоссе|бульвар|мкр-?н\.?|микрорайон|тракт)\s*"
+    r"[^\n,;.]{2,55}(?:,\s*\d+[А-Яа-яA-Za-z]?(?:\s*/\s*\d+)?)?)",
+    re.UNICODE | re.IGNORECASE,
+)
+
+TIME_RE = re.compile(r"(?<![\d.:])([01]?\d|2[0-3])\s*[:.．]\s*([0-5]\d)(?![\d])")
+TIME_RANGE_RE = re.compile(
+    r"([01]?\d|2[0-3])\s*[:.．]\s*([0-5]\d)\s*[-–—~]\s*([01]?\d|2[0-3])\s*[:.．]\s*([0-5]\d)"
+)
+
+
+def month_num(word):
+    w = word.lower().replace("ё", "е")
+    if w in MAY_FORMS:
+        return 5
+    for stem, num in MONTH_STEMS:
+        if stem == "ма":
+            continue
+        if w.startswith(stem):
+            return num
+    return None
+
+
+def weekday_num(word):
+    w = word.lower().replace("ё", "е")
+    for pat, num in WEEKDAYS:
+        if re.fullmatch(pat, w):
+            return num
+    return None
+
+
+def canonical_city(word):
+    if not word:
+        return None
+    key = word.strip().lower().replace("ё", "е")
+    if key in CITY_CANON:
+        return CITY_CANON[key]
+    for c in CITIES:
+        if c.lower().replace("ё", "е") == key:
+            return c
+    return None
+
+
+def _valid_date(y, m, d):
+    try:
+        datetime(y, m, d)
+        return True
+    except ValueError:
+        return False
+
+
+def _infer_year(month, day, ref, explicit_year=None):
+    """推断年份：未写年份时，若该日期比参考日期早 2 天以上，视为明年。"""
+    if explicit_year:
+        return explicit_year, False
+    if not _valid_date(ref.year, month, day):
+        return ref.year, False
+    cand = datetime(ref.year, month, day)
+    if cand.date() < ref.date() - timedelta(days=2):
+        return ref.year + 1, False
+    return ref.year, False
+
+
+def _mk_date(y, m, d):
+    if _valid_date(y, m, d):
+        return f"{y:04d}-{m:02d}-{d:02d}"
+    return None
+
+
+def _relative_day(text, ref):
+    low = text.lower()
+    for pat, delta in REL_DAYS:
+        if re.search(pat, low):
+            return (ref.date() + timedelta(days=delta)), delta
+    return None, None
+
+
+def _weekday_date(text, ref):
+    low = text.lower().replace("ё", "е")
+    for pat, target in WEEKDAYS:
+        if re.search(pat, low):
+            ahead = (target - ref.weekday()) % 7
+            d = ref.date() + timedelta(days=ahead)
+            return d
+    return None
+
+
+def extract_times(text):
+    """返回 [(hh:mm, start_idx, end_idx), ...]，按出现顺序。"""
+    out = []
+    for m in TIME_RANGE_RE.finditer(text):
+        out.append((f"{m.group(1).zfill(2)}:{m.group(2)}", m.start(), m.end()))
+    for m in TIME_RE.finditer(text):
+        # 跳过已被范围覆盖的
+        if any(s <= m.start() < e for _, s, e in out):
+            continue
+        out.append((f"{m.group(1).zfill(2)}:{m.group(2)}", m.start(), m.end()))
+    return out
+
+
+def extract_datetimes(text, ref_dt):
+    """从一段文字中抽取日期时间候选。
+
+    返回 list[dict]，每项 {"date": "YYYY-MM-DD", "end_date": str|None,
+                            "time": "HH:MM"|None, "all_day": bool}
+    按文本中出现的先后排序。
+    """
+    if not text:
+        return []
+    low = text.lower().replace("ё", "е")
+    ref = ref_dt or util.now_minsk()
+    ref_date = ref.date()
+    found = []   # (start_pos, date_str, end_date_str)
+    spans = []   # 已被识别为日期的文本区间，用于避免 "12.12" 被当成时间
+
+    # 1) 日期区间：с 3 по 10 декабря / 3-10 декабря
+    range_pat = re.compile(
+        r"(?:\bс\s+)?(\d{1,2})\s*(?:-|–|—|по|до)\s*(\d{1,2})\s*(" + MONTH_RE + r")"
+        r"(?:\s+(\d{4}))?", re.UNICODE)
+    for m in range_pat.finditer(low):
+        d1, d2 = int(m.group(1)), int(m.group(2))
+        mon = month_num(m.group(3))
+        yr = int(m.group(4)) if m.group(4) else None
+        if not mon or not (1 <= d1 <= 31) or not (1 <= d2 <= 31):
+            continue
+        y, _ = _infer_year(mon, d1, ref, yr)
+        ds = _mk_date(y, mon, d1)
+        # 跨月区间简单处理：若 d2 < d1，则结束月份 +1
+        if d2 >= d1:
+            de = _mk_date(y, mon, d2)
+        else:
+            nm = mon + 1 if mon < 12 else 1
+            ny = y if mon < 12 else y + 1
+            de = _mk_date(ny, nm, d2)
+        if ds:
+            found.append((m.start(), ds, de))
+            spans.append((m.start(), m.end()))
+
+    # 2) 绝对日期：2 декабря / 2 декабря 2026
+    abs_pat = re.compile(
+        r"(?<!\d)(\d{1,2})\s*(" + MONTH_RE + r")\s*(?:(\d{4})\s*)?", re.UNICODE)
+    for m in abs_pat.finditer(low):
+        d = int(m.group(1))
+        mon = month_num(m.group(2))
+        if not mon or not (1 <= d <= 31):
+            continue
+        # 如果已被区间覆盖则跳过
+        if any(start <= m.start() < start + 12 for start, _, _ in found):
+            continue
+        y, _ = _infer_year(mon, d, ref, int(m.group(3)) if m.group(3) else None)
+        ds = _mk_date(y, mon, d)
+        if ds:
+            found.append((m.start(), ds, None))
+            spans.append((m.start(), m.end()))
+
+    # 3) 数字日期：2.12 / 2.12.2026 / 2026-12-02
+    iso_pat = re.compile(r"(?<!\d)(20\d{2})-(\d{2})-(\d{2})(?!\d)")
+    for m in iso_pat.finditer(low):
+        y, mon, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        ds = _mk_date(y, mon, d)
+        if ds:
+            found.append((m.start(), ds, None))
+            spans.append((m.start(), m.end()))
+    num_pat = re.compile(r"(?<!\d)(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?![\d])")
+    for m in num_pat.finditer(low):
+        d, mon = int(m.group(1)), int(m.group(2))
+        if not (1 <= d <= 31 and 1 <= mon <= 12):
+            continue
+        if m.end() < len(low) and low[m.end()] == ":":
+            continue
+        if _valid_date(ref.year, mon, d) is False:
+            continue
+        yr = None
+        if m.group(3):
+            yr = int(m.group(3))
+            if yr < 100:
+                yr += 2000
+        if any(start <= m.start() < start + 10 for start, _, _ in found):
+            continue
+        y, _ = _infer_year(mon, d, ref, yr)
+        ds = _mk_date(y, mon, d)
+        if ds:
+            found.append((m.start(), ds, None))
+            spans.append((m.start(), m.end()))
+
+    # 4) 若一个绝对日期都没有，尝试相对日期 / 星期
+    if not found:
+        rel_date, delta = _relative_day(low, ref)
+        if rel_date is not None:
+            found.append((0, rel_date.isoformat(), None))
+        else:
+            wd = _weekday_date(low, ref)
+            if wd:
+                found.append((0, wd.isoformat(), None))
+
+    if not found:
+        return []
+
+    found.sort(key=lambda x: x[0])
+    # 时间只取不在日期区间内的（避免 "12.12" 被解析成 12:12）
+    def _in_date_span(t):
+        return any(s <= t[1] < e for s, e in spans)
+    times = [t for t in extract_times(text) if not _in_date_span(t)]
+    out = []
+    for i, (pos, ds, de) in enumerate(found):
+        t = times[i][0] if i < len(times) else None
+        out.append({
+            "date": ds,
+            "end_date": de,
+            "time": t,
+            "all_day": t is None,
+        })
+    # 去重
+    seen = set()
+    uniq = []
+    for o in out:
+        k = (o["date"], o["time"])
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(o)
+    return uniq
+
+
+def pick_primary(cands, ref_dt):
+    """从候选里挑一个"最可能代表这条消息"的日期：未来的最近的；否则第一个。"""
+    if not cands:
+        return None
+    today = (ref_dt or util.now_minsk()).date()
+    future = [c for c in cands if c["date"] >= today.isoformat()]
+    pool = future or cands
+    return sorted(pool, key=lambda c: (c["date"], c["time"] or "99:99"))[0]
+
+
+# 中文数字/时间常见干扰：先粗过滤，避免把 "12:34" 当日期等
+
+def extract_venue(text):
+    if not text:
+        return None
+    m = VENUE_RE.search(text)
+    if m:
+        v = util.one_line(m.group(1), 90)
+        v = v.strip(" ,.;:-")
+        if len(v) >= 3:
+            return v
+    return None
+
+
+def extract_address(text):
+    if not text:
+        return None
+    m = ADDRESS_RE.search(text)
+    if m:
+        a = util.one_line(m.group(1), 90)
+        a = a.strip(" ,.;:-")
+        if len(a) >= 5:
+            return a
+    return None
+
+
+def extract_city(text, hint=None):
+    """优先从文本里找城市；找不到再用来源的默认城市 hint。"""
+    if text:
+        low = text.lower().replace("ё", "е")
+        best = None
+        best_pos = 10 ** 9
+        for name in CITIES:
+            key = name.lower().replace("ё", "е")
+            m = re.search(r"(?<![а-яё])" + re.escape(key) + r"(?![а-яё])", low)
+            if m and m.start() < best_pos:
+                best_pos = m.start()
+                best = name
+        if best:
+            return canonical_city(best)
+    return canonical_city(hint) if hint else None
+
+
+def weekday_ru(date_str):
+    d = datetime.strptime(date_str[:10], "%Y-%m-%d")
+    return ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"][d.weekday()]

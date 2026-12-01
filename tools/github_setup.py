@@ -1,0 +1,286 @@
+# -*- coding: utf-8 -*-
+"""一次性部署脚本：把项目推上 GitHub、开启 Pages、触发首次自动更新。
+
+用法（三种任选）：
+    python tools/github_setup.py --token-file ..\\github_token.txt
+    python tools/github_setup.py --token ghp_xxxx
+    set GITHUB_TOKEN=ghp_xxxx && python tools/github_setup.py
+
+它会：
+ 1. 用 token 找到你的 GitHub 账号
+ 2. 创建公开仓库（默认 belarus-events；已存在则复用）
+ 3. 把项目代码提交上去（不含 data/、site/ 等生成物）
+ 4. 开启 GitHub Pages（发布 main 分支的 /docs 目录）
+ 5. 触发 "更新白俄罗斯活动日历" 工作流，等它跑完
+ 6. 验证 Pages 网址能打开，并打印访问地址
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+API = "https://api.github.com"
+ROOT = Path(__file__).resolve().parent.parent
+
+INCLUDE_DIRS = ["src", "config", ".github", "tools"]
+INCLUDE_FILES = [
+    "README.md", ".gitignore", "requirements.txt", "run.py",
+    "run.bat", "share.bat", "_python.bat", "发布到公网.md",
+]
+SKIP_PARTS = {"__pycache__", "data", "site", "tests"}
+
+
+def log(msg):
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def read_text(path):
+    return path.read_text(encoding="utf-8-sig", errors="replace")
+
+
+def collect_files():
+    files = []
+    for d in INCLUDE_DIRS:
+        base = ROOT / d
+        if not base.exists():
+            continue
+        for p in base.rglob("*"):
+            if not p.is_file():
+                continue
+            if SKIP_PARTS & set(p.parts):
+                continue
+            if p.suffix in (".pyc", ".png", ".zip", ".db"):
+                continue
+            files.append(p)
+    for name in INCLUDE_FILES:
+        p = ROOT / name
+        if p.is_file():
+            files.append(p)
+    out = []
+    for p in sorted(set(files)):
+        rel = p.relative_to(ROOT).as_posix()
+        out.append((rel, read_text(p)))
+    return out
+
+
+def call(method, path, token, data=None, ok=(200, 201, 204)):
+    url = API + path
+    body = json.dumps(data).encode("utf-8") if data is not None else None
+    req = urllib.request.Request(url, data=body, method=method, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "belarus-events-setup",
+        "Content-Type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=40) as resp:
+            raw = resp.read()
+            return resp.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as e:
+        body_text = e.read().decode("utf-8", "replace")
+        if e.code in ok:
+            return e.code, {}
+        raise RuntimeError(f"{method} {path} -> HTTP {e.code}: {body_text[:500]}")
+
+
+def get_optional(method, path, token, ok=(200, 404)):
+    try:
+        return call(method, path, token, ok=ok)
+    except RuntimeError:
+        return 404, {}
+
+
+def wait_run(token, repo_path, commit_sha, timeout=600):
+    log("等待 GitHub Actions 运行…")
+    started = time.time()
+    run = None
+    while time.time() - started < timeout:
+        try:
+            _, data = call("GET", f"{repo_path}/actions/runs?per_page=10", token)
+        except RuntimeError as e:
+            log(f"  查询失败（继续等）: {e}")
+            time.sleep(8)
+            continue
+        runs = data.get("workflow_runs", [])
+        run = next((r for r in runs if r.get("head_sha") == commit_sha), None)
+        if run is None:
+            run = runs[0] if runs else None
+        if run:
+            status, concl = run.get("status"), run.get("conclusion")
+            log(f"  状态: {status}" + (f" / {concl}" if concl else ""))
+            if status == "completed":
+                return run
+        time.sleep(10)
+    return run
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--token", help="GitHub 个人访问令牌（ghp_...）")
+    ap.add_argument("--token-file", help="从文件读取 token")
+    ap.add_argument("--repo", default="belarus-events", help="仓库名")
+    ap.add_argument("--private", action="store_true", help="建私有仓库（私有仓库不能用免费 Pages）")
+    ap.add_argument("--no-dispatch", action="store_true", help="只配置，不立刻触发构建")
+    args = ap.parse_args()
+
+    token = args.token or os.environ.get("GITHUB_TOKEN")
+    if not token and args.token_file:
+        token = read_text(Path(args.token_file)).strip()
+    token = (token or "").strip()
+    if not token:
+        sys.exit("缺少 token：用 --token / --token-file / 环境变量 GITHUB_TOKEN")
+
+    log("验证 token…")
+    _, user = call("GET", "/user", token)
+    login = user["login"]
+    log(f"账号：{login}")
+
+    repo_path = f"/repos/{login}/{args.repo}"
+    log(f"检查仓库 {login}/{args.repo} …")
+    status, _ = get_optional("GET", repo_path, token)
+    if status == 404:
+        log("仓库不存在，创建中…")
+        call("POST", "/user/repos", token, {
+            "name": args.repo,
+            "description": "白俄罗斯活动日历：自动抓取场馆官网与 Telegram 频道，支持中/俄/英三语",
+            "private": bool(args.private),
+            "auto_init": True,
+            "has_issues": False,
+            "has_wiki": False,
+        })
+        time.sleep(3)
+        _, repo = call("GET", repo_path, token)
+    else:
+        _, repo = call("GET", repo_path, token)
+        log("仓库已存在，将更新文件")
+    branch = repo.get("default_branch") or "main"
+    log(f"默认分支：{branch}")
+
+    files = collect_files()
+    log(f"准备上传 {len(files)} 个文件：")
+    for rel, _ in files:
+        log(f"   · {rel}")
+
+    # 取基线 commit / tree
+    status, ref = get_optional("GET", f"{repo_path}/git/ref/heads/{branch}", token)
+    entries = [{"path": rel, "mode": "100644", "type": "blob", "content": content}
+               for rel, content in files]
+    if status != 200:
+        # 新仓库：先放一个占位首页，这样 GitHub Pages 可以立刻启用，
+        # 等第一次工作流跑完就会被真正的网站覆盖。
+        log("新仓库：写入占位首页 docs/index.html")
+        entries.append({
+            "path": "docs/index.html", "mode": "100644", "type": "blob",
+            "content": ("<!doctype html><html><head><meta charset=\"utf-8\">"
+                        "<title>正在部署…</title><meta name=\"viewport\" "
+                        "content=\"width=device-width,initial-scale=1\"></head>"
+                        "<body style=\"font-family:sans-serif;text-align:center;"
+                        "padding:60px 20px\"><h2>正在首次构建活动日历…</h2>"
+                        "<p>GitHub Actions 正在抓取活动，几分钟后刷新本页即可。</p>"
+                        "</body></html>"),
+        })
+        entries.append({"path": "docs/.nojekyll", "mode": "100644",
+                        "type": "blob", "content": ""})
+    if status == 200:
+        base_sha = ref["object"]["sha"]
+        _, base_commit = call("GET", f"{repo_path}/git/commits/{base_sha}", token)
+        base_tree = base_commit["tree"]["sha"]
+        _, tree = call("POST", f"{repo_path}/git/trees", token,
+                       {"base_tree": base_tree, "tree": entries})
+        _, commit = call("POST", f"{repo_path}/git/commits", token, {
+            "message": "feat: 白俄罗斯活动日历（自动抓取 + GitHub Pages 自动发布）",
+            "tree": tree["sha"],
+            "parents": [base_sha],
+        })
+        call("PATCH", f"{repo_path}/git/refs/heads/{branch}", token,
+             {"sha": commit["sha"], "force": False})
+    else:
+        _, tree = call("POST", f"{repo_path}/git/trees", token, {"tree": entries})
+        _, commit = call("POST", f"{repo_path}/git/commits", token, {
+            "message": "feat: 白俄罗斯活动日历（自动抓取 + GitHub Pages 自动发布）",
+            "tree": tree["sha"],
+            "parents": [],
+        })
+        call("POST", f"{repo_path}/git/refs", token,
+             {"ref": f"refs/heads/{branch}", "sha": commit["sha"]})
+    commit_sha = commit["sha"]
+    log(f"已推送提交：{commit_sha[:10]}")
+
+    # 开启 Pages（发布 /docs 目录，branch 模式）
+    log("开启 GitHub Pages（发布 /docs 目录）…")
+    pages_body = {"source": {"branch": branch, "path": "/docs"}}
+    st, _ = call("POST", f"{repo_path}/pages", token, pages_body,
+                 ok=(201, 409, 422))
+    if st != 201:
+        try:
+            call("PUT", f"{repo_path}/pages", token, pages_body)
+            log("  Pages 已存在，更新发布源为 /docs")
+        except RuntimeError as e:
+            log(f"  更新 Pages 设置失败（可能已正确配置）：{e}")
+
+    # 触发工作流
+    if not args.no_dispatch:
+        log("触发首次自动构建…")
+        try:
+            call("POST", f"{repo_path}/actions/workflows/update.yml/dispatches",
+                 token, {"ref": branch}, ok=(204,))
+        except RuntimeError as e:
+            log(f"  触发失败，改为等待下次定时运行：{e}")
+
+        run = wait_run(token, repo_path, commit_sha)
+        if run:
+            log(f"运行结果：{run.get('status')} / {run.get('conclusion')}")
+            log(f"运行详情：{run.get('html_url')}")
+            if run.get("conclusion") != "success":
+                log("运行未成功，尝试读取失败步骤…")
+                try:
+                    _, jobs = call("GET", f"{repo_path}/actions/runs/{run['id']}/jobs", token)
+                    for job in jobs.get("jobs", []):
+                        for step in job.get("steps", []):
+                            if step.get("conclusion") == "failure":
+                                log(f"  失败步骤：{step.get('name')}")
+                except RuntimeError as e:
+                    log(f"  读取失败：{e}")
+
+    # 等 Pages 构建完成并验证
+    log("等待 Pages 部署…")
+    html_url = ""
+    for _ in range(30):
+        st, pages = get_optional("GET", f"{repo_path}/pages", token)
+        if st == 200:
+            html_url = pages.get("html_url") or ""
+            pstatus = pages.get("status")
+            log(f"  Pages 状态：{pstatus}  {html_url}")
+            if pstatus in ("built", "enabled") and html_url:
+                break
+        time.sleep(10)
+
+    if html_url:
+        log("验证网站可访问性…")
+        for _ in range(20):
+            try:
+                req = urllib.request.Request(html_url, headers={"User-Agent": "setup-check"})
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    text = resp.read().decode("utf-8", "replace")
+                if resp.status == 200 and ("data-lang" in text or "events-data" in text):
+                    log("✅ 网站已上线，内容正确")
+                    break
+            except Exception as e:  # noqa: BLE001
+                log(f"  还不通（{type(e).__name__}），20 秒后重试…")
+            time.sleep(20)
+
+    print("\n" + "=" * 62)
+    print("部署完成")
+    print(f"  仓库：     https://github.com/{login}/{args.repo}")
+    print(f"  自动更新： 每天 UTC 04:00（明斯克 07:00），也可在 Actions 页手动运行")
+    print(f"  网站地址： {html_url or 'https://' + login + '.github.io/' + args.repo + '/'}")
+    print("=" * 62)
+
+
+if __name__ == "__main__":
+    main()
