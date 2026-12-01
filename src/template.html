@@ -654,7 +654,7 @@
   });
   UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
 
-  // =============================== 筛选 ===============================
+  // =============================== 筛选（分面计数） ===============================
   function dateOptions(){
     return [
       {k:"all", label:t("all")},
@@ -664,8 +664,7 @@
       {k:"month", label:t("month")}
     ];
   }
-  function inDateRange(e){
-    var k = state.date;
+  function inDateRangeFor(e, k){
     if(k==="all") return true;
     if(k==="today") return e.d<=TODAY_ISO && e._end>=TODAY_ISO;
     if(k==="tomorrow") return e.d<=TOMORROW_ISO && e._end>=TOMORROW_ISO;
@@ -673,35 +672,53 @@
     if(k==="month") return e._end>=TODAY_ISO && e.d<=IN30_ISO;
     return true;
   }
-  function matches(e){
-    if(!inDateRange(e)) return false;
-    if(state.cat!=="all" && e.cat!==state.cat) return false;
-    if(state.city!=="all" && (e.c||"")!==state.city) return false;
-    if(state.free!=="all"){
+  function inDateRange(e){ return inDateRangeFor(e, state.date); }
+  function queryMatch(e){
+    if(!state.q) return true;
+    var toks = norm(state.q).split(/\s+/).filter(Boolean);
+    for(var i=0;i<toks.length;i++){ if(e._hay.indexOf(toks[i])<0) return false; }
+    return true;
+  }
+  function dimMatch(e, dim, val){
+    if(dim==="date") return inDateRangeFor(e, val);
+    if(dim==="cat") return val==="all" || e.cat===val;
+    if(dim==="city") return val==="all" || (e.c||"")===val;
+    if(dim==="free"){
       var fv = (e.f===null||e.f===undefined) ? "u" : String(e.f);
-      if(fv!==state.free) return false;
+      return val==="all" || fv===val;
     }
-    if(state.src!=="all"){
-      var sids = String(e.sid||"").split(",");
-      if(sids.indexOf(state.src)<0) return false;
-    }
-    if(state.q){
-      var toks = norm(state.q).split(/\s+/).filter(Boolean);
-      for(var i=0;i<toks.length;i++){ if(e._hay.indexOf(toks[i])<0) return false; }
+    if(dim==="src"){
+      return val==="all" || String(e.sid||"").split(",").indexOf(val)>=0;
     }
     return true;
   }
+  var DIMS = ["date","cat","city","free","src"];
+  function matchesExcept(e, skipDim){
+    if(!e._future) return false;
+    if(!queryMatch(e)) return false;
+    for(var i=0;i<DIMS.length;i++){
+      var d = DIMS[i];
+      if(d === skipDim) continue;
+      if(!dimMatch(e, d, state[d])) return false;
+    }
+    return true;
+  }
+  // 某个筛选项在本行不计入自身维度的前提下有多少条（分面计数）
+  function countFor(dim, val){
+    return EV.filter(function(e){
+      if(!matchesExcept(e, dim)) return false;
+      return val == null || dimMatch(e, dim, val);
+    }).length;
+  }
+  function matches(e){
+    if(!e._future) return false;
+    for(var i=0;i<DIMS.length;i++){
+      if(!dimMatch(e, DIMS[i], state[DIMS[i]])) return false;
+    }
+    return queryMatch(e);
+  }
 
   // =============================== 筛选条 ===============================
-  var catCount = {}, cityCount = {};
-  function recount(){
-    catCount = {}; cityCount = {};
-    EV.forEach(function(e){
-      if(!e._future) return;
-      catCount[e.cat]=(catCount[e.cat]||0)+1;
-      var c=e.c||""; if(c) cityCount[c]=(cityCount[c]||0)+1;
-    });
-  }
   function chipsHTML(el, items, cur, onPick){
     el.innerHTML = items.map(function(it){
       var on = it.k===cur ? " on" : "";
@@ -714,21 +731,21 @@
   }
   function renderDateChips(){
     var items = dateOptions().map(function(o){
-      var n=null;
-      if(o.k==="all") n=UPCOMING_TOTAL;
-      else { var save=state.date; state.date=o.k;
-             n=EV.filter(function(e){return e._future&&inDateRange(e);}).length;
-             state.date=save; }
-      return {k:o.k,label:o.label,n:n};
+      return {k:o.k, label:o.label, n:countFor("date", o.k)};
     });
     chipsHTML(document.getElementById("dateChips"), items, state.date, function(k){
       state.date=k; renderAll();
     });
   }
   function renderCatChips(){
-    var items=[{k:"all",label:t("all"),n:UPCOMING_TOTAL}];
+    var present = {};
+    EV.forEach(function(e){ if(e._future) present[e.cat]=1; });
+    if(state.cat!=="all") present[state.cat]=1;
+    var items=[{k:"all",label:t("all"),n:countFor("cat","all")}];
     CAT_ORDER.forEach(function(k){
-      if(catCount[k]) items.push({k:k,label:catLabel(k),n:catCount[k]});
+      if(!present[k]) return;
+      var n = countFor("cat", k);
+      if(n>0 || k===state.cat) items.push({k:k,label:catLabel(k),n:n});
     });
     chipsHTML(document.getElementById("catChips"), items, state.cat, function(k){
       state.cat=k; renderAll();
@@ -740,30 +757,36 @@
     if(!el || !row) return;
     if(!FEATURED.length){ row.style.display = "none"; return; }
     row.style.display = "";
-    var items=[{k:"all",label:t("all"),n:UPCOMING_TOTAL}];
+    var items=[{k:"all",label:t("all"),n:countFor("src","all")}];
     FEATURED.forEach(function(f){
-      var n = EV.filter(function(e){
-        return e._future && String(e.sid||"").split(",").indexOf(f.id)>=0;
-      }).length;
-      items.push({k:f.id,label:"🎓 "+f.name,n:n});
+      items.push({k:f.id,label:"🎓 "+f.name,n:countFor("src", f.id)});
     });
     chipsHTML(el, items, state.src, function(k){ state.src=k; renderAll(); });
   }
   function renderFreeChips(){
-    var nf = EV.filter(function(e){return e._future && e.f===1;}).length;
-    var np = EV.filter(function(e){return e._future && e.f===0;}).length;
-    var nu = EV.filter(function(e){return e._future && (e.f===null||e.f===undefined);}).length;
-    var items=[{k:"all",label:t("all"),n:UPCOMING_TOTAL},
-               {k:"1",label:t("free"),n:nf},
-               {k:"0",label:t("paid"),n:np},
-               {k:"u",label:t("unlabeled"),n:nu}];
+    var items=[{k:"all",label:t("all"),n:countFor("free","all")},
+               {k:"1",label:t("free"),n:countFor("free","1")},
+               {k:"0",label:t("paid"),n:countFor("free","0")},
+               {k:"u",label:t("unlabeled"),n:countFor("free","u")}];
     chipsHTML(document.getElementById("freeChips"), items, state.free, function(k){
       state.free=k; renderAll();
     });
   }
   function renderCityChips(){
-    var cities=Object.keys(cityCount).sort(function(a,b){return cityCount[b]-cityCount[a];});
-    var items=[{k:"all",label:t("all"),n:null}].concat(cities.map(function(c){return {k:c,label:cityLabel(c),n:cityCount[c]};}));
+    var present = {};
+    EV.forEach(function(e){ if(e._future && e.c) present[e.c]=1; });
+    if(state.city!=="all") present[state.city]=1;
+    var cities = Object.keys(present).map(function(c){
+      return {c:c, n:countFor("city", c)};
+    }).filter(function(x){
+      return x.n > 0 || x.c === state.city;
+    }).sort(function(a,b){
+      if(b.n!==a.n) return b.n-a.n;
+      return a.c.localeCompare(b.c);
+    });
+    var items=[{k:"all",label:t("all"),n:countFor("city","all")}].concat(cities.map(function(x){
+      return {k:x.c,label:cityLabel(x.c),n:x.n};
+    }));
     chipsHTML(document.getElementById("cityChips"), items, state.city, function(k){
       state.city=k; renderAll();
     });
@@ -824,7 +847,6 @@
   }
 
   function renderAll(){
-    recount();
     renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips(); renderSrcChips();
     applyStatic();
     var rows = EV.filter(matches);
