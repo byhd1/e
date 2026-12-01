@@ -232,6 +232,135 @@
         }
       },
       "price_hint": "paid"
+    },
+    {
+      "id": "tg-polotsk-np",
+      "name": "Полоцк · Новополоцк новости",
+      "type": "telegram",
+      "url": "https://t.me/polotsk_np_novosti",
+      "city": "Полоцк",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-orsha",
+      "name": "Орша · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/official_orsha",
+      "city": "Орша",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-mozyr",
+      "name": "Мозырь · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/gorodmozyr",
+      "city": "Мозырь",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-zhlobin",
+      "name": "Жлобин · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/zlobin_21",
+      "city": "Жлобин",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-bobruysk",
+      "name": "Бобруйск · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/bobruysk",
+      "city": "Бобруйск",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-slutsk",
+      "name": "Слуцк · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/slutskgorodby",
+      "city": "Слуцк",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-nashkraj",
+      "name": "Наш край · региональные новости",
+      "type": "telegram",
+      "url": "https://t.me/nashkraj",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-pinsk",
+      "name": "Пинск · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/pinskislove",
+      "city": "Пинск",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-kobrin",
+      "name": "Кобрин · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/kobrin_online",
+      "city": "Кобрин",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-lida",
+      "name": "Лида · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/lida_vesti",
+      "city": "Лида",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-molodechno",
+      "name": "Молодечно · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/molodechno",
+      "city": "Молодечно",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-borisov",
+      "name": "Борисов · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/t_borisov",
+      "city": "Борисов",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
+    },
+    {
+      "id": "tg-braslav",
+      "name": "Браслав · городские новости",
+      "type": "telegram",
+      "url": "https://t.me/vivabraslav_official",
+      "city": "Браслав",
+      "pages": 2,
+      "price_hint": "free",
+      "enabled": true
     }
   ]
 }
