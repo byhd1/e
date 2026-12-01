@@ -29,8 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 INCLUDE_DIRS = ["src", "config", ".github", "tools"]
 INCLUDE_FILES = [
     "README.md", ".gitignore", "requirements.txt", "run.py",
-    "run.bat", "share.bat", "_python.bat", "发布到公网.md",
+    "run.bat", "share.bat", "_python.bat", "发布到公网.md", "GitHub自动更新.md",
 ]
+REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
+                  ".github/workflows/update.yml"]
 SKIP_PARTS = {"__pycache__", "data", "site", "tests"}
 
 
@@ -43,6 +45,9 @@ def read_text(path):
 
 
 def collect_files():
+    missing = [f for f in REQUIRED_FILES if not (ROOT / f).is_file()]
+    if missing:
+        raise SystemExit("缺少必需文件：" + "、".join(missing))
     files = []
     for d in INCLUDE_DIRS:
         base = ROOT / d
@@ -95,27 +100,29 @@ def get_optional(method, path, token, ok=(200, 404)):
         return 404, {}
 
 
-def wait_run(token, repo_path, commit_sha, timeout=600):
+def wait_run(token, repo_path, commit_sha, timeout=900):
     log("等待 GitHub Actions 运行…")
     started = time.time()
     run = None
     while time.time() - started < timeout:
         try:
-            _, data = call("GET", f"{repo_path}/actions/runs?per_page=10", token)
+            _, data = call("GET", f"{repo_path}/actions/runs?per_page=20", token)
         except RuntimeError as e:
             log(f"  查询失败（继续等）: {e}")
-            time.sleep(8)
+            time.sleep(10)
             continue
         runs = data.get("workflow_runs", [])
-        run = next((r for r in runs if r.get("head_sha") == commit_sha), None)
-        if run is None:
-            run = runs[0] if runs else None
+        # 只看我们自己的抓取工作流，别把 Pages 构建当成结果
+        ours = [r for r in runs if (r.get("path") or "").endswith("update.yml")]
+        run = next((r for r in ours if r.get("head_sha") == commit_sha), None)
+        if run is None and ours:
+            run = ours[0]
         if run:
             status, concl = run.get("status"), run.get("conclusion")
             log(f"  状态: {status}" + (f" / {concl}" if concl else ""))
             if status == "completed":
                 return run
-        time.sleep(10)
+        time.sleep(12)
     return run
 
 
@@ -170,10 +177,22 @@ def main():
     status, ref = get_optional("GET", f"{repo_path}/git/ref/heads/{branch}", token)
     entries = [{"path": rel, "mode": "100644", "type": "blob", "content": content}
                for rel, content in files]
-    if status != 200:
-        # 新仓库：先放一个占位首页，这样 GitHub Pages 可以立刻启用，
-        # 等第一次工作流跑完就会被真正的网站覆盖。
-        log("新仓库：写入占位首页 docs/index.html")
+    need_docs = True
+    base_sha = base_tree = None
+    if status == 200:
+        base_sha = ref["object"]["sha"]
+        _, base_commit = call("GET", f"{repo_path}/git/commits/{base_sha}", token)
+        base_tree = base_commit["tree"]["sha"]
+        try:
+            _, bt = call("GET", f"{repo_path}/git/trees/{base_tree}?recursive=1", token)
+            need_docs = not any((e.get("path") or "").startswith("docs/")
+                                for e in bt.get("tree", []))
+        except RuntimeError:
+            need_docs = True
+    if need_docs:
+        # 还没有 docs/ 目录时先放占位页，让 Pages 能立刻构建；
+        # 第一次工作流跑完会被真正的网站覆盖。
+        log("写入占位首页 docs/index.html（让 Pages 先能构建）")
         entries.append({
             "path": "docs/index.html", "mode": "100644", "type": "blob",
             "content": ("<!doctype html><html><head><meta charset=\"utf-8\">"
@@ -185,7 +204,7 @@ def main():
                         "</body></html>"),
         })
         entries.append({"path": "docs/.nojekyll", "mode": "100644",
-                        "type": "blob", "content": ""})
+                        "type": "blob", "content": "\n"})
     if status == 200:
         base_sha = ref["object"]["sha"]
         _, base_commit = call("GET", f"{repo_path}/git/commits/{base_sha}", token)
