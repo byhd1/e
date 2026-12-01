@@ -34,6 +34,8 @@ INCLUDE_FILES = [
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
                   ".github/workflows/update.yml"]
 SKIP_PARTS = {"__pycache__", "data", "site", "tests"}
+# 绝不上传到 GitHub 的本地文件
+SKIP_NAMES = {".token.secure", "github_token.txt", ".github_token.txt"}
 
 
 def log(msg):
@@ -59,6 +61,8 @@ def collect_files():
             if SKIP_PARTS & set(p.parts):
                 continue
             if p.suffix in (".pyc", ".png", ".zip", ".db"):
+                continue
+            if p.name in SKIP_NAMES:
                 continue
             files.append(p)
     for name in INCLUDE_FILES:
