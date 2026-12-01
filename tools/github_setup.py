@@ -188,10 +188,15 @@ def main():
     status, ref = get_optional("GET", f"{repo_path}/git/ref/heads/{branch}", token)
     entries = []
     for rel, content, is_b64 in files:
-        entry = {"path": rel, "mode": "100644", "type": "blob", "content": content}
         if is_b64:
-            entry["encoding"] = "base64"
-        entries.append(entry)
+            # 二进制文件（如 SQLite 数据库）必须先用 Blobs API 上传
+            _, blob = call("POST", f"{repo_path}/git/blobs", token,
+                           {"content": content, "encoding": "base64"})
+            entries.append({"path": rel, "mode": "100644", "type": "blob",
+                            "sha": blob["sha"]})
+        else:
+            entries.append({"path": rel, "mode": "100644", "type": "blob",
+                            "content": content})
     need_docs = True
     base_sha = base_tree = None
     if status == 200:
