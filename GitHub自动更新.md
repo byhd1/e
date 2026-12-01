@@ -4,8 +4,8 @@
 
 | 项目 | 值 |
 |---|---|
-| 公开网址 | **https://leimo724-glitch.github.io/belarus-events/** |
-| 仓库 | https://github.com/leimo724-glitch/belarus-events |
+| 公开网址 | **https://byhd1.github.io/e/** |
+| 仓库 | https://github.com/byhd1/e |
 | 自动更新 | 每天 UTC 04:00（明斯克时间 07:00） |
 | 手动更新 | 仓库 → Actions → 「更新白俄罗斯活动日历」→ Run workflow |
 | 费用 | ¥0 |
@@ -20,7 +20,7 @@ GitHub Actions（每天 04:00 UTC 自动）
    └─ python run.py all        抓取 14 个来源 → 生成 site/（含翻译）
         └─ 复制到 docs/         GitHub Pages 的发布目录
              └─ git commit+push → Pages 自动重新部署
-                  └─ https://leimo724-glitch.github.io/belarus-events/
+                  └─ https://byhd1.github.io/e/
 ```
 
 ---
