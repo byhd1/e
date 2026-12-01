@@ -203,7 +203,7 @@ class Store:
                                                microsecond=0).isoformat()
         self.conn.execute(
             "DELETE FROM infos WHERE posted_at < ? AND posted_at <> ''",
-            ((util.now_minsk() - timedelta(days=45)).isoformat(),))
+            ((util.now_minsk() - timedelta(days=730)).isoformat(),))
         return cur.rowcount
 
     # -------------------------------------------------------- 重要信息（法规/交规/封路/检查）

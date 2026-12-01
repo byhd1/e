@@ -200,6 +200,15 @@
   .it-road{background:#fef2f2;color:#b91c1c;border:1px solid #fee2e2}
   .it-checks{background:#f0fdf4;color:#15803d;border:1px solid #dcfce7}
 
+  /* 筛选折叠 */
+  .filter-head{display:flex;justify-content:flex-end;margin:10px 0 0}
+  .filter-toggle{display:inline-flex;align-items:center;gap:7px;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13px;
+    font-weight:600;color:#475569;cursor:pointer;font-family:inherit;transition:all .15s}
+  .filter-toggle:hover{border-color:#c7d2fe;color:var(--accent-2)}
+  .filter-toggle .chev{font-size:11px;opacity:.7}
+  .filter-rows.collapsed{display:none}
+
   /* 火车票等外部链接 */
   .quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .qlink{display:inline-flex;align-items:center;gap:6px;background:var(--card);
@@ -286,6 +295,11 @@
       <button class="tab on" type="button" data-tab="events" id="tabEventsBtn">📅 События</button>
       <button class="tab" type="button" data-tab="info" id="tabInfoBtn">📌 Важно</button>
     </div>
+    <div class="filter-head" id="filterHead">
+      <button class="filter-toggle" type="button" id="filterToggle">
+        <span id="filterToggleLabel">⚙️ Фильтры</span><span class="chev" id="filterChev">▾</span>
+      </button>
+    </div>
     <div class="filter-rows" id="eventFilters">
       <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
@@ -294,15 +308,15 @@
       <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
     </div>
     <div class="quick-links">
-      <a class="qlink" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
+      <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
         🚆 <span data-i18n="trainTickets">Железнодорожные билеты</span>
         <span class="arrow">↗</span>
       </a>
-      <a class="qlink" href="https://www.ventusky.com" target="_blank" rel="noopener noreferrer">
+      <a class="qlink transport-link" href="https://www.ventusky.com" target="_blank" rel="noopener noreferrer">
         🌤 <span data-i18n="weather">Погода (Ventusky)</span>
         <span class="arrow">↗</span>
       </a>
-      <a class="qlink" href="https://atlasbus.by/" target="_blank" rel="noopener noreferrer">
+      <a class="qlink transport-link" href="https://atlasbus.by/" target="_blank" rel="noopener noreferrer">
         🚌 <span data-i18n="busTickets">Автобусные билеты</span>
         <span class="arrow">↗</span>
       </a>
@@ -462,6 +476,7 @@
       infoEmptySub: "新法规、交规、封路和检查信息会自动出现在这里",
       infoPosted: "发布于",
       infoCount: function(n){ return "共 " + n + " 条重要信息"; },
+      upcomingAll: "未来全部", pastEvents: "已结束", allTime: "全部时间", filters: "筛选",
       feedback: "意见反馈",
       copyAddress: "复制地址",
       copied: "已复制到剪贴板",
@@ -507,6 +522,7 @@
       infoEmptySub: "Новые законы, правила, перекрытия и проверки появятся здесь автоматически",
       infoPosted: "опубликовано",
       infoCount: function(n){ return "Найдено " + n + " записей"; },
+      upcomingAll: "Ближайшие", pastEvents: "Прошедшие", allTime: "Всё время", filters: "Фильтры",
       feedback: "Обратная связь",
       copyAddress: "Скопировать адрес",
       copied: "Адрес скопирован",
@@ -553,6 +569,7 @@
       infoEmptySub: "New laws, traffic rules, road closures and checks will appear here automatically",
       infoPosted: "posted",
       infoCount: function(n){ return n + " updates"; },
+      upcomingAll: "Upcoming", pastEvents: "Past", allTime: "All time", filters: "Filters",
       feedback: "Feedback",
       copyAddress: "Copy address",
       copied: "Address copied",
@@ -599,6 +616,7 @@
       infoEmptySub: "නව නීති, මාර්ග නීති, මාර්ග වැසීම් සහ පරීක්ෂණ මෙහි ස්වයංක්‍රීයව දිස්වේ",
       infoPosted: "පළ කළේ",
       infoCount: function(n){ return "වැදගත් " + n; },
+      upcomingAll: "ඉදිරි", pastEvents: "පසුගිය", allTime: "සියලු කාලය", filters: "පෙරහන්",
       feedback: "ප්‍රතිචාර",
       copyAddress: "ලිපිනය පිටපත් කරන්න",
       copied: "ලිපිනය පිටපත් විය",
@@ -645,6 +663,7 @@
       infoEmptySub: "नए कानून, यातायात नियम, सड़क बंदी और जाँच की सूचनाएँ यहाँ स्वतः दिखेंगी",
       infoPosted: "प्रकाशित",
       infoCount: function(n){ return n + " सूचनाएँ"; },
+      upcomingAll: "आगामी", pastEvents: "पिछले", allTime: "सभी समय", filters: "फ़िल्टर",
       feedback: "प्रतिक्रिया",
       copyAddress: "पता कॉपी करें",
       copied: "पता कॉपी हो गया",
@@ -698,7 +717,7 @@
     return c[cat] || c.other;
   }
 
-  var state = {q:"", date:"all", cat:"all", city:"all", free:"all", src:"all",
+  var state = {q:"", date:"upcoming", cat:"all", city:"all", free:"all", src:"all",
                tab:"events", icat:"all"};
   (function initFromURL(){
     try{
@@ -711,6 +730,7 @@
       if(p.get("src")) state.src = p.get("src");
       if(p.get("tab")) state.tab = p.get("tab");
       if(p.get("icat")) state.icat = p.get("icat");
+      if(window.location.hash === "#info") state.tab = "info";
     }catch(e){}
   })();
 
@@ -752,15 +772,19 @@
   // =============================== 筛选（分面计数） ===============================
   function dateOptions(){
     return [
-      {k:"all", label:t("all")},
+      {k:"upcoming", label:t("upcomingAll")},
       {k:"today", label:t("today")},
       {k:"tomorrow", label:t("tomorrow")},
       {k:"week", label:t("week")},
-      {k:"month", label:t("month")}
+      {k:"month", label:t("month")},
+      {k:"past", label:t("pastEvents")},
+      {k:"all", label:t("allTime")}
     ];
   }
   function inDateRangeFor(e, k){
     if(k==="all") return true;
+    if(k==="upcoming") return e._end >= TODAY_ISO;
+    if(k==="past") return e._end < TODAY_ISO;
     if(k==="today") return e.d<=TODAY_ISO && e._end>=TODAY_ISO;
     if(k==="tomorrow") return e.d<=TOMORROW_ISO && e._end>=TOMORROW_ISO;
     if(k==="week") return e._end>=TODAY_ISO && e.d<=IN7_ISO;
@@ -789,7 +813,6 @@
   }
   var DIMS = ["date","cat","city","free","src"];
   function matchesExcept(e, skipDim){
-    if(!e._future) return false;
     if(!queryMatch(e)) return false;
     for(var i=0;i<DIMS.length;i++){
       var d = DIMS[i];
@@ -806,7 +829,6 @@
     }).length;
   }
   function matches(e){
-    if(!e._future) return false;
     for(var i=0;i<DIMS.length;i++){
       if(!dimMatch(e, DIMS[i], state[DIMS[i]])) return false;
     }
@@ -928,18 +950,9 @@
 
   function syncURL(){
     try{
-      var p = new URLSearchParams();
-      if(state.q) p.set("q", state.q);
-      if(state.date!=="all") p.set("date", state.date);
-      if(state.cat!=="all") p.set("cat", state.cat);
-      if(state.city!=="all") p.set("city", state.city);
-      if(state.free!=="all") p.set("free", state.free);
-      if(state.src!=="all") p.set("src", state.src);
-      if(state.tab!=="events") p.set("tab", state.tab);
-      if(state.tab==="info" && state.icat!=="all") p.set("icat", state.icat);
-      if(LANG!==DEFAULT_LANG) p.set("lang", LANG);
-      var qs = p.toString();
-      history.replaceState(null, "", qs ? "?"+qs : window.location.pathname);
+      // 网址保持干净：只保留 #info 这样的锚点
+      var hash = (state.tab === "info") ? "#info" : "";
+      history.replaceState(null, "", window.location.pathname + hash);
     }catch(e){}
   }
 
@@ -969,6 +982,9 @@
     document.getElementById("list").style.display = isEvents ? "" : "none";
     document.getElementById("empty").style.display = isEvents ? "" : "none";
     document.getElementById("infoSection").hidden = isEvents;
+    var tl = document.querySelectorAll(".transport-link");
+    for(var ti=0; ti<tl.length; ti++){ tl[ti].style.display = isEvents ? "" : "none"; }
+    renderFilterToggle();
   }
   function renderInfo(){
     var cats = {};
@@ -1005,6 +1021,32 @@
     document.getElementById("infoEmpty").hidden = rows.length > 0;
   }
 
+  function activeFilterCount(){
+    var n = 0;
+    if(state.date !== "upcoming") n++;
+    if(state.cat !== "all") n++;
+    if(state.city !== "all") n++;
+    if(state.free !== "all") n++;
+    if(state.src !== "all") n++;
+    if(state.q) n++;
+    return n;
+  }
+  var filtersCollapsed = false;
+  try { filtersCollapsed = localStorage.getItem("be_filters_collapsed") === "1"; } catch(e){}
+  function renderFilterToggle(){
+    var head = document.getElementById("filterHead");
+    var panel = document.getElementById("eventFilters");
+    if(!head || !panel) return;
+    var isEvents = state.tab === "events";
+    head.style.display = isEvents ? "" : "none";
+    if(!isEvents) return;
+    var n = activeFilterCount();
+    var label = "⚙️ " + t("filters");
+    document.getElementById("filterToggleLabel").textContent = n ? label + " (" + n + ")" : label;
+    panel.classList.toggle("collapsed", filtersCollapsed);
+    document.getElementById("filterChev").textContent = filtersCollapsed ? "▸" : "▾";
+  }
+
   function renderAll(){
     renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips(); renderSrcChips();
     applyStatic();
@@ -1036,6 +1078,7 @@
     renderSources();
     renderTabs();
     renderInfo();
+    renderFilterToggle();
     syncURL();
   }
 
@@ -1103,6 +1146,11 @@
   });
   document.addEventListener("keydown", function(ev){
     if(ev.key==="/" && document.activeElement!==input){ ev.preventDefault(); input.focus(); }
+  });
+  document.getElementById("filterToggle").addEventListener("click", function(){
+    filtersCollapsed = !filtersCollapsed;
+    try { localStorage.setItem("be_filters_collapsed", filtersCollapsed ? "1" : "0"); } catch(e){}
+    renderFilterToggle();
   });
   document.getElementById("tabs").addEventListener("click", function(ev){
     var b = ev.target.closest("button[data-tab]");

@@ -155,10 +155,10 @@ def build(cfg):
     today = util.now_minsk().date()
     days_ahead = int(settings.get("days_ahead", 180))
     events = st.list_events(
-        from_date=(today - timedelta(days=1)).isoformat(),
+        from_date=(today - timedelta(days=int(settings.get("history_days", 90)))).isoformat(),
         to_date=(today + timedelta(days=days_ahead)).isoformat(),
     )
-    infos = st.list_infos(int(settings.get("infos_limit", 120)))
+    infos = st.list_infos(int(settings.get("infos_limit", 200)))
     out = build_site.render(cfg, events, st.sources_meta(), infos)
     st.close()
     util.log(f"网站已生成：{out}")
