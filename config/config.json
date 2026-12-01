@@ -82,6 +82,38 @@
           "url": ".//h4//a/@href"
         }
       }
+    },
+    {
+      "id": "ticketpro",
+      "name": "Ticketpro · 12 个主要场馆",
+      "type": "site",
+      "url": "https://ticketpro.by/ru/venues",
+      "urls": [
+        "https://ticketpro.by/ru/venues/belorusskij-gosudarstvennyj-muzykalnyj-teatr",
+        "https://ticketpro.by/ru/venues/respublikanskij-teatr-belorusskoj-dramaturgii",
+        "https://ticketpro.by/ru/venues/gomelskij-oblastnoj-dramaticheskij-teatr",
+        "https://ticketpro.by/ru/venues/gomelskij-gorodskoj-molodyozhnyj-teatr",
+        "https://ticketpro.by/ru/venues/grodnenskij-oblastnoj-dramaticheskij-teatr",
+        "https://ticketpro.by/ru/venues/grodnenskaya-oblastnaya-filarmoniya",
+        "https://ticketpro.by/ru/venues/mogilevskij-oblastnoj-teatr-dramy-i-komedii-im-vi-dunina-marcinkevicha",
+        "https://ticketpro.by/ru/venues/vitebskij-teatr-yakuba-kolasa",
+        "https://ticketpro.by/ru/venues/dvorec-kultury-zheleznodorozhnikov-vitebsk",
+        "https://ticketpro.by/ru/venues/guk-baranovichskij-dom-kultury-g-baranovichi",
+        "https://ticketpro.by/ru/venues/gosudarstvennoe-uchrezhdenie-kultury-pinskij-dom-kultury",
+        "https://ticketpro.by/ru/venues/ledovyj-dvorec-grodno"
+      ],
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//a[contains(@href,'/ru/event/') and contains(@class,'group/eventCard')]",
+        "fields": {
+          "title": ".//*[contains(@class,'line-clamp-2')]",
+          "date_text": ".//div[contains(@class,'flex-col') and contains(@class,'text-black')]",
+          "price": ".//div[contains(@class,'text-nowrap')]",
+          "venue": ".//div[contains(@class,'text-gray-1')]",
+          "url": "@href"
+        }
+      }
     }
   ]
 }

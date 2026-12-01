@@ -190,6 +190,8 @@ def extract_datetimes(text, ref_dt):
     """
     if not text:
         return []
+    # 有些网站的卡片把文字挤在一起，如 "декабряпо 4 февраля" / "февраляот 60"
+    text = re.sub(r"(?<=[а-яё])(по|от|с|до)(?=\s*\d)", r" \1", text)
     low = text.lower().replace("ё", "е")
     ref = ref_dt or util.now_minsk()
     ref_date = ref.date()
@@ -219,6 +221,25 @@ def extract_datetimes(text, ref_dt):
             found.append((m.start(), ds, de))
             spans.append((m.start(), m.end()))
 
+    # 1b) 重复月份的区间："С 3 декабря по 11 декабря" / "с 2 декабря до 4 февраля"
+    range2 = re.compile(
+        r"\bс\s+(\d{1,2})\s*(" + MONTH_RE + r")\s*(?:по|до)\s+(\d{1,2})\s*(" + MONTH_RE + r")"
+        r"(?:\s+(\d{4}))?", re.UNICODE)
+    for m in range2.finditer(low):
+        d1, m1n = int(m.group(1)), month_num(m.group(2))
+        d2, m2n = int(m.group(3)), month_num(m.group(4))
+        if not (m1n and m2n) or not (1 <= d1 <= 31 and 1 <= d2 <= 31):
+            continue
+        yr = int(m.group(5)) if m.group(5) else None
+        y1, _ = _infer_year(m1n, d1, ref, yr)
+        ds = _mk_date(y1, m1n, d1)
+        de = _mk_date(y1, m2n, d2)
+        if de and ds and de < ds:
+            de = _mk_date(y1 + 1, m2n, d2)
+        if ds:
+            found.append((m.start(), ds, de))
+            spans.append((m.start(), m.end()))
+
     # 2) 绝对日期：2 декабря / 2 декабря 2026
     abs_pat = re.compile(
         r"(?<!\d)(\d{1,2})\s*(" + MONTH_RE + r")\s*(?:(\d{4})\s*)?", re.UNICODE)
@@ -228,7 +249,7 @@ def extract_datetimes(text, ref_dt):
         if not mon or not (1 <= d <= 31):
             continue
         # 如果已被区间覆盖则跳过
-        if any(start <= m.start() < start + 12 for start, _, _ in found):
+        if any(s <= m.start() < e for s, e in spans):
             continue
         y, _ = _infer_year(mon, d, ref, int(m.group(3)) if m.group(3) else None)
         ds = _mk_date(y, mon, d)
@@ -258,7 +279,7 @@ def extract_datetimes(text, ref_dt):
             yr = int(m.group(3))
             if yr < 100:
                 yr += 2000
-        if any(start <= m.start() < start + 10 for start, _, _ in found):
+        if any(s <= m.start() < e for s, e in spans):
             continue
         y, _ = _infer_year(mon, d, ref, yr)
         ds = _mk_date(y, mon, d)

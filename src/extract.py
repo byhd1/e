@@ -12,7 +12,8 @@ from . import dates, util
 # 活动类型关键词表
 CATEGORY_WORDS = [
     ("concert", ["концерт", "выступ", "оркестр", "ансамбл", "солист", "вокал",
-                 "песн", "музыкальн", "симфони", "джаз", "рок-", "фестиваль бард"]),
+                 "песн", "музыкальн", "симфони", "джаз", "рок-", "фестиваль бард",
+                 "филармони"]),
     ("theater", ["спектакл", "постановк", "премьер", "театр", "драм", "актёр",
                  "актер", "сценическ", "мюзикл", "балет", "опер"]),
     ("exhibition", ["выставк", "экспозиц", "вернисаж", "картин", "фотовыставк",
@@ -25,7 +26,8 @@ CATEGORY_WORDS = [
     ("masterclass", ["мастер-класс", "мастер класс", "лекци", "семинар",
                      "воркшоп", "тренинг", "заняти"]),
     ("kids", ["для детей", "детск", "утренник", "ёлка", "елка", "малыш"]),
-    ("sport", ["турнир", "соревнован", "матч", "забег", "чемпионат", "спартакиад"]),
+    ("sport", ["турнир", "соревнован", "матч", "забег", "чемпионат", "спартакиад",
+               "ледов"]),
     ("party", ["вечеринк", "дискотек", " dj", "пати", "танцпол"]),
     ("standup", ["стендап", "stand-up", "stand up", "юморин", "комик"]),
     ("quiz", ["квиз", "викторин", "интеллектуальн"]),
@@ -197,6 +199,8 @@ def clean_price(price):
     if not price:
         return None
     p = util.one_line(price, 80)
+    # 去掉票务网站用的图标字体私用区字符（U+E000–U+F8FF）
+    p = "".join(ch for ch in p if not ("\ue000" <= ch <= "\uf8ff"))
     p = re.sub(r"\s*-\s*", "–", p)
     p = p.replace("BYN", "BYN").replace("byn", "BYN")
     p = re.sub(r"\s{2,}", " ", p).strip(" ,;")
@@ -279,10 +283,11 @@ def build_event(raw, source, ref_dt=None):
     if not title:
         return None
 
-    cat, _ = detect_category(" ".join([title, text]))
-    city = dates.extract_city(text, raw.get("city")) or raw.get("city")
     venue = raw.get("venue") or dates.extract_venue(text)
+    # 城市：优先从场馆名/正文里认，其次用来源配置的默认城市
+    city = dates.extract_city(" ".join([venue or "", text]), raw.get("city")) or raw.get("city")
     address = raw.get("address") or dates.extract_address(text)
+    cat, _ = detect_category(" ".join([title, venue or "", text]))
     desc = body
     if title and desc.startswith(title[:40]):
         desc = desc[len(title):].lstrip(" .:—-")

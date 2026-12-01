@@ -40,7 +40,27 @@ def _dispatch_fetch(src, settings):
             it["posted_at"] = telegram.posted_local(it).isoformat(timespec="seconds")
         return items, {"channel": channel}
     if stype == "site":
-        return site.fetch_site(src)
+        urls = src.get("urls") or [src["url"]]
+        if len(urls) == 1:
+            return site.fetch_site(src)
+        items, metas = [], []
+        seen = set()
+        for u in urls:
+            sub = dict(src)
+            sub["url"] = u
+            try:
+                part, meta = site.fetch_site(sub)
+            except Exception as e:  # noqa: BLE001
+                util.log(f"    ! 子页面失败 {u}: {e}")
+                continue
+            for it in part:
+                key = it.get("url") or it.get("external_id")
+                if key in seen:
+                    continue
+                seen.add(key)
+                items.append(it)
+            metas.append(meta)
+        return items, {"urls": len(urls), "sub_metas": len(metas)}
     raise RuntimeError(f"未知来源类型: {stype}")
 
 
