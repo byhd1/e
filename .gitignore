@@ -1,6 +1,7 @@
-# 本地数据库和生成产物（翻译缓存要提交，供 GitHub 复用）
+# 本地数据库和生成产物（翻译缓存和数据库要提交，供 GitHub 复用/兜底）
 data/*
 !data/translations.json
+!data/events.db
 site/
 preview.png
 preview-en.png

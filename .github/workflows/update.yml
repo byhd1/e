@@ -51,5 +51,7 @@ jobs:
           git add docs
           # 翻译缓存（跨天复用，避免重复调用翻译接口）
           if [ -f data/translations.json ]; then git add data/translations.json; fi
+          # 数据库：保留历史活动，个别来源临时抓取失败时旧数据不丢
+          if [ -f data/events.db ]; then git add data/events.db; fi
           git commit -m "auto: 更新活动数据 $(date -u +%Y-%m-%d)" || echo "没有变化，跳过提交"
           git push

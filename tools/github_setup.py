@@ -15,6 +15,7 @@
  6. 验证 Pages 网址能打开，并打印访问地址
 """
 import argparse
+import base64
 import json
 import os
 import sys
@@ -31,7 +32,9 @@ INCLUDE_FILES = [
     "README.md", ".gitignore", "requirements.txt", "run.py",
     "run.bat", "share.bat", "_python.bat", "发布到公网.md", "GitHub自动更新.md",
     "data/translations.json",
+    "data/events.db",
 ]
+BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
                   ".github/workflows/update.yml"]
 SKIP_PARTS = {"__pycache__", "data", "site", "tests"}
@@ -73,7 +76,10 @@ def collect_files():
     out = []
     for p in sorted(set(files)):
         rel = p.relative_to(ROOT).as_posix()
-        out.append((rel, read_text(p)))
+        if p.suffix in BINARY_SUFFIX:
+            out.append((rel, base64.b64encode(p.read_bytes()).decode(), True))
+        else:
+            out.append((rel, read_text(p), False))
     return out
 
 
@@ -175,13 +181,17 @@ def main():
 
     files = collect_files()
     log(f"准备上传 {len(files)} 个文件：")
-    for rel, _ in files:
+    for rel, _content, _b64 in files:
         log(f"   · {rel}")
 
     # 取基线 commit / tree
     status, ref = get_optional("GET", f"{repo_path}/git/ref/heads/{branch}", token)
-    entries = [{"path": rel, "mode": "100644", "type": "blob", "content": content}
-               for rel, content in files]
+    entries = []
+    for rel, content, is_b64 in files:
+        entry = {"path": rel, "mode": "100644", "type": "blob", "content": content}
+        if is_b64:
+            entry["encoding"] = "base64"
+        entries.append(entry)
     need_docs = True
     base_sha = base_tree = None
     if status == 200:
