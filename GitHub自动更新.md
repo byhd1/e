@@ -1,68 +1,78 @@
-# GitHub 全自动更新（每天自动抓取 + 自动发布）
+# GitHub 全自动更新（已部署 ✅）
 
-目标：**你什么都不用做**。GitHub 每天自动跑抓取程序，把最新活动发布到固定网址。
+## 现在的状态
 
-- 网址形式：`https://你的用户名.github.io/belarus-events/`
-- 更新频率：每天 UTC 04:00（明斯克时间 07:00），也可以手动点一下立即更新
-- 费用：¥0（公开仓库 + GitHub Actions 免费额度，个人用远远用不完）
-
----
-
-## 一次性设置（只有这两步需要你操作）
-
-### 第 1 步：注册 GitHub
-
-1. 打开 https://github.com/signup
-2. 填邮箱、密码、用户名（用户名会出现在网址里，起个喜欢的，比如 `zhang-minsk`），完成验证
-3. 到邮箱里收验证码，激活账号
-
-### 第 2 步：创建一个一次性令牌（token）
-
-这个令牌只用于"把项目推到你账号下"这一个动作，部署完成后可以立刻删除。
-
-1. 登录 GitHub，打开：https://github.com/settings/tokens/new
-2. **Note** 填：`belarus-events`
-3. **Expiration** 选：`7 days`（够用了）
-4. 勾选权限（这两项）：
-   - ☑ **repo**（整块勾上）
-   - ☑ **workflow**
-5. 拉到底点 **Generate token**
-6. 复制页面上 `ghp_` 开头的那串字符（**只显示这一次**）
-7. 用记事本把令牌保存成文件：
-   `E:\Deepseek工作区\github_token.txt`
-   （内容只有这串字符，不要加别的）
-
-然后把文件路径告诉我，剩下的事我来做：
-创建仓库 → 上传代码 → 开启 Pages → 触发首次构建 → 验证网站能打开。
-
----
-
-## 部署完成后
-
-| 你想做的事 | 怎么做 |
+| 项目 | 值 |
 |---|---|
-| 看网站 | 打开 `https://你的用户名.github.io/belarus-events/` |
-| 立即更新一次 | 仓库 → Actions → 「更新白俄罗斯活动日历」→ **Run workflow** |
-| 看每次运行的结果 | 仓库 → Actions → 点具体某次运行 → 看日志 |
-| 加/改数据来源 | 改 `config/config.json`（本地改完让 AI 帮你推上去，或直接在 GitHub 网页上编辑）→ 下次运行生效 |
-| 改每天运行时间 | 编辑 `.github/workflows/update.yml` 里的 `cron`（UTC 时间） |
-| 停掉自动更新 | 仓库 → Actions → 对应工作流 → 右上角 `...` → Disable workflow |
-| 删掉整个项目 | 仓库 → Settings → 最下面 Delete this repository |
+| 公开网址 | **https://leimo724-glitch.github.io/belarus-events/** |
+| 仓库 | https://github.com/leimo724-glitch/belarus-events |
+| 自动更新 | 每天 UTC 04:00（明斯克时间 07:00） |
+| 手动更新 | 仓库 → Actions → 「更新白俄罗斯活动日历」→ Run workflow |
+| 费用 | ¥0 |
+| 当前内容 | 79 个活动 · 7 个城市 · 三语界面 |
 
-> 注意：定时任务每天会提交一次 `docs/` 目录（这就是网站本身）。这既更新了网页，
-> 也能防止 GitHub 因为仓库 60 天没有任何提交而自动停用定时任务。
+更新链路：
+
+```
+GitHub Actions（每天 04:00 UTC 自动）
+   └─ python run.py all        抓取所有来源 → 生成 site/
+        └─ 复制到 docs/         GitHub Pages 的发布目录
+             └─ git commit+push → Pages 自动重新部署
+                  └─ https://leimo724-glitch.github.io/belarus-events/
+```
 
 ---
 
-## 技术说明
+## ⚠️ 已知限制：gck.by 在 GitHub 上抓不到
+
+- 本地电脑访问 `gck.by` 正常（32 个活动）
+- GitHub 服务器（美国 IP）访问会被服务器直接拒绝：`403 Forbidden — Request forbidden by administrative rules`
+- 这是对方网站按 IP 地域封锁，换 User-Agent、加请求头都无效
+
+因此 GitHub 上的自动站点目前**不包含维捷布斯克国家文化中心的 32 个活动**，其余来源（Ticketpro 聚合的 12 个场馆、Telegram 频道、体育场）都正常。
+
+如果想补回这 32 条，有两种办法：
+1. 在你电脑上跑一次 `run.bat`，然后运行 `tools\push_update.bat` 手动补推一次；
+2. 让我给你加一个「本机每天自动跑一次并推送」的 Windows 计划任务（需要电脑当天开过机）。
+
+---
+
+## 以后怎么更新内容
+
+### 情况 A：只是网页数据过期
+什么都不用做，GitHub 每天自动跑。
+
+### 情况 B：改了来源配置（加场馆、改筛选规则）
+1. 本地改 `config/config.json`（或 `src/` 里的代码）
+2. 双击 **`tools\push_update.bat`**
+3. 等 2–4 分钟，脚本会自动：上传最新文件 → 触发构建 → 等完成 → 验证网址
+
+推送用的令牌已经用 **Windows DPAPI 加密**保存在 `config\.token.secure`，只有本机这个用户能解密，不会上传到 GitHub（已在 `.gitignore` 里排除）。
+
+> 令牌有效期：创建时选的 7 天。过期后本地推送会失败，需要重新生成令牌，然后运行：
+> `powershell -ExecutionPolicy Bypass -File tools\save_token.ps1`
+> 粘贴新令牌即可（不用再重新创建仓库）。
+
+### 情况 C：想立刻更新一次
+仓库 → Actions → 「更新白俄罗斯活动日历」→ **Run workflow**。
+
+---
+
+## 仓库结构说明
 
 ```
-GitHub Actions（每天 04:00 UTC）
-   └─ python run.py all        # 抓取所有来源 → 生成 site/
-        └─ 复制到 docs/        # GitHub Pages 的发布目录
-             └─ git commit + push → Pages 自动重新部署
-                  └─ https://用户名.github.io/belarus-events/
+GitHub 仓库
+├─ .github/workflows/update.yml   每天自动抓取 + 发布
+├─ config/config.json             来源清单（改这里加场馆）
+├─ src/                           抓取与生成代码
+├─ requirements.txt               依赖（lxml）
+├─ docs/                          ← 自动生成并被提交的网站（Pages 发布目录）
+│  ├─ index.html
+│  ├─ events.csv
+│  └─ .last-updated
+└─ tools/                         部署、推送、令牌工具
 ```
 
-仓库里不放 `data/`（数据库）和 `site/`（生成产物），只放源码和配置；
-`docs/` 是自动生成并提交的网站，由 Actions 机器人维护，**不要手动改**。
+- **不要手动改 `docs/`**，它由 Actions 机器人每天覆盖
+- 想停掉自动更新：仓库 → Settings → Actions → 停用工作流
+- 想删掉整个项目：仓库 → Settings → 最下面 Delete this repository

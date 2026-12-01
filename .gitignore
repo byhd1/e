@@ -10,3 +10,4 @@ github_token.txt
 # Python
 __pycache__/
 *.pyc
+config/.token.secure
