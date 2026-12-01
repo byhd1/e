@@ -119,6 +119,21 @@
   .card-info{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:13px;color:#475569}
   .card-info .ico{width:13px;height:13px;vertical-align:-2px;margin-right:4px;opacity:.65}
   .card-info .clamp{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .copy-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border:1px solid var(--line);background:#f8fafc;
+    border-radius:6px;cursor:pointer;color:#64748b;padding:0;flex:0 0 auto;
+    vertical-align:-5px;margin-left:2px;transition:all .15s;
+  }
+  .copy-btn:hover{background:#eef4ff;border-color:#c7d2fe;color:var(--accent-2)}
+  .copy-btn:active{transform:scale(.92)}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);
+    background:#0f172a;color:#fff;padding:9px 18px;border-radius:10px;font-size:13px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;
+    box-shadow:0 8px 24px rgba(15,23,42,.25);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .card-desc{margin:0;font-size:13px;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;
              -webkit-box-orient:vertical;overflow:hidden}
   .card-desc:empty{display:none}
@@ -303,6 +318,8 @@
   <p class="fine" id="fine2"></p>
 </footer>
 
+<div id="toast" class="toast"></div>
+
 <script id="events-data" type="application/json">__EVENTS_JSON__</script>
 <script id="sources-data" type="application/json">__SOURCES_JSON__</script>
 <script id="featured-data" type="application/json">__FEATURED_JSON__</script>
@@ -390,6 +407,8 @@
       trainTickets: "火车票 / 铁路（pass.rw.by）",
       lawLink: "白俄罗斯法律（pravo.by）",
       feedback: "意见反馈",
+      copyAddress: "复制地址",
+      copied: "已复制到剪贴板",
       exportCsv: "导出 CSV ↓",
       filtered: "已筛选 / 共 {n} 个未来活动",
       emptyTitle: "没有匹配的活动",
@@ -424,6 +443,8 @@
       trainTickets: "Железнодорожные билеты",
       lawLink: "Законодательство Беларуси",
       feedback: "Обратная связь",
+      copyAddress: "Скопировать адрес",
+      copied: "Адрес скопирован",
       exportCsv: "Скачать CSV ↓",
       filtered: "фильтр / всего {n}",
       emptyTitle: "Ничего не найдено",
@@ -459,6 +480,8 @@
       trainTickets: "Train tickets",
       lawLink: "Belarusian legislation",
       feedback: "Feedback",
+      copyAddress: "Copy address",
+      copied: "Address copied",
       exportCsv: "Download CSV ↓",
       filtered: "filtered / {n} upcoming in total",
       emptyTitle: "No matching events",
@@ -494,6 +517,8 @@
       trainTickets: "දුම්රිය ටිකට්",
       lawLink: "බෙලරුස් නීති",
       feedback: "ප්‍රතිචාර",
+      copyAddress: "ලිපිනය පිටපත් කරන්න",
+      copied: "ලිපිනය පිටපත් විය",
       exportCsv: "CSV බාගන්න ↓",
       filtered: "පෙරහන / මුළු {n}",
       emptyTitle: "ගැලපෙන උත්සව නැත",
@@ -529,6 +554,8 @@
       trainTickets: "ट्रेन टिकट",
       lawLink: "बेलारूस का कानून",
       feedback: "प्रतिक्रिया",
+      copyAddress: "पता कॉपी करें",
+      copied: "पता कॉपी हो गया",
       exportCsv: "CSV डाउनलोड करें ↓",
       filtered: "फ़िल्टर / कुल {n}",
       emptyTitle: "कोई मेल खाता कार्यक्रम नहीं",
@@ -755,6 +782,9 @@
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
     var place = [e.v, cityLabel(e.c)].filter(Boolean).join(" · ");
     var addr = e.a ? '<span class="clamp" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(e.a)+"</span>" : "";
+    var copyBtn = e.a
+      ? '<button class="copy-btn" type="button" data-addr="'+esc(e.a)+'" title="'+esc(t("copyAddress"))+'" aria-label="'+esc(t("copyAddress"))+'"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
+      : "";
     var venue = place ? '<span class="clamp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>'+esc(place)+"</span>" : "";
     var price = "";
     if(e.f===1) price = '<span class="price free">'+esc(t("free"))+"</span>";
@@ -769,7 +799,7 @@
       + '<a class="card-title"'+titleAttr+'>'+esc(ttl)+"</a>"
       + '<div class="card-info">'
       +   '<span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+esc(timeTxt)+"</span>"
-      +   venue + addr
+      +   venue + addr + copyBtn
       + "</div>"
       + desc
       + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
@@ -895,6 +925,48 @@
     LANG = l;
     try{ localStorage.setItem("be_lang_v2", l); }catch(e){}
     renderAll();
+  });
+
+  // ---------- 一键复制地址 ----------
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      }catch(err){ reject(err); }
+    });
+  }
+  var toastTimer = null;
+  function showToast(msg){
+    var el = document.getElementById("toast");
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1600);
+  }
+  document.getElementById("list").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest(".copy-btn") : null;
+    if(!btn) return;
+    var addrText = btn.getAttribute("data-addr") || "";
+    copyText(addrText).then(function(){
+      showToast(t("copied"));
+    }).catch(function(){
+      showToast(addrText);
+    });
   });
 
   renderAll();
