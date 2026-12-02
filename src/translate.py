@@ -38,6 +38,8 @@ LANG_NAMES = {
     "uk": "Ukrainian",
     "ru": "Russian",
     "be": "Belarusian",
+    "ta": "Tamil",
+    "be": "Belarusian",
     "de": "German",
     "es": "Spanish",
     "it": "Italian",

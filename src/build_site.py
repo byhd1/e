@@ -110,8 +110,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     try:
         from .translate import Translator
         tr = Translator(settings)
-        NEW_CODES = ["bn", "ar", "fr", "he", "fa", "kk", "ko", "lt", "dv",
-                     "mn", "ur", "tk", "tr", "uz", "uk"]
+        NEW_CODES = ["be", "ta", "bn", "ar", "fr", "he", "fa", "kk", "ko", "lt",
+                     "dv", "mn", "ur", "tk", "tr", "uz", "uk"]
         UI_STRINGS = {
             "siteTitle": "Belarus Events Calendar",
             "subtitle": "Auto-aggregated from venue websites and public Telegram channels",

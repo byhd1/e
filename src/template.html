@@ -37,6 +37,8 @@
     display:flex;gap:3px;background:rgba(255,255,255,.10);
     border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:3px;
   }
+  .lang-switch{display:flex;align-items:center;gap:6px}
+  .lang-ico{font-size:15px;line-height:1;opacity:.95}
   .lang-switch select{
     border:0;background:#fff;color:#1e293b;cursor:pointer;outline:none;
     font:600 12.5px/1.2 inherit;font-family:inherit;padding:7px 10px;border-radius:8px;
@@ -295,6 +297,7 @@
   <div class="wrap">
     <div class="hero-bar">
       <div class="lang-switch" id="langSwitch">
+        <span class="lang-ico" aria-hidden="true">🌐</span>
         <select id="langSel" aria-label="Language"></select>
       </div>
     </div>
@@ -789,7 +792,8 @@
   };
 
   var LANG_LIST = [
-    ["ru","Русский"],["en","English"],["zh","中文"],["si","සිංහල"],["hi","हिन्दी"],
+    ["ru","Русский"],["be","Беларуская"],["en","English"],["hi","हिन्दी"],
+    ["zh","中文"],["si","සිංහල"],["ta","தமிழ்"],
     ["bn","বাংলা"],["ar","العربية"],["fr","Français"],["he","עברית"],["fa","فارسی"],
     ["kk","Қазақша"],["ko","한국어"],["lt","Lietuvių"],["dv","ދިވެހި"],["mn","Монгол"],
     ["ur","اردو"],["tk","Türkmençe"],["tr","Türkçe"],["uz","Oʻzbekcha"],["uk","Українська"]
@@ -797,7 +801,7 @@
   // 新增语言：用构建时翻译好的界面文案合并；缺项回退英文
   var UI_I18N = JSON.parse(document.getElementById("ui-data").textContent || "{}");
   var RTL_LANGS = ["ar","he","fa","ur"];
-  ["bn","ar","fr","he","fa","kk","ko","lt","dv","mn","ur","tk","tr","uz","uk"].forEach(function(code){
+  ["be","ta","bn","ar","fr","he","fa","kk","ko","lt","dv","mn","ur","tk","tr","uz","uk"].forEach(function(code){
     var u = UI_I18N[code];
     if(!u){ if(!DATA[code]) DATA[code] = DATA.en; return; }
     var base = {};

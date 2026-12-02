@@ -28,7 +28,9 @@
         "tk",
         "tr",
         "uz",
-        "uk"
+        "uk",
+        "be",
+        "ta"
       ],
       "max_chars_per_run": 200000,
       "email": "",
