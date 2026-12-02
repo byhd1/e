@@ -29,7 +29,7 @@ def _weekday_cn(date_str):
         return ""
 
 
-def _apply_filters(events, settings):
+def _apply_filters(events, settings, extra_rejected=None):
     """人工审核机制：按配置里的关键词/标题/来源黑名单过滤活动。"""
     filt = settings.get("filters") or {}
     block_kw = [str(k).lower() for k in (filt.get("block_keywords") or []) if k]
@@ -51,19 +51,20 @@ def _apply_filters(events, settings):
                             "source": e.get("source_name")})
             continue
         kept.append(e)
-    if blocked:
-        util.log(f"审核过滤：已隐藏 {len(blocked)} 条不符合的活动")
+    all_blocked = (extra_rejected or []) + blocked
+    if all_blocked:
+        util.log(f"审核过滤：已隐藏 {len(all_blocked)} 条不符合的活动")
         try:
-            util.save_json(util.DATA_DIR / "rejected.json", blocked[:300])
+            util.save_json(util.DATA_DIR / "rejected.json", all_blocked[:300])
         except Exception:
             pass
-    return kept
+    return kept, all_blocked
 
 
-def render(cfg, events, sources_meta, infos=None):
+def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
-    events = _apply_filters(events, settings)
+    events, rejected = _apply_filters(events, settings, rule_rejected)
     infos = infos or []
 
     # ---- 翻译活动标题 + 城市名（结果带缓存，不会重复请求） ----
@@ -180,6 +181,10 @@ def render(cfg, events, sources_meta, infos=None):
             "clearRange": "Clear",
             "labelRange": "Date range",
             "newCountTpl": "{n} new events (last 3 days)",
+            "auditTitle": "Auto-moderation log",
+            "auditIntro": "These items were filtered out by automatic rules. If it is a mistake, tap the flag on the event card.",
+            "auditEmpty": "Nothing blocked yet",
+            "report": "Report a problem",
             "unitTpl": "{n} events",
             "countTpl": "{n} events found",
             "infoTpl": "{n} updates",
@@ -364,6 +369,9 @@ def render(cfg, events, sources_meta, infos=None):
             .replace("__INFOS_JSON__", _json_for_script(info_rows))
             .replace("__CITIES_JSON__", _json_for_script(cities_i18n))
             .replace("__UI_JSON__", _json_for_script(ui_i18n))
+            .replace("__REJECTED_JSON__", _json_for_script(
+                [{"t": r.get("title"), "r": r.get("reason"), "s": r.get("source"),
+                  "u": r.get("url")} for r in (rejected or [])[:200]]))
             .replace("__FEATURED_JSON__", _json_for_script(featured))
             .replace("__SOURCES_JSON__", _json_for_script(src_rows)))
 

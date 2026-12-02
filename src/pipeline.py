@@ -162,19 +162,32 @@ def build(cfg):
     today_iso = today.isoformat()
     events = [e for e in events
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
-    # 兜底清理：历史库里误收的拍卖/出售/招标/城建新闻等"伪活动"
-    def _pseudo(e):
+    # 兜底清理 + 审核日志：历史库里误收的"伪活动"
+    def _pseudo_reason(e):
         blob = (e.get("title") or "") + " " + (e.get("description") or "")
         if extract.SALE_NEWS_RE.search(blob):
-            return True
+            return "规则：拍卖/出售/招标"
         if extract.URBAN_NEWS_RE.search(blob):
-            return True
+            return "规则：城建/规划新闻"
+        if extract.TRANSPORT_SCHEDULE_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
+            return "规则：交通时刻表"
         if extract.INFRA_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
-            return True
-        return False
-    events = [e for e in events if not _pseudo(e)]
+            return "规则：市政维修新闻"
+        return None
+    rule_rejected = []
+    kept_events = []
+    for e in events:
+        reason = _pseudo_reason(e)
+        if reason:
+            rule_rejected.append({
+                "title": e.get("title"), "reason": reason,
+                "source": e.get("source_name"), "url": e.get("url"),
+            })
+        else:
+            kept_events.append(e)
+    events = kept_events
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
-    out = build_site.render(cfg, events, st.sources_meta(), infos)
+    out = build_site.render(cfg, events, st.sources_meta(), infos, rule_rejected)
     st.close()
     util.log(f"网站已生成：{out}")
     return out

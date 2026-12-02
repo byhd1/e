@@ -178,6 +178,15 @@
   .dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.idle{background:#94a3b8}
   .fine{margin-top:14px;line-height:1.7}
 
+  /* 举报与审核 */
+  .card-report{margin-left:auto;text-decoration:none;color:#cbd5e1;font-size:13px;line-height:1;padding:2px 4px}
+  .card-report:hover{color:#ef4444}
+  .audit{margin:14px 0 10px;border-top:1px solid var(--line);padding-top:10px}
+  .audit summary{cursor:pointer;font-size:13px;font-weight:650;color:#64748b}
+  .audit-list{margin:10px 0 0;padding-left:20px;font-size:12.5px;color:#475569;max-height:280px;overflow:auto}
+  .audit-list li{margin-bottom:7px;line-height:1.4}
+  .audit-list .ar{color:#94a3b8;font-size:11.5px}
+
   /* 季节背景场景 */
   .season-scene{position:absolute;left:0;right:0;bottom:0;height:230px;pointer-events:none;z-index:1;opacity:.9}
   .season-scene svg{width:100%;height:100%;display:block}
@@ -315,26 +324,6 @@
       <button class="tab" type="button" data-tab="new" id="tabNewBtn">🆕 Новое</button>
       <button class="tab" type="button" data-tab="info" id="tabInfoBtn">📌 Законы и правила</button>
     </div>
-    <div class="filter-head" id="filterHead">
-      <button class="filter-toggle" type="button" id="filterToggle">
-        <span id="filterToggleLabel">⚙️ Фильтры</span><span class="chev" id="filterChev">▾</span>
-      </button>
-    </div>
-    <div class="filter-rows" id="eventFilters">
-      <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
-      <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
-      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
-      <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
-      <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
-      <div class="frow range-row">
-        <span class="flabel" data-i18n="labelRange">Период</span>
-        <input type="date" id="dateFrom" aria-label="From">
-        <span class="range-sep">—</span>
-        <input type="date" id="dateTo" aria-label="To">
-        <button type="button" class="mini-btn" id="applyRange">OK</button>
-        <button type="button" class="mini-btn ghost" id="clearRange">✕</button>
-      </div>
-    </div>
     <div class="quick-links">
       <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
         🚆 <span data-i18n="trainTickets">Железнодорожные билеты</span>
@@ -359,6 +348,26 @@
       <a class="qlink" href="mailto:leimo724@gmail.com">
         ✉️ <span data-i18n="feedback">Обратная связь</span>
       </a>
+    </div>
+    <div class="filter-head" id="filterHead">
+      <button class="filter-toggle" type="button" id="filterToggle">
+        <span id="filterToggleLabel">⚙️ Фильтры</span><span class="chev" id="filterChev">▾</span>
+      </button>
+    </div>
+    <div class="filter-rows" id="eventFilters">
+      <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
+      <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
+      <div class="frow range-row">
+        <span class="flabel" data-i18n="labelRange">Период</span>
+        <input type="date" id="dateFrom" aria-label="From">
+        <span class="range-sep">—</span>
+        <input type="date" id="dateTo" aria-label="To">
+        <button type="button" class="mini-btn" id="applyRange">OK</button>
+        <button type="button" class="mini-btn ghost" id="clearRange">✕</button>
+      </div>
     </div>
   </section>
 
@@ -416,6 +425,11 @@
     </table>
     </div>
   </details>
+  <details class="audit" id="auditBox">
+    <summary id="auditSummary">🛡 Автомодерация</summary>
+    <p class="fine" id="auditIntro"></p>
+    <ol id="auditList" class="audit-list"></ol>
+  </details>
   <p class="fine" id="fine1"></p>
   <p class="fine" id="fine2"></p>
 </footer>
@@ -426,6 +440,7 @@
 <script id="infos-data" type="application/json">__INFOS_JSON__</script>
 <script id="cities-data" type="application/json">__CITIES_JSON__</script>
 <script id="ui-data" type="application/json">__UI_JSON__</script>
+<script id="rejected-data" type="application/json">__REJECTED_JSON__</script>
 <script id="sources-data" type="application/json">__SOURCES_JSON__</script>
 <script id="featured-data" type="application/json">__FEATURED_JSON__</script>
 <script>
@@ -436,6 +451,7 @@
   var SRC = JSON.parse(document.getElementById("sources-data").textContent || "[]");
   var FEATURED = JSON.parse(document.getElementById("featured-data").textContent || "[]");
   var INFO = JSON.parse(document.getElementById("infos-data").textContent || "[]");
+  var REJ = JSON.parse(document.getElementById("rejected-data").textContent || "[]");
   var GEN_TIME = document.body.getAttribute("data-gen") || "";
   var DEFAULT_LANG = "ru";
 
@@ -521,7 +537,7 @@
       weather: "天气（Ventusky）",
       currency: "货币汇率（myfin.by）",
       tabEvents: "活动",
-      tabInfo: "法律法规", tabNew: "新活动",
+      tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（近 3 天）", newEmpty: "近 3 天没有新活动",
       newSub: "按城市分组 · 3 天后自动移除", newCount: function(n){ return "近 3 天新增 " + n + " 个活动"; }, labelRange: "日期范围",
       dateFrom: "从", dateTo: "到", clearRange: "清除",
@@ -571,7 +587,7 @@
       weather: "Погода (Ventusky)",
       currency: "Курсы валют (myfin.by)",
       tabEvents: "События",
-      tabInfo: "Законы и правила", tabNew: "Новое",
+      tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новые события (за 3 дня)", newEmpty: "За последние 3 дня новых событий нет",
       newSub: "Сгруппировано по городам · скрывается через 3 дня", newCount: function(n){ return "Новых за 3 дня: " + n; }, labelRange: "Период",
       dateFrom: "С", dateTo: "По", clearRange: "Сбросить",
@@ -622,7 +638,7 @@
       weather: "Weather (Ventusky)",
       currency: "Currency rates (myfin.by)",
       tabEvents: "Events",
-      tabInfo: "Laws & rules", tabNew: "New",
+      tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New events (last 3 days)", newEmpty: "No new events in the last 3 days",
       newSub: "Grouped by city · auto-hidden after 3 days", newCount: function(n){ return n + " new events (last 3 days)"; }, labelRange: "Date range",
       dateFrom: "From", dateTo: "To", clearRange: "Clear",
@@ -673,7 +689,7 @@
       weather: "කාලගුණය (Ventusky)",
       currency: "මුදල් අනුපාත (myfin.by)",
       tabEvents: "සිදුවීම්",
-      tabInfo: "නීති හා රීති", tabNew: "නව",
+      tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "නව සිදුවීම් (දින 3)", newEmpty: "පසුගිය දින 3 තුළ නව සිදුවීම් නැත",
       newSub: "නගර අනුව · දින 3 කින් ඉවත් වේ", newCount: function(n){ return "දින 3 තුළ නව " + n; }, labelRange: "දින පරාසය",
       dateFrom: "සිට", dateTo: "දක්වා", clearRange: "ඉවත් කරන්න",
@@ -724,7 +740,7 @@
       weather: "मौसम (Ventusky)",
       currency: "मुद्रा दर (myfin.by)",
       tabEvents: "कार्यक्रम",
-      tabInfo: "कानून और नियम", tabNew: "नया",
+      tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "नए कार्यक्रम (3 दिन)", newEmpty: "पिछले 3 दिनों में कोई नया कार्यक्रम नहीं",
       newSub: "शहर के अनुसार · 3 दिन बाद हट जाता है", newCount: function(n){ return "पिछले 3 दिनों में नए " + n; }, labelRange: "तिथि सीमा",
       dateFrom: "से", dateTo: "तक", clearRange: "साफ़ करें",
@@ -1018,6 +1034,14 @@
   }
 
   // =============================== 列表 ===============================
+  function mailtoReport(e, ttl){
+    var subject = "Report: " + (ttl || "");
+    var body = "Title: " + (ttl||"") + "\nDate: " + (e.d||"") + "\nCity: " + (e.c||"")
+      + "\nSource: " + (e.s||"") + "\nURL: " + (e.u||"") + "\n\nProblem: ";
+    return "mailto:leimo724@gmail.com?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+  }
+
   function cardHTML(e){
     var url = safeUrl(e.u);
     var titleAttr = url ? ' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"' : "";
@@ -1048,7 +1072,9 @@
       + desc
       + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
       + price
-      + '<span class="src" title="'+esc(srcName)+'">'+esc(srcName)+"</span></div>"
+      + '<span class="src" title="'+esc(srcName)+'">'+esc(srcName)+"</span>"
+      + '<a class="card-report" href="'+esc(mailtoReport(e, ttl))+'" title="'+esc(t("report"))+'">⚑</a>'
+      + "</div>"
       + "</article>";
   }
 
@@ -1174,6 +1200,24 @@
     if(ne) ne.hidden = items.length > 0;
   }
   window.__renderNew = renderNew;
+
+  // ---------------- 自动审核日志 ----------------
+  function renderAudit(){
+    var box = document.getElementById("auditBox");
+    if(!box) return;
+    var sum = document.getElementById("auditSummary");
+    if(sum) sum.textContent = "🛡 " + t("auditTitle") + (REJ.length ? " (" + REJ.length + ")" : "");
+    var intro = document.getElementById("auditIntro");
+    if(intro) intro.textContent = t("auditIntro");
+    var list = document.getElementById("auditList");
+    if(!list) return;
+    list.innerHTML = REJ.length
+      ? REJ.slice(0, 100).map(function(r){
+          return "<li>" + esc(r.t || "") + "<br><span class=\"ar\">" + esc(r.r || "")
+            + (r.s ? " · " + esc(r.s) : "") + "</span></li>";
+        }).join("")
+      : "<li>" + esc(t("auditEmpty")) + "</li>";
+  }
 
   // ---------------- 季节背景（白俄罗斯风景，无人物） ----------------
   var SCENE_HEAD = '<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">';
@@ -1309,6 +1353,7 @@
     renderNew();
     renderInfo();
     renderFilterToggle();
+    renderAudit();
     syncURL();
   }
 

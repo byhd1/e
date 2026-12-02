@@ -189,9 +189,16 @@ def is_junk(text):
 SALE_NEWS_RE = re.compile(
     r"(выставил\w*\s+на\s+продажу|выставлен\w*\s+на\s+продажу|"
     r"прода[её]тся|продаются|с\s+молотка|аукцион\w*|приватизац\w*|"
-    r"тендер\w*|госзакупк\w*|закупк\w*|дивиденд\w*|акци\w*|"
+    r"тендер\w*|госзакупк\w*|закупк\w*\s+(?:товар|услуг|работ)|дивиденд\w*|акци\w*\s+общества|"
     r"сделк\w*|инвестор\w*|бизнес-план|окупаемост)", re.I)
 
+
+# 交通时刻表变更类新闻：不是活动
+TRANSPORT_SCHEDULE_RE = re.compile(
+    r"(расписани[а-яё]*|график[а-яё]*\s+движени|"
+    r"маршрут[а-яё]*\s+(?:измен|продл|отмен)|"
+    r"отмен[а-яё]*\s+(?:рейс|поезд|автобус)|"
+    r"(?:рейс|поезд|автобус)[а-яё]*\s+(?:отмен|измен|перенес|продл))", re.I)
 
 # 城市建设/规划类新闻：一律不算活动
 URBAN_NEWS_RE = re.compile(
@@ -231,6 +238,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 城市建设/规划类新闻一律不算活动
     if URBAN_NEWS_RE.search(text):
+        return False, None
+    # 交通时刻表变更类新闻不算活动（除非有明显活动提示）
+    if TRANSPORT_SCHEDULE_RE.search(text) and not EVENT_HINT_RE.search(text):
         return False, None
     # 市政维修类新闻：没有活动提示词时不算活动
     if INFRA_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
