@@ -228,7 +228,7 @@ class Translator:
     def translate(self, texts, lang):
         if not self.enabled or not texts:
             return {}
-        if lang == self.src or not self.available():
+        if lang == self.src:
             return {}
         out = {}
         pending = []
