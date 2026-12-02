@@ -162,10 +162,17 @@ def build(cfg):
     today_iso = today.isoformat()
     events = [e for e in events
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
-    # 兜底清理：历史库里误收的拍卖/出售/招标类"伪活动"
-    events = [e for e in events
-              if not extract.SALE_NEWS_RE.search(
-                  (e.get("title") or "") + " " + (e.get("description") or ""))]
+    # 兜底清理：历史库里误收的拍卖/出售/招标/城建新闻等"伪活动"
+    def _pseudo(e):
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        if extract.SALE_NEWS_RE.search(blob):
+            return True
+        if extract.URBAN_NEWS_RE.search(blob):
+            return True
+        if extract.INFRA_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
+            return True
+        return False
+    events = [e for e in events if not _pseudo(e)]
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
     out = build_site.render(cfg, events, st.sources_meta(), infos)
     st.close()
