@@ -209,6 +209,36 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
+    # 分类纠错：按最新关键词重新判定活动类别
+    cat_fixed = 0
+    for e in events:
+        _title = e.get("title") or ""
+        _desc = e.get("description") or ""
+        _venue = (e.get("venue") or "").lower()
+        _src = (e.get("source_name") or "").lower()
+        new_cat = extract.detect_event_category(_title, _desc, e.get("venue") or "")
+        if not new_cat:
+            _blob = (_title + " " + _desc).lower()
+            _sport_words = ("матч", "турнир", "чемпионат", "хокке", "футбол",
+                            "волейбол", "баскетбол", "борьб", "забег", "спартакиад")
+            if ("ticketpro" in _src) and ("ледов" in _venue or "дворец спорта" in _venue) \
+                    and not any(w in _blob for w in _sport_words):
+                new_cat = "concert"
+        if new_cat and new_cat != e.get("category"):
+            e["category"] = new_cat
+            cat_fixed += 1
+        elif not new_cat and e.get("category") == "sport":
+            # 完全无法判定却被标成体育的多半是误判，降级为"其他"
+            _blob = (_title + " " + _desc).lower()
+            _sport_words = ("матч", "турнир", "чемпионат", "хокке", "футбол",
+                            "волейбол", "баскетбол", "борьб", "забег", "спартакиад",
+                            "катан", "коньк")
+            if not any(w in _blob for w in _sport_words):
+                e["category"] = "other"
+                cat_fixed += 1
+    if cat_fixed:
+        util.log(f"分类纠正：{cat_fixed} 条活动类别已更新")
+
     # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
     city_corrected = 0
     for e in events:

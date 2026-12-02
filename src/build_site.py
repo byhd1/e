@@ -180,6 +180,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "dateTo": "To",
             "clearRange": "Clear",
             "labelRange": "Date range",
+            "datePh": "YYYY-MM-DD",
             "newCountTpl": "{n} new events (last 3 days)",
             "auditTitle": "Auto-moderation log",
             "auditIntro": "These items were filtered out by automatic rules. If it is a mistake, tap the flag on the event card.",

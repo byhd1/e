@@ -27,8 +27,11 @@ CATEGORY_WORDS = [
                      "воркшоп", "тренинг", "заняти"]),
     ("kids", ["для детей", "детск", "утренник", "ёлка", "елка", "малыш"]),
     ("sport", ["турнир", "соревнован", "матч", "забег", "чемпионат", "спартакиад",
-               "ледов"]),
-    ("party", ["вечеринк", "дискотек", " dj", "пати", "танцпол"]),
+               "хокке", "коньк", "катан", "фигурн", "биатлон", "лыж", "футбол",
+               "волейбол", "баскетбол", "плаван", "борьб", "фехтован", "теннис",
+               "шахмат", "бокс", "дзюдо", "легкоатлет"]),
+    ("party", ["вечеринк", "дискотек", " dj", "пати", "танцпол", "танцев",
+               "танц", "батл"]),
     ("standup", ["стендап", "stand-up", "stand up", "юморин", "комик"]),
     ("quiz", ["квиз", "викторин", "интеллектуальн"]),
     ("show", ["шоу", "цирк", "мюзикл"]),
@@ -183,6 +186,26 @@ def detect_category(text):
         return None, 0
     cat = max(scores, key=scores.get)
     return cat, scores[cat]
+
+
+def detect_event_category(title, text="", venue=""):
+    """活动分类：标题+正文优先，场馆只作兜底。"""
+    cat, _ = detect_category(" ".join([title or "", text or ""]))
+    if not cat and venue:
+        cat, _ = detect_category(venue)
+        if not cat:
+            _lv = venue.lower()
+            if any(k in _lv for k in ("кинотеатр", "дом кино", "кинозал")):
+                cat = "cinema"
+            elif "филармони" in _lv:
+                cat = "concert"
+            elif any(k in _lv for k in ("драмтеатр", "театр")):
+                cat = "theater"
+            elif "цирк" in _lv:
+                cat = "show"
+            elif any(k in _lv for k in ("музей", "галере")):
+                cat = "exhibition"
+    return cat
 
 
 def negativity(text):
@@ -583,7 +606,7 @@ def build_event(raw, source, ref_dt=None):
     city = (dates.extract_city(" ".join([venue or "", text]), raw.get("city"))
             or raw.get("city") or (source or {}).get("city"))
     address = raw.get("address") or dates.extract_address(text)
-    cat, _ = detect_category(" ".join([title, venue or "", text]))
+    cat = detect_event_category(title, text, venue)
     desc = body
     if title and desc.startswith(title[:40]):
         desc = desc[len(title):].lstrip(" .:—-")
