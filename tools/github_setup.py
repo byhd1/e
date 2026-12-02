@@ -35,6 +35,7 @@ INCLUDE_FILES = [
     "data/events.db",
     "tests/test_price.py",
     "tests/test_classify.py",
+    "tests/test_schedule.py",
 ]
 BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",

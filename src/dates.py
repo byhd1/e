@@ -404,6 +404,48 @@ def extract_city(text, hint=None):
     return canonical_city(hint) if hint else None
 
 
+TIME_HHMM_RE = re.compile(r"\b([01]?\d|2[0-3])[:.]([0-5]\d)\b")
+SCHED_DATE_RE = re.compile(
+    r"(\d{1,2})\s+(" + MONTH_RE + r")(?:\s+(\d{4}))?", re.UNICODE)
+
+
+def extract_schedule(text, ref_dt=None):
+    """从"排期表"式文本中抽取多场次：每个日期取最早时间。
+
+    支持任意排版（换行/•列表/挤成一行）：
+        "Расписание: • 4 декабря - 21:00 • 5 декабря - 14:30, 20:45"
+        "26 декабря в 17:30\n30 декабря\n17:00 - мастер-класс"
+    返回 [{"date": "YYYY-MM-DD", "time": "HH:MM"}, ...]（按出现顺序去重）
+    """
+    if not text:
+        return []
+    ref = ref_dt or util.now_minsk()
+    low = text.lower().replace("ё", "е")
+    matches = list(SCHED_DATE_RE.finditer(low))
+    out, order = {}, []
+    for i, m in enumerate(matches):
+        day = int(m.group(1))
+        mon = month_num(m.group(2))
+        if not mon or not (1 <= day <= 31):
+            continue
+        yr = int(m.group(3)) if m.group(3) else None
+        y, _ = _infer_year(mon, day, ref, yr)
+        ds = _mk_date(y, mon, day)
+        seg_end = matches[i + 1].start() if i + 1 < len(matches) else len(low)
+        segment = low[m.start():seg_end]
+        times = ["%02d:%02d" % (int(h), int(mi))
+                 for h, mi in TIME_HHMM_RE.findall(segment)]
+        if not times:
+            continue
+        t = min(times)
+        if ds not in out:
+            out[ds] = t
+            order.append(ds)
+        elif t < out[ds]:
+            out[ds] = t
+    return [{"date": d, "time": out[d]} for d in order]
+
+
 def weekday_ru(date_str):
     d = datetime.strptime(date_str[:10], "%Y-%m-%d")
     return ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"][d.weekday()]

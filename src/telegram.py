@@ -40,8 +40,10 @@ def _parse_page(doc, channel):
         dp = post.get("data-post") or ""
         if not dp:
             continue
-        text_el = post.xpath('.//div[contains(@class,"tgme_widget_message_text")]')
-        text = _inner_text(text_el[0]) if text_el else ""
+        # 一条消息可能包含多个文本块（例如"引用转发 + 正文"），全部合并
+        text_els = post.xpath('.//div[contains(@class,"tgme_widget_message_text")]')
+        parts = [_inner_text(el) for el in text_els]
+        text = "\n\n".join(p for p in parts if p and p.strip())
         if not text.strip():
             continue  # 纯图片/视频贴，无法文本抽取
         time_el = post.xpath('.//time/@datetime')

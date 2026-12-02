@@ -274,7 +274,11 @@ def is_likely_event(text, ref_dt, min_score=1):
     past = bool(PAST_REPORT_RE.search(low))
     future = bool(FUTURE_RE.search(low))
     if past and not future:
-        return False, cat
+        # 文中有明确未来日期（如"重建完成，最近场次安排"）→ 仍算活动
+        _dts = dates.extract_datetimes(text, ref_dt) or []
+        _ref_iso = (ref_dt or util.now_minsk()).date().isoformat()
+        if not any(d.get("date") and d["date"] >= _ref_iso for d in _dts):
+            return False, cat
     if not (has_time or has_date):
         return False, cat
     if has_time and has_date and cat:
@@ -373,7 +377,16 @@ def make_title(text, fallback=None):
         nxt = strip_leading_symbols(lines[1])
         if nxt and len(title) + len(nxt) < 150:
             title = f"{title} {nxt}"
-    # 一句话标题：如果首行太长，截到第一个句号/感叹号
+    # 一句话标题：如果首行太长，截到第一个句号/分句
+    if len(title) > 100:
+        cut = title[:100]
+        for sep in (". ", "! ", "? ", " — ", " – ", ".", "!"):
+            pos = cut.rfind(sep)
+            if pos > 40:
+                title = title[:pos].strip()
+                break
+        else:
+            title = cut.rstrip() + "…"
     if len(title) > 120:
         m = re.split(r"(?<=[.!?])\s", title)
         title = m[0] if m else title
@@ -548,7 +561,20 @@ def build_event(raw, source, ref_dt=None):
             time_val = t2[0][0]
 
     body = clean_text(text) if text else ""
-    title = strip_age(make_title(title_field or text, fallback=raw.get("title")))
+    _blocks = [b.strip() for b in text.split("\n\n") if b.strip()]
+    _title_src = text
+    if len(_blocks) > 1:
+        _best, _best_n = None, -1
+        for _b in _blocks:
+            try:
+                _n = len(dates.extract_datetimes(_b, ref_dt))
+            except Exception:
+                _n = 0
+            if _n > _best_n and len(_b) >= 40:
+                _best, _best_n = _b, _n
+        if _best:
+            _title_src = _best
+    title = strip_age(make_title(title_field or _title_src, fallback=raw.get("title")))
     if not title:
         return None
 
@@ -585,4 +611,5 @@ def build_event(raw, source, ref_dt=None):
         "is_free": _free,
         "url": raw.get("url") or source.get("url"),
         "posted_at": raw.get("posted_at"),
+        "occurrences": dates.extract_schedule(text, ref_dt),
     }

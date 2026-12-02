@@ -88,7 +88,7 @@ def update(cfg, only=None, quiet=False):
             continue
 
         ref_dt = util.now_minsk()
-        kept = new = info_new = 0
+        kept = new = info_new = expanded = multi = 0
         for raw in items:
             try:
                 if raw.get("posted_at"):
@@ -102,13 +102,27 @@ def update(cfg, only=None, quiet=False):
                 util.log(f"    ! 解析异常: {e}")
                 continue
             if ev:
+                occs = ev.pop("occurrences", None) or []
+                variants = [ev]
+                if len(occs) >= 2:
+                    variants = []
+                    for i, occ in enumerate(occs):
+                        v = dict(ev)
+                        v["date"] = occ["date"]
+                        v["end_date"] = occ.get("end_date")
+                        v["time"] = occ.get("time")
+                        v["url"] = (ev.get("url") or "") + ("" if i == 0 else f"#{i + 1}")
+                        variants.append(v)
+                    expanded += 1
+                    multi += len(variants)
                 kept += 1
-                try:
-                    _, created = st.upsert_event(ev, src)
-                    if created:
-                        new += 1
-                except Exception as e:  # noqa: BLE001
-                    util.log(f"    ! 入库异常: {e}")
+                for v in variants:
+                    try:
+                        _, created = st.upsert_event(v, src)
+                        if created:
+                            new += 1
+                    except Exception as e:  # noqa: BLE001
+                        util.log(f"    ! 入库异常: {e}")
                 continue
             # 不是活动 → 看是否能归入「重要信息」（法规/交规/封路/检查）
             text = raw.get("text") or ""
@@ -138,6 +152,8 @@ def update(cfg, only=None, quiet=False):
         total_info += info_new
         util.log(f"    抓取 {len(items)} 条 -> 识别活动 {kept} 条，"
                  f"重要信息 {info_new} 条，新增活动 {new} 条")
+        if expanded:
+            util.log(f"    排期展开：{expanded} 条多场次消息 -> {multi} 场活动")
 
     pruned = st.prune(int(settings.get("purge_past_days", 90)))
     if pruned:
@@ -193,7 +209,35 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
+    # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
+    city_corrected = 0
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        c = dates.extract_city(blob)
+        if c and c != e.get("city"):
+            e["city"] = c
+            city_corrected += 1
+    if city_corrected:
+        util.log(f"城市纠正：{city_corrected} 条活动按正文重新归类")
+
+    # 城市补全：正文没写城市的，用来源频道所在城市（仅当来源城市唯一）
+    src_city = {s.get("id"): s.get("city") for s in cfg.get("sources", [])
+                if s.get("id") and s.get("city")}
+    city_fixed = 0
+    for e in events:
+        if e.get("city"):
+            continue
+        ids = [x for x in (e.get("sources") or "").split(",") if x]
+        cities = {src_city[i] for i in ids if i in src_city}
+        if len(cities) == 1:
+            e["city"] = next(iter(cities))
+            city_fixed += 1
+    if city_fixed:
+        util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
+
     # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
+    from difflib import SequenceMatcher
+
     def _norm_title(t):
         return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
 
@@ -202,14 +246,26 @@ def build(cfg):
                    if e.get(k)) + (2 if e.get("end_date") else 0)
 
     seen = {}
+    slots = {}
     deduped = []
     merged_dupes = []
     for e in events:
-        key = (_norm_title(e.get("title")), e.get("date") or "",
-               e.get("time") or "", e.get("city") or "")
+        nt = _norm_title(e.get("title"))
+        key = (nt, e.get("date") or "", e.get("time") or "", e.get("city") or "")
         prev = seen.get(key)
+        slot = (e.get("date") or "", e.get("time") or "", e.get("city") or "")
+        if prev is None:
+            # 同日期/时间/城市下，标题高度相似视为同一活动（标题略有差异的重复发布）
+            for cand in slots.get(slot, []):
+                ckey = _norm_title(cand.get("title"))
+                if abs(len(ckey) - len(nt)) > 20 or not ckey or not nt:
+                    continue
+                if SequenceMatcher(None, ckey, nt).ratio() >= 0.7:
+                    prev = cand
+                    break
         if prev is None:
             seen[key] = e
+            slots.setdefault(slot, []).append(e)
             deduped.append(e)
         else:
             merged_dupes.append(e)
@@ -217,6 +273,9 @@ def build(cfg):
                 idx = deduped.index(prev)
                 deduped[idx] = e
                 seen[key] = e
+                lst = slots.get(slot, [])
+                if prev in lst:
+                    lst[lst.index(prev)] = e
     if merged_dupes:
         util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
         rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
@@ -249,6 +308,41 @@ def build(cfg):
             city_fixed += 1
     if city_fixed:
         util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
+
+    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
+    def _norm_title(t):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
+
+    def _completeness(e):
+        return sum(1 for k in ("venue", "address", "time", "price", "description")
+                   if e.get(k)) + (2 if e.get("end_date") else 0)
+
+    seen = {}
+    deduped = []
+    merged_dupes = []
+    for e in events:
+        key = (_norm_title(e.get("title")), e.get("date") or "",
+               e.get("time") or "", e.get("city") or "")
+        alt_key = ("|alt|", e.get("date") or "", e.get("time") or "",
+                   e.get("source_name") or "")
+        prev = seen.get(key) or seen.get(alt_key)
+        if prev is None:
+            seen[key] = e
+            seen[alt_key] = e
+            deduped.append(e)
+        else:
+            merged_dupes.append(e)
+            if _completeness(e) > _completeness(prev):
+                idx = deduped.index(prev)
+                deduped[idx] = e
+                seen[key] = e
+                seen[alt_key] = e
+    if merged_dupes:
+        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in merged_dupes])
+    events = deduped
 
     # 价格核查：每次生成时按正文重新判定收费/免费，纠正历史误标
     price_fixes = []

@@ -36,7 +36,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 运行回归测试（价格/分类）
-        run: python tests/test_price.py && python tests/test_classify.py
+        run: python tests/test_price.py && python tests/test_classify.py && python tests/test_schedule.py
 
       - name: 抓取活动并生成网站
         env:

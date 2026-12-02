@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+"""排期表解析回归测试：一条消息里多个日期/场次不能漏。"""
+import sys
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src.dates import extract_schedule  # noqa: E402
+
+REF = datetime(2026, 12, 3, 12, 0)
+CINEMA = """Расписание:
+26 декабря в 17:30
+30 декабря
+17:00 - мастер-класс
+17:30 - фильмы
+2 января
+17:00 - мастер-класс
+17:30 - фильмы
+21:00 - огненное представление
+7 января
+17:00 - мастер-класс
+17:30 - фильмы
+20:00 - представление"""
+RINK = """Расписание ближайших сеансов:
+4 декабря - 21:00
+5 декабря - 14:30, 20:45
+6 декабря - 14:30, 19:30, 20:45"""
+RINK_INLINE = ("Расписание ближайших сеансов: • 4 декабря - 21:00 "
+               "• 5 декабря - 14:30, 20:45 • 6 декабря - 14:30, 19:30, 20:45")
+
+
+def main():
+    failed = 0
+    got = extract_schedule(CINEMA, REF)
+    dates = [x["date"] for x in got]
+    expect = ["2026-12-26", "2026-12-30", "2027-01-02", "2027-01-07"]
+    if dates != expect:
+        failed += 1
+        print(f"CINEMA FAIL: {dates} != {expect}")
+    got2 = extract_schedule(RINK, REF)
+    dates2 = [x["date"] for x in got2]
+    expect2 = ["2026-12-04", "2026-12-05", "2026-12-06"]
+    if dates2 != expect2:
+        failed += 1
+        print(f"RINK FAIL: {dates2} != {expect2}")
+    dates3 = [x["date"] for x in extract_schedule(RINK_INLINE, REF)]
+    if dates3 != expect2:
+        failed += 1
+        print(f"RINK-INLINE FAIL: {dates3} != {expect2}")
+    if failed:
+        raise SystemExit(1)
+    print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")
+
+
+if __name__ == "__main__":
+    main()
