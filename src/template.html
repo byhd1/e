@@ -384,6 +384,10 @@
   </div>
 
   <div id="newSection" hidden>
+    <div class="filter-rows" style="margin-top:14px">
+      <div class="frow"><span class="flabel" data-i18n="labelCity">Город</span><div class="chips" id="newCityChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelPrice">Цена</span><div class="chips" id="newFreeChips"></div></div>
+    </div>
     <div class="meta-row"><div id="newCountLine"></div></div>
     <div id="newList" class="new-groups"></div>
     <div id="newEmpty" class="empty" hidden>
@@ -832,7 +836,8 @@
   }
 
   var state = {q:"", date:"upcoming", cat:"all", city:"all", free:"all", src:"all",
-               tab:"events", icat:"all", icatCity:"all", from:"", to:""};
+               tab:"events", icat:"all", icatCity:"all", from:"", to:"",
+               ncity:"all", nfree:"all"};
   (function initFromURL(){
     try{
       var p = new URLSearchParams(window.location.search);
@@ -1182,14 +1187,50 @@
   function renderNew(){
     var list = document.getElementById("newList");
     if(!list) return;
-    var items = newEvents();
+    var base = newEvents();
+
+    // 城市统计
+    var cityCnt = {};
+    base.forEach(function(e){ var cc = e.c || ""; if(cc) cityCnt[cc] = (cityCnt[cc]||0)+1; });
+    var withCity = base.filter(function(e){ return !!e.c; }).length;
+    var cityItems = [{k:"all", label:t("all"), n:withCity}];
+    Object.keys(cityCnt).sort(function(a,b){ return cityCnt[b]-cityCnt[a]; }).forEach(function(cc){
+      cityItems.push({k:cc, label:cityLabel(cc), n:cityCnt[cc]});
+    });
+    if(state.ncity!=="all" && !cityCnt[state.ncity]) state.ncity = "all";
+    chipsHTML(document.getElementById("newCityChips"), cityItems, state.ncity, function(k){
+      state.ncity = k; renderNew();
+    });
+
+    // 费用统计（受城市筛选影响）
+    var inCity = base.filter(function(e){
+      return state.ncity==="all" || e.c===state.ncity;
+    });
+    var nFree = inCity.filter(function(e){ return e.f===1; }).length;
+    var nPaid = inCity.filter(function(e){ return e.f===0; }).length;
+    var freeItems = [
+      {k:"all", label:t("all"), n:inCity.length},
+      {k:"free", label:t("free"), n:nFree},
+      {k:"paid", label:t("paid"), n:nPaid}
+    ];
+    chipsHTML(document.getElementById("newFreeChips"), freeItems, state.nfree, function(k){
+      state.nfree = k; renderNew();
+    });
+
+    // 应用筛选
+    var rows = base.filter(function(e){
+      if(state.ncity!=="all" && e.c!==state.ncity) return false;
+      if(state.nfree==="free" && e.f!==1) return false;
+      if(state.nfree==="paid" && e.f!==0) return false;
+      return true;
+    });
     var cnt = document.getElementById("newCountLine");
     if(cnt){
       var cfn = DATA[LANG].newCount;
-      cnt.textContent = cfn ? cfn(items.length) : String(items.length);
+      cnt.textContent = cfn ? cfn(rows.length) : String(rows.length);
     }
     var byCity = {};
-    items.forEach(function(e){ var cc = e.c || ""; (byCity[cc] = byCity[cc] || []).push(e); });
+    rows.forEach(function(e){ var cc = e.c || ""; (byCity[cc] = byCity[cc] || []).push(e); });
     var keys = Object.keys(byCity).sort(function(a,b){ return byCity[b].length - byCity[a].length; });
     list.innerHTML = keys.map(function(cc){
       var arr = byCity[cc];
@@ -1199,8 +1240,9 @@
         + '<div class="cards">' + arr.map(cardHTML).join("") + '</div></div>';
     }).join("");
     var ne = document.getElementById("newEmpty");
-    if(ne) ne.hidden = items.length > 0;
+    if(ne) ne.hidden = rows.length > 0;
   }
+
   window.__renderNew = renderNew;
 
   // ---------------- 自动审核日志 ----------------
