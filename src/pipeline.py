@@ -193,6 +193,37 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
+    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
+    def _norm_title(t):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
+
+    def _completeness(e):
+        return sum(1 for k in ("venue", "address", "time", "price", "description")
+                   if e.get(k)) + (2 if e.get("end_date") else 0)
+
+    seen = {}
+    deduped = []
+    merged_dupes = []
+    for e in events:
+        key = (_norm_title(e.get("title")), e.get("date") or "",
+               e.get("time") or "", e.get("city") or "")
+        prev = seen.get(key)
+        if prev is None:
+            seen[key] = e
+            deduped.append(e)
+        else:
+            merged_dupes.append(e)
+            if _completeness(e) > _completeness(prev):
+                idx = deduped.index(prev)
+                deduped[idx] = e
+                seen[key] = e
+    if merged_dupes:
+        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in merged_dupes])
+    events = deduped
+
     # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
     city_corrected = 0
     for e in events:

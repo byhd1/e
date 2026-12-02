@@ -893,6 +893,17 @@
   var IN30_ISO = isoDate(addDays(TODAY,29));
   var UPCOMING_TOTAL = 0;
 
+  // 前端兜底去重：同一活动（标题+日期+时间+城市）只显示一张卡片
+  (function dedupeEvents(){
+    var seen = {};
+    EV = EV.filter(function(e){
+      var k = norm([e.t || "", e.d || "", e.tm || "", e.c || ""].join("|"));
+      if(seen[k]) return false;
+      seen[k] = 1;
+      return true;
+    });
+  })();
+
   EV.forEach(function(e){
     e._end = e.e || e.d;
     var _tl = e.tl ? Object.keys(e.tl).map(function(k){ return e.tl[k]; }).join(" ") : "";
