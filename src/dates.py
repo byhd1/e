@@ -363,15 +363,39 @@ def extract_address(text):
     return None
 
 
+def _city_pattern(name):
+    """城市名 + 俄语变格词尾的正则（Минск/Минске/Минска…）。"""
+    low = name.lower().replace("ё", "е")
+    if low.endswith("а"):
+        stem, ends = low[:-1], ["а", "е", "ы", "и", "у", "ю", "ой", "ей",
+                                "ами", "ах", "ам", "ею"]
+    elif low.endswith("я"):
+        stem, ends = low[:-1], ["я", "е", "и", "ю", "ей", "й", "ями", "ях"]
+    elif low.endswith("ь"):
+        stem, ends = low[:-1], ["ь", "я", "ю", "е", "ем", "ём", "и", "ью"]
+    elif low.endswith(("и", "ы")):
+        last = low[-1]
+        stem, ends = low[:-1], [last, "ей", "ам", "ами", "ах", "е", "ов"]
+    elif low.endswith(("о", "е")):
+        stem, ends = low, [""]
+    else:
+        stem, ends = low, ["", "а", "у", "е", "ом", "ем", "ы", "и",
+                           "ов", "ам", "ами", "ах"]
+    return re.compile(r"(?<![а-яё])" + re.escape(stem) +
+                      r"(?:" + "|".join(ends) + r")?(?![а-яё])")
+
+
+_CITY_PATTERNS = [(name, _city_pattern(name)) for name in CITIES]
+
+
 def extract_city(text, hint=None):
-    """优先从文本里找城市；找不到再用来源的默认城市 hint。"""
+    """优先从文本里找城市（含变格形式）；找不到再用来源的默认城市 hint。"""
     if text:
         low = text.lower().replace("ё", "е")
         best = None
         best_pos = 10 ** 9
-        for name in CITIES:
-            key = name.lower().replace("ё", "е")
-            m = re.search(r"(?<![а-яё])" + re.escape(key) + r"(?![а-яё])", low)
+        for name, pat in _CITY_PATTERNS:
+            m = pat.search(low)
             if m and m.start() < best_pos:
                 best_pos = m.start()
                 best = name

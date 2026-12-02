@@ -193,6 +193,32 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
+    # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
+    city_corrected = 0
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        c = dates.extract_city(blob)
+        if c and c != e.get("city"):
+            e["city"] = c
+            city_corrected += 1
+    if city_corrected:
+        util.log(f"城市纠正：{city_corrected} 条活动按正文重新归类")
+
+    # 城市补全：正文没写城市的，用来源频道所在城市（仅当来源城市唯一）
+    src_city = {s.get("id"): s.get("city") for s in cfg.get("sources", [])
+                if s.get("id") and s.get("city")}
+    city_fixed = 0
+    for e in events:
+        if e.get("city"):
+            continue
+        ids = [x for x in (e.get("sources") or "").split(",") if x]
+        cities = {src_city[i] for i in ids if i in src_city}
+        if len(cities) == 1:
+            e["city"] = next(iter(cities))
+            city_fixed += 1
+    if city_fixed:
+        util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
+
     # 价格核查：每次生成时按正文重新判定收费/免费，纠正历史误标
     price_fixes = []
     for e in events:

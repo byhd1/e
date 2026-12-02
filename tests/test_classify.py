@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.extract import classify_info, is_likely_event  # noqa: E402
+from src.extract import build_event, classify_info, is_likely_event  # noqa: E402
 
 REF = datetime(2026, 12, 2)
 
@@ -39,8 +39,32 @@ EVENT_CASES = [
 ]
 
 
+CITY_CASES = [
+    # 正文没写城市 → 用来源频道城市（维捷布斯克频道）
+    ({"title": "5 декабря в городе стартуют первые новогодние ярмарки",
+      "text": "5 декабря в городе стартуют первые новогодние ярмарки. Начало в 10:00."},
+     {"id": "tg-vitebsk", "city": "Витебск", "type": "telegram"}, "Витебск"),
+    # 正文明确写了别的城市（变格形式）→ 以正文为准
+    ({"title": "Концерт пройдёт 12 декабря в 19:00 в Минске",
+      "text": "Концерт пройдёт 12 декабря в 19:00 в Минске."},
+     {"id": "tg-vitebsk", "city": "Витебск", "type": "telegram"}, "Минск"),
+    ({"title": "В Витебске 12 декабря пройдёт ярмарка",
+      "text": "В Витебске 12 декабря в 10:00 пройдёт ярмарка."},
+     {"id": "tg-nashkraj", "type": "telegram"}, "Витебск"),
+    ({"title": "Концерт пройдёт в Мозыре 12 декабря",
+      "text": "Концерт пройдёт в Мозыре 12 декабря в 19:00."},
+     {"id": "tg-brest-gl", "city": "Брест", "type": "telegram"}, "Мозырь"),
+]
+
+
 def main():
     failed = 0
+    for raw, source, expected_city in CITY_CASES:
+        ev = build_event(raw, source, REF)
+        got_city = (ev or {}).get("city")
+        if got_city != expected_city:
+            failed += 1
+            print(f"CITY FAIL: {got_city} != {expected_city}")
     for text, expected in INFO_CASES:
         got = classify_info(text, REF)
         if got != expected:

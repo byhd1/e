@@ -554,7 +554,8 @@ def build_event(raw, source, ref_dt=None):
 
     venue = raw.get("venue") or dates.extract_venue(text)
     # 城市：优先从场馆名/正文里认，其次用来源配置的默认城市
-    city = dates.extract_city(" ".join([venue or "", text]), raw.get("city")) or raw.get("city")
+    city = (dates.extract_city(" ".join([venue or "", text]), raw.get("city"))
+            or raw.get("city") or (source or {}).get("city"))
     address = raw.get("address") or dates.extract_address(text)
     cat, _ = detect_category(" ".join([title, venue or "", text]))
     desc = body
