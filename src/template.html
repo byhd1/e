@@ -321,6 +321,10 @@
       </button>
     </div>
     <div class="filter-rows" id="eventFilters">
+      <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
+      <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
       <div class="frow range-row">
         <span class="flabel" data-i18n="labelRange">Период</span>
@@ -330,10 +334,6 @@
         <button type="button" class="mini-btn" id="applyRange">OK</button>
         <button type="button" class="mini-btn ghost" id="clearRange">✕</button>
       </div>
-      <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
-      <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
-      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
-      <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
     </div>
     <div class="quick-links">
       <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
@@ -1274,7 +1274,13 @@
     renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips(); renderSrcChips();
     applyStatic();
     var rows = EV.filter(matches);
+    var rangeActive = !!(state.from || state.to);
     rows.sort(function(a,b){
+      if(rangeActive){
+        var ra = inDateRangeFor(a, "range") ? 0 : 1;
+        var rb = inDateRangeFor(b, "range") ? 0 : 1;
+        if(ra !== rb) return ra - rb;
+      }
       if(a.d!==b.d) return a.d<b.d?-1:1;
       var ta=a.tm||"99:99", tb=b.tm||"99:99";
       return ta<tb?-1:(ta>tb?1:0);

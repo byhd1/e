@@ -262,6 +262,44 @@ def render(cfg, events, sources_meta, infos=None):
         if re.search(r"(утратил\w*\s+силу|признан\w*\s+утративш|отмен[её]н\w*\s+(закон|норм)|"
                      r"приостановлен\w*\s+действи)", blob):
             continue
+        from . import extract as _ex
+        # 商业/创业推广类：直接移除
+        if _ex.INFO_BUSINESS_RE.search(blob) and _ex.INFO_PROMO_RE.search(blob):
+            continue
+        if re.search(r"(предпринимател|бизнес|стартап|грант|самозанят)", blob) and not re.search(
+                r"(закон|указ|постановлени|кодекс|вступ|изменени|норм|штраф)", blob):
+            continue
+        # 案件/事故类新闻：不是法律信息
+        if _ex.INFO_BAD.search(blob):
+            continue
+        # 频道推广/订阅类
+        if re.search(r"(дорогие\s+подписчик|премиум-аккаунт|подписывайтесь|"
+                     r"наш\s+канал|телеграм-канал)", blob):
+            continue
+        # 军事/志愿者招募类：不属于法规交管
+        if re.search(r"(добровольц|ополчени|призыв|военн\w*\s+сбор|мобилизац)", blob):
+            continue
+        # 草案/公众讨论类：不是已生效法规
+        if re.search(r"(общественн\w*\s+обсужден|публичн\w*\s+обсужден|"
+                     r"проект\w*\s+(?:постановлени|закона|указа|декрета)|"
+                     r"законопроект|обсуждени\w*\s+проект)", blob):
+            continue
+        # 商业促销类
+        if re.search(r"(скидк|розыгрыш|ч[её]рная\s+пятница|распродаж|"
+                     r"подарк|магазин|маркетплейс|купи\w*)", blob):
+            continue
+        # 交通时刻表/铁路新闻（不是法规）
+        if re.search(r"(график\w*\s+движени|расписани|поезд|рейс)", blob) and \
+                not re.search(r"(перекрыт|ограничени|дорожн)", blob):
+            continue
+        # 必须含法律/交管关键词，否则不是"法律信息"
+        LEGAL_KEYS = re.compile(
+            r"(закон|указ|постановлени|кодекс|норм|правил|требовани|штраф|"
+            r"ответственност|обязан|запрет|разреш|ГАИ|ГИБДД|ПДД|рейд|"
+            r"проверк|перекрыт|ограничени|дорожн\w*\s+движени|шин|"
+            r"техосмотр|патрул|пешеход|переход|стоянк|эвакуац)")
+        if not LEGAL_KEYS.search(blob):
+            continue
         if it.get("category") == "road":
             posted = (it.get("posted_at") or "")[:10]
             if posted and posted < (today_d - timedelta(days=10)).isoformat():
