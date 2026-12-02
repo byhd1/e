@@ -63,6 +63,7 @@ class Translator:
         self.ds_model = cfg.get("deepseek_model") or "deepseek-chat"
         self.ds_key = self._find_key(cfg)
         self.ds_batch = int(cfg.get("deepseek_batch", 40))
+        self.deadline = time.time() + int(cfg.get("max_seconds_per_run", 240))
         self.ds_calls = 0
         self._load()
 
@@ -106,7 +107,7 @@ class Translator:
         return "MyMemory（免费）"
 
     # ------------------------------------------------------------ DeepSeek
-    def _ds_chat(self, payload, timeout=120):
+    def _ds_chat(self, payload, timeout=45):
         url = self.ds_base + "/chat/completions"
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req = urllib.request.Request(url, data=body, method="POST", headers={
@@ -153,13 +154,18 @@ class Translator:
 
     def _translate_deepseek(self, pending, lang):
         out = {}
+        fails = 0
         for i in range(0, len(pending), self.ds_batch):
             batch = pending[i:i + self.ds_batch]
             arr = []
             try:
                 arr = self._ds_translate_batch(batch, lang)
+                fails = 0
             except Exception:  # noqa: BLE001
-                time.sleep(2)
+                fails += 1
+                if fails >= 2:
+                    break
+                time.sleep(1)
                 try:
                     arr = self._ds_translate_batch(batch, lang)
                 except Exception:
@@ -192,7 +198,7 @@ class Translator:
         req = urllib.request.Request(url, headers={"User-Agent": util.UA,
                                                    "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=8) as r:
                 data = json.loads(r.read().decode("utf-8", "replace"))
         except Exception:  # noqa: BLE001
             return None
@@ -219,7 +225,7 @@ class Translator:
                 fails = 0
             else:
                 fails += 1
-                if fails >= 4:
+                if fails >= 2:
                     break
             time.sleep(0.5)
         return out
@@ -242,9 +248,12 @@ class Translator:
                 pending.append(t)
         if not pending:
             return out
+        if time.time() > self.deadline:
+            return out
         provider = self.provider
         if provider == "deepseek" and not self.ds_key:
-            provider = "mymemory"
+            # 无 Key 时只使用缓存，不再回退（避免 CI 长时间等待超时）
+            return {}
         if provider == "deepseek":
             got = self._translate_deepseek(pending, lang)
         else:

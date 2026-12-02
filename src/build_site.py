@@ -274,6 +274,12 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
         if re.search(r"(предпринимател|бизнес|стартап|грант|самозанят)", blob) and not re.search(
                 r"(закон|указ|постановлени|кодекс|вступ|изменени|норм|штраф)", blob):
             continue
+        # 用最新规则重新核验：不再符合"法律/交管"的条目自动剔除
+        try:
+            if _ex.classify_info((it.get("title") or "") + " " + (it.get("description") or "")) is None:
+                continue
+        except Exception:
+            pass
         # 案件/事故类新闻：不是法律信息
         if _ex.INFO_BAD.search(blob):
             continue

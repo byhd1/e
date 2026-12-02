@@ -81,16 +81,21 @@ INFO_RULES = [
         r"изменени\w*\s+в\s+закон|запрет\w*|разрешени\w*|ответственност\w*|"
         r"норматив\w*|законопроект\w*)", re.I)),
     ("traffic", re.compile(
-        r"(\bПДД\b|правил\w*\s+дорожного\s+движени|дорожного\s+движени|"
-        r"дорожн\w+\s+знак|разметк|пешеход|светофор|скоростн\w+\s+режим|"
-        r"обгон|переход\w*\s+дорог)", re.I)),
+        r"(\bПДД\b|правил\w*\s+(?:дорожного\s+движени|езды|движени)|"
+        r"дорожн\w+\s+знак|разметк|пешеход\w*\s+переход|переход\w*\s+дорог|"
+        r"зебр|светофор|скоростн\w*\s+режим|обгон|электросамокат|самокат|"
+        r"\bСИМ\b|мопед|мотоцикл|велосипедист|фликер|светоотража|"
+        r"детск\w*\s+кресл|ремень\w*\s+безопасност|камер\w*\s+фиксац|"
+        r"фиксац\w*\s+скорост|радар|перекр[её]ст|маневр)", re.I)),
     ("road", re.compile(
         r"(перекро\w*|ограничени\w*\s+движени|ремонт\w*\s+дорог|дорожн\w+\s+работ|"
         r"закрыт\w*\s+(?:улиц|дорог|движени)|объезд|движение\s+ограничат)", re.I)),
     ("checks", re.compile(
-        r"(\bГАИ\b|\bГИБДД\b|рейд\w*|проверк\w*|эвакуирова\w*|техосмотр\w*|"
-        r"зимн\w+\s+шин|шины|трезвост|алкогол|остановк\w*|контрол\w*\s+на\s+дорог)", re.I)),
-]
+        r"(\bГАИ\b|\bГИБДД\b|инспектор\w*|патрул\w*|рейд\w*|"
+        r"проверк\w*\s+(?:водител|шин|автомоб|документ|техосмотр)|"
+        r"эвакуирова\w*|техосмотр\w*|зимн\w+\s+шин|шины|трезвост|алкогол|"
+        r"остановк\w*\s+(?:транспорт|автомоб)|стоянк\w*\s+(?:запрещ|наруш)|"
+        r"парковк\w*\s+(?:наруш|запрещ)|штраф\w*\s+за)", re.I))]
 # 需要带"新规/时间节点"才算重要信息，避免普通新闻混进来
 INFO_DATE_HINT = re.compile(
     r"(с\s+\d{1,2}\s+(?:январ|феврал|март|апрел|ма[йя]|июн|июл|август|сентябр|октябр|ноябр|декабр)|"
@@ -117,11 +122,16 @@ INFO_BUSINESS_RE = re.compile(
 INFO_PROMO_RE = re.compile(
     r"(приглаша|внимани|семинар|тренинг|вебинар|консультац|"
     r"бесплатн|регистрируйтесь|записывайтесь|расскажем|объясним)", re.I)
-# 交警执法类新闻（不要求"即将生效"的措辞）
+# 交警执法类新闻（不要求"即将生效"的措辞）——必须是明确的交管/执法语境
 INFO_ENFORCE_RE = re.compile(
-    r"(ГАИ|ГИБДД|патрул|рейд|облав|проверяют|ловят|следят|дежурят|"
-    r"контролиру|усилили|усиленн|зебр|пешеход\w*\s+переход|"
-    r"скрыт\w+\s+патрул)", re.I)
+    r"(\bГАИ\b|\bГИБДД\b|инспектор\w*|патрул\w*|рейд\w*|"
+    r"\bПДД\b|пешеход\w*|зебр\w*|фликер\w*|светоотража\w*|"
+    r"камер\w*\s+фиксац|фиксац\w*\s+скорост|радар\w*|"
+    r"зимн\w*\s+шин|трезвост\w*|алкогол\w*\s+за\s+рулем|"
+    r"эвакуац\w*|штраф\w*\s+за|детск\w*\s+кресл)", re.I)
+# 严重事故类：出现这些词时，即使含"ГАИ/пешеход"也不当作执法新闻
+INFO_SEVERE_RE = re.compile(
+    r"(дтп|погиб|пострадал|травмирован|сбил|авари|столкновен|убил|ограб|пожар)", re.I)
 
 INFO_BAD = re.compile(
     r"(дтп|погиб|пострадал|травмирован|авари|столкновени|задержан|ограблен|"
@@ -285,7 +295,9 @@ def classify_info(text, ref_dt=None):
     low = text.lower().replace("ё", "е")
     if is_junk(text):
         return None
-    if INFO_BAD.search(low):
+    severe = bool(INFO_SEVERE_RE.search(low))
+    enforce = bool(INFO_ENFORCE_RE.search(low))
+    if INFO_BAD.search(low) and not (enforce and not severe):
         return None
     # 创业/商业推广类不算法律信息
     if INFO_BUSINESS_RE.search(low) and INFO_PROMO_RE.search(low):
@@ -309,7 +321,7 @@ def classify_info(text, ref_dt=None):
     if not scores:
         return None
     # 交警执法类新闻（例如"隐蔽巡逻抓拍过马路玩手机"）即使没有"即将生效"措辞也收
-    if INFO_ENFORCE_RE.search(low) and ("checks" in scores or "traffic" in scores):
+    if enforce and not severe and ("checks" in scores or "traffic" in scores):
         return "checks" if "checks" in scores else "traffic"
     # 其余必须同时满足：① 有预告/生效信号 ② 有强规则词
     if not INFO_FUTURE.search(low):
@@ -376,41 +388,50 @@ def strip_age(t):
     return out or t
 
 
-def classify_price(price, text=""):
-    """0=收费, 1=免费, None=未标注。
+TICKET_PAID_RE = re.compile(
+    r"(вход\w*\s+по\s+билет|по\s+билетам|билет\w*\s+(?:можно|обязательн|стоит|от|"
+    r"на\s+сайте|онлайн|в\s+касс|продают|приобрест)|"
+    r"купить\s+билет|приобрести\s+билет|продажа\s+билет|"
+    r"касс[аеу]\b|ticketpro|bezkassira|квитк|"
+    r"билеты\s+(?:на|в)\s+)", re.I)
+ENTRY_FREE_RE = re.compile(
+    r"(вход\w*\s*(?:—|-|:)?\s*(?:бесплатн|свободн)|"
+    r"(?:бесплатн|свободн)\w*\s+(?:вход|посещени)|free\s+entry|"
+    r"вход\w*\s+без\s+плат)", re.I)
 
-    优先级：
-      1) "вход/билет" 后紧跟价格数字 → 收费
-      2) "вход свободный / бесплатный вход" → 免费
-      3) 正文任意位置有价格数字 → 收费
-      4) 出现 "бесплатно" → 免费
-    """
+
+def classify_price(price, text=""):
+    """0=收费, 1=免费, None=未标注。"""
     blob = f"{price or ''} {text or ''}".lower()
-    entry_free = re.search(
-        r"(вход\w*\s*(?:—|-|:)?\s*(?:бесплатн|свободн)|"
-        r"(?:бесплатн|свободн)\w*\s+(?:вход|посещени)|free\s+entry|"
-        r"вход\w*\s+без\s+плат)", blob)
+    money = re.search(
+        r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
+    has_money = bool(money) and _num_positive(money.group(1))
+    # 1) 明确免费入场
+    if ENTRY_FREE_RE.search(blob):
+        return 1
+    # 2) "вход/билет" 后紧跟价格
     entry_paid = re.search(
         r"(?:вход|входн\w*|билет\w*)\s*(?:—|-|:)?\s*"
         r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
-    if entry_free and not entry_paid:
-        return 1
-    if entry_paid:
-        try:
-            if float(entry_paid.group(1).replace(",", ".")) > 0:
-                return 0
-        except ValueError:
-            pass
-    money = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
-    if money:
-        try:
-            if float(money.group(1).replace(",", ".")) > 0:
-                return 0
-        except ValueError:
-            pass
+    if entry_paid and _num_positive(entry_paid.group(1)):
+        return 0
+    # 3) 提到购票方式（但没写"免费入场"）→ 收费
+    if TICKET_PAID_RE.search(blob):
+        return 0
+    # 4) 任意位置的价格
+    if has_money:
+        return 0
+    # 5) 泛泛的"免费"
     if re.search(r"бесплат|свободн\w*\s+вход|free\s+admission", blob):
         return 1
     return None
+
+
+def _num_positive(s):
+    try:
+        return float(str(s).replace(",", ".")) > 0
+    except (TypeError, ValueError):
+        return False
 
 
 def is_free_event(price, text, source=None):
@@ -422,6 +443,9 @@ def is_free_event(price, text, source=None):
     if hint == "free":
         return 1
     if hint == "paid":
+        return 0
+    sid = (source or {}).get("id", "")
+    if any(k in sid for k in ("ticketpro", "bezkassira", "kvartirnik", "kassir")):
         return 0
     return None
 
