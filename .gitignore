@@ -13,3 +13,5 @@ github_token.txt
 __pycache__/
 *.pyc
 config/.token.secure
+config/deepseek_key.txt
+config/.deepseek_key

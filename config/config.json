@@ -7,7 +7,7 @@
     "tg_pages": 2,
     "translation": {
       "enabled": true,
-      "provider": "mymemory",
+      "provider": "deepseek",
       "source": "ru",
       "langs": [
         "zh-CN",
@@ -30,8 +30,12 @@
         "uz",
         "uk"
       ],
-      "max_chars_per_run": 20000,
-      "email": ""
+      "max_chars_per_run": 200000,
+      "email": "",
+      "deepseek_base_url": "https://api.deepseek.com",
+      "deepseek_model": "deepseek-chat",
+      "deepseek_batch": 40,
+      "fallback_provider": "mymemory"
     },
     "filters": {
       "block_keywords": [

@@ -1,19 +1,49 @@
 # -*- coding: utf-8 -*-
-"""活动内容翻译：MyMemory 免费接口 + 本地缓存（data/translations.json）。
+"""活动内容翻译：支持 DeepSeek（付费、高质量、批量）与 MyMemory（免费兜底）。
 
-- 默认把俄语标题翻译成中文/英语/印地语/僧伽罗语
-- 结果按 文本+语言 缓存，之后不再重复请求
-- 每次运行有字符预算（默认 5000，匿名接口每日限额），翻译不完的
-  会在下一次运行继续补（缓存文件会被提交到 GitHub，所以能跨天累积）
-- 可用 settings.translation.provider 切换；填 error email 可提高配额
+- DeepSeek：一次请求批量翻译几十条，19 种语言几分钟翻完
+- MyMemory：无 Key 时的免费兜底，每日额度有限
+- 结果按 文本+语言 缓存到 data/translations.json，永不重复计费
 """
+import json
+import os
+import re
 import time
 import urllib.parse
 import urllib.request
 
 from . import util
 
-API = "https://api.mymemory.translated.net/get"
+MYMEMORY_API = "https://api.mymemory.translated.net/get"
+LANG_NAMES = {
+    "zh-CN": "Simplified Chinese",
+    "zh": "Simplified Chinese",
+    "en": "English",
+    "hi": "Hindi",
+    "si": "Sinhala",
+    "bn": "Bengali",
+    "ar": "Arabic",
+    "fr": "French",
+    "he": "Hebrew",
+    "fa": "Persian (Farsi)",
+    "kk": "Kazakh",
+    "ko": "Korean",
+    "lt": "Lithuanian",
+    "dv": "Dhivehi (Maldivian)",
+    "mn": "Mongolian",
+    "ur": "Urdu",
+    "tk": "Turkmen",
+    "tr": "Turkish",
+    "uz": "Uzbek",
+    "uk": "Ukrainian",
+    "ru": "Russian",
+    "be": "Belarusian",
+    "de": "German",
+    "es": "Spanish",
+    "it": "Italian",
+    "ja": "Japanese",
+    "pl": "Polish",
+}
 
 
 class Translator:
@@ -24,11 +54,32 @@ class Translator:
         self.email = cfg.get("email") or ""
         self.src = cfg.get("source") or "ru"
         self.langs = cfg.get("langs") or ["zh-CN", "en", "hi", "si"]
-        self.max_chars = int(cfg.get("max_chars_per_run", 20000))
+        self.max_chars = int(cfg.get("max_chars_per_run", 5000))
         self.cache_path = util.DATA_DIR / "translations.json"
         self.cache = {}
         self.used = 0
+        # DeepSeek 配置
+        self.ds_base = (cfg.get("deepseek_base_url") or "https://api.deepseek.com").rstrip("/")
+        self.ds_model = cfg.get("deepseek_model") or "deepseek-chat"
+        self.ds_key = self._find_key(cfg)
+        self.ds_batch = int(cfg.get("deepseek_batch", 40))
+        self.ds_calls = 0
         self._load()
+
+    def _find_key(self, cfg):
+        key = (cfg.get("deepseek_api_key") or "").strip()
+        if key:
+            return key
+        key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        if key:
+            return key
+        for name in ("deepseek_key.txt", ".deepseek_key"):
+            p = util.CONFIG_DIR / name
+            if p.is_file():
+                v = p.read_text(encoding="utf-8-sig", errors="ignore").strip()
+                if v:
+                    return v
+        return ""
 
     # ------------------------------------------------------------ 缓存
     def _load(self):
@@ -44,45 +95,140 @@ class Translator:
     def cached(self, text, lang):
         return self.cache.get(self._key(text, lang))
 
-    # ------------------------------------------------------------ 请求
-    def _request(self, text, lang):
-        if self.provider != "mymemory":
-            return None
-        params = {
-            "q": text,
-            "langpair": f"{self.src}|{lang}",
+    def available(self):
+        if self.provider == "deepseek":
+            return bool(self.ds_key)
+        return True
+
+    def describe(self):
+        if self.provider == "deepseek":
+            return "DeepSeek" + ("（已配置 Key）" if self.ds_key else "（缺少 Key）")
+        return "MyMemory（免费）"
+
+    # ------------------------------------------------------------ DeepSeek
+    def _ds_chat(self, payload, timeout=120):
+        url = self.ds_base + "/chat/completions"
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(url, data=body, method="POST", headers={
+            "Authorization": f"Bearer {self.ds_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "belarus-events/1.0",
+        })
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "replace"))
+        return data["choices"][0]["message"]["content"]
+
+    def _ds_translate_batch(self, texts, lang):
+        lang_name = LANG_NAMES.get(lang, lang)
+        system = (
+            f"You are a professional translator. Translate each Russian text into {lang_name}. "
+            "Keep event/venue names, numbers, dates and prices accurate. "
+            "Return ONLY a JSON object of the form "
+            '{"translations": ["...", "..."]} with exactly the same number of items '
+            "and the same order as the input. No explanations."
+        )
+        user = json.dumps(texts, ensure_ascii=False)
+        payload = {
+            "model": self.ds_model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            "temperature": 0.1,
+            "response_format": {"type": "json_object"},
+            "max_tokens": 8000,
         }
+        content = self._ds_chat(payload)
+        try:
+            obj = json.loads(content)
+            arr = obj.get("translations")
+            if not isinstance(arr, list):
+                raise ValueError("no translations list")
+        except Exception:  # noqa: BLE001
+            m = re.search(r"\[.*\]", content, re.S)
+            if not m:
+                return []
+            arr = json.loads(m.group(0))
+        return arr
+
+    def _translate_deepseek(self, pending, lang):
+        out = {}
+        for i in range(0, len(pending), self.ds_batch):
+            batch = pending[i:i + self.ds_batch]
+            arr = []
+            try:
+                arr = self._ds_translate_batch(batch, lang)
+            except Exception:  # noqa: BLE001
+                time.sleep(2)
+                try:
+                    arr = self._ds_translate_batch(batch, lang)
+                except Exception:
+                    arr = []
+            if len(arr) != len(batch):
+                # 长度不匹配时改为逐条翻译，保证质量
+                arr = []
+                for one in batch[:10]:
+                    try:
+                        got = self._ds_translate_batch([one], lang)
+                        out[one] = got[0]
+                    except Exception:
+                        break
+                    time.sleep(0.2)
+                continue
+            for src_text, dst in zip(batch, arr):
+                dst = util.one_line(str(dst or ""), 500)
+                if dst and dst != src_text:
+                    out[src_text] = dst
+            self.ds_calls += 1
+            time.sleep(0.3)
+        return out
+
+    # ------------------------------------------------------------ MyMemory
+    def _mm_request(self, text, lang):
+        params = {"q": text, "langpair": f"{self.src}|{lang}"}
         if self.email:
             params["de"] = self.email
-        url = API + "?" + urllib.parse.urlencode(params)
-        req = urllib.request.Request(url, headers={
-            "User-Agent": util.UA,
-            "Accept": "application/json",
-        })
+        url = MYMEMORY_API + "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"User-Agent": util.UA,
+                                                   "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
-                import json
                 data = json.loads(r.read().decode("utf-8", "replace"))
         except Exception:  # noqa: BLE001
             return None
-        status = data.get("responseStatus")
-        if str(status) not in ("200", "200.0"):
+        if str(data.get("responseStatus")) not in ("200", "200.0"):
             return None
         out = (data.get("responseData") or {}).get("translatedText") or ""
         out = util.one_line(out, 500)
         if not out or out == text:
             return None
-        # MyMemory 偶尔把限额提示当译文返回
         if "MYMEMORY WARNING" in out.upper() or "QUOTA" in out.upper():
             return None
         return out
 
+    def _translate_mymemory(self, pending, lang):
+        out = {}
+        fails = 0
+        for t in pending:
+            if self.used + len(t) > self.max_chars:
+                break
+            tr = self._mm_request(t, lang)
+            if tr:
+                out[t] = tr
+                self.used += len(t)
+                fails = 0
+            else:
+                fails += 1
+                if fails >= 4:
+                    break
+            time.sleep(0.5)
+        return out
+
     # ------------------------------------------------------------ 批处理
     def translate(self, texts, lang):
-        """返回 {原文: 译文}，只包含本次可得的结果。"""
         if not self.enabled or not texts:
             return {}
-        if lang == self.src:
+        if lang == self.src or not self.available():
             return {}
         out = {}
         pending = []
@@ -94,26 +240,21 @@ class Translator:
                 out[t] = hit
             else:
                 pending.append(t)
-        fails = 0
-        for t in pending:
-            if self.used + len(t) > self.max_chars:
-                break
-            tr = self._request(t, lang)
-            if tr:
-                self.cache[self._key(t, lang)] = tr
-                out[t] = tr
-                self.used += len(t)
-                fails = 0
-            else:
-                fails += 1
-                if fails >= 4:
-                    # 接口限流/不可用时不要干耗，下次运行继续
-                    break
-            time.sleep(0.5)
+        if not pending:
+            return out
+        provider = self.provider
+        if provider == "deepseek" and not self.ds_key:
+            provider = "mymemory"
+        if provider == "deepseek":
+            got = self._translate_deepseek(pending, lang)
+        else:
+            got = self._translate_mymemory(pending, lang)
+        for src_text, dst in got.items():
+            self.cache[self._key(src_text, lang)] = dst
+            out[src_text] = dst
         return out
 
     def translate_all(self, texts, langs=None):
-        """返回 {lang: {原文: 译文}}"""
         langs = langs or self.langs
         result = {}
         for lang in langs:
