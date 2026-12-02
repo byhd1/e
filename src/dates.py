@@ -79,6 +79,9 @@ VENUE_RE = re.compile(
     r"(?:\s*[«\"][^»\"]{2,60}[»\"])?)",
     re.UNICODE,
 )
+SQUARE_RE = re.compile(
+    r"(?:на|у|около)\s+площад[иь]\s+([А-ЯЁA-Z][\w\-]+(?:\s+[А-ЯЁA-Z][\w\-]+)?)", re.U)
+ADDRESS_BAD_RE = re.compile(r"(м²|м2|кв\.?\s*м|около\s*\d|площадью|^ю\b|\d{3,})", re.I)
 ADDRESS_RE = re.compile(
     r"((?:ул\.|улица|пр-?т\.?|проспект|пр\.|пл\.|площадь|пер\.|переулок|"
     r"наб\.|набережная|шоссе|бульвар|мкр-?н\.?|микрорайон|тракт)\s*"
@@ -354,11 +357,17 @@ def extract_venue(text):
 def extract_address(text):
     if not text:
         return None
+    # 1) 优先识别"на площади Победы"这类广场地址
+    sq = SQUARE_RE.search(text)
+    if sq:
+        name = util.one_line(sq.group(1), 60).strip(" ,.;:-")
+        if len(name) >= 3 and not ADDRESS_BAD_RE.search(name):
+            return "площадь " + name
     m = ADDRESS_RE.search(text)
     if m:
         a = util.one_line(m.group(1), 90)
         a = a.strip(" ,.;:-")
-        if len(a) >= 5:
+        if len(a) >= 5 and not ADDRESS_BAD_RE.search(a):
             return a
     return None
 

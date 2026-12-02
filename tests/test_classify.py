@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.extract import build_event, classify_info, is_likely_event  # noqa: E402
+from src.dates import extract_address  # noqa: E402
 
 REF = datetime(2026, 12, 2)
 
@@ -90,6 +91,15 @@ def main():
         if bool(ev) != expected:
             failed += 1
             print(f"EVENT FAIL: {ev} != {expected} | {text[:70]}")
+    addr_cases = [
+        ("Традиционная ярмарка откроется 4 декабря на площади Победы", "площадь Победы"),
+        ("Среди новинок — каток площадью около 1000 м², сцена и выставка", None),
+    ]
+    for text, expect in addr_cases:
+        got = extract_address(text)
+        if got != expect:
+            failed += 1
+            print(f"ADDR FAIL: {got!r} != {expect!r} | {text[:50]}")
     for raw, source, expected_cat in CATEGORY_CASES:
         ev = build_event(raw, source, REF)
         got_cat = (ev or {}).get("category")

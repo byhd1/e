@@ -209,6 +209,21 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
+    # 地址纠错：按正文重新提取地址（排除"面积"等误判）
+    addr_fixed = 0
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        new_addr = dates.extract_address(blob)
+        old_addr = e.get("address")
+        if new_addr and new_addr != old_addr:
+            e["address"] = new_addr
+            addr_fixed += 1
+        elif not new_addr and old_addr and re.search(r"(м²|м2|площадью|около\s*\d)", old_addr, re.I):
+            e["address"] = None
+            addr_fixed += 1
+    if addr_fixed:
+        util.log(f"地址纠正：{addr_fixed} 条活动地址已更新")
+
     # 分类纠错：按最新关键词重新判定活动类别
     cat_fixed = 0
     for e in events:

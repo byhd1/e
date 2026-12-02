@@ -190,7 +190,9 @@ def detect_category(text):
 
 def detect_event_category(title, text="", venue=""):
     """活动分类：标题+正文优先，场馆只作兜底。"""
-    cat, _ = detect_category(" ".join([title or "", text or ""]))
+    cat, _ = detect_category(title or "")
+    if not cat:
+        cat, _ = detect_category(" ".join([title or "", text or ""]))
     if not cat and venue:
         cat, _ = detect_category(venue)
         if not cat:
