@@ -1137,10 +1137,17 @@
       var k = el.getAttribute("data-i18n");
       if(k) el.textContent = t(k);
     });
-    var sw = document.getElementById("langSwitch");
-    if(sw) sw.querySelectorAll("button").forEach(function(b){
-      b.classList.toggle("on", b.getAttribute("data-lang")===LANG);
-    });
+    var sel = document.getElementById("langSel");
+    if(sel){
+      if(!sel.options.length){
+        LANG_LIST.forEach(function(pair){
+          var o = document.createElement("option");
+          o.value = pair[0]; o.textContent = pair[1];
+          sel.appendChild(o);
+        });
+      }
+      sel.value = LANG;
+    }
   }
 
   // =============================== 来源状态 ===============================
@@ -1193,10 +1200,8 @@
     state.tab = tb;
     renderAll();
   });
-  document.getElementById("langSwitch").addEventListener("click", function(ev){
-    var b = ev.target.closest("button[data-lang]");
-    if(!b) return;
-    var l = b.getAttribute("data-lang");
+  document.getElementById("langSel").addEventListener("change", function(ev){
+    var l = ev.target.value;
     if(!DATA[l] || l===LANG) return;
     LANG = l;
     try{ localStorage.setItem("be_lang_v2", l); }catch(e){}
