@@ -103,6 +103,104 @@ def render(cfg, events, sources_meta, infos=None):
     except Exception as e:  # noqa: BLE001
         util.log(f"翻译跳过：{e}")
 
+    # ---- 界面文字翻译（15 种新语言） ----
+    ui_i18n = {}
+    try:
+        from .translate import Translator
+        tr = Translator(settings)
+        NEW_CODES = ["bn", "ar", "fr", "he", "fa", "kk", "ko", "lt", "dv",
+                     "mn", "ur", "tk", "tr", "uz", "uk"]
+        UI_STRINGS = {
+            "siteTitle": "Belarus Events Calendar",
+            "subtitle": "Auto-aggregated from venue websites and public Telegram channels",
+            "updated": "Updated",
+            "minskTime": "Minsk time",
+            "futureEvents": "Upcoming",
+            "totalEvents": "In database",
+            "sources": "Sources",
+            "searchPh": "Search events, venues, addresses or cities…",
+            "labelTime": "When",
+            "labelCat": "Category",
+            "labelCity": "City",
+            "labelPrice": "Price",
+            "labelSource": "Source",
+            "all": "All",
+            "today": "Today",
+            "tomorrow": "Tomorrow",
+            "week": "Next 7 days",
+            "month": "Next 30 days",
+            "upcomingAll": "Upcoming",
+            "pastEvents": "Past",
+            "allTime": "All time",
+            "free": "Free",
+            "paid": "Paid",
+            "unlabeled": "Unlabeled",
+            "trainTickets": "Train tickets",
+            "busTickets": "Bus tickets",
+            "weather": "Weather (Ventusky)",
+            "currency": "Currency rates",
+            "lawLink": "Belarusian legislation",
+            "feedback": "Feedback",
+            "tabEvents": "Events",
+            "tabInfo": "Official info",
+            "infoLaw": "Laws",
+            "infoTraffic": "Traffic rules",
+            "infoRoad": "Roads",
+            "infoChecks": "Checks",
+            "infoEmptyTitle": "No official updates yet",
+            "infoEmptySub": "New laws, traffic rules, road closures and checks appear here automatically",
+            "infoPosted": "posted",
+            "copyAddress": "Copy address",
+            "copied": "Address copied",
+            "exportCsv": "Download CSV ↓",
+            "filtered": "filtered / {n} upcoming in total",
+            "emptyTitle": "No matching events",
+            "emptySub": "Try another keyword or tap All to reset filters",
+            "tbd": "Time TBD",
+            "multiDay": "All day / multi-day",
+            "typeSite": "Website",
+            "typeTelegram": "Telegram",
+            "srcSummary": "Source status ({n})",
+            "thSource": "Source",
+            "thType": "Type",
+            "thLastRun": "Last run",
+            "thFetched": "Fetched",
+            "thKept": "Events",
+            "thTotal": "In DB",
+            "filters": "Filters",
+            "fine1": "This page is generated automatically from public sources. There may be omissions or changes — please verify with the source page.",
+            "fine2": "The page works offline; run run.bat to refresh the data.",
+            "unitTpl": "{n} events",
+            "countTpl": "{n} events found",
+            "infoTpl": "{n} updates",
+        }
+        UI_CATS = {"concert": "Concert", "theater": "Theatre", "exhibition": "Exhibition",
+                   "festival": "Festival", "fair": "Fair", "cinema": "Cinema",
+                   "excursion": "Tour", "masterclass": "Workshop", "kids": "Kids",
+                   "sport": "Sports", "party": "Party", "standup": "Stand-up",
+                   "quiz": "Quiz", "show": "Show", "meeting": "Meetup", "other": "Other"}
+        UI_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                     "August", "September", "October", "November", "December"]
+        UI_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday",
+                       "Friday", "Saturday"]
+        if tr.available():
+            for code in NEW_CODES:
+                srcs = (list(UI_STRINGS.values()) + list(UI_CATS.values())
+                        + UI_MONTHS + UI_WEEKDAYS)
+                got = tr.translate(srcs, code)
+                strings = {k: got.get(v, v) for k, v in UI_STRINGS.items()}
+                cats = {k: got.get(v, v) for k, v in UI_CATS.items()}
+                months = [got.get(m, m) for m in UI_MONTHS]
+                weekdays = [got.get(w, w) for w in UI_WEEKDAYS]
+                ui_i18n[code] = {"strings": strings, "cats": cats,
+                                 "months": months, "weekdays": weekdays}
+            tr.save()
+            util.log(f"界面翻译：{len(ui_i18n)} 种语言")
+        else:
+            util.log("界面翻译跳过：未配置 API Key")
+    except Exception as e:  # noqa: BLE001
+        util.log(f"界面翻译跳过：{e}")
+
     # ---- 特色来源（例如自己的学校频道），前端会显示成独立筛选选项 ----
     featured = []
     for s in cfg.get("sources", []):
@@ -200,6 +298,7 @@ def render(cfg, events, sources_meta, infos=None):
             .replace("__EVENTS_JSON__", _json_for_script(rows))
             .replace("__INFOS_JSON__", _json_for_script(info_rows))
             .replace("__CITIES_JSON__", _json_for_script(cities_i18n))
+            .replace("__UI_JSON__", _json_for_script(ui_i18n))
             .replace("__FEATURED_JSON__", _json_for_script(featured))
             .replace("__SOURCES_JSON__", _json_for_script(src_rows)))
 

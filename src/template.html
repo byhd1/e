@@ -380,6 +380,7 @@
 <script id="events-data" type="application/json">__EVENTS_JSON__</script>
 <script id="infos-data" type="application/json">__INFOS_JSON__</script>
 <script id="cities-data" type="application/json">__CITIES_JSON__</script>
+<script id="ui-data" type="application/json">__UI_JSON__</script>
 <script id="sources-data" type="application/json">__SOURCES_JSON__</script>
 <script id="featured-data" type="application/json">__FEATURED_JSON__</script>
 <script>
@@ -706,9 +707,23 @@
     ["kk","Қазақша"],["ko","한국어"],["lt","Lietuvių"],["dv","ދިވެހި"],["mn","Монгол"],
     ["ur","اردو"],["tk","Türkmençe"],["tr","Türkçe"],["uz","Oʻzbekcha"],["uk","Українська"]
   ];
-  // 新增语言：界面文字暂用英文，活动名/地名按各自语言翻译
+  // 新增语言：用构建时翻译好的界面文案合并；缺项回退英文
+  var UI_I18N = JSON.parse(document.getElementById("ui-data").textContent || "{}");
+  var RTL_LANGS = ["ar","he","fa","ur"];
   ["bn","ar","fr","he","fa","kk","ko","lt","dv","mn","ur","tk","tr","uz","uk"].forEach(function(code){
-    if(!DATA[code]) DATA[code] = DATA.en;
+    var u = UI_I18N[code];
+    if(!u){ if(!DATA[code]) DATA[code] = DATA.en; return; }
+    var base = {};
+    for(var k in DATA.en) base[k] = DATA.en[k];
+    if(u.strings){ for(var sk in u.strings) base[sk] = u.strings[sk]; }
+    if(u.cats){ var cc = {}; for(var ck in DATA.en.cats) cc[ck] = DATA.en.cats[ck]; for(var ck2 in u.cats) cc[ck2] = u.cats[ck2]; base.cats = cc; }
+    var months = u.months || null;
+    if(months){ base.fmtDate = (function(mm){ return function(d){ return mm[d.getMonth()] + " " + d.getDate(); }; })(months); }
+    base.weekdays = u.weekdays || DATA.en.weekdays;
+    base.unitDay = (function(b){ return function(n){ return String(b.unitTpl || "{n}").replace("{n}", n); }; })(base);
+    base.count = (function(b){ return function(n){ return String(b.countTpl || "{n}").replace("{n}", n); }; })(base);
+    base.infoCount = (function(b){ return function(n){ return String(b.infoTpl || "{n}").replace("{n}", n); }; })(base);
+    DATA[code] = base;
   });
 
   var CITY_I18N = JSON.parse(document.getElementById("cities-data").textContent || "{}");
@@ -1100,7 +1115,10 @@
   // =============================== 静态文案 ===============================
   function applyStatic(){
     document.title = t("siteTitle");
-    try{ document.documentElement.lang = ({zh:"zh-CN", ru:"ru", en:"en"})[LANG] || "zh-CN"; }catch(e){}
+    try{
+      document.documentElement.lang = LANG;
+      document.documentElement.dir = (RTL_LANGS.indexOf(LANG) >= 0) ? "rtl" : "ltr";
+    }catch(e){}
     document.getElementById("siteTitle").textContent = t("siteTitle");
     document.getElementById("subLine").textContent =
       t("subtitle") + " · " + t("updated") + " " + GEN_TIME + " (" + t("minskTime") + ")";
