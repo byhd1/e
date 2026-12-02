@@ -357,7 +357,6 @@
     <div class="filter-rows" id="eventFilters">
       <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
-      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
       <div class="frow" id="srcRow"><span class="flabel" data-i18n="labelSource">Источник</span><div class="chips" id="srcChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
       <div class="frow range-row">
@@ -368,6 +367,7 @@
         <button type="button" class="mini-btn" id="applyRange">OK</button>
         <button type="button" class="mini-btn ghost" id="clearRange">✕</button>
       </div>
+      <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
     </div>
   </section>
 
@@ -945,6 +945,8 @@
   function countFor(dim, val){
     return EV.filter(function(e){
       if(!matchesExcept(e, dim)) return false;
+      // 城市维度：只统计有具体城市的活动，未识别的城市不计入"全部"
+      if(dim === "city" && val === "all") return !!e.c;
       return val == null || dimMatch(e, dim, val);
     }).length;
   }
