@@ -39,6 +39,21 @@ EVENT_CASES = [
 ]
 
 
+CATEGORY_CASES = [
+    # 演出场地是"冰宫/体育馆"，但内容是演唱会 → 不能判成体育
+    ({"title": "SHAMAN", "text": "SHAMAN. Концерт 12 декабря в 19:00."},
+     {"id": "ticketpro", "type": "event", "city": "Гродно",
+      "venue": "Ледовый Дворец, г.Гродно", "date": "2026-12-12"},
+     "concert"),
+    # 真正的体育比赛 → 体育
+    ({"title": "Хоккей. Неман — Динамо Минск",
+      "text": "Хоккейный матч пройдёт 12 декабря в 19:00."},
+     {"id": "ticketpro", "type": "event", "city": "Гродно",
+      "venue": "Ледовый Дворец", "date": "2026-12-12"},
+     "sport"),
+]
+
+
 CITY_CASES = [
     # 正文没写城市 → 用来源频道城市（维捷布斯克频道）
     ({"title": "5 декабря в городе стартуют первые новогодние ярмарки",
@@ -75,6 +90,12 @@ def main():
         if bool(ev) != expected:
             failed += 1
             print(f"EVENT FAIL: {ev} != {expected} | {text[:70]}")
+    for raw, source, expected_cat in CATEGORY_CASES:
+        ev = build_event(raw, source, REF)
+        got_cat = (ev or {}).get("category")
+        if got_cat != expected_cat:
+            failed += 1
+            print(f"CAT FAIL: {got_cat} != {expected_cat} | {raw.get('title')}")
     if failed:
         print(f"{failed} 个用例失败")
         raise SystemExit(1)
