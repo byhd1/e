@@ -209,8 +209,7 @@ def build(cfg):
             })
             e["is_free"] = v
             if v == 0 and not e.get("price"):
-                m = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)",
-                              blob.lower())
+                m = extract.MONEY_RE.search(blob.lower())
                 if m:
                     e["price"] = m.group(1).replace(",", ".") + " BYN"
     if price_fixes:

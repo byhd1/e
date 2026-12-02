@@ -400,19 +400,30 @@ ENTRY_FREE_RE = re.compile(
     r"вход\w*\s+без\s+плат)", re.I)
 
 
+MONEY_RE = re.compile(
+    r"(\d{1,6}(?:[.,]\d{1,2})?)\s*"
+    r"(?:руб|byn|бел\.?\s*руб|р\.|br\.?|бр|\$|€|usd|eur|долл|евро)", re.I)
+PRICE_TITLE_RE = re.compile(r"(це[нн]\w*|прайс|стоимост\w*|тариф\w*|расценк\w*)", re.I)
+
+
 def classify_price(price, text=""):
     """0=收费, 1=免费, None=未标注。"""
     blob = f"{price or ''} {text or ''}".lower()
-    money = re.search(
-        r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
+    money = MONEY_RE.search(blob)
     has_money = bool(money) and _num_positive(money.group(1))
+    # 价格表：出现 2 个以上带货币的数字 → 一定是收费服务
+    price_items = [m.group(1) for m in MONEY_RE.finditer(blob)
+                   if _num_positive(m.group(1))]
+    if len(price_items) >= 2:
+        return 0
     # 1) 明确免费入场
     if ENTRY_FREE_RE.search(blob):
         return 1
     # 2) "вход/билет" 后紧跟价格
     entry_paid = re.search(
         r"(?:вход|входн\w*|билет\w*)\s*(?:—|-|:)?\s*"
-        r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
+        r"(\d{1,6}(?:[.,]\d{1,2})?)\s*"
+        r"(?:руб|byn|бел\.?\s*руб|р\.|br\.?|бр|\$|€|usd|eur|долл|евро)", blob)
     if entry_paid and _num_positive(entry_paid.group(1)):
         return 0
     # 3) 提到购票方式（但没写"免费入场"）→ 收费
@@ -421,7 +432,10 @@ def classify_price(price, text=""):
     # 4) 任意位置的价格
     if has_money:
         return 0
-    # 5) 泛泛的"免费"
+    # 5) 标题/正文提到"价格、资费、价目"且有任意货币数字 → 收费
+    if PRICE_TITLE_RE.search(blob) and price_items:
+        return 0
+    # 6) 泛泛的"免费"
     if re.search(r"бесплат|свободн\w*\s+вход|free\s+admission", blob):
         return 1
     return None
@@ -553,8 +567,7 @@ def build_event(raw, source, ref_dt=None):
     _free = is_free_event(raw.get("price"), _blob, source)
     _price = clean_price(raw.get("price"))
     if not _price and _free == 0:
-        _m = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)",
-                       _blob.lower())
+        _m = MONEY_RE.search(_blob.lower())
         if _m:
             _price = _m.group(1).replace(",", ".") + " BYN"
     return {

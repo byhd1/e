@@ -33,6 +33,8 @@ INCLUDE_FILES = [
     "run.bat", "share.bat", "_python.bat", "发布到公网.md", "GitHub自动更新.md",
     "data/translations.json",
     "data/events.db",
+    "tests/test_price.py",
+    "tests/test_classify.py",
 ]
 BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
