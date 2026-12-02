@@ -183,7 +183,8 @@ def render(cfg, events, sources_meta, infos=None):
                      "August", "September", "October", "November", "December"]
         UI_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday",
                        "Friday", "Saturday"]
-        if tr.available():
+        ui_tr = True  # 缓存命中即可，无 Key 的 CI 环境也能复用已翻译文案
+        if ui_tr:
             for code in NEW_CODES:
                 srcs = (list(UI_STRINGS.values()) + list(UI_CATS.values())
                         + UI_MONTHS + UI_WEEKDAYS)
