@@ -377,12 +377,30 @@ def strip_age(t):
 
 
 def classify_price(price, text=""):
-    """0=收费, 1=免费, None=未标注。"""
+    """0=收费, 1=免费, None=未标注。
+
+    优先级：
+      1) "вход/билет" 后紧跟价格数字 → 收费
+      2) "вход свободный / бесплатный вход" → 免费
+      3) 正文任意位置有价格数字 → 收费
+      4) 出现 "бесплатно" → 免费
+    """
     blob = f"{price or ''} {text or ''}".lower()
-    # 明确"免费"字样（但同一句里有价格数字时仍按收费处理）
-    explicit_free = re.search(r"бесплат|вход\s+свободн|свободн\w*\s+вход|"
-                              r"free\s+admission|вход\s+без\s+плат", blob)
-    # 文本里的价格（"вход: 5 рублей", "билет 25 BYN", "от 10 руб."）
+    entry_free = re.search(
+        r"(вход\w*\s*(?:—|-|:)?\s*(?:бесплатн|свободн)|"
+        r"(?:бесплатн|свободн)\w*\s+(?:вход|посещени)|free\s+entry|"
+        r"вход\w*\s+без\s+плат)", blob)
+    entry_paid = re.search(
+        r"(?:вход|входн\w*|билет\w*)\s*(?:—|-|:)?\s*"
+        r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
+    if entry_free and not entry_paid:
+        return 1
+    if entry_paid:
+        try:
+            if float(entry_paid.group(1).replace(",", ".")) > 0:
+                return 0
+        except ValueError:
+            pass
     money = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
     if money:
         try:
@@ -390,21 +408,8 @@ def classify_price(price, text=""):
                 return 0
         except ValueError:
             pass
-    if explicit_free:
+    if re.search(r"бесплат|свободн\w*\s+вход|free\s+admission", blob):
         return 1
-    p = (price or "").strip().lower()
-    if p:
-        nums = re.findall(r"\d+(?:[.,]\d+)?", p)
-        vals = []
-        for n in nums:
-            try:
-                vals.append(float(n.replace(",", ".")))
-            except ValueError:
-                continue
-        if any(v > 0 for v in vals):
-            return 0
-        if vals:
-            return 1
     return None
 
 
