@@ -79,7 +79,7 @@
   .frow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f1f3f7;min-width:0}
   .frow:last-child{border-bottom:0}
   .flabel{flex:0 0 52px;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
-  .chips{display:flex;gap:7px;overflow-x:auto;padding:1px;scrollbar-width:none;min-width:0;max-width:100%;flex:1 1 auto}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;overflow:visible;padding:1px;min-width:0;max-width:100%;flex:1 1 auto}
   .chips::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475569;
@@ -239,6 +239,8 @@
   .filter-toggle:hover{border-color:#c7d2fe;color:var(--accent-2)}
   .filter-toggle .chev{font-size:11px;opacity:.7}
   .filter-rows.collapsed{display:none}
+  .filter-foot{display:flex;justify-content:flex-end;margin-top:10px;padding-top:10px;
+    border-top:1px dashed var(--line)}
 
   /* 火车票等外部链接 */
   .quick-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -368,6 +370,11 @@
         <button type="button" class="mini-btn ghost" id="clearRange">✕</button>
       </div>
       <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
+      <div class="filter-foot">
+        <button class="filter-toggle" type="button" id="filterToggleBottom">
+          <span id="filterToggleBottomLabel">⚙️ Фильтры</span><span class="chev">▲</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1356,6 +1363,8 @@
     document.getElementById("filterToggleLabel").textContent = n ? label + " (" + n + ")" : label;
     panel.classList.toggle("collapsed", filtersCollapsed);
     document.getElementById("filterChev").textContent = filtersCollapsed ? "▸" : "▾";
+    var ftbl = document.getElementById("filterToggleBottomLabel");
+    if(ftbl) ftbl.textContent = "⚙️ " + t("filters");
   }
 
   function renderAll(){
@@ -1498,11 +1507,16 @@
     state.date = "upcoming";
     renderAll();
   });
-  document.getElementById("filterToggle").addEventListener("click", function(){
-    filtersCollapsed = !filtersCollapsed;
-    try { localStorage.setItem("be_filters_collapsed", filtersCollapsed ? "1" : "0"); } catch(e){}
+  function setFiltersCollapsed(v){
+    filtersCollapsed = v;
+    try { localStorage.setItem("be_filters_collapsed", v ? "1" : "0"); } catch(e){}
     renderFilterToggle();
+  }
+  document.getElementById("filterToggle").addEventListener("click", function(){
+    setFiltersCollapsed(!filtersCollapsed);
   });
+  var ftb = document.getElementById("filterToggleBottom");
+  if(ftb) ftb.addEventListener("click", function(){ setFiltersCollapsed(true); });
   document.getElementById("tabs").addEventListener("click", function(ev){
     var b = ev.target.closest("button[data-tab]");
     if(!b) return;
