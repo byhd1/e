@@ -165,7 +165,11 @@ def build(cfg):
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
     # 兜底清理 + 审核日志：历史库里误收的"伪活动"
     def _pseudo_reason(e):
-        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        title = (e.get("title") or "").strip()
+        letters = re.findall(r"[А-Яа-яЁёA-Za-z]", title)
+        if len(letters) < 3 or len(title) < 6:
+            return "规则：无效标题"
+        blob = title + " " + (e.get("description") or "")
         if extract.SALE_NEWS_RE.search(blob):
             return "规则：拍卖/出售/招标"
         if extract.URBAN_NEWS_RE.search(blob):

@@ -252,8 +252,8 @@ class Translator:
             return out
         provider = self.provider
         if provider == "deepseek" and not self.ds_key:
-            # 无 Key 时只使用缓存，不再回退（避免 CI 长时间等待超时）
-            return {}
+            # 无 Key：保留已缓存的译文，未翻译的条目留空（不回退以免长时间等待）
+            return out
         if provider == "deepseek":
             got = self._translate_deepseek(pending, lang)
         else:
