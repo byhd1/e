@@ -36,12 +36,14 @@
       "tk": "30-njy noýabrdan 4-nji dekabra çenli geçiriljek ýyllyk «Hukuk fakultetiniň hepdeligi» çäresine gatnaşmaga çagyrýarys. Çäräniň meýilnamasy ösdürmäge gönükdirilendir…",
       "tr": "30 Kasım - 4 Aralık tarihleri arasında düzenlenecek geleneksel «Hukuk Fakültesi Haftası»na katılmaya davetlisiniz. Etkinlik programı gelişimi hedefliyor…",
       "uz": "30-noyabrdan 4-dekabrgacha bo'lib o'tadigan yillik «Yuridik fakultet haftaligi»da ishtirok etishga taklif qilamiz. Tadbir dasturi rivojlantirishga qaratilgan…",
-      "uk": "Запрошуємо взяти участь у щорічному «Тижні юридичного факультету», який пройде з 30 листопада по 4 грудня Програма заходу спрямована на розвиток п…"
+      "uk": "Запрошуємо взяти участь у щорічному «Тижні юридичного факультету», який пройде з 30 листопада по 4 грудня Програма заходу спрямована на розвиток п…",
+      "be": "Запрашаем прыняць удзел у штогадовым «Тыдні юрыдычнага факультэта», які пройдзе з 30 лістапада па 4 снежня. Праграма мерапрыемства накіравана на развіццё п…",
+      "ta": "30 நவம்பர் முதல் 4 டிசம்பர் வரை நடைபெறும் வருடாந்திர \"சட்டப் பீட வாரம்\" நிகழ்வில் பங்கேற்க அழைக்கிறோம். நிகழ்வின் நிரல் வளர்ச்சியை நோக்கமாகக் கொண்டுள்ளது…"
     }
   },
   {
     "id": "c637a8c547ba415f25b3",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Приглашаем принять участие в ежегодной «Неделе юридического факультета», которая пройдет с 30 ноября по 4 декабря",
     "d": "2026-11-30",
     "e": "2026-12-04",
@@ -59,15 +61,18 @@
     "wd": "周一",
     "tl": {
       "zh": "诚邀您参加将于11月30日至12月4日举行的年度“法学院周”",
-      "en": "We invite you to take part in the annual \"Week of the Faculty of Law\", which will be held from November 30 to December 4",
-      "hi": "हम वार्षिक «विधि संकाय सप्ताह» में भाग लेने के लिए आमंत्रित करते हैं, जो 30 नवंबर से 4 दिसंबर तक आयोजित होगा",
+      "en": "We invite you to take part in the annual \"Law Faculty Week\", which will be held from November 30 to December 4",
+      "hi": "हम आपको वार्षिक «विधि संकाय सप्ताह» में भाग लेने के लिए आमंत्रित करते हैं, जो 30 नवंबर से 4 दिसंबर तक आयोजित होगा",
       "si": "30 නොවැම්බර් සිට 4 දෙසැම්බර් දක්වා පැවැත්වෙන වාර්ෂික \"නීති පීඨ සතිය\" සඳහා සහභාගී වීමට අපි ඔබට ආරාධනා කරමු",
-      "bn": "আমরা আপনাকে বার্ষিক \"আইন অনুষদের সপ্তাহ\"-এ অংশগ্রহণের আমন্ত্রণ জানাচ্ছি, যা ৩০ নভেম্বর থেকে ৪ ডিসেম্বর পর্যন্ত অনুষ্ঠিত হবে",
+      "bn": "আমরা বার্ষিক «আইন অনুষদের সপ্তাহ»-এ অংশগ্রহণের জন্য আমন্ত্রণ জানাচ্ছি, যা ৩০ নভেম্বর থেকে ৪ ডিসেম্বর পর্যন্ত অনুষ্ঠিত হবে",
       "ar": "ندعوكم للمشاركة في «أسبوع كلية الحقوق» السنوي، الذي سيقام من 30 نوفمبر إلى 4 ديسمبر",
       "fr": "Nous vous invitons à participer à la « Semaine annuelle de la faculté de droit », qui se déroulera du 30 novembre au 4 décembre",
       "he": "אנו מזמינים להשתתף ב\"שבוע הפקולטה למשפטים\" השנתי, שיתקיים בין 30 בנובמבר ל-4 בדצמבר",
       "fa": "از شما دعوت می‌کنیم در «هفته سالانه دانشکده حقوق» که از ۳۰ نوامبر تا ۴ دسامبر برگزار می‌شود، شرکت کنید",
-      "kk": "Сізді 30 қарашадан 4 желтоқсанға дейін өтетін жыл сайынғы «Заң факультетінің апталығына» қатысуға шақырамыз"
+      "kk": "Сізді 30 қарашадан 4 желтоқсанға дейін өтетін жыл сайынғы «Заң факультетінің апталығына» қатысуға шақырамыз",
+      "ko": "연례 \"법학부 주간\"에 참여하시기를 초대합니다. 행사는 11월 30일부터 12월 4일까지 진행됩니다",
+      "lt": "Kviečiame dalyvauti kasmetinėje „Teisės fakulteto savaitėje“, kuri vyks lapkričio 30 – gruodžio 4 d.",
+      "dv": "ކޮންމެ އަހަރަކު ބާއްވާ «ޤާނޫނީ ފެކަލްޓީގެ ހަފްތާ» ގައި ބައިވެރިވުމަށް ދަޢުވަތު އަރުވަމެވެ. އެއީ ނޮވެންބަރު 30 އިން ޑިސެންބަރު 4 އާ ދެމެދު ބާއްވާނެ ހަފްތާއެކެވެ."
     }
   },
   {
@@ -106,87 +111,9 @@
       "ur": "بیلے «بلبل»",
       "tk": "«Bilbil» baleti",
       "tr": "\"Bülbül\" balesi",
-      "uz": "«Bulbul» baleti"
-    }
-  },
-  {
-    "id": "8189e338026693676c72",
-    "fs": "2026-12-02",
-    "t": "Махляры",
-    "d": "2026-12-02",
-    "e": "",
-    "tm": "",
-    "v": "Республиканский театр белорусской драматургии, Минск",
-    "a": "ул. Кропоткина, 44",
-    "c": "Минск",
-    "cat": "theater",
-    "p": "от 49,50",
-    "f": 0,
-    "u": "https://ticketpro.by/ru/event/maxlyary",
-    "s": "Ticketpro · 12 个主要场馆",
-    "sid": "ticketpro",
-    "ds": "",
-    "wd": "周三",
-    "tl": {
-      "zh": "马赫利亚里",
-      "en": "Makhlyary",
-      "hi": "माखलारी",
-      "si": "මහ්ලර්වරු",
-      "bn": "\"মাখলিয়ারি\"",
-      "ar": "محتالون",
-      "fr": "Makhliary",
-      "he": "מחליארי",
-      "fa": "ماهلاری",
-      "kk": "Махлярлар",
-      "ko": "마흘랴리",
-      "lt": "Aferistai",
-      "dv": "މަހްލިޔާރުން",
-      "mn": "Махлярууд",
-      "ur": "مخلیارے",
-      "tk": "Mahlýarlar",
-      "tr": "Dolandırıcılar",
-      "uz": "Maxlyarlar",
-      "uk": "Махляри"
-    }
-  },
-  {
-    "id": "a982e84bd81fc032168e",
-    "fs": "2026-12-02",
-    "t": "Дело о серийной любви",
-    "d": "2026-12-02",
-    "e": "",
-    "tm": "",
-    "v": "Гомельский областной драматический театр, Гомель",
-    "a": "пл. им. Ленина, 1",
-    "c": "Гомель",
-    "cat": "theater",
-    "p": "от 25",
-    "f": 0,
-    "u": "https://ticketpro.by/ru/event/delo-o-serijnoj-lyubvi",
-    "s": "Ticketpro · 12 个主要场馆",
-    "sid": "ticketpro",
-    "ds": "",
-    "wd": "周三",
-    "tl": {
-      "zh": "连环爱情案",
-      "en": "The Case of Serial Love",
-      "hi": "सीरियल लव का मामला",
-      "si": "අඛණ්ඩ ප්‍රේමයේ නඩුව",
-      "bn": "সিরিয়াল প্রেমের মামলা",
-      "ar": "قضية الحب المتسلسل",
-      "fr": "L'Affaire de l'amour en série",
-      "he": "התיק של אהבה סדרתית",
-      "fa": "پرونده عشق زنجیره‌ای",
-      "kk": "Сериялық махаббат туралы іс",
-      "ko": "연쇄 사랑 사건",
-      "lt": "Serijinės meilės byla",
-      "dv": "ސިލްސިލާ ލޯބީގެ މައްސަލަ",
-      "mn": "Цуврал хайрын хэрэг",
-      "ur": "سیریل محبت کا مقدمہ",
-      "tk": "Yzygiderli söýgi baradaky iş",
-      "tr": "Seri Aşk Davası",
-      "uz": "Ketma-ket sevgi ishi",
-      "uk": "Справа про серійне кохання"
+      "uz": "«Bulbul» baleti",
+      "be": "Балет \"Салавей\"",
+      "ta": "\"நைட்டிங்கேல்\" பாலே"
     }
   },
   {
@@ -226,7 +153,9 @@
       "tk": "Şekspiriň ähli pýesalary bir agşamda",
       "tr": "Bir Akşamda Tüm Shakespeare Oyunları",
       "uz": "Shekspirning barcha pyesalari bir kechada",
-      "uk": "Усі п'єси Шекспіра за один вечір"
+      "uk": "Усі п'єси Шекспіра за один вечір",
+      "be": "Усе п'есы Шэкспіра за адзін вечар",
+      "ta": "ஷேக்ஸ்பியரின் அனைத்து நாடகங்களும் ஒரே மாலையில்"
     }
   },
   {
@@ -266,7 +195,9 @@
       "tk": "Ýarym gije talaňçylyk",
       "tr": "Gece Yarısı Soygunu",
       "uz": "Yarim kechada talonchilik",
-      "uk": "Пограбування опівночі"
+      "uk": "Пограбування опівночі",
+      "be": "Рабаванне ў поўнач",
+      "ta": "நள்ளிரவில் கொள்ளை"
     }
   },
   {
@@ -306,47 +237,9 @@
       "tk": "Ýanýoldaşyňyzyň samsyklygy (CDO)",
       "tr": "Kocanızın Aptalı (CDO)",
       "uz": "Sizning eringiz ahmoq (CDO)",
-      "uk": "Дурень вашого чоловіка (ЦДО)"
-    }
-  },
-  {
-    "id": "6e220d8c1986cf9d9840",
-    "fs": "2026-12-02",
-    "t": "«Искра» – лидер турнирной таблицы",
-    "d": "2026-12-02",
-    "e": "",
-    "tm": "",
-    "v": "",
-    "a": "",
-    "c": "Новополоцк",
-    "cat": "sport",
-    "p": "",
-    "f": 1,
-    "u": "https://t.me/zlobin_21/150514",
-    "s": "Жлобин · городские новости",
-    "sid": "tg-zhlobin",
-    "ds": "🔥 «Искра» – лидер турнирной таблицы После семи игр наша команда идет первой: 18 очков, шесть побед, разница партий 14. 🧐 Соперники дышат в спину: «Коммунальник-ГрГУ» тоже набрал 18 очков, но сыграл на матч больше и уступает по разнице сетов. Третьей идет «Лiлея-Новополоцк» с 16 очками. ➡️ Уже в среду, 2 декабря, отправляемся на выезд к РГУОР-2010. 💪 Настраиваемся укреплять лидерство",
-    "wd": "周三",
-    "tl": {
-      "zh": "“伊斯克拉”队——积分榜领先者",
-      "en": "\"Iskra\" — the leader of the tournament table",
-      "hi": "«इस्क्रा» – टूर्नामेंट तालिका में अग्रणी",
-      "si": "\"ඉස්ක්‍රා\" — තරග වගුවේ ප්‍රමුඛයා",
-      "bn": "\"ইসক্রা\" — টুর্নামেন্ট টেবিলের শীর্ষে",
-      "ar": "«إيسكرا» – متصدر جدول الترتيب",
-      "fr": "« Iskra » – leader du classement du tournoi",
-      "he": "'איסקרה' — מובילת טבלת הטורניר",
-      "fa": "«ایسکرا» — صدرنشین جدول مسابقات",
-      "kk": "«Искра» – турнир кестесінің көшбасшысы",
-      "ko": "«이스크라» – 리그 순위표 선두",
-      "lt": "„Iskra“ – turnyrinės lentelės lyderė",
-      "dv": "«އިސްކްރާ» — ޓޯނަމެންޓް ޓޭބަލްގެ ލީޑަރ",
-      "mn": "«Искра» — тэмцээний хүснэгтийн тэргүүлэгч",
-      "ur": "«اسکرا» ٹورنامنٹ ٹیبل کا لیڈر",
-      "tk": "«Iskra» — ýaryş tablisasynyň lideri",
-      "tr": "«Iskra» puan tablosunun lideri",
-      "uz": "«Iskra» — turnir jadvalining yetakchisi",
-      "uk": "«Іскра» – лідер турнірної таблиці"
+      "uk": "Дурень вашого чоловіка (ЦДО)",
+      "be": "Дурань вашага мужа (ЦДА)",
+      "ta": "உங்கள் கணவர் முட்டாள் (ЦДО)"
     }
   },
   {
@@ -386,7 +279,9 @@
       "tk": "2-nji dekabrdan 13-nji dekabra çenli «Witebsk» konsert zalynda Täze ýyl ýarmarkasy geçiriler",
       "tr": "2-13 Aralık tarihleri arasında \"Vitebsk\" Konser Salonu'nda yılbaşı fuarı düzenlenecek",
       "uz": "2-dekabrdan 13-dekabrgacha «Vitebsk» konsert zalida yangi yil yarmarkasi bo'lib o'tadi",
-      "uk": "З 2 по 13 грудня в КЗ «Вітебськ» пройде новорічний ярмарок"
+      "uk": "З 2 по 13 грудня в КЗ «Вітебськ» пройде новорічний ярмарок",
+      "be": "З 2 па 13 снежня ў КЗ «Віцебск» пройдзе навагодні кірмаш",
+      "ta": "டிசம்பர் 2 முதல் 13 வரை \"விடெப்ஸ்க்\" கச்சேரி அரங்கில் புத்தாண்டு கண்காட்சி நடைபெறும்"
     }
   },
   {
@@ -426,47 +321,9 @@
       "tk": "2-nji dekabrdan 13-nji dekabra çenli «Witebsk» konsert zalynda Täze ýyl ýarmarkasy geçiriler. Şäheriň we welaýatyň ussatlary öz önümlerini hödürlärler.",
       "tr": "2-13 Aralık tarihleri arasında \"Vitebsk\" Konser Salonu'nda yılbaşı fuarı düzenlenecek. Şehir ve bölgeden ustalar ürünlerini sergileyecek.",
       "uz": "2-dekabrdan 13-dekabrgacha «Vitebsk» konsert zalida yangi yil yarmarkasi bo‘lib o‘tadi. Shahar va viloyat ustalari o‘z mahsulotlarini taqdim etadilar.",
-      "uk": "З 2 по 13 грудня в КЗ «Вітебськ» пройде новорічний ярмарок. Майстри з міста та області представлять свої вироби."
-    }
-  },
-  {
-    "id": "1e3a8fe2a9710928b070",
-    "fs": "2026-12-02",
-    "t": "В начале декабря откроются зимние ярмарки, а на площади Ленина появится каток вокруг фонтана",
-    "d": "2026-12-02",
-    "e": "",
-    "tm": "11:00",
-    "v": "кинотеатр",
-    "a": "",
-    "c": "Брест",
-    "cat": "theater",
-    "p": "",
-    "f": 1,
-    "u": "https://t.me/brest_gl/17467",
-    "s": "Брест · городские новости (Telegram)",
-    "sid": "tg-brest-gl",
-    "ds": "🎄 В начале декабря откроются зимние ярмарки, а на площади Ленина появится каток вокруг фонтана Со 2 декабря на улице Гоголя заработает праздничная ярмарка. Здесь также разместят фудкорт и «Город мастеров». Основная ярмарка будет работать до 31 декабря, а «Город мастеров» и фудкорт — до 20 января. С 4 декабря по 19 января ярмарка пройдёт и на площади Ленина. Вокруг фонтана зальют каток, установят более 20 световых инсталляций и фотозон. Сам каток предварительно будет работать до 28 февраля. По будням с 11:00 до 12:00 катание будет бесплатным. Гостей также ждут живая музыка, мастер-классы, чай из гигантского самовара и мини-кинотеатр.",
-    "wd": "周三",
-    "tl": {
-      "zh": "十二月初冬季集市将开市，列宁广场喷泉周围将出现溜冰场",
-      "en": "Winter fairs will open in early December, and an ice rink will appear around the fountain on Lenin Square",
-      "hi": "दिसंबर की शुरुआत में शीतकालीन मेले खुलेंगे, और लेनिन स्क्वायर पर फव्वारे के चारों ओर एक आइस रिंक बनेगा",
-      "si": "දෙසැම්බර් මුලදී ශීත සාප්පු සැලසුම් විවෘත වන අතර ලෙනින් චතුරස්‍රයේ උල්පත වටා අයිස් ලිස්සන පිටියක් පිහිටුවනු ඇත",
-      "bn": "ডিসেম্বরের শুরুতে শীতকালীন মেলাগুলো খুলবে, আর লেনিন স্কোয়ারে ফোয়ারার চারপাশে আইস স্কেটিং রিঙ্ক তৈরি হবে",
-      "ar": "في بداية ديسمبر تُفتتح أسواق الشتاء، وفي ساحة لينين سيظهر حلبة تزلج حول النافورة",
-      "fr": "Début décembre, les foires d'hiver ouvriront et une patinoire apparaîtra autour de la fontaine sur la place Lénine",
-      "he": "בתחילת דצמבר ייפתחו ירידי החורף, ובכיכר לנין תוקם החלקה על הקרח סביב המזרקה",
-      "fa": "در ابتدای دسامبر بازارهای زمستانی افتتاح می‌شوند و در میدان لنین پیست یخی دور فواره ایجاد خواهد شد",
-      "kk": "Желтоқсан айының басында қысқы жәрмеңкелер ашылады, ал Ленин алаңында субұрқақтың айналасында мұз айдыны пайда болады",
-      "ko": "12월 초에 겨울 박람회가 개최되며, 레닌 광장에는 분수 주변으로 스케이트장이 생깁니다",
-      "lt": "Gruodžio pradžioje atsidarys žiemos mugės, o Lenino aikštėje aplink fontaną atsiras čiuožykla",
-      "dv": "ޑިސެންބަރު މަހުގެ ފުރަތަމަ ދުވަސްތަކު ފިނިފަހުގެ ވިޔަފާރިތައް ހުޅުވާނެއެވެ، އަދި ލެނިން ސްކޮއަރގައި ފަންސާރައިގެ ވަށަށް ސްކޭޓިންގ ރިންކެއް އުފެދޭނެއެވެ",
-      "mn": "Арванхоёрдугаар сарын эхээр өвлийн яармагууд нээгдэж, Лениний талбайд усан оргилуурын эргэн тойронд мөсөн гулгуур бий болно",
-      "ur": "دسمبر کے آغاز میں سرمائی میلے شروع ہوں گے، اور لینن اسکوائر پر فوارے کے گرد آئس رنک بنے گا",
-      "tk": "Dekabryň başynda gyşky ýarmarkalar açylýar, Lenin meýdanynda bolsa fontanyň daşynda buzly meýdança peýda bolar",
-      "tr": "Aralık başında kış fuarları açılacak ve Lenin Meydanı'nda çeşmenin etrafında bir buz pateni pisti kurulacak",
-      "uz": "Dekabr oyi boshida qishki yarmarkalar ochiladi, Lenin maydonida esa favvora atrofida konkilar maydoni paydo bo'ladi",
-      "uk": "На початку грудня відкриються зимові ярмарки, а на площі Леніна з'явиться ковзанка навколо фонтану"
+      "uk": "З 2 по 13 грудня в КЗ «Вітебськ» пройде новорічний ярмарок. Майстри з міста та області представлять свої вироби.",
+      "be": "З 2 па 13 снежня ў КЗ «Віцебск» пройдзе навагодні кірмаш. Майстры з горада і вобласці прадставяць свае вырабы.",
+      "ta": "டிசம்பர் 2 முதல் 13 வரை \"விடெப்ஸ்க்\" கச்சேரி அரங்கில் புத்தாண்டு கண்காட்சி நடைபெறும். நகரம் மற்றும் பிராந்தியத்தைச் சேர்ந்த கைவினைஞர்கள் தங்கள் பொருட்களைக் காட்சிப்படுத்துவார்கள்."
     }
   },
   {
@@ -506,12 +363,14 @@
       "tk": "Witebskde uly Täze ýyl ýarmarkasy geçiriler",
       "tr": "Vitebsk'te büyük yılbaşı fuarı düzenlenecek",
       "uz": "Vitebskda katta yangi yil yarmarkasi bo'lib o'tadi",
-      "uk": "Великий новорічний ярмарок пройде у Вітебську"
+      "uk": "Великий новорічний ярмарок пройде у Вітебську",
+      "be": "Вялікі навагодні кірмаш пройдзе ў Віцебску",
+      "ta": "விடெப்ஸ்கில் பெரிய புத்தாண்டு கண்காட்சி நடைபெறும்"
     }
   },
   {
     "id": "209723d53812849d46ee",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Большая новогодняя ярмарка пройдёт в Витебске",
     "d": "2026-12-02",
     "e": "2026-12-13",
@@ -546,87 +405,9 @@
       "tk": "Witebskde uly Täze ýyl ýarmarkasy geçiriler",
       "tr": "Vitebsk'te büyük yılbaşı fuarı düzenlenecek",
       "uz": "Vitebskda katta yangi yil yarmarkasi bo'lib o'tadi",
-      "uk": "Великий новорічний ярмарок пройде у Вітебську"
-    }
-  },
-  {
-    "id": "bb8368977f0fcb25cb01",
-    "fs": "2026-12-02",
-    "t": "ПОСВЯЩЕНИЕ ПЕСНЯРУ",
-    "d": "2026-12-02",
-    "e": "",
-    "tm": "19:00",
-    "v": "Концертный зал «ВИТЕБСК»",
-    "a": "ул. Маяковского, 1",
-    "c": "Витебск",
-    "cat": "concert",
-    "p": "25.00–50.00BYN",
-    "f": 0,
-    "u": "https://gck.by/afisha/posviashchenie-pesniaru-6-2026-12-02",
-    "s": "ГЦК «Витебск» 维捷布斯克国家文化中心",
-    "sid": "gck-by",
-    "ds": "",
-    "wd": "周三",
-    "tl": {
-      "zh": "献给歌手",
-      "en": "DEDICATION TO THE BARDE",
-      "hi": "पेस्नार को समर्पित",
-      "si": "පෙස්නියාර්ට කැප කිරීම",
-      "bn": "গায়ককে উৎসর্গ",
-      "ar": "تكريس للشاعر بيسنيار",
-      "fr": "HOMMAGE À PESNIAR",
-      "he": "הקדשה לפסניאר",
-      "fa": "تقدیم به پسنیار",
-      "kk": "ПЕСНЯРҒА АРНАУ",
-      "ko": "페스냐르에게 바치는 헌정",
-      "lt": "SKYRIMAS PESNIARUI",
-      "dv": "ޕެސްނިޔާރަށް ޚާއްޞަ ކުރުން",
-      "mn": "ДУУЧИД ӨРГӨХ ЁСЛОЛ",
-      "ur": "پیسنیار کو خراجِ عقیدت",
-      "tk": "AÝDYMÇYNY ÝATLAMA",
-      "tr": "PESNYAR'A ADANMA",
-      "uz": "QO'SHIQCHIGA BAG'ISHLASH",
-      "uk": "ПОСВЯТА ПІСНЯРУ"
-    }
-  },
-  {
-    "id": "6404458376ec0e45a51f",
-    "fs": "2026-12-02",
-    "t": "БАРЫШНЯ-КРЕСТЬЯНКА",
-    "d": "2026-12-02",
-    "e": "",
-    "tm": "19:00",
-    "v": "Брестский академический театр драмы",
-    "a": "",
-    "c": "Брест",
-    "cat": "theater",
-    "p": "",
-    "f": 0,
-    "u": "https://megavenue.by/widget/event.php?vu=map&event_id=18848&uid=34",
-    "s": "Брестский академический театр драмы",
-    "sid": "bresttheatre",
-    "ds": "",
-    "wd": "周三",
-    "tl": {
-      "zh": "乡下姑娘",
-      "en": "THE YOUNG LADY-PEASANT",
-      "hi": "किसान परिवार की लड़की",
-      "si": "ගොවි ගෑණු ළමයා",
-      "bn": "কৃষক তরুণী",
-      "ar": "الفتاة الفلاحة",
-      "fr": "LA DEMOISELLE-PAYSANNE",
-      "he": "העלמה-האיכרה",
-      "fa": "بانو-روستایی",
-      "kk": "ҚАЛАЛЫҚ ҚЫЗ БЕН ШАРУА ҚЫЗ",
-      "ko": "시골 아가씨",
-      "lt": "PONIA VALSTIETĖ",
-      "dv": "ބާރީޝްންޔާ-ކްރެސްޓްޔާންކާ",
-      "mn": "ТАРИАЧИН БҮСГҮЙ",
-      "ur": "نوجوان مالکن اور کسان عورت",
-      "tk": "GARAGYŞ- DAÝHAN GYZ",
-      "tr": "KÖYLÜ GENÇ KIZ",
-      "uz": "DEHQON QIZ",
-      "uk": "ПАНЯНКА-СЕЛЯНКА"
+      "uk": "Великий новорічний ярмарок пройде у Вітебську",
+      "be": "Вялікі навагодні кірмаш пройдзе ў Віцебску",
+      "ta": "விடெப்ஸ்கில் பெரிய புத்தாண்டு கண்காட்சி நடைபெறும்"
     }
   },
   {
@@ -666,7 +447,8 @@
       "tk": "Alp bagy",
       "tr": "Alp Baladı",
       "uz": "Alp ballada",
-      "uk": "Альпійська балада"
+      "uk": "Альпійська балада",
+      "ta": "ஆல்பைன் பாலாட்"
     }
   },
   {
@@ -703,7 +485,9 @@
       "ur": "ڈاکٹر زیواگو",
       "tk": "Doktor Žiwago",
       "tr": "Doktor Jivago",
-      "uz": "Doktor Jivago"
+      "uz": "Doktor Jivago",
+      "be": "Доктар Жывага",
+      "ta": "டாக்டர் ஜிவாகோ"
     }
   },
   {
@@ -742,7 +526,8 @@
       "ur": "جل پری",
       "tk": "Suw perisi",
       "tr": "Deniz Kızı",
-      "uz": "Suv pari"
+      "uz": "Suv pari",
+      "ta": "கடல்மங்கை"
     }
   },
   {
@@ -780,7 +565,9 @@
       "tk": "Mişa Marvin",
       "tr": "Mişa Marvin",
       "uz": "Misha Marvin",
-      "uk": "Міша Марвін"
+      "uk": "Міша Марвін",
+      "be": "Міша Марвін",
+      "ta": "மிஷா மார்வின்"
     }
   },
   {
@@ -820,7 +607,9 @@
       "tk": "Syçan tutujy",
       "tr": "Fare Kapanı",
       "uz": "Sichqonqop",
-      "uk": "Мишоловка"
+      "uk": "Мишоловка",
+      "be": "Мышалоўка",
+      "ta": "எலிப்பொறி"
     }
   },
   {
@@ -860,7 +649,9 @@
       "tk": "26-njy noýabrda «Gomelşina ofisialno» Telegram-kanaly welaýat «Iň gowy ýaş…» bäsleşiginiň «Tomaşaçylaryň simpatiýa baýragy» nominasiýasynyň ýeňijisi üçin onlaýn ses berişligi başlady",
       "tr": "26 Kasım'da «Gomelşçina Resmi Olarak» Telegram kanalı, bölgesel «En İyi Genç…» yarışmasının «Seyirci Sempati Ödülü» kategorisinde kazanan için çevrimiçi oylamayı başlattı",
       "uz": "26-noyabr kuni «Gomelshchina rasmiy» Telegram-kanali «Gomelshchinaning eng yaxshi yosh oilasi» viloyat tanlovining «Tomoshabinlar simpatiyasi mukofoti» nominatsiyasi g'olibi uchun onlayn ovoz berishni boshladi",
-      "uk": "26 листопада Telegram-канал «Гомельщина офіційно» запустив онлайн-голосування за переможця в номінації «Приз глядацьких симпатій» обласного конкурсу «Краща м…"
+      "uk": "26 листопада Telegram-канал «Гомельщина офіційно» запустив онлайн-голосування за переможця в номінації «Приз глядацьких симпатій» обласного конкурсу «Краща м…",
+      "be": "26 лістапада Telegram-канал «Гомельшчына афіцыйна» запусціў анлайн-галасаванне за пераможцу ў намінацыі «Прыз глядацкіх сімпатый» абласнога конкурсу «Лепшая м…",
+      "ta": "நவம்பர் 26 அன்று \"கோமெல்ஷ்சினா அதிகாரப்பூர்வமாக\" என்ற டெலிகிராம் சேனல், பிராந்தியப் போட்டியான \"சிறந்த இளம்…\" பிரிவில் \"பார்வையாளர் விருப்பப் பரிசு\" வெற்றியாளருக்கான ஆன்லைன் வாக்கெடுப்பைத் தொடங்கியது"
     }
   },
   {
@@ -900,12 +691,14 @@
       "tk": "️ Halkara maýyplar gününe bagyşlanan AKSIÝALAR ♿️",
       "tr": "️ Uluslararası Engelliler Günü'ne özel KAMPANYALAR ♿️",
       "uz": "️ Xalqaro nogironlar kuni munosabati bilan AKSIYALAR ♿️",
-      "uk": "️ АКЦІЇ до Міжнародного дня інвалідів ♿️"
+      "uk": "️ АКЦІЇ до Міжнародного дня інвалідів ♿️",
+      "be": "️ АКЦЫІ да Міжнароднага дня інвалідаў ♿️",
+      "ta": "️ சர்வதேச ஊனமுற்றோர் தினத்தை முன்னிட்டு சிறப்பு சலுகைகள் ♿️"
     }
   },
   {
     "id": "6a92eec8f30c2393f41d",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "26 ноября Telegram-канал «Гомельщина официально» запустил онлайн-голосование за победителя в номинации «Приз зрительских симпатий» областного конкурса «Лучшая м…",
     "d": "2026-12-03",
     "e": "",
@@ -940,7 +733,9 @@
       "tk": "26-njy noýabrda «Gomelşina ofisialno» Telegram-kanaly welaýat «Iň gowy ýaş…» bäsleşiginiň «Tomaşaçylaryň simpatiýa baýragy» nominasiýasynyň ýeňijisi üçin onlaýn ses berişligi başlady",
       "tr": "26 Kasım'da «Gomelşçina Resmi Olarak» Telegram kanalı, bölgesel «En İyi Genç…» yarışmasının «Seyirci Sempati Ödülü» kategorisinde kazanan için çevrimiçi oylamayı başlattı",
       "uz": "26-noyabr kuni «Gomelshchina rasmiy» Telegram-kanali «Gomelshchinaning eng yaxshi yosh oilasi» viloyat tanlovining «Tomoshabinlar simpatiyasi mukofoti» nominatsiyasi g'olibi uchun onlayn ovoz berishni boshladi",
-      "uk": "26 листопада Telegram-канал «Гомельщина офіційно» запустив онлайн-голосування за переможця в номінації «Приз глядацьких симпатій» обласного конкурсу «Краща м…"
+      "uk": "26 листопада Telegram-канал «Гомельщина офіційно» запустив онлайн-голосування за переможця в номінації «Приз глядацьких симпатій» обласного конкурсу «Краща м…",
+      "be": "26 лістапада Telegram-канал «Гомельшчына афіцыйна» запусціў анлайн-галасаванне за пераможцу ў намінацыі «Прыз глядацкіх сімпатый» абласнога конкурсу «Лепшая м…",
+      "ta": "நவம்பர் 26 அன்று \"கோமெல்ஷ்சினா அதிகாரப்பூர்வமாக\" என்ற டெலிகிராம் சேனல், பிராந்தியப் போட்டியான \"சிறந்த இளம்…\" பிரிவில் \"பார்வையாளர் விருப்பப் பரிசு\" வெற்றியாளருக்கான ஆன்லைன் வாக்கெடுப்பைத் தொடங்கியது"
     }
   },
   {
@@ -980,12 +775,14 @@
       "tk": "️ 3-nji dekabrdan käbir marşrutka gatnawlarynyň bahasy artar",
       "tr": "️ 3 Aralık'tan itibaren bazı minibüs hatlarında yolculuk ücretleri artacak",
       "uz": "️ 3-dekabrdan ba'zi marshrutkalarda yo‘l haqi qimmatlashadi",
-      "uk": "️ З 3 грудня поїздки на деяких маршрутках подорожчають"
+      "uk": "️ З 3 грудня поїздки на деяких маршрутках подорожчають",
+      "be": "️ З 3 снежня паездкі на некаторых маршрутках падаражэюць",
+      "ta": "️ டிசம்பர் 3 முதல் சில மினிபஸ் வழித்தடங்களில் பயணக் கட்டணம் உயரும்"
     }
   },
   {
     "id": "bf2229e862a233aa36cd",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "️ С 3 декабря поездки на некоторых маршрутках подорожают",
     "d": "2026-12-03",
     "e": "",
@@ -1020,7 +817,9 @@
       "tk": "️ 3-nji dekabrdan käbir marşrutka gatnawlarynyň bahasy artar",
       "tr": "️ 3 Aralık'tan itibaren bazı minibüs hatlarında yolculuk ücretleri artacak",
       "uz": "️ 3-dekabrdan ba'zi marshrutkalarda yo‘l haqi qimmatlashadi",
-      "uk": "️ З 3 грудня поїздки на деяких маршрутках подорожчають"
+      "uk": "️ З 3 грудня поїздки на деяких маршрутках подорожчають",
+      "be": "️ З 3 снежня паездкі на некаторых маршрутках падаражэюць",
+      "ta": "️ டிசம்பர் 3 முதல் சில மினிபஸ் வழித்தடங்களில் பயணக் கட்டணம் உயரும்"
     }
   },
   {
@@ -1060,7 +859,9 @@
       "tk": "Witebsk gümrükhanasynyň başlygy Sergeý Linkewiç 3-nji dekabrda Orşada raýatlary şahsy kabul eder",
       "tr": "Vitebsk Gümrük Başkanı Sergey Linkeviç, 3 Aralık'ta Orşa'da vatandaşları kişisel olarak kabul edecek",
       "uz": "Vitebsk bojxona boshlig'i Sergey Linkevich 3-dekabr kuni Orshada fuqarolarni shaxsan qabul qiladi",
-      "uk": "Начальник Вітебської митниці Сергій Лінкевич проведе в Орші 3 грудня особистий прийом громадян"
+      "uk": "Начальник Вітебської митниці Сергій Лінкевич проведе в Орші 3 грудня особистий прийом громадян",
+      "be": "Начальнік Віцебскай мытні Сяргей Лінкевіч правядзе ў Оршы 3 снежня асабісты прыём грамадзян",
+      "ta": "விடெப்ஸ்க் சுங்கத் தலைவர் செர்ஜி லின்கேவிச் டிசம்பர் 3 அன்று ஓர்ஷாவில் குடிமக்களை நேரில் சந்திப்பார்"
     }
   },
   {
@@ -1100,7 +901,9 @@
       "tk": "«2026-njy ýylyň Gomelşinanyň iň gowy ýaş maşgalasy» welaýat bäsleşigi.",
       "tr": "«2026 Gomelşçina'nın En İyi Genç Ailesi» bölgesel yarışması.",
       "uz": "«Gomelshchinaning 2026-yilning eng yaxshi yosh oilasi» viloyat tanlovi.",
-      "uk": "Обласний конкурс «Краща молода сім'я Гомельщини 2026 року»."
+      "uk": "Обласний конкурс «Краща молода сім'я Гомельщини 2026 року».",
+      "be": "Абласны конкурс «Лепшая маладая сям'я Гомельшчыны 2026 года».",
+      "ta": "பிராந்தியப் போட்டி \"2026 ஆம் ஆண்டின் கோமெல்ஷ்சினாவின் சிறந்த இளம் குடும்பம்\"."
     }
   },
   {
@@ -1140,7 +943,9 @@
       "tk": "Penşenbe güni, 3-nji dekabrda Baranowiçi şäher Medeniýet köşgünde Halkara maýyplar gününe bagyşlanan dabaraly çäre geçiriler.",
       "tr": "Perşembe, 3 Aralık'ta Baranoviçi Şehir Kültür Sarayı'nda Uluslararası Engelliler Günü'ne ithafen kutlama etkinliği düzenlenecek.",
       "uz": "Payshanba, 3-dekabr kuni Baranovichi shahar Madaniyat uyida Xalqaro nogironlar kuniga bag'ishlangan bayram tadbiri bo'lib o'tadi.",
-      "uk": "У четвер, 3 грудня, в Барановицькому міському Будинку культури пройде святковий захід, приурочений до Міжнародного дня інвалідів."
+      "uk": "У четвер, 3 грудня, в Барановицькому міському Будинку культури пройде святковий захід, приурочений до Міжнародного дня інвалідів.",
+      "be": "У чацвер, 3 снежня, у Баранавіцкім гарадскім Доме культуры пройдзе святочнае мерапрыемства, прымеркаванае да Міжнароднага дня інвалідаў.",
+      "ta": "வியாழக்கிழமை, டிசம்பர் 3 அன்று, பரனோவிச்சி நகர கலாச்சார மாளிகையில் சர்வதேச ஊனமுற்றோர் தினத்தை முன்னிட்டு பண்டிகை நிகழ்வு நடைபெறும்."
     }
   },
   {
@@ -1180,7 +985,9 @@
       "tk": "Baranowiçdäki kazyýetiň başlygynyň orunbasary göni telefon liniýasyny geçirer",
       "tr": "Baranoviçi'deki mahkeme başkan yardımcısı doğrudan telefon hattı düzenleyecek",
       "uz": "Baranovichidagi sud raisining o'rinbosari to'g'ridan-to'g'ri telefon liniyasi o'tkazadi",
-      "uk": "Пряму телефонну лінію проведе заступник голови суду в Барановичах"
+      "uk": "Пряму телефонну лінію проведе заступник голови суду в Барановичах",
+      "be": "Прамую тэлефонную лінію правядзе намеснік старшыні суда ў Баранавічах",
+      "ta": "பரனோவிச்சியில் நீதிமன்றத் துணைத் தலைவர் நேரடி தொலைபேசி இணைப்பை நடத்துவார்"
     }
   },
   {
@@ -1220,12 +1027,14 @@
       "tk": "«Mümkinçilikleriň ganatlary» atly serginiň açylyşyna çagyrýarys! 🎉",
       "tr": "\"Fırsatların Kanatları\" sergisinin açılışına davetlisiniz! 🎉",
       "uz": "«Imkoniyat qanotlari» ko‘rgazmasining ochilishiga taklif qilamiz! 🎉",
-      "uk": "Запрошуємо на відкриття виставки «Крила можливостей»! 🎉"
+      "uk": "Запрошуємо на відкриття виставки «Крила можливостей»! 🎉",
+      "be": "Запрашаем на адкрыццё выставы «Крылы магчымасцей»! 🎉",
+      "ta": "\"சாத்தியங்களின் இறக்கைகள்\" கண்காட்சியின் திறப்பு விழாவிற்கு அழைக்கிறோம்! 🎉"
     }
   },
   {
     "id": "57eea438d792de303066",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Приглашаем на открытие выставки «Крылья возможностей»! 🎉",
     "d": "2026-12-03",
     "e": "2026-12-13",
@@ -1260,7 +1069,9 @@
       "tk": "«Mümkinçilikleriň ganatlary» atly serginiň açylyşyna çagyrýarys! 🎉",
       "tr": "\"Fırsatların Kanatları\" sergisinin açılışına davetlisiniz! 🎉",
       "uz": "«Imkoniyat qanotlari» ko‘rgazmasining ochilishiga taklif qilamiz! 🎉",
-      "uk": "Запрошуємо на відкриття виставки «Крила можливостей»! 🎉"
+      "uk": "Запрошуємо на відкриття виставки «Крила можливостей»! 🎉",
+      "be": "Запрашаем на адкрыццё выставы «Крылы магчымасцей»! 🎉",
+      "ta": "\"சாத்தியங்களின் இறக்கைகள்\" கண்காட்சியின் திறப்பு விழாவிற்கு அழைக்கிறோம்! 🎉"
     }
   },
   {
@@ -1300,12 +1111,14 @@
       "tk": "RITME GOŞUL! «ProTansy» BATLY GÖRÜŞI ÝAKYNLAŞÝAR! 🕺⚡️",
       "tr": "RİTME KATIL! \"ProTantsı\" YARIŞMASI ÇOK YAKINDA! 🕺⚡️",
       "uz": "RITMGA QO'SHIL! «ProTansy» BATTLI TEZ ORADA! 🕺⚡️",
-      "uk": "ВКЛЮЧАЙСЯ В РИТМ! БАТЛ «ProТанці» ВЖЕ СКОРО! 🕺⚡️"
+      "uk": "ВКЛЮЧАЙСЯ В РИТМ! БАТЛ «ProТанці» ВЖЕ СКОРО! 🕺⚡️",
+      "be": "ДАЛУЧАЙСЯ ДА РЫТМУ! БАТЛ «ProТанцы» ЎЖО ХУТКА! 🕺⚡️",
+      "ta": "தாளத்தில் இணையுங்கள்! \"Proடான்ஸ்\" போட்டி விரைவில்! 🕺⚡️"
     }
   },
   {
     "id": "76832859c9ad31370c8d",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "ВКЛЮЧАЙСЯ В РИТМ! БАТЛ «ProТанцы» УЖЕ СКОРО! 🕺⚡️",
     "d": "2026-12-03",
     "e": "",
@@ -1340,7 +1153,9 @@
       "tk": "RITME GOŞUL! «ProTansy» BATLY GÖRÜŞI ÝAKYNLAŞÝAR! 🕺⚡️",
       "tr": "RİTME KATIL! \"ProTantsı\" YARIŞMASI ÇOK YAKINDA! 🕺⚡️",
       "uz": "RITMGA QO'SHIL! «ProTansy» BATTLI TEZ ORADA! 🕺⚡️",
-      "uk": "ВКЛЮЧАЙСЯ В РИТМ! БАТЛ «ProТанці» ВЖЕ СКОРО! 🕺⚡️"
+      "uk": "ВКЛЮЧАЙСЯ В РИТМ! БАТЛ «ProТанці» ВЖЕ СКОРО! 🕺⚡️",
+      "be": "ДАЛУЧАЙСЯ ДА РЫТМУ! БАТЛ «ProТанцы» ЎЖО ХУТКА! 🕺⚡️",
+      "ta": "தாளத்தில் இணையுங்கள்! \"Proடான்ஸ்\" போட்டி விரைவில்! 🕺⚡️"
     }
   },
   {
@@ -1378,7 +1193,9 @@
       "tk": "Mişa MARWIN",
       "tr": "Mişa MARVİN",
       "uz": "Misha MARVIN",
-      "uk": "Міша МАРВІН"
+      "uk": "Міша МАРВІН",
+      "be": "Міша МАРВІН",
+      "ta": "மிஷா மார்வின்"
     }
   },
   {
@@ -1418,7 +1235,9 @@
       "tk": "«Ah, bu agşam!» konserti",
       "tr": "\"Ah, bu akşam!\" konseri",
       "uz": "«Oh, bu oqshom!» konserti",
-      "uk": "Концерт \"Ах, цей вечір!"
+      "uk": "Концерт \"Ах, цей вечір!",
+      "be": "Канцэрт \"Ах, гэты вечар!",
+      "ta": "\"ஆ, இந்த மாலை!\" இசை நிகழ்ச்சி"
     }
   },
   {
@@ -1458,7 +1277,9 @@
       "tk": "Aýallaryň gozgalaňy",
       "tr": "Kadın İsyanı",
       "uz": "Xotinlar g'alayoni",
-      "uk": "Бабин бунт"
+      "uk": "Бабин бунт",
+      "be": "Бабы бунт",
+      "ta": "பெண்கள் கலகம்"
     }
   },
   {
@@ -1498,7 +1319,9 @@
       "tk": "Kämilleşigiň üç aýaly",
       "tr": "Mükemmelliğin Üç Eşi",
       "uz": "Uch mukammal turmush o'rtoq",
-      "uk": "Три дружини досконалості"
+      "uk": "Три дружини досконалості",
+      "be": "Тры сужэнкі дасканаласці",
+      "ta": "மூன்று மனைவியர் சிறப்பு"
     }
   },
   {
@@ -1538,7 +1361,9 @@
       "tk": "Farengeýtiň 451°-sy: Klarissanyň ýoly",
       "tr": "Fahrenheit 451: Clarisse'in Yolu",
       "uz": "451° Farengeyt: Klarissaning yo'li",
-      "uk": "451° за Фаренгейтом: шлях Кларісси"
+      "uk": "451° за Фаренгейтом: шлях Кларісси",
+      "be": "451° па Фарэнгейце: шлях Кларысы",
+      "ta": "451° ஃபாரன்ஹீட்: கிளாரிஸாவின் பாதை"
     }
   },
   {
@@ -1578,7 +1403,9 @@
       "tk": "Möjekler we goýunlar",
       "tr": "Kurtlar ve Koyunlar",
       "uz": "Bo'rilar va qo'ylar",
-      "uk": "Вовки та вівці"
+      "uk": "Вовки та вівці",
+      "be": "Ваўкі і авечкі",
+      "ta": "ஓநாய்களும் ஆடுகளும்"
     }
   },
   {
@@ -1618,7 +1445,9 @@
       "tk": "Baranowiç sebitiniň meýletinçileri welaýat forumyna gatnaşarlar",
       "tr": "Baranoviç bölgesinin gönüllüleri bölgesel foruma katılacak",
       "uz": "Baranovichi mintaqasi ko'ngillilari viloyat forumida ishtirok etadilar",
-      "uk": "Волонтери Барановицького регіону візьмуть участь в обласному форумі"
+      "uk": "Волонтери Барановицького регіону візьмуть участь в обласному форумі",
+      "be": "Валанцёры Баранавіцкага рэгіёна прымуць удзел у абласным форуме",
+      "ta": "பரனோவிச் பிராந்தியத்தின் தன்னார்வலர்கள் பிராந்திய மன்றத்தில் பங்கேற்பார்கள்"
     }
   },
   {
@@ -1658,12 +1487,14 @@
       "tk": "Witebskde Roždestwo ýarmarkasy şu ýyl has giň gerimli bolar",
       "tr": "Vitebsk'te Noel Fuarı bu yıl daha kapsamlı olacak",
       "uz": "Vitebskdagi Rojdestvo yarmarkasi bu yil yanada keng ko'lamli bo'ladi",
-      "uk": "Різдвяний ярмарок у Вітебську цього року стане масштабнішим"
+      "uk": "Різдвяний ярмарок у Вітебську цього року стане масштабнішим",
+      "be": "Калядны кірмаш у Віцебску ў гэтым годзе стане маштабнейшым",
+      "ta": "இந்த ஆண்டு விடெப்ஸ்கில் கிறிஸ்துமஸ் கண்காட்சி பெரிய அளவில் நடைபெறும்"
     }
   },
   {
     "id": "f3b0690c5d35d3d837e0",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Рождественская ярмарка в Витебске в этом году станет масштабнее",
     "d": "2026-12-04",
     "e": "",
@@ -1698,7 +1529,9 @@
       "tk": "Witebskde Roždestwo ýarmarkasy şu ýyl has giň gerimli bolar",
       "tr": "Vitebsk'te Noel Fuarı bu yıl daha kapsamlı olacak",
       "uz": "Vitebskdagi Rojdestvo yarmarkasi bu yil yanada keng ko'lamli bo'ladi",
-      "uk": "Різдвяний ярмарок у Вітебську цього року стане масштабнішим"
+      "uk": "Різдвяний ярмарок у Вітебську цього року стане масштабнішим",
+      "be": "Калядны кірмаш у Віцебску ў гэтым годзе стане маштабнейшым",
+      "ta": "இந்த ஆண்டு விடெப்ஸ்கில் கிறிஸ்துமஸ் கண்காட்சி பெரிய அளவில் நடைபெறும்"
     }
   },
   {
@@ -1738,12 +1571,14 @@
       "tk": "4-nji dekabrda mekdep iýmitlendirişi boýunça gyzgyn liniýa geçiriler",
       "tr": "4 Aralık'ta okul yemekleriyle ilgili sıcak hat düzenlenecek",
       "uz": "4-dekabr kuni maktab taomlanishi bo‘yicha ishonch telefoni o‘tkaziladi",
-      "uk": "4 грудня відбудеться гаряча лінія зі шкільного харчування"
+      "uk": "4 грудня відбудеться гаряча лінія зі шкільного харчування",
+      "be": "4 снежня пройдзе гарачая лінія па школьным харчаванні",
+      "ta": "டிசம்பர் 4 அன்று பள்ளி உணவு தொடர்பான நேரடி தொலைபேசி சேவை நடைபெறும்"
     }
   },
   {
     "id": "7f9a81d2f110c9310269",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "4 декабря пройдёт горячая линия по школьному питанию",
     "d": "2026-12-04",
     "e": "",
@@ -1778,7 +1613,9 @@
       "tk": "4-nji dekabrda mekdep iýmitlendirişi boýunça gyzgyn liniýa geçiriler",
       "tr": "4 Aralık'ta okul yemekleriyle ilgili sıcak hat düzenlenecek",
       "uz": "4-dekabr kuni maktab taomlanishi bo‘yicha ishonch telefoni o‘tkaziladi",
-      "uk": "4 грудня відбудеться гаряча лінія зі шкільного харчування"
+      "uk": "4 грудня відбудеться гаряча лінія зі шкільного харчування",
+      "be": "4 снежня пройдзе гарачая лінія па школьным харчаванні",
+      "ta": "டிசம்பர் 4 அன்று பள்ளி உணவு தொடர்பான நேரடி தொலைபேசி சேவை நடைபெறும்"
     }
   },
   {
@@ -1818,12 +1655,14 @@
       "tk": "2026-njy ýylyň 4-nji dekabrynda sagat 10.00-da",
       "tr": "4 Aralık 2026'da saat 10.00'da",
       "uz": "2026-yil 4-dekabr soat 10.00",
-      "uk": "4 грудня 2026 року о 10.00"
+      "uk": "4 грудня 2026 року о 10.00",
+      "be": "4 снежня 2026 года ў 10.00",
+      "ta": "டிசம்பர் 4, 2026 அன்று 10.00 மணிக்கு"
     }
   },
   {
     "id": "a1274335fb75f3fc7d7c",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "4 декабря 2026 года в 10.00",
     "d": "2026-12-04",
     "e": "",
@@ -1858,7 +1697,9 @@
       "tk": "2026-njy ýylyň 4-nji dekabrynda sagat 10.00-da",
       "tr": "4 Aralık 2026'da saat 10.00'da",
       "uz": "2026-yil 4-dekabr soat 10.00",
-      "uk": "4 грудня 2026 року о 10.00"
+      "uk": "4 грудня 2026 року о 10.00",
+      "be": "4 снежня 2026 года ў 10.00",
+      "ta": "டிசம்பர் 4, 2026 அன்று 10.00 மணிக்கு"
     }
   },
   {
@@ -1898,7 +1739,9 @@
       "tk": "«Dünýäni ýürek bilen görmek» atly serginiň açylyşyna çagyrýarys!",
       "tr": "«Dünyayı Kalple Görmek» sergisinin açılışına davetlisiniz!",
       "uz": "«Dunyoni yurak bilan ko‘rish» ko‘rgazmasining ochilishiga taklif qilamiz!",
-      "uk": "Запрошуємо на відкриття виставки «Побачити світ серцем»!"
+      "uk": "Запрошуємо на відкриття виставки «Побачити світ серцем»!",
+      "be": "Запрашаем на адкрыццё выставы «Убачыць свет сэрцам»!",
+      "ta": "«இதயத்தால் உலகைக் காண» கண்காட்சியின் திறப்பு விழாவிற்கு அழைக்கிறோம்!"
     }
   },
   {
@@ -1938,7 +1781,9 @@
       "tk": "Baranowiç merkezi etrap kitaphanasy adyndaky.",
       "tr": "Baranoviçi Merkez İlçe Kütüphanesi adını taşıyan",
       "uz": "Baranovichi markaziy tuman kutubxonasi nomidagi",
-      "uk": "Барановицька центральна районна бібліотека ім."
+      "uk": "Барановицька центральна районна бібліотека ім.",
+      "be": "Баранавіцкая цэнтральная раённая бібліятэка ім.",
+      "ta": "பரனோவிச் மத்திய மாவட்ட நூலகம் பெயரிடப்பட்டது."
     }
   },
   {
@@ -1977,7 +1822,9 @@
       "tk": "Piknik",
       "tr": "Piknik",
       "uz": "Piknik",
-      "uk": "Пікнік"
+      "uk": "Пікнік",
+      "be": "Пікнік",
+      "ta": "பிக்னிக்"
     }
   },
   {
@@ -2017,7 +1864,9 @@
       "tk": "ÝADAN WENERA",
       "tr": "YORGUN VENÜS",
       "uz": "CHARCHAGAN VENERA",
-      "uk": "СТОМЛЕНА ВЕНЕРА"
+      "uk": "СТОМЛЕНА ВЕНЕРА",
+      "be": "СТОМЛЕНАЯ ВЕНЕРА",
+      "ta": "சோர்வடைந்த வீனஸ்"
     }
   },
   {
@@ -2055,7 +1904,9 @@
       "tk": "Boing-Boing",
       "tr": "Boeing-Boeing",
       "uz": "Boeing-Boeing",
-      "uk": "Боїнг-Боїнг"
+      "uk": "Боїнг-Боїнг",
+      "be": "Боінг-Боінг",
+      "ta": "போயிங்-போயிங்"
     }
   },
   {
@@ -2095,7 +1946,9 @@
       "tk": "FRANSIÝANYŇ YSYLY BREST",
       "tr": "FRANSIZ KOKULU BREST",
       "uz": "FRANSIYA HIDLI BREST",
-      "uk": "БРЕСТ ІЗ АРОМАТОМ ФРАНЦІЇ"
+      "uk": "БРЕСТ ІЗ АРОМАТОМ ФРАНЦІЇ",
+      "be": "БРЭСТ З АРАМАТАМ ФРАНЦЫІ",
+      "ta": "பிரெஸ்ட் பிரான்சின் நறுமணத்துடன்"
     }
   },
   {
@@ -2135,7 +1988,9 @@
       "tk": "Çikagodan gersogynýa",
       "tr": "Chicago Düşesi",
       "uz": "Chikagolik gertsoginya",
-      "uk": "Герцогиня з Чикаго"
+      "uk": "Герцогиня з Чикаго",
+      "be": "Герцагіня з Чыкага",
+      "ta": "சிகாகோவின் டச்சஸ்"
     }
   },
   {
@@ -2175,7 +2030,9 @@
       "tk": "Aldanan är",
       "tr": "Kandırılmış Koca",
       "uz": "Aldangan er",
-      "uk": "Ошуканий чоловік"
+      "uk": "Ошуканий чоловік",
+      "be": "Ашуканы муж",
+      "ta": "ஏமாற்றப்பட்ட கணவன்"
     }
   },
   {
@@ -2215,7 +2072,9 @@
       "tk": "Atsyz ýyldyz",
       "tr": "İsimsiz Yıldız",
       "uz": "Nomsiz yulduz",
-      "uk": "Безіменна зірка"
+      "uk": "Безіменна зірка",
+      "be": "Безназоўная зорка",
+      "ta": "பெயரில்லாத நட்சத்திரம்"
     }
   },
   {
@@ -2255,7 +2114,9 @@
       "tk": "5-nji dekabrda şäherde ilkinji Täze ýyl ýarmarkalary başlaýar",
       "tr": "5 Aralık'ta şehirde ilk yılbaşı fuarları başlıyor",
       "uz": "5 dekabr kuni shaharda birinchi yangi yil yarmarkalari boshlanadi",
-      "uk": "5 грудня в місті стартують перші новорічні ярмарки"
+      "uk": "5 грудня в місті стартують перші новорічні ярмарки",
+      "be": "5 снежня ў горадзе стартуюць першыя навагоднія кірмашы",
+      "ta": "டிசம்பர் 5 அன்று நகரத்தில் முதல் புத்தாண்டு கண்காட்சிகள் தொடங்கும்"
     }
   },
   {
@@ -2295,7 +2156,9 @@
       "tk": "5-nji dekabrda sagat 11:00-dan 15:00-a çenli «Witebsk» konsert zalunda «Ýagşylyk şary» halkara haýyr-sahawat marafonynyň sergi-ýarmarkasy bolar.",
       "tr": "5 Aralık'ta 11:00-15:00 saatleri arasında «Vitebsk» konser salonunda «İyilik Topu» uluslararası yardım maratonunun sergi-fuarı düzenlenecek.",
       "uz": "5-dekabr kuni soat 11:00 dan 15:00 gacha «Vitebsk» konsert zalida «Yaxshilik shari» xalqaro xayriya marafonining ko‘rgazma-yarmarkasi bo‘lib o‘tadi.",
-      "uk": "5 грудня з 11:00 до 15:00 у концертній залі «Вітебськ» відбудеться виставка-ярмарок міжнародного благодійного марафону «Куля добра»."
+      "uk": "5 грудня з 11:00 до 15:00 у концертній залі «Вітебськ» відбудеться виставка-ярмарок міжнародного благодійного марафону «Куля добра».",
+      "be": "5 снежня з 11:00 да 15:00 у канцэртнай зале «Віцебск» адбудзецца выстава-кірмаш міжнароднага дабрачыннага марафону «Шар дабра».",
+      "ta": "டிசம்பர் 5 அன்று 11:00 முதல் 15:00 வரை «விடெப்ஸ்க்» இசை அரங்கில் சர்வதேச தொண்டு மாரத்தான் «நன்மையின் பந்து» கண்காட்சி-விற்பனை நடைபெறும்."
     }
   },
   {
@@ -2335,7 +2198,9 @@
       "tk": "Molodeçnoda 1812-nji ýylyň söweşiniň rekonstruksiýasy geçiriler",
       "tr": "️Molodeçno'da 1812 savaşının canlandırması yapılacak",
       "uz": "Molodechnoda 1812-yil jangining rekonstruksiyasi o‘tkaziladi",
-      "uk": "️У Молодечно пройде реконструкція бою 1812 року"
+      "uk": "️У Молодечно пройде реконструкція бою 1812 року",
+      "be": "️У Маладзечне пройдзе рэканструкцыя бою 1812 года",
+      "ta": "மொலோடெச்னோவில் 1812 ஆம் ஆண்டு போரின் மறுஉருவாக்கம் நடைபெறும்"
     }
   },
   {
@@ -2375,7 +2240,9 @@
       "tk": "MŞ KWN-niň RESMI LIGASONYŇ «TEHNOLIGA» FESTIWALY",
       "tr": "MS KVN RESMİ LİGİ «TEKNOLİG» FESTİVALİ",
       "uz": "MS KVН RASMIY LIGASI «TEXNOLIGA» FESTIVALI",
-      "uk": "ФЕСТИВАЛЬ ОФІЦІЙНОЇ ЛІГИ МС КВН «ТЕХНОЛІГА»"
+      "uk": "ФЕСТИВАЛЬ ОФІЦІЙНОЇ ЛІГИ МС КВН «ТЕХНОЛІГА»",
+      "be": "ФЕСТЫВАЛЬ АФІЦЫЙНАЙ ЛІГІ МС КВН «ТЭХНАЛІГА»",
+      "ta": "அதிகாரப்பூர்வ லீக் MS KVN «டெக்னோலிகா» விழா"
     }
   },
   {
@@ -2415,7 +2282,9 @@
       "tk": "ADATY ÜÝTGEŞIK MUKJYZA",
       "tr": "SIRADAN BİR MUCİZE",
       "uz": "ODDIY MO‘JIZA",
-      "uk": "ЗВИЧАЙНЕ ДИВО"
+      "uk": "ЗВИЧАЙНЕ ДИВО",
+      "be": "ЗВЫЧАЙНАЕ ЦУДА",
+      "ta": "சாதாரண அதிசயம்"
     }
   },
   {
@@ -2455,7 +2324,9 @@
       "tk": "Syçan tutujy",
       "tr": "Fare Kapanı",
       "uz": "Sichqonqop",
-      "uk": "Мишоловка"
+      "uk": "Мишоловка",
+      "be": "Мышалоўка",
+      "ta": "எலிப்பொறி"
     }
   },
   {
@@ -2495,12 +2366,14 @@
       "tk": "Ýaşlar diskotekasy şu şenbe gününde!",
       "tr": "Gençlik diskosu bu cumartesi!",
       "uz": "Yoshlar diskotekasi shu shanba kuni!",
-      "uk": "Молодіжна дискотека вже цієї суботи!"
+      "uk": "Молодіжна дискотека вже цієї суботи!",
+      "be": "Моладзевая дыскатэка ўжо ў гэтую суботу!",
+      "ta": "இளைஞர் டிஸ்கோ இந்த சனிக்கிழமை!"
     }
   },
   {
     "id": "49ab40d78bc8bbb4b6b3",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Молодежная дискотека уже в эту субботу!",
     "d": "2026-12-05",
     "e": "",
@@ -2535,7 +2408,9 @@
       "tk": "Ýaşlar diskotekasy şu şenbe gününde!",
       "tr": "Gençlik diskosu bu cumartesi!",
       "uz": "Yoshlar diskotekasi shu shanba kuni!",
-      "uk": "Молодіжна дискотека вже цієї суботи!"
+      "uk": "Молодіжна дискотека вже цієї суботи!",
+      "be": "Моладзевая дыскатэка ўжо ў гэтую суботу!",
+      "ta": "இளைஞர் டிஸ்கோ இந்த சனிக்கிழமை!"
     }
   },
   {
@@ -2575,7 +2450,9 @@
       "tk": "Uçýan ýarganat",
       "tr": "Yarasa",
       "uz": "Ko‘rshapalak",
-      "uk": "Летюча миша"
+      "uk": "Летюча миша",
+      "be": "Лятучая мыш",
+      "ta": "வெளவால்"
     }
   },
   {
@@ -2614,7 +2491,9 @@
       "ur": "سن سیٹ بلیوارڈ",
       "tk": "San-Set bulwary",
       "tr": "Sunset Bulvarı",
-      "uz": "Sunset bulvari"
+      "uz": "Sunset bulvari",
+      "be": "Бульвар Сансэт",
+      "ta": "சன்செட் புல்வெளி"
     }
   },
   {
@@ -2654,7 +2533,9 @@
       "tk": "Garyşyk duýgular",
       "tr": "Karışık Duygular",
       "uz": "Aralash tuyg‘ular",
-      "uk": "Змішані почуття"
+      "uk": "Змішані почуття",
+      "be": "Змешаныя пачуцці",
+      "ta": "கலப்பு உணர்வுகள்"
     }
   },
   {
@@ -2694,7 +2575,9 @@
       "tk": "Alla Duhowaýanyň «TODES» baleti",
       "tr": "Alla Dukhova'nın «TODES» Balesi",
       "uz": "Alla Duxovaning «TODES» baleti",
-      "uk": "Балет Алли Духової «ТОДЕС»"
+      "uk": "Балет Алли Духової «ТОДЕС»",
+      "be": "Балет Алы Духавой «ТОДЭС»",
+      "ta": "அல்லா துகோவாயாவின் «டோடெஸ்» பாலே"
     }
   },
   {
@@ -2734,7 +2617,9 @@
       "tk": "Alisa aýna arkasynda",
       "tr": "Alis Aynanın İçinde",
       "uz": "Alisa ko‘zgular ortida",
-      "uk": "Аліса в Задзеркаллі"
+      "uk": "Аліса в Задзеркаллі",
+      "be": "Аліса ў Зазеркаллі",
+      "ta": "ஆலிஸ் இன் வொண்டர்லேண்ட் (கண்ணாடி வழி)"
     }
   },
   {
@@ -2774,7 +2659,9 @@
       "tk": "Waý, bu Anna!",
       "tr": "Ah, Bu Anna!",
       "uz": "Oh, bu Anna!",
-      "uk": "Ох, уже ця Анна!"
+      "uk": "Ох, уже ця Анна!",
+      "be": "Ох, ужо гэтая Ганна!",
+      "ta": "ஓ, இந்த அன்னா!"
     }
   },
   {
@@ -2814,7 +2701,9 @@
       "tk": "Sende özboluşly ideýa, ylmy işläp taýýarlama ýa-da taýýar startap-proýekt barmy?",
       "tr": "Eşsiz bir fikrin, bilimsel bir geliştirmen ya da hazır bir start-up projen var mı?",
       "uz": "Sizda noyob g'oya, ilmiy ishlanma yoki tayyor startap-loyiha bormi?",
-      "uk": "У тебе є унікальна ідея, наукова розробка або готовий стартап-проєкт?"
+      "uk": "У тебе є унікальна ідея, наукова розробка або готовий стартап-проєкт?",
+      "be": "У цябе ёсць унікальная ідэя, навуковая распрацоўка або гатовы стартап-праект?",
+      "ta": "உங்களிடம் தனித்துவமான ஒரு யோசனை, அறிவியல் ஆய்வு அல்லது தயாராக உள்ள ஸ்டார்ட்அப் திட்டம் உள்ளதா?"
     }
   },
   {
@@ -2854,7 +2743,9 @@
       "tk": "KIÇIJIK ŞAZADANYŇ GÖZLEGI",
       "tr": "KÜÇÜK PRENSİN İZİNDE",
       "uz": "KICHIK SHAHZODANI QIDIRIB",
-      "uk": "У ПОШУКАХ МАЛЕНЬКОГО ПРИНЦА"
+      "uk": "У ПОШУКАХ МАЛЕНЬКОГО ПРИНЦА",
+      "be": "У ПОШУКАХ МАЛЕНЬКАГА ПРЫНЦА",
+      "ta": "சிறிய இளவரசனைத் தேடி"
     }
   },
   {
@@ -2893,7 +2784,9 @@
       "tk": "Zolushka",
       "tr": "Külkedisi",
       "uz": "Zolushka",
-      "uk": "Попелюшка"
+      "uk": "Попелюшка",
+      "be": "Папялушка",
+      "ta": "சிண்ட்ரெல்லா"
     }
   },
   {
@@ -2933,7 +2826,9 @@
       "tk": "«KOSTÜMER» nusgalyk moda teatrynyň we «MADAM» moda teatrynyň doglan güni",
       "tr": "ÖRNEK MODA TİYATROSU \"KOSTÜMER\" VE MODA TİYATROSU \"MADAM\"IN DOĞUM GÜNÜ",
       "uz": "«KOSTUMER» namunali moda teatri va «MADAM» moda teatrining TUG‘ILGAN KUNI",
-      "uk": "ДЕНЬ НАРОДЖЕННЯ ЗРАЗКОВОГО ТЕАТРУ МОДИ «КОСТЮМЕР» І ТЕАТРУ МОДИ «МАДАМ»"
+      "uk": "ДЕНЬ НАРОДЖЕННЯ ЗРАЗКОВОГО ТЕАТРУ МОДИ «КОСТЮМЕР» І ТЕАТРУ МОДИ «МАДАМ»",
+      "be": "ДЗЕНЬ НАРАДЖЭННЯ ЎЗОРНАГА ТЭАТРА МОДЫ «КАСЦЮМЕР» І ТЭАТРА МОДЫ «МАДАМ»",
+      "ta": "மாதிரி ஆடை அரங்கம் «கோஸ்ட்யூமர்» மற்றும் ஆடை அரங்கம் «மடாம்» ஆகியவற்றின் பிறந்தநாள்"
     }
   },
   {
@@ -2973,7 +2868,8 @@
       "tk": "«TŇS, JAN!»",
       "tr": "«DANS ET, EY RUHum!»",
       "uz": "«RAQSGA TUSH, JONIM!»",
-      "uk": "«ТАНЦЮЙ, ДУШЕ!»"
+      "uk": "«ТАНЦЮЙ, ДУШЕ!»",
+      "ta": "«நடனமாடு, ஆன்மாவே!»"
     }
   },
   {
@@ -3013,7 +2909,9 @@
       "tk": "«PIKNIK» TOPARY. «Ebedi hereket»",
       "tr": "«PİKNİK» GRUBU. «SONSUZ HAREKET»",
       "uz": "«PIKNIK» GURUHI. «ABADIY HARAKAT»",
-      "uk": "ГУРТ «ПІКНІК». «ВІЧНИЙ РУХ»"
+      "uk": "ГУРТ «ПІКНІК». «ВІЧНИЙ РУХ»",
+      "be": "ГРУПА «ПІКНІК». «ВЕЧНЫ РУХ»",
+      "ta": "«பிக்னிக்» குழு. «நித்திய இயக்கம்»"
     }
   },
   {
@@ -3053,7 +2951,9 @@
       "tk": "Adaty üýtgeşik mukjyza",
       "tr": "Sıradan Bir Mucize",
       "uz": "Oddiy mo‘jiza",
-      "uk": "Звичайне диво"
+      "uk": "Звичайне диво",
+      "be": "Звычайны цуд",
+      "ta": "சாதாரண அதிசயம்"
     }
   },
   {
@@ -3092,7 +2992,8 @@
       "ur": "بیلے \"TODES\"",
       "tk": "\"TODES\" baleti",
       "tr": "\"TODES\" Balesi",
-      "uz": "\"TODES\" baleti"
+      "uz": "\"TODES\" baleti",
+      "ta": "«TODES» பாலே"
     }
   },
   {
@@ -3132,7 +3033,9 @@
       "tk": "ÝADAN WENERA",
       "tr": "YORGUN VENÜS",
       "uz": "CHARCHAGAN VENERA",
-      "uk": "СТОМЛЕНА ВЕНЕРА"
+      "uk": "СТОМЛЕНА ВЕНЕРА",
+      "be": "СТОМЛЕНАЯ ВЕНЕРА",
+      "ta": "சோர்வடைந்த வீனஸ்"
     }
   },
   {
@@ -3172,7 +3075,9 @@
       "tk": "ADATY ÜÝTGEŞIK MUKJYZA I GASTROLLAR",
       "tr": "SIRADAN BİR MUCİZE I TURNE",
       "uz": "ODDIY MO‘JIZA I GASTROLLAR",
-      "uk": "ЗВИЧАЙНЕ ДИВО I ГАСТРОЛІ"
+      "uk": "ЗВИЧАЙНЕ ДИВО I ГАСТРОЛІ",
+      "be": "ЗВЫЧАЙНЫ ЦУД I ГАСТРОЛІ",
+      "ta": "சாதாரண அதிசயம் I சுற்றுப்பயண நிகழ்ச்சிகள்"
     }
   },
   {
@@ -3212,7 +3117,9 @@
       "tk": "ERKEK/AÝAL ÝA-DA JÜBÜTLEŞMEGIŇ WAGTY",
       "tr": "ERKEK/KADIN YA DA ÇİFT OLMA ZAMANI",
       "uz": "ERKAK/AYOL YOKI JUFTLIK VAQTI",
-      "uk": "ЧОЛОВІЧЕ/ЖІНОЧЕ АБО ЧАС ПО ПАРАХ"
+      "uk": "ЧОЛОВІЧЕ/ЖІНОЧЕ АБО ЧАС ПО ПАРАХ",
+      "be": "МУЖЧЫНСКАЕ/ЖАНОЧАЕ АБО ЧАС ПА ПАРАХ",
+      "ta": "ஆண்/பெண் அல்லது ஜோடி சேரும் நேரம்"
     }
   },
   {
@@ -3252,7 +3159,9 @@
       "tk": "L`amour, l`amour - söýgi, söýgi",
       "tr": "L`amour, l`amour - aşk, aşk",
       "uz": "L`amour, l`amour - sevgi, sevgi",
-      "uk": "L`amour, l`amour - любов, любов"
+      "uk": "L`amour, l`amour - любов, любов",
+      "be": "L`amour, l`amour - любоў, любоў",
+      "ta": "L`amour, l`amour - காதல், காதல்"
     }
   },
   {
@@ -3292,7 +3201,9 @@
       "tk": "Maýor Kowalýowyň burny",
       "tr": "Binbaşı Kovalev'in Burnu",
       "uz": "Mayor Kovalyovning burni",
-      "uk": "Ніс майора Ковальова"
+      "uk": "Ніс майора Ковальова",
+      "be": "Нос маёра Кавалёва",
+      "ta": "மேஜர் கோவலேவின் மூக்கு"
     }
   },
   {
@@ -3332,7 +3243,9 @@
       "tk": "Hakyky Meni gözlemekde (ÇDO)",
       "tr": "Gerçek Benliğin İzinde (CDO)",
       "uz": "Haqiqiy menni izlab (CDO)",
-      "uk": "У пошуках справжнього Я (ЦДО)"
+      "uk": "У пошуках справжнього Я (ЦДО)",
+      "be": "У пошуках сапраўднага Я (ЦДО)",
+      "ta": "உண்மையான என்னைத் தேடி (கூடுதல் கல்வி மையம்)"
     }
   },
   {
@@ -3372,12 +3285,14 @@
       "tk": "️Tur pudagynyň hünärmenleri Brest welaýatynyň taryhy-dini kuwwatyny ulanmagyň netijeliligini öwrenerler",
       "tr": "️Turizm sektörü uzmanları Brest bölgesinin tarihi-dini potansiyelinin kullanım etkinliğini inceleyecek",
       "uz": "Turizm sohasi ekspertlari Brest viloyatining tarixiy-diniy salohiyatidan foydalanish samaradorligini o‘rganadi",
-      "uk": "️Експерти туристичної галузі вивчать ефективність використання історико-релігійного потенціалу Брестської області"
+      "uk": "️Експерти туристичної галузі вивчать ефективність використання історико-релігійного потенціалу Брестської області",
+      "be": "️Эксперты туратраслі вывучаць эфектыўнасць выкарыстання гісторыка-рэлігійнага патэнцыялу Брэсцкай вобласці",
+      "ta": "சுற்றுலாத் துறை நிபுணர்கள் பிரெஸ்ட் பிராந்தியத்தின் வரலாற்று-மத ஆற்றலைப் பயன்படுத்துவதன் திறனை ஆய்வு செய்வார்கள்"
     }
   },
   {
     "id": "fdb57bdb2a54db6f3e75",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "️Эксперты туротрасли изучат эффективность использования историко-религиозного потенциала Брестской области",
     "d": "2026-12-08",
     "e": "2026-12-09",
@@ -3412,7 +3327,9 @@
       "tk": "️Tur pudagynyň hünärmenleri Brest welaýatynyň taryhy-dini kuwwatyny ulanmagyň netijeliligini öwrenerler",
       "tr": "️Turizm sektörü uzmanları Brest bölgesinin tarihi-dini potansiyelinin kullanım etkinliğini inceleyecek",
       "uz": "Turizm sohasi ekspertlari Brest viloyatining tarixiy-diniy salohiyatidan foydalanish samaradorligini o‘rganadi",
-      "uk": "️Експерти туристичної галузі вивчать ефективність використання історико-релігійного потенціалу Брестської області"
+      "uk": "️Експерти туристичної галузі вивчать ефективність використання історико-релігійного потенціалу Брестської області",
+      "be": "️Эксперты туратраслі вывучаць эфектыўнасць выкарыстання гісторыка-рэлігійнага патэнцыялу Брэсцкай вобласці",
+      "ta": "சுற்றுலாத் துறை நிபுணர்கள் பிரெஸ்ட் பிராந்தியத்தின் வரலாற்று-மத ஆற்றலைப் பயன்படுத்துவதன் திறனை ஆய்வு செய்வார்கள்"
     }
   },
   {
@@ -3452,7 +3369,9 @@
       "tk": "Ýewreý bagty",
       "tr": "Yahudi Mutluluğu",
       "uz": "Yahudiy baxti",
-      "uk": "Єврейське щастя"
+      "uk": "Єврейське щастя",
+      "be": "Яўрэйскае шчасце",
+      "ta": "யூத மகிழ்ச்சி"
     }
   },
   {
@@ -3492,7 +3411,8 @@
       "tk": "Weter şumits u topolýah",
       "tr": "Vetser şumits u tapolyah",
       "uz": "Vetser shumits u tapolyax",
-      "uk": "Вітер шумить у тополях"
+      "uk": "Вітер шумить у тополях",
+      "ta": "காற்று நெடுங்கணக்கு மரங்களில் சலசலக்கிறது"
     }
   },
   {
@@ -3532,7 +3452,9 @@
       "tk": "\"Kiçi tragediýalar. Puşkin\" spektakly",
       "tr": "\"Küçük Trajediler. Puşkin\" oyunu",
       "uz": "\"Kichik tragediyalar. Pushkin\" spektakli",
-      "uk": "Вистава \"Маленькі трагедії.Пушкін\""
+      "uk": "Вистава \"Маленькі трагедії.Пушкін\"",
+      "be": "Спектакль \"Маленькія трагедыі.Пушкін\"",
+      "ta": "«சிறிய சோகங்கள். புஷ்கின்» நாடகம்"
     }
   },
   {
@@ -3572,7 +3494,9 @@
       "tk": "Meniň babam çereş agajydy",
       "tr": "Dedem Vişne Ağacıydı",
       "uz": "Mening bobom olcha daraxti edi",
-      "uk": "Мій дідусь був вишнею"
+      "uk": "Мій дідусь був вишнею",
+      "be": "Мой дзядуля быў вішняй",
+      "ta": "என் தாத்தா செர்ரி மரமாக இருந்தார்"
     }
   },
   {
@@ -3610,7 +3534,8 @@
       "ur": "13 (سی ڈی او)",
       "tk": "13 (ÇDO)",
       "tr": "13 (CDO)",
-      "uz": "13 (CDO)"
+      "uz": "13 (CDO)",
+      "ta": "13 (கூடுதல் கல்வி மையம்)"
     }
   },
   {
@@ -3650,7 +3575,9 @@
       "tk": "«Bilelikde ýagşylyk döredýäris» marafony Žlobinde geçiriler",
       "tr": "«Birlikte İyilik Yapalım» maratonu Jlobin'de düzenlenecek",
       "uz": "«Birgalikda yaxshilik yaratamiz» marafoni Jlobinda o‘tkaziladi",
-      "uk": "Марафон «Творимо добро разом» пройде в Жлобині"
+      "uk": "Марафон «Творимо добро разом» пройде в Жлобині",
+      "be": "Марафон «Творым дабро разам» пройдзе ў Жлобіне",
+      "ta": "«ஒன்றாக நன்மை செய்வோம்» மாரத்தான் ஜ்லோபினில் நடைபெறும்"
     }
   },
   {
@@ -3690,7 +3617,9 @@
       "tk": "Garyşyk duýgular",
       "tr": "Karışık Duygular",
       "uz": "Aralash tuyg‘ular",
-      "uk": "Змішані почуття"
+      "uk": "Змішані почуття",
+      "be": "Змешаныя пачуцці",
+      "ta": "கலப்பு உணர்வுகள்"
     }
   },
   {
@@ -3730,7 +3659,9 @@
       "tk": "Alla Duhowaýanyň \"Todes\" baleti",
       "tr": "Alla Dukhova'nın \"Todes\" Balesi",
       "uz": "Alla Duxovaning \"Todes\" baleti",
-      "uk": "Балет Алли Духової \"Тодес\""
+      "uk": "Балет Алли Духової \"Тодес\"",
+      "be": "Балет Алы Духавой \"Тодэс\"",
+      "ta": "அல்லா துகோவாயாவின் «டோடெஸ்» பாலே"
     }
   },
   {
@@ -3768,7 +3699,9 @@
       "tk": "Ani Lorak",
       "tr": "Ani Lorak",
       "uz": "Ani Lorak",
-      "uk": "Ані Лорак"
+      "uk": "Ані Лорак",
+      "be": "Ані Лорак",
+      "ta": "அனி லோரக்"
     }
   },
   {
@@ -3808,7 +3741,9 @@
       "tk": "MEN DIŇE ÝALY ÝALY TÖWEREK",
       "tr": "DELİ GİBİ DANS EDİYORUM",
       "uz": "MEN AQLIY BUZILGANDEK RAQSGA TUSHAMAN",
-      "uk": "Я ТАНЦЮЮ ЯК ДЕБІЛ"
+      "uk": "Я ТАНЦЮЮ ЯК ДЕБІЛ",
+      "be": "Я ТАНЦУЮ ЯК ДЭБІЛ",
+      "ta": "நான் ஒரு முட்டாளைப் போல நடனமாடுகிறேன்"
     }
   },
   {
@@ -3848,7 +3783,9 @@
       "tk": "Gyzlarbaş",
       "tr": "Kızlar",
       "uz": "Qizlar",
-      "uk": "Дівчата"
+      "uk": "Дівчата",
+      "be": "Дзяўчаты",
+      "ta": "பெண்கள்"
     }
   },
   {
@@ -3888,7 +3825,8 @@
       "tk": "Ulylar üçin testler",
       "tr": "Yetişkinler için testler",
       "uz": "Kattalar uchun testlar",
-      "uk": "Тести для дорослих"
+      "uk": "Тести для дорослих",
+      "ta": "பெரியவர்களுக்கான தேர்வுகள்"
     }
   },
   {
@@ -3928,7 +3866,9 @@
       "tk": "Garanlygyň güýji",
       "tr": "Karanlığın Gücü",
       "uz": "Zulmat hokimiyati",
-      "uk": "Влада темряви"
+      "uk": "Влада темряви",
+      "be": "Улада цемры",
+      "ta": "இருளின் ஆதிக்கம்"
     }
   },
   {
@@ -3968,12 +3908,14 @@
       "tk": "«WITEBSSKDÄKI ART-PARAD» SIZIŇ ARZALARYŇYZA GARAŞÝAR!",
       "tr": "«VİTEBSK'TE SANAT GEÇİDİ» BAŞVURULARINIZI BEKLİYOR!",
       "uz": "«VITEBSKDAGI ART-PARAD» SIZNING ARIZALARINGIZNI KUTMOQDA!",
-      "uk": "«АРТ-ПАРАД У ВІТЕБСЬКУ» ЧЕКАЄ ВАШИХ ЗАЯВОК!"
+      "uk": "«АРТ-ПАРАД У ВІТЕБСЬКУ» ЧЕКАЄ ВАШИХ ЗАЯВОК!",
+      "be": "«АРТ-ПАРАД У ВІЦЕБСКУ» ЧАКАЕ ВАШЫХ ЗАЯВАК!",
+      "ta": "«விடெப்ஸ்கில் கலை அணிவகுப்பு» உங்கள் விண்ணப்பங்களுக்காகக் காத்திருக்கிறது!"
     }
   },
   {
     "id": "8b8c98a9061b24769434",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "«АРТ-ПАРАД В ВИТЕБСКЕ» ЖДЁТ ВАШИХ ЗАЯВОК!",
     "d": "2026-12-10",
     "e": "",
@@ -4008,7 +3950,9 @@
       "tk": "«WITEBSSKDÄKI ART-PARAD» SIZIŇ ARZALARYŇYZA GARAŞÝAR!",
       "tr": "«VİTEBSK'TE SANAT GEÇİDİ» BAŞVURULARINIZI BEKLİYOR!",
       "uz": "«VITEBSKDAGI ART-PARAD» SIZNING ARIZALARINGIZNI KUTMOQDA!",
-      "uk": "«АРТ-ПАРАД У ВІТЕБСЬКУ» ЧЕКАЄ ВАШИХ ЗАЯВОК!"
+      "uk": "«АРТ-ПАРАД У ВІТЕБСЬКУ» ЧЕКАЄ ВАШИХ ЗАЯВОК!",
+      "be": "«АРТ-ПАРАД У ВІЦЕБСКУ» ЧАКАЕ ВАШЫХ ЗАЯВАК!",
+      "ta": "«விடெப்ஸ்கில் கலை அணிவகுப்பு» உங்கள் விண்ணப்பங்களுக்காகக் காத்திருக்கிறது!"
     }
   },
   {
@@ -4048,7 +3992,9 @@
       "tk": "SYÇAN TUTAN",
       "tr": "FARELER KAPANI",
       "uz": "SICHQONQOPQON",
-      "uk": "МИШОЛОВКА"
+      "uk": "МИШОЛОВКА",
+      "be": "МЫШАЛОЎКА",
+      "ta": "எலிப்பொறி"
     }
   },
   {
@@ -4088,7 +4034,9 @@
       "tk": "Erkek we aýallar",
       "tr": "Erkek ve kadınlar",
       "uz": "Erkak va ayollar",
-      "uk": "Чоловік і жінки"
+      "uk": "Чоловік і жінки",
+      "be": "Мужчына і жанчыны",
+      "ta": "ஆணும் பெண்களும்"
     }
   },
   {
@@ -4128,12 +4076,14 @@
       "tk": "MYHMAN HYRMATLARYNYŇ BAHALARY ⛺️",
       "tr": "MİSAFİR HİZMETLERİ FİYATLARI ⛺️",
       "uz": "MEHMONXONA XIZMATLARI NARXLARI ⛺️",
-      "uk": "ЦІНИ НА ГОСТЬОВІ СЕРВІСИ ⛺️"
+      "uk": "ЦІНИ НА ГОСТЬОВІ СЕРВІСИ ⛺️",
+      "be": "ЦЭНЫ НА ГАСЦЯВЫЯ СЭРВІСЫ ⛺️",
+      "ta": "விருந்தினர் சேவைகளுக்கான விலைகள் ⛺️"
     }
   },
   {
     "id": "ba53fa3d4e6d9e30932f",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "ЦЕНЫ НА ГОСТЕВЫЕ СЕРВИСЫ ⛺️",
     "d": "2026-12-10",
     "e": "",
@@ -4168,7 +4118,9 @@
       "tk": "MYHMAN HYRMATLARYNYŇ BAHALARY ⛺️",
       "tr": "MİSAFİR HİZMETLERİ FİYATLARI ⛺️",
       "uz": "MEHMONXONA XIZMATLARI NARXLARI ⛺️",
-      "uk": "ЦІНИ НА ГОСТЬОВІ СЕРВІСИ ⛺️"
+      "uk": "ЦІНИ НА ГОСТЬОВІ СЕРВІСИ ⛺️",
+      "be": "ЦЭНЫ НА ГАСЦЯВЫЯ СЭРВІСЫ ⛺️",
+      "ta": "விருந்தினர் சேவைகளுக்கான விலைகள் ⛺️"
     }
   },
   {
@@ -4207,7 +4159,9 @@
       "ur": "مداح لڑکیاں",
       "tk": "Janköýerler",
       "tr": "Fanatikler",
-      "uz": "Muxlisa ayollar"
+      "uz": "Muxlisa ayollar",
+      "be": "Фанаткі",
+      "ta": "ரசிகைகள்"
     }
   },
   {
@@ -4247,7 +4201,8 @@
       "tk": "Kim iň soňky bolup güler",
       "tr": "Son gülen kim",
       "uz": "Kim oxirgi bo'lib kuladi",
-      "uk": "Хто сміється останнім"
+      "uk": "Хто сміється останнім",
+      "ta": "கடைசியாக யார் சிரிப்பது"
     }
   },
   {
@@ -4287,7 +4242,9 @@
       "tk": "N🏑indiki hepde Belarus Respublikasynyň indor hokkeý boýunça aýallar çempionaty başlaýar.",
       "tr": "N🏑Gelecek hafta Beyaz Rusya Cumhuriyeti salon hokeyi kadınlar şampiyonası başlıyor.",
       "uz": "N🏑 keyingi haftada Belarus Respublikasining indorxokkey bo'yicha ayollar chempionati boshlanadi.",
-      "uk": "Н🏑аступного тижня стартує жіночий чемпіонат Республіки Білорусь з індорхокею."
+      "uk": "Н🏑аступного тижня стартує жіночий чемпіонат Республіки Білорусь з індорхокею.",
+      "be": "Н🏑а наступным тыдні стартуе жаночы чэмпіянат Рэспублікі Беларусь па індорхакеі.",
+      "ta": "அடுத்த வாரம் பெண்களுக்கான பெலாரஸ் குடியரசு உள்ளரங்க ஹாக்கி சாம்பியன்ஷிப் தொடங்குகிறது."
     }
   },
   {
@@ -4327,12 +4284,14 @@
       "tk": "P.M. Maşerow adyndaky WGU topary programmirläp düzmek boýunça dünýä çempionatynyň ýarym finalyna çykdy",
       "tr": "P.M. Maşerov adını taşıyan VGU takımı programlama dünya şampiyonasının yarı finaline kaldı",
       "uz": "P.M. Masherov nomidagi VDU jamoasi dasturlash bo'yicha jahon chempionati yarim finaliga chiqdi",
-      "uk": "Команда ВДУ імені П.М. Машерова пройшла в півфінал чемпіонату світу з програмування"
+      "uk": "Команда ВДУ імені П.М. Машерова пройшла в півфінал чемпіонату світу з програмування",
+      "be": "Каманда ВДУ імя П.М. Машэрава прайшла ў паўфінал чэмпіянату свету па праграмаванні",
+      "ta": "பி.எம். மஷேரோவ் பெயரிலான விஜிஎஸ்யு அணி நிரலாக்க உலக சாம்பியன்ஷிப்பின் அரையிறுதிக்கு முன்னேறியது"
     }
   },
   {
     "id": "bb1dd76e80f157d4f988",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Команда ВГУ имени П.М. Машерова прошла в полуфинал чемпионата мира по программированию",
     "d": "2026-12-11",
     "e": "2026-12-13",
@@ -4367,7 +4326,9 @@
       "tk": "P.M. Maşerow adyndaky WGU topary programmirläp düzmek boýunça dünýä çempionatynyň ýarym finalyna çykdy",
       "tr": "P.M. Maşerov adını taşıyan VGU takımı programlama dünya şampiyonasının yarı finaline kaldı",
       "uz": "P.M. Masherov nomidagi VDU jamoasi dasturlash bo'yicha jahon chempionati yarim finaliga chiqdi",
-      "uk": "Команда ВДУ імені П.М. Машерова пройшла в півфінал чемпіонату світу з програмування"
+      "uk": "Команда ВДУ імені П.М. Машерова пройшла в півфінал чемпіонату світу з програмування",
+      "be": "Каманда ВДУ імя П.М. Машэрава прайшла ў паўфінал чэмпіянату свету па праграмаванні",
+      "ta": "பி.எம். மஷேரோவ் பெயரிலான விஜிஎஸ்யு அணி நிரலாக்க உலக சாம்பியன்ஷிப்பின் அரையிறுதிக்கு முன்னேறியது"
     }
   },
   {
@@ -4407,7 +4368,9 @@
       "tk": "Kalinkowiçide Rada Raýyň konserti!",
       "tr": "Rada Rai'nin Kalinkoviçi'deki konseri!",
       "uz": "Rada Rayning Kalinkovichidagi konserti!",
-      "uk": "Концерт Ради Рай у Калинковичах!"
+      "uk": "Концерт Ради Рай у Калинковичах!",
+      "be": "Канцэрт Рады Рай у Калінкавічах!",
+      "ta": "கலின்கோவிச்சியில் ராடா ராய் இசை நிகழ்ச்சி!"
     }
   },
   {
@@ -4447,7 +4410,9 @@
       "tk": "ÝADAN WENERA",
       "tr": "YORGUN VENÜS",
       "uz": "CHARCHAGAN VENERA",
-      "uk": "СТОМЛЕНА ВЕНЕРА"
+      "uk": "СТОМЛЕНА ВЕНЕРА",
+      "be": "СТОМЛЕНАЯ ВЕНЕРА",
+      "ta": "சோர்வடைந்த வீனஸ்"
     }
   },
   {
@@ -4487,7 +4452,9 @@
       "tk": "Ýeke-täk mirasdary",
       "tr": "Tek varis",
       "uz": "Yagona merosxo'r",
-      "uk": "Єдиний спадкоємець"
+      "uk": "Єдиний спадкоємець",
+      "be": "Адзіны наследнік",
+      "ta": "ஒரே வாரிசு"
     }
   },
   {
@@ -4527,7 +4494,9 @@
       "tk": "ERKEK/AÝAL ÝA-DA JÜBÜTLEŞMEGIŇ WAGTY",
       "tr": "ERKEK/KADIN YA DA ÇİFT OLMA ZAMANI",
       "uz": "ERKAK/AYOL YOKI JUFTLIK VAQTI",
-      "uk": "ЧОЛОВІЧЕ/ЖІНОЧЕ АБО ЧАС ПО ПАРАХ"
+      "uk": "ЧОЛОВІЧЕ/ЖІНОЧЕ АБО ЧАС ПО ПАРАХ",
+      "be": "МУЖЧЫНСКАЕ/ЖАНОЧАЕ АБО ЧАС ПА ПАРАХ",
+      "ta": "ஆண்/பெண் அல்லது ஜோடி சேரும் நேரம்"
     }
   },
   {
@@ -4567,7 +4536,9 @@
       "tk": "«Şelkunçik» baleti",
       "tr": "«Fındıkkıran» balesi",
       "uz": "\"Sho'qincha\" baleti",
-      "uk": "Балет \"Лускунчик\""
+      "uk": "Балет \"Лускунчик\"",
+      "be": "Балет \"Шчаўкунок\"",
+      "ta": "\"கொட்டை உடைக்கும் கதை\" பாலே"
     }
   },
   {
@@ -4604,7 +4575,9 @@
       "ur": "کواڈریل",
       "tk": "Kadril",
       "tr": "Kadril",
-      "uz": "Kadril"
+      "uz": "Kadril",
+      "be": "Кадрыля",
+      "ta": "காட்ரில்"
     }
   },
   {
@@ -4644,7 +4617,9 @@
       "tk": "Stah patyşanyň ýabany awy",
       "tr": "Kral Stah'ın Vahşi Avı",
       "uz": "Qirol Staxning yovvoyi ovi",
-      "uk": "Дике полювання короля Стаха"
+      "uk": "Дике полювання короля Стаха",
+      "be": "Дзікае паляванне караля Стаха",
+      "ta": "ஸ்டாக் மன்னரின் காட்டு வேட்டை"
     }
   },
   {
@@ -4682,7 +4657,9 @@
       "tk": "Pigmalion",
       "tr": "Pigmalion",
       "uz": "Pigmalion",
-      "uk": "Пігмаліон"
+      "uk": "Пігмаліон",
+      "be": "Пігмаліён",
+      "ta": "பிக்மாலியன்"
     }
   },
   {
@@ -4722,7 +4699,9 @@
       "tk": "ERTEKILERIŇ ÝAŇLANÝAN ÝERI. ALISA GUDURATLAR ÝURDUNDA",
       "tr": "MASALLARIN YANKILANDIĞI YER. ALİS HARİKALAR DİYARINDA",
       "uz": "ERTAKLAR YANGRAYDIGAN JOYDA. ALISA MO'JIZALAR MAMLAKATIDA",
-      "uk": "ТАМ, ДЕ КАЗКИ ЛУНАЮТЬ. АЛІСА В КРАЇНІ ЧУДЕС"
+      "uk": "ТАМ, ДЕ КАЗКИ ЛУНАЮТЬ. АЛІСА В КРАЇНІ ЧУДЕС",
+      "be": "ТАМ, ДЗЕ КАЗКІ ГУЧАЦЬ. АЛІСА Ў КРАІНЕ ЦУДАЎ",
+      "ta": "விசித்திரக் கதைகள் ஒலிக்கும் இடத்தில். அலிஸ் அதிசய உலகில்"
     }
   },
   {
@@ -4762,7 +4741,9 @@
       "tk": "«Lumenem» aýdym-saz agşamy",
       "tr": "«Lumenem» müzik gecesi",
       "uz": "\"Lumenem\" musiqiy kechasi",
-      "uk": "Музичний вечір \"Lumenem\""
+      "uk": "Музичний вечір \"Lumenem\"",
+      "be": "Музычны вечар \"Lumenem\"",
+      "ta": "\"Lumenem\" இசை மாலை"
     }
   },
   {
@@ -4802,7 +4783,9 @@
       "tk": "EZIZIÝELENA SERGEÝEWNA",
       "tr": "SEVGİLİ YELENA SERGEYEVNA",
       "uz": "QADRLI YELENA SERGEYEVNA",
-      "uk": "ДОРОГА ОЛЕНО СЕРГІЇВНО"
+      "uk": "ДОРОГА ОЛЕНО СЕРГІЇВНО",
+      "be": "ДАРАГАЯ АЛЕНА СЯРГЕЕЎНА",
+      "ta": "அன்புள்ள எலெனா செர்ஜீவ்னா"
     }
   },
   {
@@ -4842,7 +4825,9 @@
       "tk": "Gök kameýa",
       "tr": "Mavi Kamera",
       "uz": "Moviy kameya",
-      "uk": "Блакитна камея"
+      "uk": "Блакитна камея",
+      "be": "Блакітная камея",
+      "ta": "நீல நகை"
     }
   },
   {
@@ -4882,7 +4867,9 @@
       "tk": "«Romantikler» spektakly",
       "tr": "«Romantikler» oyunu",
       "uz": "\"Romantiklar\" spektakli",
-      "uk": "Вистава \"Романтики\""
+      "uk": "Вистава \"Романтики\"",
+      "be": "Спектакль \"Рамантыкі\"",
+      "ta": "\"ரொமாண்டிக்ஸ்\" நாடகம்"
     }
   },
   {
@@ -4922,12 +4909,14 @@
       "tk": "Hakyky Meni Gözlemekde",
       "tr": "Gerçek Benliğin Peşinde",
       "uz": "Haqiqiy menni izlab",
-      "uk": "У пошуках справжнього Я"
+      "uk": "У пошуках справжнього Я",
+      "be": "У пошуках сапраўднага Я",
+      "ta": "உண்மையான என்னைத் தேடி"
     }
   },
   {
     "id": "4c4ad3cea26cf341ecc2",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Все пьесы Шекспира за один вечер",
     "d": "2026-12-13",
     "e": "",
@@ -4962,7 +4951,9 @@
       "tk": "Şekspiriň ähli pýesalary bir agşamda",
       "tr": "Bir Akşamda Tüm Shakespeare Oyunları",
       "uz": "Shekspirning barcha pyesalari bir kechada",
-      "uk": "Усі п'єси Шекспіра за один вечір"
+      "uk": "Усі п'єси Шекспіра за один вечір",
+      "be": "Усе п'есы Шэкспіра за адзін вечар",
+      "ta": "ஷேக்ஸ்பியரின் அனைத்து நாடகங்களும் ஒரே மாலையில்"
     }
   },
   {
@@ -5002,7 +4993,8 @@
       "tk": "«TŇS, JAN!»",
       "tr": "«DANS ET, EY RUHum!»",
       "uz": "«RAQSGA TUSH, JONIM!»",
-      "uk": "«ТАНЦЮЙ, ДУШЕ!»"
+      "uk": "«ТАНЦЮЙ, ДУШЕ!»",
+      "ta": "«நடனமாடு, ஆன்மாவே!»"
     }
   },
   {
@@ -5042,7 +5034,9 @@
       "tk": "LEZZETIŇ BAHASY",
       "tr": "HAZZIN BEDELİ",
       "uz": "LAZZAT NARXI",
-      "uk": "ЦІНА ЗАДОВОЛЕННЯ"
+      "uk": "ЦІНА ЗАДОВОЛЕННЯ",
+      "be": "ЦАНА ЗАДАВАЛЬНЕННЯ",
+      "ta": "இன்பத்தின் விலை"
     }
   },
   {
@@ -5082,7 +5076,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -5122,7 +5118,9 @@
       "tk": "LEZZETIŇ BAHASY",
       "tr": "HAZZIN BEDELİ",
       "uz": "LAZZAT NARXI",
-      "uk": "ЦІНА ЗАДОВОЛЕННЯ"
+      "uk": "ЦІНА ЗАДОВОЛЕННЯ",
+      "be": "ЦАНА ЗАДАВАЛЬНЕННЯ",
+      "ta": "இன்பத்தின் விலை"
     }
   },
   {
@@ -5162,7 +5160,9 @@
       "tk": "Hatardaky esgerler",
       "tr": "Erler",
       "uz": "Oddiy askarlar",
-      "uk": "Рядові"
+      "uk": "Рядові",
+      "be": "Радавыя",
+      "ta": "சாதாரண வீரர்கள்"
     }
   },
   {
@@ -5202,7 +5202,9 @@
       "tk": "Romeo vs. Žýulýetta. XX ýyldan soň",
       "tr": "Romeo vs. Juliet. XX yıl sonra",
       "uz": "Romeo vs. Julyetta. XX yildan keyin",
-      "uk": "Ромео vs. Джульєтта. XX років потому"
+      "uk": "Ромео vs. Джульєтта. XX років потому",
+      "be": "Рамэа vs. Джульета. XX гадоў пасля",
+      "ta": "ரோமியோ vs. ஜூலியட். XX ஆண்டுகளுக்குப் பின்"
     }
   },
   {
@@ -5242,7 +5244,8 @@
       "tk": "Men hem geldim!",
       "tr": "İşte ben de geldim!",
       "uz": "Men ham keldim!",
-      "uk": "Ось я і прийшла!"
+      "uk": "Ось я і прийшла!",
+      "ta": "நானும் வந்துவிட்டேன்!"
     }
   },
   {
@@ -5282,7 +5285,9 @@
       "tk": "Serhetsiz aýallar",
       "tr": "Sınır Tanımayan Kadınlar",
       "uz": "Chegarasiz ayollar",
-      "uk": "Жінки без кордонів"
+      "uk": "Жінки без кордонів",
+      "be": "Жанчыны без межаў",
+      "ta": "எல்லைகளற்ற பெண்கள்"
     }
   },
   {
@@ -5322,7 +5327,9 @@
       "tk": "Täze ýyl jadysy ýakynlaşýar: Lida yzyna sanamagy başlaýar! 🎄",
       "tr": "Yılbaşı büyüsü yaklaşıyor: Lida geri sayıma başlıyor! 🎄",
       "uz": "Yangi yil mo‘jizasi yaqinlashmoqda: Lida ortga sanashni boshlaydi! 🎄",
-      "uk": "Новорічна магія наближається: Ліда починає зворотний відлік! 🎄"
+      "uk": "Новорічна магія наближається: Ліда починає зворотний відлік! 🎄",
+      "be": "Навагодняе чараўніцтва набліжаецца: Ліда пачынае адваротны адлік! 🎄",
+      "ta": "புத்தாண்டு மந்திரம் நெருங்குகிறது: லிடா கவுண்ட்டவுனைத் தொடங்குகிறது! 🎄"
     }
   },
   {
@@ -5362,7 +5369,9 @@
       "tk": "Žlobin çyralary ýakýar!",
       "tr": "Jlobin ışıklarını yakıyor!",
       "uz": "Jлобин chiroqlarni yoqadi!",
-      "uk": "Жлобин запалює вогні!"
+      "uk": "Жлобин запалює вогні!",
+      "be": "Жлобін запальвае агні!",
+      "ta": "ஜிலோபின் விளக்குகளை ஏற்றுகிறது!"
     }
   },
   {
@@ -5402,12 +5411,14 @@
       "tk": "15-nji dekabrda Lenin meýdanynda Täze ýyl çyralary ýakylar",
       "tr": "15 Aralık'ta Lenin Meydanı'nda yılbaşı ışıkları yakılacak",
       "uz": "15 dekabrda Lenin maydonida yangi yil chiroqlari yoqiladi",
-      "uk": "15 грудня на площі Леніна запалять новорічні вогні"
+      "uk": "15 грудня на площі Леніна запалять новорічні вогні",
+      "be": "15 снежня на плошчы Леніна запаляць навагоднія агні",
+      "ta": "டிசம்பர் 15 அன்று லெனின் சதுக்கத்தில் புத்தாண்டு விளக்குகள் ஏற்றப்படும்"
     }
   },
   {
     "id": "fb2ed8dbd5115999cb51",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "15 декабря на площади Ленина зажгут новогодние огни",
     "d": "2026-12-15",
     "e": "",
@@ -5442,7 +5453,9 @@
       "tk": "15-nji dekabrda Lenin meýdanynda Täze ýyl çyralary ýakylar",
       "tr": "15 Aralık'ta Lenin Meydanı'nda yılbaşı ışıkları yakılacak",
       "uz": "15 dekabrda Lenin maydonida yangi yil chiroqlari yoqiladi",
-      "uk": "15 грудня на площі Леніна запалять новорічні вогні"
+      "uk": "15 грудня на площі Леніна запалять новорічні вогні",
+      "be": "15 снежня на плошчы Леніна запаляць навагоднія агні",
+      "ta": "டிசம்பர் 15 அன்று லெனின் சதுக்கத்தில் புத்தாண்டு விளக்குகள் ஏற்றப்படும்"
     }
   },
   {
@@ -5482,7 +5495,9 @@
       "tk": "Rim dynç alyşy",
       "tr": "Roma Tatili",
       "uz": "Rim ta'tillari",
-      "uk": "Римські канікули"
+      "uk": "Римські канікули",
+      "be": "Рымскія канікулы",
+      "ta": "ரோமன் விடுமுறை"
     }
   },
   {
@@ -5519,7 +5534,8 @@
       "ur": "کازانوفا",
       "tk": "Kazanowa",
       "tr": "Casanova",
-      "uz": "Kazanova"
+      "uz": "Kazanova",
+      "ta": "கசனோவா"
     }
   },
   {
@@ -5557,7 +5573,9 @@
       "tk": "Igor Mamenko",
       "tr": "İgor Mamenko",
       "uz": "Igor Mamenko",
-      "uk": "Ігор Маменко"
+      "uk": "Ігор Маменко",
+      "be": "Ігар Маменка",
+      "ta": "இகோர் மமென்கோ"
     }
   },
   {
@@ -5597,7 +5615,9 @@
       "tk": "Buzda spektakl «Aladdin we 1001 gijäniň ertekileri»",
       "tr": "Buz üstünde gösteri «Aladdin ve 1001 Gece Masalları»",
       "uz": "Muz ustidagi \"Aladdin va 1001 kecha ertaklari\" spektakli",
-      "uk": "Вистава на льоду \"Аладдін і казки 1001 ночі\""
+      "uk": "Вистава на льоду \"Аладдін і казки 1001 ночі\"",
+      "be": "Спектакль на лёдзе \"Аладзін і казкі 1001 ночы\"",
+      "ta": "பனிச் சறுக்கு நாடகம் \"அலாதின் மற்றும் 1001 இரவுகளின் கதைகள்\""
     }
   },
   {
@@ -5637,7 +5657,9 @@
       "tk": "ALADDIN WE 1001 GIJÄNIŇ ERTEKILERI I GASTROLLAR",
       "tr": "ALADDIN VE 1001 GECE MASALLARI I TURNELER",
       "uz": "ALADDIN VA 1001 KECHA ERTAKLARI I GASTROLLAR",
-      "uk": "АЛАДДІН І КАЗКИ 1001 НОЧІ I ГАСТРОЛІ"
+      "uk": "АЛАДДІН І КАЗКИ 1001 НОЧІ I ГАСТРОЛІ",
+      "be": "АЛАДЗІН І КАЗКІ 1001 НОЧЫ I ГАСТРОЛІ",
+      "ta": "அலாதின் மற்றும் 1001 இரவுகளின் கதைகள் I சுற்றுப்பயண நிகழ்ச்சிகள்"
     }
   },
   {
@@ -5677,7 +5699,9 @@
       "tk": "Ýunona we Awos",
       "tr": "Juno ve Avos",
       "uz": "Yunona va Avos",
-      "uk": "Юнона і Авось"
+      "uk": "Юнона і Авось",
+      "be": "Юнона і Авось",
+      "ta": "ஜூனோ மற்றும் அவோஸ்"
     }
   },
   {
@@ -5717,7 +5741,9 @@
       "tk": "️Döwlet eýeçiligindäki Belarusyň gazananlarynyň üçünji möwsümleýin sergisi \"Meniň Belarusym\" 2026-njy ýylyň 17-nji dekabryndan 2027-nji ýylyň 31-nji ýanwaryna çenli Minsk halkara sergi merkezinde geçiriler…",
       "tr": "️Egemen Belarus'un başarılar sergisi \"Benim Belarusum\" üçüncü sezonu 17 Aralık 2026'dan 31 Ocak 2027'ye kadar Minsk Uluslararası Sergi Merkezi'nde yapılacak…",
       "uz": "️Suveren Belarus yutuqlari ko'rgazmasining uchinchi mavsumi \"Mening Belarusim\" 2026-yil 17-dekabrdan 2027-yil 31-yanvargacha Minsk xalqaro ko'rgazma markazida bo'lib o'tadi…",
-      "uk": "️Третій сезон виставки досягнень суверенної Білорусі \"Моя Білорусь\" пройде з 17 грудня 2026 року по 31 січня 2027 року в Мінському міжнародному виставковому ц…"
+      "uk": "️Третій сезон виставки досягнень суверенної Білорусі \"Моя Білорусь\" пройде з 17 грудня 2026 року по 31 січня 2027 року в Мінському міжнародному виставковому ц…",
+      "be": "️Трэці сезон выставы дасягненняў суверэннай Беларусі \"Мая Беларусь\" пройдзе з 17 снежня 2026 года па 31 студзеня 2027 года ў Мінскім міжнародным выставачным ц…",
+      "ta": "️இறையாண்மை பெலாரஸின் சாதனைகள் கண்காட்சியின் மூன்றாம் பருவம் \"என் பெலாரஸ்\" டிசம்பர் 17, 2026 முதல் ஜனவரி 31, 2027 வரை மின்ஸ்க் சர்வதேச கண்காட்சி மையத்தில் நடைபெறும்…"
     }
   },
   {
@@ -5757,12 +5783,14 @@
       "tk": "«Ýaşlar GOLDAÝAR»: möhüm zatlar barada — ýönekeý we düşnükli!",
       "tr": "«Gençlik YANINDA»: önemli olanı — basit ve anlaşılır!",
       "uz": "«Yoshlar YONIDA»: muhim narsalar haqida — sodda va tushunarli!",
-      "uk": "«Молодь ЗА»: про важливе — просто і зрозуміло!"
+      "uk": "«Молодь ЗА»: про важливе — просто і зрозуміло!",
+      "be": "«Моладзь ЗА»: пра важнае — проста і зразумела!",
+      "ta": "«இளைஞர்கள் ஆதரவாக»: முக்கியமானவை — எளிமையாகவும் தெளிவாகவும்!"
     }
   },
   {
     "id": "7de8f5eddf168698bd25",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "«Молодёжь ЗА»: о важном — просто и понятно!",
     "d": "2026-12-17",
     "e": "2026-12-18",
@@ -5797,12 +5825,14 @@
       "tk": "«Ýaşlar GOLDAÝAR»: möhüm zatlar barada — ýönekeý we düşnükli!",
       "tr": "«Gençlik YANINDA»: önemli olanı — basit ve anlaşılır!",
       "uz": "«Yoshlar YONIDA»: muhim narsalar haqida — sodda va tushunarli!",
-      "uk": "«Молодь ЗА»: про важливе — просто і зрозуміло!"
+      "uk": "«Молодь ЗА»: про важливе — просто і зрозуміло!",
+      "be": "«Моладзь ЗА»: пра важнае — проста і зразумела!",
+      "ta": "«இளைஞர்கள் ஆதரவாக»: முக்கியமானவை — எளிமையாகவும் தெளிவாகவும்!"
     }
   },
   {
     "id": "23dfb1c990b5ba8a0c1f",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "️Третий сезон выставки достижений суверенной Беларуси \"Моя Беларусь\" пройдет с 17 декабря 2026 года по 31 января 2027 года в Минском международном выставочном ц…",
     "d": "2026-12-17",
     "e": "",
@@ -5837,7 +5867,9 @@
       "tk": "️Döwlet eýeçiligindäki Belarusyň gazananlarynyň üçünji möwsümleýin sergisi \"Meniň Belarusym\" 2026-njy ýylyň 17-nji dekabryndan 2027-nji ýylyň 31-nji ýanwaryna çenli Minsk halkara sergi merkezinde geçiriler…",
       "tr": "️Egemen Belarus'un başarılar sergisi \"Benim Belarusum\" üçüncü sezonu 17 Aralık 2026'dan 31 Ocak 2027'ye kadar Minsk Uluslararası Sergi Merkezi'nde yapılacak…",
       "uz": "️Suveren Belarus yutuqlari ko'rgazmasining uchinchi mavsumi \"Mening Belarusim\" 2026-yil 17-dekabrdan 2027-yil 31-yanvargacha Minsk xalqaro ko'rgazma markazida bo'lib o'tadi…",
-      "uk": "️Третій сезон виставки досягнень суверенної Білорусі \"Моя Білорусь\" пройде з 17 грудня 2026 року по 31 січня 2027 року в Мінському міжнародному виставковому ц…"
+      "uk": "️Третій сезон виставки досягнень суверенної Білорусі \"Моя Білорусь\" пройде з 17 грудня 2026 року по 31 січня 2027 року в Мінському міжнародному виставковому ц…",
+      "be": "️Трэці сезон выставы дасягненняў суверэннай Беларусі \"Мая Беларусь\" пройдзе з 17 снежня 2026 года па 31 студзеня 2027 года ў Мінскім міжнародным выставачным ц…",
+      "ta": "️இறையாண்மை பெலாரஸின் சாதனைகள் கண்காட்சியின் மூன்றாம் பருவம் \"என் பெலாரஸ்\" டிசம்பர் 17, 2026 முதல் ஜனவரி 31, 2027 வரை மின்ஸ்க் சர்வதேச கண்காட்சி மையத்தில் நடைபெறும்…"
     }
   },
   {
@@ -5877,12 +5909,14 @@
       "tk": "Kitap getir, sowgat al — 17-nji dekabrda ЦУМ-de haýyr-sahawat aksiýasy geçiriler",
       "tr": "Kitap getir, hediye al — 17 Aralık'ta TSUM'da hayırseverlik etkinliği düzenlenecek",
       "uz": "Kitob olib kel, sovg‘a ol — 17-dekabr kuni CMUMda xayriya aksiyasi bo‘lib o‘tadi",
-      "uk": "Книгу принеси, подарунок отримай — 17 грудня в ЦУМі пройде благодійна акція"
+      "uk": "Книгу принеси, подарунок отримай — 17 грудня в ЦУМі пройде благодійна акція",
+      "be": "Кнігу прынясі, падарунак атрымай — 17 снежня ў ЦУМе пройдзе дабрачынная акцыя",
+      "ta": "புத்தகத்தைக் கொண்டு வாருங்கள், பரிசைப் பெறுங்கள் — டிசம்பர் 17 அன்று ЦУМ-இல் தொண்டு நிகழ்வு நடைபெறும்"
     }
   },
   {
     "id": "8eb825cda4152c568c50",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Книгу принеси, подарок получи — 17 декабря в ЦУМе пройдёт благотворительная акция",
     "d": "2026-12-17",
     "e": "",
@@ -5917,7 +5951,9 @@
       "tk": "Kitap getir, sowgat al — 17-nji dekabrda ЦУМ-de haýyr-sahawat aksiýasy geçiriler",
       "tr": "Kitap getir, hediye al — 17 Aralık'ta TSUM'da hayırseverlik etkinliği düzenlenecek",
       "uz": "Kitob olib kel, sovg‘a ol — 17-dekabr kuni CMUMda xayriya aksiyasi bo‘lib o‘tadi",
-      "uk": "Книгу принеси, подарунок отримай — 17 грудня в ЦУМі пройде благодійна акція"
+      "uk": "Книгу принеси, подарунок отримай — 17 грудня в ЦУМі пройде благодійна акція",
+      "be": "Кнігу прынясі, падарунак атрымай — 17 снежня ў ЦУМе пройдзе дабрачынная акцыя",
+      "ta": "புத்தகத்தைக் கொண்டு வாருங்கள், பரிசைப் பெறுங்கள் — டிசம்பர் 17 அன்று ЦУМ-இல் தொண்டு நிகழ்வு நடைபெறும்"
     }
   },
   {
@@ -5957,7 +5993,9 @@
       "tk": "Ýoluňyzyň samsyk adamy",
       "tr": "Kocanızın Aptalı",
       "uz": "Sizning eringizning ahmoqi",
-      "uk": "Дурень вашого чоловіка"
+      "uk": "Дурень вашого чоловіка",
+      "be": "Дурань вашага мужа",
+      "ta": "உங்கள் கணவரின் முட்டாள்"
     }
   },
   {
@@ -5997,7 +6035,9 @@
       "tk": "Gyş ertekisi gaty ýakyn: Belogrudada Aýaz Babanyň Rezidensiýasy ýakyn wagtda açylar! 🎄🎅",
       "tr": "Kış masalı çok yakın: Belogrud'da yakında Noel Baba Rezidansı açılıyor! 🎄🎅",
       "uz": "Qishki ertak juda yaqin: Belogrudada tez orada Qor Boboning Rezidensiyasi ochiladi! 🎄🎅",
-      "uk": "Зимова казка зовсім поруч: у Білогруді скоро відкриється Резиденція Діда Мороза! 🎄🎅"
+      "uk": "Зимова казка зовсім поруч: у Білогруді скоро відкриється Резиденція Діда Мороза! 🎄🎅",
+      "be": "Зімовая казка зусім побач: у Белагрудзе хутка адкрыецца Рэзідэнцыя Дзеда Мароза! 🎄🎅",
+      "ta": "குளிர்கால விசித்திரக் கதை மிக அருகில்: பெலோக்ரூடாவில் விரைவில் தாத்தா ஃப்ரோஸ்ட்டின் இல்லம் திறக்கப்படும்! 🎄🎅"
     }
   },
   {
@@ -6037,7 +6077,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -6077,7 +6119,9 @@
       "tk": "Minskde ägirt uly interaktiw kosmiki başdan geçirme taýýarlanýar!",
       "tr": "Minsk'te büyük çaplı interaktif bir uzay macerası hazırlanıyor!",
       "uz": "Minskda keng ko'lamli interaktiv kosmik sarguzasht tayyorlanmoqda!",
-      "uk": "У Мінську готують масштабну інтерактивну космічну пригоду!"
+      "uk": "У Мінську готують масштабну інтерактивну космічну пригоду!",
+      "be": "У Мінску рыхтуюць маштабнае інтэрактыўнае касмічнае прыгода!",
+      "ta": "மின்ஸ்கில் பரந்த அளவிலான ஊடாடும் விண்வெளி சாகசம் தயாராகிறது!"
     }
   },
   {
@@ -6117,7 +6161,9 @@
       "tk": "Garpyz",
       "tr": "Kar Kızı",
       "uz": "Qorqiz",
-      "uk": "Снігуронька"
+      "uk": "Снігуронька",
+      "be": "Снягурачка",
+      "ta": "ஸ்னேகுரோச்ச்கா"
     }
   },
   {
@@ -6156,7 +6202,9 @@
       "tk": "Jeýn Eýr",
       "tr": "Jane Eyre",
       "uz": "Jeyn Eyr",
-      "uk": "Джейн Ейр"
+      "uk": "Джейн Ейр",
+      "be": "Джэйн Эйр",
+      "ta": "ஜேன் எயர்"
     }
   },
   {
@@ -6196,7 +6244,9 @@
       "tk": "«Agyş» spektakly",
       "tr": "«Veçar» gösterisi",
       "uz": "«Večar» spektakli",
-      "uk": "Вистава \"Вечар \""
+      "uk": "Вистава \"Вечар \"",
+      "be": "Спектакль \"Вечар \"",
+      "ta": "நாடகம் \"வேசர்\""
     }
   },
   {
@@ -6236,7 +6286,9 @@
       "tk": "Marinanyň Täze ýyly Musorina şalygynda",
       "tr": "Marina'nın Çöplük Krallığı'nda Yeni Yılı",
       "uz": "Marinaning Musoriya saltanatidagi Yangi yili",
-      "uk": "Новий рік Марини в царстві Мусорини"
+      "uk": "Новий рік Марини в царстві Мусорини",
+      "be": "Новы год Марыны ў царстве Мусорыны",
+      "ta": "முசோரினாவின் ராஜ்யத்தில் மரினாவின் புத்தாண்டு"
     }
   },
   {
@@ -6276,7 +6328,9 @@
       "tk": "Örän ýönekeý hekaýa",
       "tr": "Çok Basit Bir Hikâye",
       "uz": "Juda oddiy hikoya",
-      "uk": "Дуже проста історія"
+      "uk": "Дуже проста історія",
+      "be": "Вельмі простая гісторыя",
+      "ta": "மிக எளிய கதை"
     }
   },
   {
@@ -6316,12 +6370,14 @@
       "tk": "P.M. adyndaky WGU-nyň mugallymlaryny, ylmy işgärlerini we aspirantlaryny çagyrýarys",
       "tr": "P.M. adını taşıyan VGU'nun öğretim üyelerini, araştırmacılarını ve doktora öğrencilerini davet ediyoruz",
       "uz": "P.M. nomidagi VDU o'qituvchilari, ilmiy xodimlari va aspirantlarini taklif qilamiz",
-      "uk": "Запрошуємо викладачів, наукових співробітників і аспірантів ВДУ імені П.М."
+      "uk": "Запрошуємо викладачів, наукових співробітників і аспірантів ВДУ імені П.М.",
+      "be": "Запрашаем выкладчыкаў, навуковых супрацоўнікаў і аспірантаў ВДУ імя П.М.",
+      "ta": "பி.எம். பெயரிடப்பட்ட விஜிஎஸ்யு பல்கலைக்கழகத்தின் ஆசிரியர்கள், ஆராய்ச்சியாளர்கள் மற்றும் முதுகலை மாணவர்களை அழைக்கிறோம்."
     }
   },
   {
     "id": "5aa12f5d838f15ca182f",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Приглашаем преподавателей, научных сотрудников и аспирантов ВГУ имени П.М.",
     "d": "2026-12-19",
     "e": "",
@@ -6356,7 +6412,9 @@
       "tk": "P.M. adyndaky WGU-nyň mugallymlaryny, ylmy işgärlerini we aspirantlaryny çagyrýarys",
       "tr": "P.M. adını taşıyan VGU'nun öğretim üyelerini, araştırmacılarını ve doktora öğrencilerini davet ediyoruz",
       "uz": "P.M. nomidagi VDU o'qituvchilari, ilmiy xodimlari va aspirantlarini taklif qilamiz",
-      "uk": "Запрошуємо викладачів, наукових співробітників і аспірантів ВДУ імені П.М."
+      "uk": "Запрошуємо викладачів, наукових співробітників і аспірантів ВДУ імені П.М.",
+      "be": "Запрашаем выкладчыкаў, навуковых супрацоўнікаў і аспірантаў ВДУ імя П.М.",
+      "ta": "பி.எம். பெயரிடப்பட்ட விஜிஎஸ்யு பல்கலைக்கழகத்தின் ஆசிரியர்கள், ஆராய்ச்சியாளர்கள் மற்றும் முதுகலை மாணவர்களை அழைக்கிறோம்."
     }
   },
   {
@@ -6396,7 +6454,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -6436,7 +6496,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -6476,12 +6538,14 @@
       "tk": "Borisowda Roždestwo ýarmarkasy geçiriler",
       "tr": "Borisov'da Noel fuarı düzenlenecek",
       "uz": "Borisovda Rojdestvo yarmarkasi bo‘lib o‘tadi",
-      "uk": "У Борисові пройде Різдвяний ярмарок"
+      "uk": "У Борисові пройде Різдвяний ярмарок",
+      "be": "У Барысаве пройдзе Калядны кірмаш",
+      "ta": "போரிசோவில் கிறிஸ்துமஸ் கண்காட்சி நடைபெறும்"
     }
   },
   {
     "id": "b919d326c9bb34ed67b4",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "В Борисове пройдет Рождественская ярмарка",
     "d": "2026-12-19",
     "e": "",
@@ -6516,7 +6580,9 @@
       "tk": "Borisowda Roždestwo ýarmarkasy geçiriler",
       "tr": "Borisov'da Noel fuarı düzenlenecek",
       "uz": "Borisovda Rojdestvo yarmarkasi bo‘lib o‘tadi",
-      "uk": "У Борисові пройде Різдвяний ярмарок"
+      "uk": "У Борисові пройде Різдвяний ярмарок",
+      "be": "У Барысаве пройдзе Калядны кірмаш",
+      "ta": "போரிசோவில் கிறிஸ்துமஸ் கண்காட்சி நடைபெறும்"
     }
   },
   {
@@ -6556,7 +6622,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -6596,7 +6664,9 @@
       "tk": "Sizi Krasny Beregdäki Kozell-Poklewskileriň Roždestwo balyna çagyrýarys! 🌲🎀",
       "tr": "Sizi Krasny Bereg'deki Kozell-Poklevski malikanesindeki Noel balosuna davet ediyoruz! 🌲🎀",
       "uz": "Sizni Krasniy Beregdagi Kozell-Poklevskiylar uyidagi Rojdestvo baliga taklif qilamiz! 🌲🎀",
-      "uk": "Запрошуємо вас на Різдвяний бал у Козелл-Поклевських у Красному Березі! 🌲🎀"
+      "uk": "Запрошуємо вас на Різдвяний бал у Козелл-Поклевських у Красному Березі! 🌲🎀",
+      "be": "Запрашаем вас на Калядны бал у Козел-Паклеўскіх у Красным Берагу! 🌲🎀",
+      "ta": "கிராஸ்னி பெரெக்கில் உள்ள கோசெல்-போக்லெவ்ஸ்கி இல்லத்தில் நடைபெறும் கிறிஸ்துமஸ் பாலுக்கு உங்களை அழைக்கிறோம்! 🌲🎀"
     }
   },
   {
@@ -6635,7 +6705,9 @@
       "tk": "«100-e 100!»",
       "tr": "\"100 ÜZERİNDEN 100!\"",
       "uz": "«100 FOIZGA!»",
-      "uk": "«НА ВСІ 100!»"
+      "uk": "«НА ВСІ 100!»",
+      "be": "«НА ЎСЕ 100!»",
+      "ta": "«100-ல் 100!»"
     }
   },
   {
@@ -6675,7 +6747,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -6713,7 +6787,9 @@
       "tk": "Marisa",
       "tr": "Maritsa",
       "uz": "Maritsa",
-      "uk": "Мариця"
+      "uk": "Мариця",
+      "be": "Марыца",
+      "ta": "மரிட்சா"
     }
   },
   {
@@ -6753,12 +6829,14 @@
       "tk": "Köplerçe söýülýän oýun «Ýewroopt»-yň «Ýeplýus» goşundysynda işe girizildi! Oýnaň, arzanladyşlary alyň we sertifikatlary utuň",
       "tr": "Birçok kişinin sevdiği oyun \"Euroopt\"un \"Eplus\" uygulamasında başlatıldı! Oynayın, indirimleri alın ve sertifikalar kazanın",
       "uz": "Ko'pchilik sevgan o'yin «Yevroopt»ning «Yeplus» ilovasida ishga tushirildi! O'ynang, chegirmalarni oling va sertifikatlar yutib oling",
-      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати"
+      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати",
+      "be": "Любімую многімі гульню запусцілі ў праграме «Еплюс» ад «Еўраопт»! Гуляйце, забірайце зніжкі і выйгравайце сертыфікаты",
+      "ta": "பலரின் விருப்பமான விளையாட்டு யூரோஓப்ட்டின் «யெப்ளஸ்» செயலியில் தொடங்கப்பட்டது! விளையாடுங்கள், தள்ளுபடிகளைப் பெறுங்கள், சான்றிதழ்களை வெல்லுங்கள்"
     }
   },
   {
     "id": "3c44080f962311c4295d",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Любимую многими игру запустили в приложении «Еплюс» от «Евроопт»! Играйте, забирайте скидки и выигрывайте сертификаты",
     "d": "2026-12-20",
     "e": "",
@@ -6793,12 +6871,14 @@
       "tk": "Köplerçe söýülýän oýun «Ýewroopt»-yň «Ýeplýus» goşundysynda işe girizildi! Oýnaň, arzanladyşlary alyň we sertifikatlary utuň",
       "tr": "Birçok kişinin sevdiği oyun \"Euroopt\"un \"Eplus\" uygulamasında başlatıldı! Oynayın, indirimleri alın ve sertifikalar kazanın",
       "uz": "Ko'pchilik sevgan o'yin «Yevroopt»ning «Yeplus» ilovasida ishga tushirildi! O'ynang, chegirmalarni oling va sertifikatlar yutib oling",
-      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати"
+      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати",
+      "be": "Любімую многімі гульню запусцілі ў праграме «Еплюс» ад «Еўраопт»! Гуляйце, забірайце зніжкі і выйгравайце сертыфікаты",
+      "ta": "பலரின் விருப்பமான விளையாட்டு யூரோஓப்ட்டின் «யெப்ளஸ்» செயலியில் தொடங்கப்பட்டது! விளையாடுங்கள், தள்ளுபடிகளைப் பெறுங்கள், சான்றிதழ்களை வெல்லுங்கள்"
     }
   },
   {
     "id": "564af78fa11266729df2",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Любимую многими игру запустили в приложении «Еплюс» от «Евроопт»! Играйте, забирайте скидки и выигрывайте сертификаты",
     "d": "2026-12-20",
     "e": "",
@@ -6833,12 +6913,14 @@
       "tk": "Köplerçe söýülýän oýun «Ýewroopt»-yň «Ýeplýus» goşundysynda işe girizildi! Oýnaň, arzanladyşlary alyň we sertifikatlary utuň",
       "tr": "Birçok kişinin sevdiği oyun \"Euroopt\"un \"Eplus\" uygulamasında başlatıldı! Oynayın, indirimleri alın ve sertifikalar kazanın",
       "uz": "Ko'pchilik sevgan o'yin «Yevroopt»ning «Yeplus» ilovasida ishga tushirildi! O'ynang, chegirmalarni oling va sertifikatlar yutib oling",
-      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати"
+      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати",
+      "be": "Любімую многімі гульню запусцілі ў праграме «Еплюс» ад «Еўраопт»! Гуляйце, забірайце зніжкі і выйгравайце сертыфікаты",
+      "ta": "பலரின் விருப்பமான விளையாட்டு யூரோஓப்ட்டின் «யெப்ளஸ்» செயலியில் தொடங்கப்பட்டது! விளையாடுங்கள், தள்ளுபடிகளைப் பெறுங்கள், சான்றிதழ்களை வெல்லுங்கள்"
     }
   },
   {
     "id": "2b7159a51a3770b4695b",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Любимую многими игру запустили в приложении «Еплюс» от «Евроопт»! Играйте, забирайте скидки и выигрывайте сертификаты",
     "d": "2026-12-20",
     "e": "",
@@ -6873,12 +6955,14 @@
       "tk": "Köplerçe söýülýän oýun «Ýewroopt»-yň «Ýeplýus» goşundysynda işe girizildi! Oýnaň, arzanladyşlary alyň we sertifikatlary utuň",
       "tr": "Birçok kişinin sevdiği oyun \"Euroopt\"un \"Eplus\" uygulamasında başlatıldı! Oynayın, indirimleri alın ve sertifikalar kazanın",
       "uz": "Ko'pchilik sevgan o'yin «Yevroopt»ning «Yeplus» ilovasida ishga tushirildi! O'ynang, chegirmalarni oling va sertifikatlar yutib oling",
-      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати"
+      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати",
+      "be": "Любімую многімі гульню запусцілі ў праграме «Еплюс» ад «Еўраопт»! Гуляйце, забірайце зніжкі і выйгравайце сертыфікаты",
+      "ta": "பலரின் விருப்பமான விளையாட்டு யூரோஓப்ட்டின் «யெப்ளஸ்» செயலியில் தொடங்கப்பட்டது! விளையாடுங்கள், தள்ளுபடிகளைப் பெறுங்கள், சான்றிதழ்களை வெல்லுங்கள்"
     }
   },
   {
     "id": "6408b80c72a6c85f3959",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Любимую многими игру запустили в приложении «Еплюс» от «Евроопт»! Играйте, забирайте скидки и выигрывайте сертификаты",
     "d": "2026-12-20",
     "e": "",
@@ -6913,7 +6997,9 @@
       "tk": "Köplerçe söýülýän oýun «Ýewroopt»-yň «Ýeplýus» goşundysynda işe girizildi! Oýnaň, arzanladyşlary alyň we sertifikatlary utuň",
       "tr": "Birçok kişinin sevdiği oyun \"Euroopt\"un \"Eplus\" uygulamasında başlatıldı! Oynayın, indirimleri alın ve sertifikalar kazanın",
       "uz": "Ko'pchilik sevgan o'yin «Yevroopt»ning «Yeplus» ilovasida ishga tushirildi! O'ynang, chegirmalarni oling va sertifikatlar yutib oling",
-      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати"
+      "uk": "Улюблену багатьма гру запустили в застосунку «Єплюс» від «Євроопт»! Грайте, забирайте знижки та вигравайте сертифікати",
+      "be": "Любімую многімі гульню запусцілі ў праграме «Еплюс» ад «Еўраопт»! Гуляйце, забірайце зніжкі і выйгравайце сертыфікаты",
+      "ta": "பலரின் விருப்பமான விளையாட்டு யூரோஓப்ட்டின் «யெப்ளஸ்» செயலியில் தொடங்கப்பட்டது! விளையாடுங்கள், தள்ளுபடிகளைப் பெறுங்கள், சான்றிதழ்களை வெல்லுங்கள்"
     }
   },
   {
@@ -6953,7 +7039,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -6993,7 +7081,9 @@
       "tk": "Täze ýyl ertekisi \"Täze ýyl detektiwi. 2027-nji iş.\"",
       "tr": "Yılbaşı masalı \"Yılbaşı Dedektifi. Dosya No. 2027.\"",
       "uz": "«Yangi yil detektivi. №2027 ish.» Yangi yil ertagi",
-      "uk": "Новорічна казка \"Новорічний детектив. Справа №2027.\""
+      "uk": "Новорічна казка \"Новорічний детектив. Справа №2027.\"",
+      "be": "Навагодняя казка \"Навагодні дэтэктыў. Справа №2027.\"",
+      "ta": "புத்தாண்டு கதை \"புத்தாண்டு துப்பறியும். வழக்கு எண் 2027.\""
     }
   },
   {
@@ -7033,7 +7123,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -7073,7 +7165,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7113,7 +7207,8 @@
       "tk": "«TŇS, JAN!»",
       "tr": "«DANS ET, EY RUHum!»",
       "uz": "«RAQSGA TUSH, JONIM!»",
-      "uk": "«ТАНЦЮЙ, ДУШЕ!»"
+      "uk": "«ТАНЦЮЙ, ДУШЕ!»",
+      "ta": "«நடனமாடு, ஆன்மாவே!»"
     }
   },
   {
@@ -7153,7 +7248,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7193,7 +7290,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -7233,7 +7332,9 @@
       "tk": "TÄZE ÝYL MIX-KOKTEÝLI-2",
       "tr": "YILBAŞI MIX-KOKTEYL-2",
       "uz": "YANGI YIL MIX-KOKTEYLI-2",
-      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2"
+      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2",
+      "be": "НАВАГОДНІ MIX-КАКТЭЙЛЬ-2",
+      "ta": "புத்தாண்டு மிக்ஸ்-காக்டெய்ல்-2"
     }
   },
   {
@@ -7273,7 +7374,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7301,8 +7404,10 @@
       "bn": "শামান",
       "ar": "شامان",
       "fa": "شامان",
+      "dv": "SHAMAN",
       "mn": "ШАМАН",
-      "ur": "شامان"
+      "ur": "شامان",
+      "ta": "ஷாமன்"
     }
   },
   {
@@ -7342,7 +7447,9 @@
       "tk": "Malinowkada toý",
       "tr": "Malinovka'da Düğün",
       "uz": "Malinovkadagi to'y",
-      "uk": "Весілля в Малинівці"
+      "uk": "Весілля в Малинівці",
+      "be": "Вяселле ў Малінаўцы",
+      "ta": "மலினோவ்காவில் திருமணம்"
     }
   },
   {
@@ -7381,7 +7488,9 @@
       "ur": "انکل وانیا",
       "tk": "Wanýa daýy",
       "tr": "Vanya Dayı",
-      "uz": "Vanya amaki"
+      "uz": "Vanya amaki",
+      "be": "Дзядзька Ваня",
+      "ta": "மாமா வான்யா"
     }
   },
   {
@@ -7421,7 +7530,9 @@
       "tk": "️Baranowiç döwlet uniwersiteti 11-nji synpyň okuwçylaryny, hünär-tehniki we orta ýörite bilim edaralarynyň uçurym kurslarynyň okuwçylaryny çagyrýar…",
       "tr": "Baranoviçi Devlet Üniversitesi 11. sınıf öğrencilerini, mesleki-teknik ve orta öğretim kurumlarının mezun sınıf öğrencilerini davet ediyor…",
       "uz": "Baranovichi davlat universiteti 11-sinf o'quvchilarini, kasb-hunar va o'rta maxsus ta'lim muassasalarining bitiruv kurslari o'quvchilarini taklif qiladi…",
-      "uk": "️Барановицький державний університет запрошує учнів 11-х класів, учнів випускних курсів закладів професійно-технічної та середньої спеціа…"
+      "uk": "️Барановицький державний університет запрошує учнів 11-х класів, учнів випускних курсів закладів професійно-технічної та середньої спеціа…",
+      "be": "️Баранавіцкі дзяржаўны ўніверсітэт запрашае вучняў 11-х класаў, навучэнцаў выпускных курсаў устаноў прафесійна-тэхнічнай і сярэдняй спецыя…",
+      "ta": "பரனோவிச்சி மாநில பல்கலைக்கழகம் 11-ஆம் வகுப்பு மாணவர்கள், தொழில்நுட்ப மற்றும் நடுத்தர சிறப்பு கல்வி நிறுவனங்களின் இறுதி ஆண்டு மாணவர்களை அழைக்கிறது…"
     }
   },
   {
@@ -7461,7 +7572,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7501,7 +7614,9 @@
       "tk": "ROŽDESTWO KONSERTI",
       "tr": "NOEL KONSERİ",
       "uz": "ROJDESTVO KONSERTI",
-      "uk": "РІЗДВЯНИЙ КОНЦЕРТ"
+      "uk": "РІЗДВЯНИЙ КОНЦЕРТ",
+      "be": "КАЛЯДНЫ КАНЦЭРТ",
+      "ta": "கிறிஸ்துமஸ் இசை நிகழ்ச்சி"
     }
   },
   {
@@ -7541,7 +7656,9 @@
       "tk": "Howply gatnaşyklar",
       "tr": "Tehlikeli İlişkiler",
       "uz": "Xavfli aloqalar",
-      "uk": "Небезпечні зв'язки"
+      "uk": "Небезпечні зв'язки",
+      "be": "Небяспечныя сувязі",
+      "ta": "ஆபத்தான தொடர்புகள்"
     }
   },
   {
@@ -7581,7 +7698,9 @@
       "tk": "Gyzlarbaş",
       "tr": "Kızlar",
       "uz": "Qizlar",
-      "uk": "Дівчата"
+      "uk": "Дівчата",
+      "be": "Дзяўчаты",
+      "ta": "பெண்கள்"
     }
   },
   {
@@ -7621,7 +7740,9 @@
       "tk": "«Ine şeýle kino...» atly kinokonsert",
       "tr": "Film-konser «İşte Böyle Bir Sinema...»",
       "uz": "«Mana shunday kino...» kinokonserti",
-      "uk": "Кіноконцерт «Ось таке кіно...»"
+      "uk": "Кіноконцерт «Ось таке кіно...»",
+      "be": "Кінаканцэрт «Вось такое кіно...»",
+      "ta": "திரைப்பட இசை நிகழ்ச்சி «இப்படிப்பட்ட சினிமா...»"
     }
   },
   {
@@ -7661,7 +7782,9 @@
       "tk": "Şelkunçik",
       "tr": "Fındıkkıran",
       "uz": "Shoqolcha",
-      "uk": "Лускунчик"
+      "uk": "Лускунчик",
+      "be": "Шчаўкунчык",
+      "ta": "ஷெல்குன்சிக்"
     }
   },
   {
@@ -7701,7 +7824,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7741,7 +7866,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7781,7 +7908,9 @@
       "tk": "«Şelkunçik» baleti",
       "tr": "«Fındıkkıran» balesi",
       "uz": "\"Sho'qincha\" baleti",
-      "uk": "Балет \"Лускунчик\""
+      "uk": "Балет \"Лускунчик\"",
+      "be": "Балет \"Шчаўкунок\"",
+      "ta": "\"கொட்டை உடைக்கும் கதை\" பாலே"
     }
   },
   {
@@ -7821,12 +7950,14 @@
       "tk": "Köne ýol petekleri 24-nji dekabra çenli hereket edýär",
       "tr": "Eski ulaşım biletleri 24 Aralık'a kadar geçerlidir",
       "uz": "Eski yo'l chiptalari 24-dekabrgacha amal qiladi",
-      "uk": "Старі талони на проїзд діють до 24 грудня"
+      "uk": "Старі талони на проїзд діють до 24 грудня",
+      "be": "Старыя талоны на праезд дзейнічаюць да 24 снежня",
+      "ta": "பழைய பயண டிக்கெட்டுகள் டிசம்பர் 24 வரை செல்லுபடியாகும்"
     }
   },
   {
     "id": "eb153e9cbf3e6872bd93",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Старые талоны на проезд действуют до 24 декабря",
     "d": "2026-12-24",
     "e": "",
@@ -7861,7 +7992,9 @@
       "tk": "Köne ýol petekleri 24-nji dekabra çenli hereket edýär",
       "tr": "Eski ulaşım biletleri 24 Aralık'a kadar geçerlidir",
       "uz": "Eski yo'l chiptalari 24-dekabrgacha amal qiladi",
-      "uk": "Старі талони на проїзд діють до 24 грудня"
+      "uk": "Старі талони на проїзд діють до 24 грудня",
+      "be": "Старыя талоны на праезд дзейнічаюць да 24 снежня",
+      "ta": "பழைய பயண டிக்கெட்டுகள் டிசம்பர் 24 வரை செல்லுபடியாகும்"
     }
   },
   {
@@ -7901,7 +8034,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7941,7 +8076,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -7981,7 +8118,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -8021,7 +8160,9 @@
       "tk": "TÄZE ÝYL MIX-KOKTEÝLI-2",
       "tr": "YILBAŞI MIX-KOKTEYL-2",
       "uz": "YANGI YIL MIX-KOKTEYLI-2",
-      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2"
+      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2",
+      "be": "НАВАГОДНІ MIX-КАКТЭЙЛЬ-2",
+      "ta": "புத்தாண்டு மிக்ஸ்-காக்டெய்ல்-2"
     }
   },
   {
@@ -8060,7 +8201,8 @@
       "ur": "کاؤنٹ آف لکسمبرگ",
       "tk": "Lýuksemburg grafy",
       "tr": "Lüksemburg Kontu",
-      "uz": "Lyuksemburg grafi"
+      "uz": "Lyuksemburg grafi",
+      "ta": "லக்சம்பர்க் граф"
     }
   },
   {
@@ -8100,7 +8242,9 @@
       "tk": "17 gün dynç alyş: belarus mekdep okuwçylarynyň gyşky kanikullary haçan başlar?",
       "tr": "17 gün tatil: Belaruslu öğrencilerin kış tatili ne zaman başlayacak?",
       "uz": "17 kun dam olish: belarusiyalik o'quvchilarda qishki ta'til qachon boshlanadi?",
-      "uk": "17 днів відпочинку: коли у білоруських школярів почнуться зимові канікули?"
+      "uk": "17 днів відпочинку: коли у білоруських школярів почнуться зимові канікули?",
+      "be": "17 дзён адпачынку: калі ў беларускіх школьнікаў пачнуцца зімовыя канікулы?",
+      "ta": "17 நாட்கள் ஓய்வு: பெலாரஸ் பள்ளி மாணவர்களுக்கு குளிர்கால விடுமுறை எப்போது தொடங்கும்?"
     }
   },
   {
@@ -8140,7 +8284,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -8180,7 +8326,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -8220,7 +8368,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -8260,7 +8410,9 @@
       "tk": "️ Emeli aňly aktýorlar, hakyky kapibara we sowgat hökmünde jaňjagaz: Minskde iň ýakymly Täze ýyl şousy taýýarlanýar!",
       "tr": "️ Yapay zeka aktörler, gerçek bir kapibara ve hediye olarak çan: Minsk'te en sevimli yılbaşı gösterisi hazırlanıyor!",
       "uz": "️ AI-aktyorlar, haqiqiy kapibara va sovg'a sifatida qo'ng'iroqcha: Minskda eng shirin yangi yil shousi tayyorlanmoqda!",
-      "uk": "️ ІІ-актори, справжня капібара та дзвіночок у подарунок: у Мінську готують наймиліше новорічне шоу!"
+      "uk": "️ ІІ-актори, справжня капібара та дзвіночок у подарунок: у Мінську готують наймиліше новорічне шоу!",
+      "be": "️ ІІ-акцёры, сапраўдная капібара і званочак у падарунак: у Мінску рыхтуюць самае мілае навагодняе шоу!",
+      "ta": "️ ஏஐ நடிகர்கள், உண்மையான கேபிபாரா மற்றும் பரிசாக மணி: மின்ஸ்கில் மிக அழகான புத்தாண்டு நிகழ்ச்சி தயாராகிறது!"
     }
   },
   {
@@ -8300,7 +8452,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -8340,7 +8494,9 @@
       "tk": "Täze ýyl ertekisi \"Täze ýyl detektiwi. 2027-nji iş.\"",
       "tr": "Yılbaşı masalı \"Yılbaşı Dedektifi. Dosya No. 2027.\"",
       "uz": "«Yangi yil detektivi. №2027 ish.» Yangi yil ertagi",
-      "uk": "Новорічна казка \"Новорічний детектив. Справа №2027.\""
+      "uk": "Новорічна казка \"Новорічний детектив. Справа №2027.\"",
+      "be": "Навагодняя казка \"Навагодні дэтэктыў. Справа №2027.\"",
+      "ta": "புத்தாண்டு கதை \"புத்தாண்டு துப்பறியும். வழக்கு எண் 2027.\""
     }
   },
   {
@@ -8380,7 +8536,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -8420,7 +8578,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -8460,7 +8620,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -8500,7 +8662,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -8540,7 +8704,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -8580,12 +8746,14 @@
       "tk": "TÄZE ÝYL MIX-KOKTEÝLI-2",
       "tr": "YILBAŞI MIX-KOKTEYL-2",
       "uz": "YANGI YIL MIX-KOKTEYLI-2",
-      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2"
+      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2",
+      "be": "НАВАГОДНІ MIX-КАКТЭЙЛЬ-2",
+      "ta": "புத்தாண்டு மிக்ஸ்-காக்டெய்ல்-2"
     }
   },
   {
     "id": "4edf4bed80161929796a",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Мистер Икс",
     "d": "2026-12-26",
     "e": "2027-01-23",
@@ -8605,12 +8773,15 @@
       "zh": "X先生",
       "en": "Mister X",
       "hi": "मिस्टर एक्स",
-      "si": "මිස්ටර් ඉක්ස්",
+      "si": "මිස්ටර් එක්ස්",
       "bn": "মিস্টার এক্স",
       "ar": "السيد إكس",
       "fr": "Monsieur X",
       "he": "מיסטר איקס",
-      "fa": "آقای ایکس"
+      "fa": "آقای ایکس",
+      "ko": "미스터 X",
+      "lt": "Misteris X",
+      "dv": "މިސްޓަރ އެކްސް"
     }
   },
   {
@@ -8650,7 +8821,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -8690,7 +8863,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -8730,7 +8905,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -8770,7 +8947,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -8810,7 +8989,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -8850,7 +9031,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -8890,12 +9073,14 @@
       "tk": "Ratuşanyň içki howlusynda Täze ýyl kino görkezişleri bolar",
       "tr": "Belediye Binası'nın iç avlusunda yılbaşı film gösterimleri yapılacak",
       "uz": "Ratusha ichki hovlisida yangi yil kinoseanslari bo‘lib o‘tadi",
-      "uk": "У внутрішньому дворику Ратуші відбудуться новорічні кінопокази"
+      "uk": "У внутрішньому дворику Ратуші відбудуться новорічні кінопокази",
+      "be": "Ува ўнутраным дворыку Ратушы адбудуцца навагоднія кінапаказы",
+      "ta": "நகர மண்டபத்தின் உள் முற்றத்தில் புத்தாண்டு திரைப்படக் காட்சிகள் நடைபெறும்"
     }
   },
   {
     "id": "1de047c6ab45e6346a5a",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
     "d": "2026-12-26",
     "e": "",
@@ -8930,7 +9115,9 @@
       "tk": "Ratuşanyň içki howlusynda Täze ýyl kino görkezişleri bolar",
       "tr": "Belediye Binası'nın iç avlusunda yılbaşı film gösterimleri yapılacak",
       "uz": "Ratusha ichki hovlisida yangi yil kinoseanslari bo‘lib o‘tadi",
-      "uk": "У внутрішньому дворику Ратуші відбудуться новорічні кінопокази"
+      "uk": "У внутрішньому дворику Ратуші відбудуться новорічні кінопокази",
+      "be": "Ува ўнутраным дворыку Ратушы адбудуцца навагоднія кінапаказы",
+      "ta": "நகர மண்டபத்தின் உள் முற்றத்தில் புத்தாண்டு திரைப்படக் காட்சிகள் நடைபெறும்"
     }
   },
   {
@@ -8970,7 +9157,9 @@
       "tk": "«UÇÝAN BALYK WE GÖK PINGWIN: AÝ, HÄMMESI»",
       "tr": "«UÇAN BALIK VE MAVİ PENGUEN: AY, HER ŞEY»",
       "uz": "«UCHAYOTGAN BALIQ VA KO'K PINGVIN: VOY, HAMMASI»",
-      "uk": "«ЛЕТЮЧА РИБА І СИНІЙ ПІНГВІН: ОЙ, ВСЕ»"
+      "uk": "«ЛЕТЮЧА РИБА І СИНІЙ ПІНГВІН: ОЙ, ВСЕ»",
+      "be": "«ЛЯТУЧАЯ РЫБА І СІНІ ПІНГВІН: ОЙ, УСЁ»",
+      "ta": "«பறக்கும் மீன் மற்றும் நீல பெங்குவின்: ஓ, எல்லாம்»"
     }
   },
   {
@@ -9010,7 +9199,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -9050,7 +9241,9 @@
       "tk": "TÄZE ÝYL MIX-KOKTEÝLI-2",
       "tr": "YILBAŞI MIX-KOKTEYL-2",
       "uz": "YANGI YIL MIX-KOKTEYLI-2",
-      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2"
+      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2",
+      "be": "НАВАГОДНІ MIX-КАКТЭЙЛЬ-2",
+      "ta": "புத்தாண்டு மிக்ஸ்-காக்டெய்ல்-2"
     }
   },
   {
@@ -9090,7 +9283,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -9130,7 +9325,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -9170,7 +9367,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -9210,12 +9409,14 @@
       "tk": "«Mozir galasyndaky gyşky gudratlar»: iki Aýaz babanyň rezidensiýasy baýrama çagyrýar! 🎄",
       "tr": "«Mozyr Kalesi'nde Kış Harikaları»: iki Ayaz Dede'nin rezidansı bayrama davet ediyor! 🎄",
       "uz": "«Mozyr qasridagi qishki mo''jizalar»: ikki Qor boboning qarorgohi bayramga taklif qiladi! 🎄",
-      "uk": "«Зимові дива в Мозирському замку»: резиденція двох Дідів Морозів запрошує на свято! 🎄"
+      "uk": "«Зимові дива в Мозирському замку»: резиденція двох Дідів Морозів запрошує на свято! 🎄",
+      "be": "«Зімовыя цуды ў Мазырскім замку»: рэзідэнцыя двух Дзедаў Марозаў запрашае на свята! 🎄",
+      "ta": "«மொஸிர் கோட்டையில் குளிர்கால அதிசயங்கள்»: இரண்டு தாத்தா மொரோஸ்களின் இல்லம் கொண்டாட்டத்திற்கு அழைக்கிறது! 🎄"
     }
   },
   {
     "id": "abaae5f63a813e52d66f",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "«Зимние чудеса в Мозырском замке»: резиденция двух Дедов Морозов приглашает на праздник! 🎄",
     "d": "2026-12-27",
     "e": "",
@@ -9250,7 +9451,9 @@
       "tk": "«Mozir galasyndaky gyşky gudratlar»: iki Aýaz babanyň rezidensiýasy baýrama çagyrýar! 🎄",
       "tr": "«Mozyr Kalesi'nde Kış Harikaları»: iki Ayaz Dede'nin rezidansı bayrama davet ediyor! 🎄",
       "uz": "«Mozyr qasridagi qishki mo''jizalar»: ikki Qor boboning qarorgohi bayramga taklif qiladi! 🎄",
-      "uk": "«Зимові дива в Мозирському замку»: резиденція двох Дідів Морозів запрошує на свято! 🎄"
+      "uk": "«Зимові дива в Мозирському замку»: резиденція двох Дідів Морозів запрошує на свято! 🎄",
+      "be": "«Зімовыя цуды ў Мазырскім замку»: рэзідэнцыя двух Дзедаў Марозаў запрашае на свята! 🎄",
+      "ta": "«மொஸிர் கோட்டையில் குளிர்கால அதிசயங்கள்»: இரண்டு தாத்தா மொரோஸ்களின் இல்லம் கொண்டாட்டத்திற்கு அழைக்கிறது! 🎄"
     }
   },
   {
@@ -9290,7 +9493,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -9330,7 +9535,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -9370,7 +9577,8 @@
       "tk": "«TŇS, JAN!»",
       "tr": "«DANS ET, EY RUHum!»",
       "uz": "«RAQSGA TUSH, JONIM!»",
-      "uk": "«ТАНЦЮЙ, ДУШЕ!»"
+      "uk": "«ТАНЦЮЙ, ДУШЕ!»",
+      "ta": "«நடனமாடு, ஆன்மாவே!»"
     }
   },
   {
@@ -9410,7 +9618,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -9450,7 +9660,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -9490,12 +9702,14 @@
       "tk": "Çeperçilik muzeýinde geçen asyryň Täze ýyl oýnawaçlary we otkrytkalary görkeziler",
       "tr": "Sanat Müzesi'nde geçen yüzyıldan kalma yılbaşı oyuncakları ve kartpostalları sergilenecek",
       "uz": "Badiiy muzeyda o'tgan asrning yangi yil o'yinchoqlari va otkritkalari ko'rsatiladi",
-      "uk": "У Художньому музеї покажуть новорічні іграшки та листівки з минулого століття"
+      "uk": "У Художньому музеї покажуть новорічні іграшки та листівки з минулого століття",
+      "be": "У Мастацкім музеі пакажуць навагоднія цацкі і паштоўкі з мінулага стагоддзя",
+      "ta": "கலை அருங்காட்சியகத்தில் கடந்த நூற்றாண்டின் புத்தாண்டு பொம்மைகள் மற்றும் வாழ்த்து அட்டைகள் காட்சிக்கு வைக்கப்படும்"
     }
   },
   {
     "id": "122c40aab9e99a21efb9",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "В Художественном музее покажут новогодние игрушки и открытки из прошлого века",
     "d": "2026-12-27",
     "e": "",
@@ -9530,7 +9744,9 @@
       "tk": "Çeperçilik muzeýinde geçen asyryň Täze ýyl oýnawaçlary we otkrytkalary görkeziler",
       "tr": "Sanat Müzesi'nde geçen yüzyıldan kalma yılbaşı oyuncakları ve kartpostalları sergilenecek",
       "uz": "Badiiy muzeyda o'tgan asrning yangi yil o'yinchoqlari va otkritkalari ko'rsatiladi",
-      "uk": "У Художньому музеї покажуть новорічні іграшки та листівки з минулого століття"
+      "uk": "У Художньому музеї покажуть новорічні іграшки та листівки з минулого століття",
+      "be": "У Мастацкім музеі пакажуць навагоднія цацкі і паштоўкі з мінулага стагоддзя",
+      "ta": "கலை அருங்காட்சியகத்தில் கடந்த நூற்றாண்டின் புத்தாண்டு பொம்மைகள் மற்றும் வாழ்த்து அட்டைகள் காட்சிக்கு வைக்கப்படும்"
     }
   },
   {
@@ -9570,7 +9786,9 @@
       "tk": "«UÇÝAN BALYK WE GÖK PINGWIN: AÝ HÄMMESI»",
       "tr": "«UÇAN BALIK VE MAVİ PENGUEN: AY HER ŞEY»",
       "uz": "«UCHAYOTGAN BALIQ VA KO'K PINGVIN: VOY HAMMASI»",
-      "uk": "«ЛЕТЮЧА РИБА І СИНІЙ ПІНГВІН: ОЙ ВСЕ»"
+      "uk": "«ЛЕТЮЧА РИБА І СИНІЙ ПІНГВІН: ОЙ ВСЕ»",
+      "be": "«ЛЯТУЧАЯ РЫБА І СІНІ ПІНГВІН: ОЙ УСЁ»",
+      "ta": "«பறக்கும் மீனும் நீல பெங்குவினும்: ஓ ஹோ எல்லாம்»"
     }
   },
   {
@@ -9610,7 +9828,9 @@
       "tk": "\"Gar ýagýar\" atly garly karaoke-şou",
       "tr": "Kar karaoke şovu \"Kar Yağıyor\"",
       "uz": "«Qor yog'ayapti» qorli karaoke-shousi",
-      "uk": "Снігове караоке-шоу \"А сніг іде\""
+      "uk": "Снігове караоке-шоу \"А сніг іде\"",
+      "be": "Снежнае караоке-шоу \"А снег ідзе\"",
+      "ta": "பனி கரோக்கி நிகழ்ச்சி \"பனி பொழிகிறது\""
     }
   },
   {
@@ -9650,12 +9870,14 @@
       "tk": "«ROK METAL MESSA» aýdym-saz şousy",
       "tr": "Müzik şovu «ROCK METAL MESSA»",
       "uz": "«ROK METAL MESSA» musiqiy shousi",
-      "uk": "Музичне шоу «РОК МЕТАЛ МЕСА»"
+      "uk": "Музичне шоу «РОК МЕТАЛ МЕСА»",
+      "be": "Музычнае шоу «РОК МЕТАЛ МЕСА»",
+      "ta": "இசை நிகழ்ச்சி «ராக் மெட்டல் மெஸ்ஸா»"
     }
   },
   {
     "id": "e797ab9a356932cffe83",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "РОК МЕТАЛ МАНИЯ",
     "d": "2026-12-27",
     "e": "",
@@ -9674,13 +9896,16 @@
     "tl": {
       "zh": "摇滚金属狂潮",
       "en": "ROCK METAL MANIA",
-      "hi": "रॉक मेटल मैनिया",
+      "hi": "रॉक मेटल मेनिया",
       "si": "රොක් මෙටල් මැනියා",
       "bn": "রক মেটাল ম্যানিয়া",
-      "ar": "هوس موسيقى الروك ميتال",
-      "fr": "ROCK METAL MANIA",
+      "ar": "هوس الروك ميتال",
+      "fr": "ROK METAL MANIA",
       "he": "רוק מטאל מאניה",
-      "fa": "جنون راک متال"
+      "fa": "جنون متال راک",
+      "ko": "록 메탈 매니아",
+      "lt": "ROKO METALO MANIJA",
+      "dv": "ރޮކް މެޓަލް މޭނިއާ"
     }
   },
   {
@@ -9720,7 +9945,9 @@
       "tk": "\"Täze ýyl başagaýlygy\" atly oýun maksatnamasy",
       "tr": "Oyun programı \"Yılbaşı Kargaşası\"",
       "uz": "«Yangi yil to'poloni» o'yin dasturi",
-      "uk": "Ігрова програма \"Новорічний переполох\""
+      "uk": "Ігрова програма \"Новорічний переполох\"",
+      "be": "Гульнявая праграма \"Навагодні перапалох\"",
+      "ta": "விளையாட்டு நிகழ்ச்சி \"புத்தாண்டு குழப்பம்\""
     }
   },
   {
@@ -9760,7 +9987,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -9800,7 +10029,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -9840,7 +10071,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -9880,7 +10113,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -9920,7 +10155,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -9960,7 +10197,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -10000,7 +10239,9 @@
       "tk": "TÄZE ÝYL MIX-KOKTEÝLI-2",
       "tr": "YILBAŞI MIX-KOKTEYL-2",
       "uz": "YANGI YIL MIX-KOKTEYLI-2",
-      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2"
+      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2",
+      "be": "НАВАГОДНІ MIX-КАКТЭЙЛЬ-2",
+      "ta": "புத்தாண்டு மிக்ஸ்-காக்டெய்ல்-2"
     }
   },
   {
@@ -10040,7 +10281,9 @@
       "tk": "Belarusly aýal Täze ýyly bellemegiň üýtgeşik usuly barada gürrüň berdi. Sossetler haýran galdy",
       "tr": "Belaruslu bir kadın Yeni Yılı kutlamanın sıra dışı yolunu anlattı. Sosyal medya hayran kaldı",
       "uz": "Belaruslik ayol Yangi yilni nishonlashning g'ayrioddiy usuli haqida gapirib berdi. Ijtimoiy tarmoqlar hayratda",
-      "uk": "Білоруска розповіла про незвичайний спосіб відзначити Новий рік. Соцмережі в захваті"
+      "uk": "Білоруска розповіла про незвичайний спосіб відзначити Новий рік. Соцмережі в захваті",
+      "be": "Беларуска расказала пра незвычайны спосаб адзначыць Новы год. Сацсеткі ў захапленні",
+      "ta": "பெலாரஸ் பெண் புத்தாண்டைக் கொண்டாட ஒரு அசாதாரண வழியைப் பற்றிக் கூறினார். சமூக வலைத்தளங்கள் மகிழ்ச்சியில்"
     }
   },
   {
@@ -10080,7 +10323,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -10120,7 +10365,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -10160,7 +10407,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -10200,7 +10449,9 @@
       "tk": "«ŞELKUNÇIK» – 2 PERDELI BALET",
       "tr": "«FINDIKKIRAN» – 2 PERDELİK BALE",
       "uz": "«SHOQOLCHA» – 2 pardali balet",
-      "uk": "«ЛУСКУНЧИК» – БАЛЕТ У 2-Х ДІЯХ"
+      "uk": "«ЛУСКУНЧИК» – БАЛЕТ У 2-Х ДІЯХ",
+      "be": "«ШЧАЎКУНЧЫК» – БАЛЕТ У 2-Х ДЗЕЯХ",
+      "ta": "«கொட்டை உடைக்கும் கதை» – 2 அங்கங்கள் கொண்ட பாலே"
     }
   },
   {
@@ -10240,7 +10491,9 @@
       "tk": "TÄZE ÝYL AGŞAMYNYŇ TOMASA WE «ON IKI AÝ» ERTEKISI",
       "tr": "YILBAŞI AĞACI GÖSTERİSİ VE «ON İKİ AY» MASALI",
       "uz": "ARCHA YONIDAGI YANGI YIL TOMOSHASI VA \"O'N IKKI OY\" ERTAGI",
-      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\""
+      "uk": "НОВОРІЧНА ВИСТАВА БІЛЯ ЯЛИНКИ ТА КАЗКА \"ДВАНАДЦЯТЬ МІСЯЦІВ\"",
+      "be": "НАВАГОДНЯЕ ПРАДСТАЎЛЕННЕ ЛЯ ЁЛКІ І КАЗКА \"ДВАНАЦЦАЦЬ МЕСЯЦАЎ\"",
+      "ta": "புத்தாண்டு மரத்தின் அருகே புத்தாண்டு நிகழ்ச்சி மற்றும் \"பன்னிரண்டு மாதங்கள்\" விசித்திரக் கதை"
     }
   },
   {
@@ -10280,12 +10533,14 @@
       "tk": "1-nji ýanwarda Pyşkide adaty «Aýylgançlyk ýaryşy» geçiriler",
       "tr": "1 Ocak'ta Pışki'de geleneksel «Ayıklık Koşusu» düzenlenecek",
       "uz": "1-yanvar kuni Pyshkiyda an'anaviy «Hushyorlik yugurishi» bo'lib o'tadi",
-      "uk": "1 січня в Пишках пройде традиційний «Забіг тверезості»"
+      "uk": "1 січня в Пишках пройде традиційний «Забіг тверезості»",
+      "be": "1 студзеня ў Пышках пройдзе традыцыйны «Забег цвярозасці»",
+      "ta": "ஜனவரி 1 அன்று பிஷ்கியில் பாரம்பரிய «நிதான ஓட்டம்» நடைபெறும்"
     }
   },
   {
     "id": "7828368c33863a90d8c4",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "1 января в Пышках пройдёт традиционный «Забег трезвости»",
     "d": "2027-01-01",
     "e": "",
@@ -10320,7 +10575,9 @@
       "tk": "1-nji ýanwarda Pyşkide adaty «Aýylgançlyk ýaryşy» geçiriler",
       "tr": "1 Ocak'ta Pışki'de geleneksel «Ayıklık Koşusu» düzenlenecek",
       "uz": "1-yanvar kuni Pyshkiyda an'anaviy «Hushyorlik yugurishi» bo'lib o'tadi",
-      "uk": "1 січня в Пишках пройде традиційний «Забіг тверезості»"
+      "uk": "1 січня в Пишках пройде традиційний «Забіг тверезості»",
+      "be": "1 студзеня ў Пышках пройдзе традыцыйны «Забег цвярозасці»",
+      "ta": "ஜனவரி 1 அன்று பிஷ்கியில் பாரம்பரிய «நிதான ஓட்டம்» நடைபெறும்"
     }
   },
   {
@@ -10360,7 +10617,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -10400,7 +10659,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -10440,7 +10701,9 @@
       "tk": "LEZZETIŇ BAHASY",
       "tr": "HAZZIN BEDELİ",
       "uz": "LAZZAT NARXI",
-      "uk": "ЦІНА ЗАДОВОЛЕННЯ"
+      "uk": "ЦІНА ЗАДОВОЛЕННЯ",
+      "be": "ЦАНА ЗАДАВАЛЬНЕННЯ",
+      "ta": "இன்பத்தின் விலை"
     }
   },
   {
@@ -10480,7 +10743,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -10520,7 +10785,9 @@
       "tk": "«DOŇDURMA ÜÇIN!»",
       "tr": "«DONDURMA İÇİN!»",
       "uz": "«MUZQAYMOQ UCHUN!»",
-      "uk": "«ЗА МОРОЗИВО!»"
+      "uk": "«ЗА МОРОЗИВО!»",
+      "be": "«ЗА МАРОЖАНАЕ!»",
+      "ta": "«ஐஸ்கிரீமுக்காக!»"
     }
   },
   {
@@ -10560,7 +10827,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -10600,7 +10869,9 @@
       "tk": "LEZZETIŇ BAHASY",
       "tr": "HAZZIN BEDELİ",
       "uz": "LAZZAT NARXI",
-      "uk": "ЦІНА ЗАДОВОЛЕННЯ"
+      "uk": "ЦІНА ЗАДОВОЛЕННЯ",
+      "be": "ЦАНА ЗАДАВАЛЬНЕННЯ",
+      "ta": "இன்பத்தின் விலை"
     }
   },
   {
@@ -10640,7 +10911,9 @@
       "tk": "TÄZE ÝYL MIX-KOKTEÝLI-2",
       "tr": "YILBAŞI MIX-KOKTEYL-2",
       "uz": "YANGI YIL MIX-KOKTEYLI-2",
-      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2"
+      "uk": "НОВОРІЧНИЙ MIX-КОКТЕЙЛЬ-2",
+      "be": "НАВАГОДНІ MIX-КАКТЭЙЛЬ-2",
+      "ta": "புத்தாண்டு மிக்ஸ்-காக்டெய்ல்-2"
     }
   },
   {
@@ -10680,7 +10953,9 @@
       "tk": "GAR ŞAÝESY",
       "tr": "KAR KRALİÇESİ",
       "uz": "QOR MALIKASI",
-      "uk": "СНІГОВА КОРОЛЕВА"
+      "uk": "СНІГОВА КОРОЛЕВА",
+      "be": "СНЕЖНАЯ КАРАЛЕВА",
+      "ta": "பனி ராணி"
     }
   },
   {
@@ -10720,7 +10995,9 @@
       "tk": "«GARLY JADYLYLYK»",
       "tr": "«KAR YAĞIŞLI BÜYÜCÜLÜK»",
       "uz": "«QOR YOG'ADIGAN SEHRLAR»",
-      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»"
+      "uk": "«СНІГОПАДНЕ ЧАРІВНИЦТВО»",
+      "be": "«СНЕГАПАДНАЕ ЧАРАЎНІЦТВА»",
+      "ta": "«பனிப்பொழிவு மந்திரம்»"
     }
   },
   {
@@ -10760,7 +11037,9 @@
       "tk": "GARAGYŞ- DAÝHAN GYZ",
       "tr": "KÖYLÜ GENÇ KIZ",
       "uz": "DEHQON QIZ",
-      "uk": "ПАНЯНКА-СЕЛЯНКА"
+      "uk": "ПАНЯНКА-СЕЛЯНКА",
+      "be": "БАРЫШНЯ-СЯЛЯНКА",
+      "ta": "எஜமானியும் விவசாயியும்"
     }
   },
   {
@@ -10800,7 +11079,9 @@
       "tk": "ALEKSANDR TIHONOWYŇ USSATLYK SAPAGY",
       "tr": "ALEXANDER TIKHONOV'UN USTALIK SINIFI",
       "uz": "ALEKSANDR TIXONOV MASTER-KLASSI",
-      "uk": "МАЙСТЕР-КЛАС ОЛЕКСАНДРА ТИХОНОВА"
+      "uk": "МАЙСТЕР-КЛАС ОЛЕКСАНДРА ТИХОНОВА",
+      "be": "МАЙСТАР-КЛАС АЛЯКСАНДРА ЦІХАНАВА",
+      "ta": "அலெக்சாண்டர் திகோனோவின் மாஸ்டர் வகுப்பு"
     }
   },
   {
@@ -10840,7 +11121,9 @@
       "tk": "ZAHAR BONDARYŇ USSATLYK SAPAGY",
       "tr": "ZAKHAR BONDAR'IN USTALIK SINIFI",
       "uz": "ZAXAR BONDAR MASTER-KLASSI",
-      "uk": "МАЙСТЕР-КЛАС ЗАХАРА БОНДАРЯ"
+      "uk": "МАЙСТЕР-КЛАС ЗАХАРА БОНДАРЯ",
+      "be": "МАЙСТАР-КЛАС ЗАХАРА БАНДАРА",
+      "ta": "ஜகர் பொண்டாரின் மாஸ்டர் வகுப்பு"
     }
   },
   {
@@ -10880,7 +11163,9 @@
       "tk": "ERKEK/AÝAL ÝA-DA JÜBÜTLEŞMEGIŇ WAGTY",
       "tr": "ERKEK/KADIN YA DA ÇİFT OLMA ZAMANI",
       "uz": "ERKAK/AYOL YOKI JUFTLIK VAQTI",
-      "uk": "ЧОЛОВІЧЕ/ЖІНОЧЕ АБО ЧАС ПО ПАРАХ"
+      "uk": "ЧОЛОВІЧЕ/ЖІНОЧЕ АБО ЧАС ПО ПАРАХ",
+      "be": "МУЖЧЫНСКАЕ/ЖАНОЧАЕ АБО ЧАС ПА ПАРАХ",
+      "ta": "ஆண்/பெண் அல்லது ஜோடி சேரும் நேரம்"
     }
   },
   {
@@ -10920,7 +11205,9 @@
       "tk": "ETERI BERIAŞWILINIŇ USSATLYK SAPAGY",
       "tr": "ETERI BERIASHVILI'NİN USTALIK SINIFI",
       "uz": "ETERI BERIASHVILI MASTER-KLASSI",
-      "uk": "МАЙСТЕР-КЛАС ЕТЕРІ БЕРІАШВІЛІ"
+      "uk": "МАЙСТЕР-КЛАС ЕТЕРІ БЕРІАШВІЛІ",
+      "be": "МАЙСТАР-КЛАС ЭТЭРЫ БЕРЫЯШВІЛІ",
+      "ta": "எதேரி பெரியாஷ்விலியின் மாஸ்டர் வகுப்பு"
     }
   },
   {
@@ -10960,7 +11247,9 @@
       "tk": "KIÇIJIK ŞAZADANYŇ GÖZLEGI",
       "tr": "KÜÇÜK PRENSİN İZİNDE",
       "uz": "KICHIK SHAHZODANI QIDIRIB",
-      "uk": "У ПОШУКАХ МАЛЕНЬКОГО ПРИНЦА"
+      "uk": "У ПОШУКАХ МАЛЕНЬКОГО ПРИНЦА",
+      "be": "У ПОШУКАХ МАЛЕНЬКАГА ПРЫНЦА",
+      "ta": "சிறிய இளவரசனைத் தேடி"
     }
   },
   {
@@ -11000,7 +11289,9 @@
       "tk": "«WITEBSSKDÄKI ART-PARAD» VIII AÇYK FESTIWALYNYŇ GALA-KONSERTI",
       "tr": "VIII AÇIK «VITEBSK'TE SANAT GEÇİT TÖRENİ» FESTİVALİNİN GALA KONSERİ",
       "uz": "«VITEBSKDAGI ART-PARAD» VIII OCHIQ FESTIVALINING GALA-KONSERTI",
-      "uk": "ГАЛА-КОНЦЕРТ VIII ВІДКРИТОГО ФЕСТИВАЛЮ «АРТ-ПАРАД У ВІТЕБСЬКУ»"
+      "uk": "ГАЛА-КОНЦЕРТ VIII ВІДКРИТОГО ФЕСТИВАЛЮ «АРТ-ПАРАД У ВІТЕБСЬКУ»",
+      "be": "ГАЛА-КАНЦЭРТ VIII АДКРЫТАГА ФЕСТЫВАЛЮ «АРТ-ПАРАД У ВІЦЕБСКУ»",
+      "ta": "VIII திறந்த விழாவின் காலா-கச்சேரி «விடெப்ஸ்கில் கலை அணிவகுப்பு»"
     }
   },
   {
@@ -11040,7 +11331,9 @@
       "tk": "ÝADAN WENERA",
       "tr": "YORGUN VENÜS",
       "uz": "CHARCHAGAN VENERA",
-      "uk": "СТОМЛЕНА ВЕНЕРА"
+      "uk": "СТОМЛЕНА ВЕНЕРА",
+      "be": "СТОМЛЕНАЯ ВЕНЕРА",
+      "ta": "சோர்வடைந்த வீனஸ்"
     }
   },
   {
@@ -11080,7 +11373,9 @@
       "tk": "«Tolkun» möwsümiň jemlerini jemledi",
       "tr": "«Volna» sezonun bilançosunu çıkardı",
       "uz": "«Volna» mavsum yakunlarini sarhisob qildi",
-      "uk": "«Волна» підбила підсумки сезону"
+      "uk": "«Волна» підбила підсумки сезону",
+      "be": "«Хваля» падвяла вынікі сезона",
+      "ta": "«வோல்னா» பருவத்தின் முடிவுகளை சுருக்கியது"
     }
   },
   {
@@ -11120,12 +11415,14 @@
       "tk": "Ertirden başlap Kino öýünde Garri Potteri görkezip başlarlar",
       "tr": "Yarından itibaren Sinema Evi'nde Harry Potter gösterilmeye başlanacak",
       "uz": "Ertadan boshlab Kino uyida Garri Potter namoyish etila boshlanadi",
-      "uk": "Із завтрашнього дня в Домі Кіно почнуть показувати Гаррі Поттера"
+      "uk": "Із завтрашнього дня в Домі Кіно почнуть показувати Гаррі Поттера",
+      "be": "З заўтрашняга дня ў Дом Кіно пачнуць паказваць Гары Потэра",
+      "ta": "நாளை முதல் சினிமா வீட்டில் ஹாரி பாட்டர் திரையிடத் தொடங்குவார்கள்"
     }
   },
   {
     "id": "273d0d5e6d5f7b24ddde",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "С завтрашнего дня в Дом Кино начнут показывать Гарри Поттера",
     "d": "2027-01-13",
     "e": "",
@@ -11160,7 +11457,9 @@
       "tk": "Ertirden başlap Kino öýünde Garri Potteri görkezip başlarlar",
       "tr": "Yarından itibaren Sinema Evi'nde Harry Potter gösterilmeye başlanacak",
       "uz": "Ertadan boshlab Kino uyida Garri Potter namoyish etila boshlanadi",
-      "uk": "Із завтрашнього дня в Домі Кіно почнуть показувати Гаррі Поттера"
+      "uk": "Із завтрашнього дня в Домі Кіно почнуть показувати Гаррі Поттера",
+      "be": "З заўтрашняга дня ў Дом Кіно пачнуць паказваць Гары Потэра",
+      "ta": "நாளை முதல் சினிமா வீட்டில் ஹாரி பாட்டர் திரையிடத் தொடங்குவார்கள்"
     }
   },
   {
@@ -11200,7 +11499,9 @@
       "tk": "МОЦАРТ ВЕ САЛЬЕРИ",
       "tr": "MOZART VE SALIERI",
       "uz": "MOZART VA SALYERI",
-      "uk": "МОЦАРТ І САЛЬЄРІ"
+      "uk": "МОЦАРТ І САЛЬЄРІ",
+      "be": "МОЦАРТ І САЛЬЕРЫ",
+      "ta": "மொஸார்ட் மற்றும் சாலியேரி"
     }
   },
   {
@@ -11240,7 +11541,9 @@
       "tk": "МОЗЫР УLY БӘСЛЕШИКЛЕРИ КАБУЛ ЭДЕР!",
       "tr": "MOZIR BÜYÜK MÜCADELEYE EV SAHİPLİĞİ YAPACAK!",
       "uz": "MOZIR KATTA KURASHNI QABUL QILADI!",
-      "uk": "МОЗИР ПРИЙМЕ ВЕЛИКУ БОРОТЬБУ!"
+      "uk": "МОЗИР ПРИЙМЕ ВЕЛИКУ БОРОТЬБУ!",
+      "be": "МАЗЫР ПРЫМЕ ВЯЛІКУЮ БАРАЦЬБУ!",
+      "ta": "மொஸிர் பெரிய போட்டியை ஏற்கும்!"
     }
   },
   {
@@ -11280,7 +11583,9 @@
       "tk": "РОЖДЕСТВО КОНЦЕРТИ. ВАЛААМ МОНАСТЫРЫНЫҢ ХОРЫ",
       "tr": "Noel Konseri. Valaam Manastırı Korosu",
       "uz": "Rojdestvo konserti. Valaam monastiri xori",
-      "uk": "Різдвяний концерт. Хор Валаамського монастиря"
+      "uk": "Різдвяний концерт. Хор Валаамського монастиря",
+      "be": "Калядны канцэрт. Хор Валаамскага манастыра",
+      "ta": "கிறிஸ்துமஸ் கச்சேரி. வாலாம் மடாலயத்தின் பாடகர் குழு"
     }
   },
   {
@@ -11320,7 +11625,9 @@
       "tk": "СЕКИЗ СҮЙҮҶИ АЯЛ",
       "tr": "SEVGİLİ SEKİZ KADIN",
       "uz": "SAKKIZ SEVUVCHI AYOL",
-      "uk": "ВІСІМ ЗАКОХАНИХ ЖІНОК"
+      "uk": "ВІСІМ ЗАКОХАНИХ ЖІНОК",
+      "be": "ВОСЕМ ЖАНЧЫН, ЯКІЯ КАХАЮЦЬ",
+      "ta": "எட்டு அன்பான பெண்கள்"
     }
   },
   {
@@ -11359,7 +11666,9 @@
       "tk": "MUDROMER",
       "tr": "MUDROMER",
       "uz": "MUDROMER",
-      "uk": "МУДРОМІР"
+      "uk": "МУДРОМІР",
+      "be": "МУДРАМЕР",
+      "ta": "முத்ரோமெர்"
     }
   },
   {
@@ -11399,7 +11708,9 @@
       "tk": "ШАЛОСТЕЙ АКАДЕМИЯСЫ",
       "tr": "YARAMAZLIK AKADEMİSİ",
       "uz": "SHO'XCHILIK AKADEMIYASI",
-      "uk": "АКАДЕМІЯ ПУСТОЩІВ"
+      "uk": "АКАДЕМІЯ ПУСТОЩІВ",
+      "be": "АКАДЭМІЯ ПУСТАШЧАЎ",
+      "ta": "குறும்புகளின் அகாடமி"
     }
   },
   {
@@ -11439,7 +11750,8 @@
       "tk": "КАРОЛ СТАХЫҢ ЙАБАН АВЫ",
       "tr": "KRAL STAH'IN VAHŞİ AVI",
       "uz": "KOROL STAXNING YOVVOYI OVI",
-      "uk": "ДИКЕ ПОЛЮВАННЯ КОРОЛЯ СТАХА"
+      "uk": "ДИКЕ ПОЛЮВАННЯ КОРОЛЯ СТАХА",
+      "ta": "கரல் ஸ்டாக்கின் காட்டு வேட்டை"
     }
   },
   {
@@ -11479,7 +11791,9 @@
       "tk": "ЙЫЛДЫЗЛАР ЯНЫП БАШЛАЙЛАР",
       "tr": "YILDIZLAR PARLIYOR",
       "uz": "YULDUZLAR YONMOQDA",
-      "uk": "ЗІРКИ ЗАПАЛЮЮТЬ"
+      "uk": "ЗІРКИ ЗАПАЛЮЮТЬ",
+      "be": "ЗОРКІ ЗАПАЛЬВАЮЦЬ",
+      "ta": "நட்சத்திரங்கள் ஒளிர்கின்றன"
     }
   },
   {
@@ -11519,7 +11833,9 @@
       "tk": "Валаам монастырының хоры",
       "tr": "Valaam Manastırı Korosu",
       "uz": "Valaam monastiri xori",
-      "uk": "Хор Валаамського монастиря"
+      "uk": "Хор Валаамського монастиря",
+      "be": "Хор Валаамскага манастыра",
+      "ta": "வாலாம் மடாலயத்தின் பாடகர் குழு"
     }
   },
   {
@@ -11559,7 +11875,9 @@
       "tk": "ÝADAN WENERA",
       "tr": "YORGUN VENÜS",
       "uz": "CHARCHAGAN VENERA",
-      "uk": "СТОМЛЕНА ВЕНЕРА"
+      "uk": "СТОМЛЕНА ВЕНЕРА",
+      "be": "СТОМЛЕНАЯ ВЕНЕРА",
+      "ta": "சோர்வடைந்த வீனஸ்"
     }
   },
   {
@@ -11597,7 +11915,9 @@
       "tk": "Inna Walter",
       "tr": "İnna Valter",
       "uz": "Inna Valter",
-      "uk": "Інна Вальтер"
+      "uk": "Інна Вальтер",
+      "be": "Інна Вальтэр",
+      "ta": "இன்னா வால்டர்"
     }
   },
   {
@@ -11637,7 +11957,9 @@
       "tk": "ДОСТОЕВСКИЙ. ОЙУНЧЫ",
       "tr": "DOSTOYEVSKİ. KUMARBAZ",
       "uz": "DOSTOYEVSKIY.O'YINCHI",
-      "uk": "ДОСТОЄВСЬКИЙ.ГРАВЕЦЬ"
+      "uk": "ДОСТОЄВСЬКИЙ.ГРАВЕЦЬ",
+      "be": "ДАСТАЕЎСКІ.ГУЛЕЦ",
+      "ta": "தஸ்தாயெவ்ஸ்கி. சூதாட்டக்காரர்"
     }
   },
   {
@@ -11675,7 +11997,9 @@
       "tk": "Inna Walter",
       "tr": "İnna Valter",
       "uz": "Inna Valter",
-      "uk": "Інна Вальтер"
+      "uk": "Інна Вальтер",
+      "be": "Інна Вальтэр",
+      "ta": "இன்னா வால்டர்"
     }
   },
   {
@@ -11715,7 +12039,9 @@
       "tk": "АТАЛАР ВЕ ЧАГАЛАР",
       "tr": "BABALAR VE OĞULLAR",
       "uz": "OTALAR VA BOLALAR",
-      "uk": "БАТЬКИ І ДІТИ"
+      "uk": "БАТЬКИ І ДІТИ",
+      "be": "БАЦЬКІ І ДЗЕЦІ",
+      "ta": "தந்தையரும் மக்களும்"
     }
   },
   {
@@ -11755,7 +12081,8 @@
       "tk": "КАРОЛ СТАХЫҢ ЙАБАН АВЫ",
       "tr": "KRAL STAH'IN VAHŞİ AVI",
       "uz": "KOROL STAXNING YOVVOYI OVI",
-      "uk": "ДИКЕ ПОЛЮВАННЯ КОРОЛЯ СТАХА"
+      "uk": "ДИКЕ ПОЛЮВАННЯ КОРОЛЯ СТАХА",
+      "ta": "கரல் ஸ்டாக்கின் காட்டு வேட்டை"
     }
   },
   {
@@ -11795,7 +12122,9 @@
       "tk": "Еңил яшайышы хакында хемме ким вада бермеди",
       "tr": "Kimse kolay bir hayat vaat etmedi",
       "uz": "Oson hayotni hech kim va'da qilmagan",
-      "uk": "Легкого життя ніхто не обіцяв"
+      "uk": "Легкого життя ніхто не обіцяв",
+      "be": "Лёгкага жыцця ніхто не абяцаў",
+      "ta": "எளிதான வாழ்க்கையை யாரும் வாக்களிக்கவில்லை"
     }
   },
   {
@@ -11835,7 +12164,93 @@
       "tk": "Garyşyk duýgular",
       "tr": "Karışık Duygular",
       "uz": "Aralash tuyg‘ular",
-      "uk": "Змішані почуття"
+      "uk": "Змішані почуття",
+      "be": "Змешаныя пачуцці",
+      "ta": "கலப்பு உணர்வுகள்"
+    }
+  },
+  {
+    "id": "2eeae4fe1236b80ee93a",
+    "fs": "2026-12-03",
+    "t": "Ограбление в полночь",
+    "d": "2027-01-26",
+    "e": "2027-02-25",
+    "tm": "",
+    "v": "Театр-студия киноактёра",
+    "a": "",
+    "c": "Минск",
+    "cat": "theater",
+    "p": "",
+    "f": 0,
+    "u": "https://tska.by/events/ograblenie-v-polnoch",
+    "s": "Театр-студия киноактёра (Минск)",
+    "sid": "tska",
+    "ds": "",
+    "wd": "周二",
+    "tl": {
+      "zh": "午夜抢劫",
+      "en": "Midnight Robbery",
+      "hi": "आधी रात को चोरी",
+      "si": "මැදියම් රැයේ සිදු වූ කොල්ලකෑම",
+      "bn": "মধ্যরাতে ডাকাতি",
+      "ar": "سرقة في منتصف الليل",
+      "fr": "Cambriolage à minuit",
+      "he": "שוד בחצות",
+      "fa": "سرقت در نیمه‌شب",
+      "kk": "Түн ортасындағы тонау",
+      "ko": "자정의 강도",
+      "lt": "Apiplėšimas vidurnaktį",
+      "dv": "ހަނދުފަޅިއެއްގައި ވަގުތުން ފޭރުން",
+      "mn": "Шөнө дундын дээрэм",
+      "ur": "آدھی رات کو ڈکیتی",
+      "tk": "Ýarym gije talaňçylyk",
+      "tr": "Gece Yarısı Soygunu",
+      "uz": "Yarim kechada talonchilik",
+      "uk": "Пограбування опівночі",
+      "be": "Рабаванне ў поўнач",
+      "ta": "நள்ளிரவில் கொள்ளை"
+    }
+  },
+  {
+    "id": "8faa80c2cee5067f9ab1",
+    "fs": "2026-12-03",
+    "t": "Дурак вашего мужа (ЦДО)",
+    "d": "2027-01-26",
+    "e": "2027-02-18",
+    "tm": "",
+    "v": "Театр-студия киноактёра",
+    "a": "",
+    "c": "Минск",
+    "cat": "theater",
+    "p": "",
+    "f": 0,
+    "u": "https://tska.by/events/durak-vashego-muzha-cdo",
+    "s": "Театр-студия киноактёра (Минск)",
+    "sid": "tska",
+    "ds": "",
+    "wd": "周二",
+    "tl": {
+      "zh": "您丈夫的傻瓜（中央儿童剧院）",
+      "en": "Your Husband's Fool (CDO)",
+      "hi": "आपके पति का मूर्ख (CDE)",
+      "si": "ඔබේ සැමියාගේ මෝඩකම (CDO)",
+      "bn": "আপনার স্বামীর বোকা (ЦДО)",
+      "ar": "أحمق زوجك (ЦДО)",
+      "fr": "Le Mari de votre femme (CDO)",
+      "he": "השוטה של בעלך (צד\"ו)",
+      "fa": "احمق شوهرت (ЦДО)",
+      "kk": "Күйеуіңіздің ақымағы (ЦДО)",
+      "ko": "당신 남편의 바보 (ЦДО)",
+      "lt": "Jūsų vyro kvailys (CDO)",
+      "dv": "ތިޔަ ފިރިމީހާގެ މޮޔައެއް (ސީޑީއޯ)",
+      "mn": "Таны нөхрийн тэнэг (ЦДО)",
+      "ur": "آپ کے شوہر کا بیوقوف (CDO)",
+      "tk": "Ýanýoldaşyňyzyň samsyklygy (CDO)",
+      "tr": "Kocanızın Aptalı (CDO)",
+      "uz": "Sizning eringiz ahmoq (CDO)",
+      "uk": "Дурень вашого чоловіка (ЦДО)",
+      "be": "Дурань вашага мужа (ЦДА)",
+      "ta": "உங்கள் கணவர் முட்டாள் (ЦДО)"
     }
   },
   {
@@ -11875,7 +12290,9 @@
       "tk": "ХЕММЕ ЗАМАНЛАР ҮЧИН КЛАССИКА",
       "tr": "HER ZAMAN KLASİKLER",
       "uz": "BARCHA ZAMONALAR UCHUN KLASSIKA",
-      "uk": "КЛАСИКА НА ВСІ ЧАСИ"
+      "uk": "КЛАСИКА НА ВСІ ЧАСИ",
+      "be": "КЛАСІКА НА ЎСЕ ЧАСЫ",
+      "ta": "எல்லா காலத்திற்கும் உன்னதமானவை"
     }
   },
   {
@@ -11913,7 +12330,9 @@
       "tk": "Wiktor Komarow",
       "tr": "Viktor Komarov",
       "uz": "Viktor Komarov",
-      "uk": "Віктор Комаров"
+      "uk": "Віктор Комаров",
+      "be": "Віктар Камароў",
+      "ta": "விக்டர் கோமரோவ்"
     }
   },
   {
@@ -11951,7 +12370,8 @@
       "ur": "نقاب",
       "tk": "MASKARAD",
       "tr": "MASKELİ BALO",
-      "uz": "MASKARAD"
+      "uz": "MASKARAD",
+      "ta": "முகமூடி நாடகம்"
     }
   },
   {
@@ -11989,7 +12409,9 @@
       "tk": "Wiktor Komarow",
       "tr": "Viktor Komarov",
       "uz": "Viktor Komarov",
-      "uk": "Віктор Комаров"
+      "uk": "Віктор Комаров",
+      "be": "Віктар Камароў",
+      "ta": "விக்டர் கோமரோவ்"
     }
   },
   {
@@ -12029,7 +12451,9 @@
       "tk": "БЛЭЗ ВЕ МАРИ",
       "tr": "BLAISE VE MARIE",
       "uz": "BLEZ VA MARI",
-      "uk": "БЛЕЗ І МАРІ"
+      "uk": "БЛЕЗ І МАРІ",
+      "be": "БЛЕЗ І МАРЫ",
+      "ta": "பிளேஸ் மற்றும் மேரி"
     }
   },
   {
@@ -12069,7 +12493,9 @@
       "tk": "Göni Pars aýlagyna: «Belaýa» Minskden Doha çarter gatnawlaryny täzeden açýar!",
       "tr": "Doğrudan Basra Körfezi'ne: «Belavia» Minsk'ten Doha'ya charter seferlerini yeniden başlatıyor!",
       "uz": "To'g'ridan-to'g'ri Fors ko'rfaziga: «Belavia» Minskdan Dohaga charter reyslarini qayta tiklaydi!",
-      "uk": "Прямісінько до Перської затоки: «Белавіа» відновлює чартери з Мінська до Дохи!"
+      "uk": "Прямісінько до Перської затоки: «Белавіа» відновлює чартери з Мінська до Дохи!",
+      "be": "Прама ў Персідскі заліў: «Белавія» аднаўляе чартары з Мінска ў Доху!",
+      "ta": "நேராக பாரசீக வளைகுடாவுக்கு: «பெலாவியா» மின்ஸ்கிலிருந்து தோஹாவுக்கான சார்ட்டர் விமானங்களை மீண்டும் தொடங்குகிறது!"
     }
   },
   {
@@ -12109,7 +12535,9 @@
       "tk": "МЦЕНСК УЕЗДИНИҢ ЛЕДИ МАКБЕТИ",
       "tr": "MTSENSK İLÇESİNİN LADY MACBETH'İ",
       "uz": "MTSENSK TUMANINING LEDI MAKBETI",
-      "uk": "ЛЕДІ МАКБЕТ МЦЕНСЬКОГО ПОВІТУ"
+      "uk": "ЛЕДІ МАКБЕТ МЦЕНСЬКОГО ПОВІТУ",
+      "be": "ЛЭДЗІ МАКБЕТ МЦЭНСКАГА ПАВЕТА",
+      "ta": "மிட்ஸென்ஸ்க் மாவட்டத்தின் லேடி மாக்பெத்"
     }
   },
   {
@@ -12149,7 +12577,9 @@
       "tk": "EZIZIÝELENA SERGEÝEWNA",
       "tr": "SEVGİLİ YELENA SERGEYEVNA",
       "uz": "QADRLI YELENA SERGEYEVNA",
-      "uk": "ДОРОГА ОЛЕНО СЕРГІЇВНО"
+      "uk": "ДОРОГА ОЛЕНО СЕРГІЇВНО",
+      "be": "ДАРАГАЯ АЛЕНА СЯРГЕЕЎНА",
+      "ta": "அன்புள்ள எலெனா செர்ஜீவ்னா"
     }
   },
   {
@@ -12189,7 +12619,9 @@
       "tk": "MEN DIŇE ÝALY ÝALY TÖWEREK",
       "tr": "DELİ GİBİ DANS EDİYORUM",
       "uz": "MEN AQLIY BUZILGANDEK RAQSGA TUSHAMAN",
-      "uk": "Я ТАНЦЮЮ ЯК ДЕБІЛ"
+      "uk": "Я ТАНЦЮЮ ЯК ДЕБІЛ",
+      "be": "Я ТАНЦУЮ ЯК ДЭБІЛ",
+      "ta": "நான் ஒரு முட்டாளைப் போல நடனமாடுகிறேன்"
     }
   },
   {
@@ -12229,12 +12661,14 @@
       "tk": "Ministrlik ulag bank kartynyň üsti bilen tölegiň ähli şäherlerde haçan peýda boljakdygyny aýtdy",
       "tr": "Ulaştırma Bakanlığı, banka kartıyla ödeme sisteminin tüm şehirlerde ne zaman kullanıma sunulacağını açıkladı",
       "uz": "Mintransda bank kartasi orqali yo'l haqini to'lash barcha shaharlarda qachon joriy etilishi aytildi",
-      "uk": "У Мінтрансі розповіли, коли оплата проїзду банківською карткою з'явиться в усіх містах"
+      "uk": "У Мінтрансі розповіли, коли оплата проїзду банківською карткою з'явиться в усіх містах",
+      "be": "У Мінтрансе расказалі, калі аплата праезду банкаўскай картай з'явіцца ва ўсіх гарадах",
+      "ta": "அனைத்து நகரங்களிலும் வங்கி அட்டை மூலம் பயணக் கட்டணம் எப்போது அறிமுகப்படுத்தப்படும் என்பதை போக்குவரத்து அமைச்சகம் தெரிவித்துள்ளது"
     }
   },
   {
     "id": "5f6f8599af0fa0afc476",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "В Минтрансе рассказали, когда оплата проезда банковской картой появится во всех городах",
     "d": "2027-02-01",
     "e": "",
@@ -12269,7 +12703,9 @@
       "tk": "Ministrlik ulag bank kartynyň üsti bilen tölegiň ähli şäherlerde haçan peýda boljakdygyny aýtdy",
       "tr": "Ulaştırma Bakanlığı, banka kartıyla ödeme sisteminin tüm şehirlerde ne zaman kullanıma sunulacağını açıkladı",
       "uz": "Mintransda bank kartasi orqali yo'l haqini to'lash barcha shaharlarda qachon joriy etilishi aytildi",
-      "uk": "У Мінтрансі розповіли, коли оплата проїзду банківською карткою з'явиться в усіх містах"
+      "uk": "У Мінтрансі розповіли, коли оплата проїзду банківською карткою з'явиться в усіх містах",
+      "be": "У Мінтрансе расказалі, калі аплата праезду банкаўскай картай з'явіцца ва ўсіх гарадах",
+      "ta": "அனைத்து நகரங்களிலும் வங்கி அட்டை மூலம் பயணக் கட்டணம் எப்போது அறிமுகப்படுத்தப்படும் என்பதை போக்குவரத்து அமைச்சகம் தெரிவித்துள்ளது"
     }
   },
   {
@@ -12309,7 +12745,9 @@
       "tk": "«Mýasnoý Kulinar» dükanlar ulgamy işe çagyrýar:",
       "tr": "«Mясной Кулинар» mağazalar zinciri işe davet ediyor:",
       "uz": "«Myasnoy Kulinar» do'konlar tarmog'i ishga taklif qiladi:",
-      "uk": "Мережа магазинів «М'ясний Кулінар» запрошує на роботу:"
+      "uk": "Мережа магазинів «М'ясний Кулінар» запрошує на роботу:",
+      "be": "Сетка крам «Мясны Кулінар» запрашае на працу:",
+      "ta": "«மியாஸ்னாய் குலினார்» கடைகள் வலையமைப்பு வேலைக்கு அழைக்கிறது:"
     }
   },
   {
@@ -12349,7 +12787,9 @@
       "tk": "«Мастер ве Маргарита» Булгаков. Гурҗуклар.» спектакли",
       "tr": "\"Usta ve Margarita\" oyunu \"Bulgakov. Kuklalar.\"",
       "uz": "«Usta va Margarita» spektakli. Bulgakov. Qo'g'irchoqlar.",
-      "uk": "Вистава \"Майстер і Маргарита \"Булгаков. Ляльки.\""
+      "uk": "Вистава \"Майстер і Маргарита \"Булгаков. Ляльки.\"",
+      "be": "Спектакль \"Майстар і Маргарыта \"Булгакаў. Лялькі.\"",
+      "ta": "«மாஸ்டர் மற்றும் மார்கரிட்டா» புல்காகோவ். பொம்மைகள். நாடகம்"
     }
   },
   {
@@ -12389,7 +12829,9 @@
       "tk": "2000 шам, саз ве сен. Classic concert",
       "tr": "2000 mum, müzik ve sen. Klasik konser",
       "uz": "2000 sham, musiqa va sen. Classic concert",
-      "uk": "2000 свічок, музика і ти.Classic concert"
+      "uk": "2000 свічок, музика і ти.Classic concert",
+      "be": "2000 свечак, музыка і ты.Classic concert",
+      "ta": "2000 மெழுகுவர்த்திகள், இசை மற்றும் நீங்கள். Classic concert"
     }
   },
   {
@@ -12427,7 +12869,9 @@
       "tk": "Sergeý Trofimow",
       "tr": "Sergey Trofimov",
       "uz": "Sergey Trofimov",
-      "uk": "Сергій Трофімов"
+      "uk": "Сергій Трофімов",
+      "be": "Сяргей Трафімаў",
+      "ta": "செர்ஜி ட்ரோஃபிமோவ்"
     }
   },
   {
@@ -12467,7 +12911,9 @@
       "tk": "ЛЕГЕНДАР ПЛЕЙЛИСТ",
       "tr": "EFSANE ÇALMA LİSTESİ",
       "uz": "AFSONAVIY PLEYLIST",
-      "uk": "ЛЕГЕНДАРНИЙ ПЛЕЙЛИСТ"
+      "uk": "ЛЕГЕНДАРНИЙ ПЛЕЙЛИСТ",
+      "be": "ЛЕГЕНДАРНЫ ПЛЕЙЛІСТ",
+      "ta": "புகழ்பெற்ற பிளேலிஸ்ட்"
     }
   },
   {
@@ -12507,7 +12953,9 @@
       "tk": "ДЕНИС КЛЯВЕР. ЮБИЛЕЙ ТУРЫ",
       "tr": "DENİS KLYAVER. JÜBİLE TURU",
       "uz": "DENIS KLYAVER. YUBILEY TURI",
-      "uk": "ДЕНИС КЛЯВЕР. ЮВІЛЕЙНИЙ ТУР"
+      "uk": "ДЕНИС КЛЯВЕР. ЮВІЛЕЙНИЙ ТУР",
+      "be": "ДЗЯНІС КЛЯВЕР. ЮБІЛЕЙНЫ ТУР",
+      "ta": "டெனிஸ் க்ளையாவர். ஆண்டு நிறைவு சுற்றுப்பயணம்"
     }
   },
   {
@@ -12547,7 +12995,9 @@
       "tk": "«Золушка» спектакли",
       "tr": "\"Külkedisi\" oyunu",
       "uz": "«Zolushka» spektakli",
-      "uk": "Вистава \"Попелюшка\""
+      "uk": "Вистава \"Попелюшка\"",
+      "be": "Спектакль \"Папялушка\"",
+      "ta": "«சிண்ட்ரெல்லா» நாடகம்"
     }
   },
   {
@@ -12580,7 +13030,8 @@
       "dv": "މިޔާ ބޯއިކާ",
       "mn": "Миа Бойка",
       "ur": "میا بویکا",
-      "uk": "Міа Бойка"
+      "uk": "Міа Бойка",
+      "ta": "மியா பாய்கா"
     }
   },
   {
@@ -12620,7 +13071,9 @@
       "tk": "«Золушка» спектакли",
       "tr": "\"Külkedisi\" oyunu",
       "uz": "«Zolushka» spektakli",
-      "uk": "Вистава \"Попелюшка\""
+      "uk": "Вистава \"Попелюшка\"",
+      "be": "Спектакль \"Папялушка\"",
+      "ta": "«சிண்ட்ரெல்லா» நாடகம்"
     }
   },
   {
@@ -12660,12 +13113,14 @@
       "tk": "ÝÜWÜRIŞ, TAÝMINGLER: 11:00-13:00 – ýüwürişe hasaba durmak",
       "tr": "KOŞU, ZAMAN ÇİZELGESİ: 11:00-13:00 – koşu kaydı",
       "uz": "YUGURISH, TAYMINGLAR: 11:00-13:00 – yugurishga ro'yxatdan o'tish",
-      "uk": "ЗАБІГ, ТАЙМІНГИ: 11:00-13:00 – реєстрація на забіг"
+      "uk": "ЗАБІГ, ТАЙМІНГИ: 11:00-13:00 – реєстрація на забіг",
+      "be": "ЗАБЕГ, ТАЙМІНГІ: 11:00-13:00 – рэгістрацыя на забяг",
+      "ta": "ஓட்டம், நேர அட்டவணை: 11:00-13:00 – ஓட்டத்திற்கான பதிவு"
     }
   },
   {
     "id": "701524355b70755332f9",
-    "fs": "2026-12-02",
+    "fs": "2026-12-03",
     "t": "ЗАБЕГ, ТАЙМИНГИ: 11:00-13:00 – регистрация на забег",
     "d": "2027-03-02",
     "e": "",
@@ -12700,7 +13155,9 @@
       "tk": "ÝÜWÜRIŞ, TAÝMINGLER: 11:00-13:00 – ýüwürişe hasaba durmak",
       "tr": "KOŞU, ZAMAN ÇİZELGESİ: 11:00-13:00 – koşu kaydı",
       "uz": "YUGURISH, TAYMINGLAR: 11:00-13:00 – yugurishga ro'yxatdan o'tish",
-      "uk": "ЗАБІГ, ТАЙМІНГИ: 11:00-13:00 – реєстрація на забіг"
+      "uk": "ЗАБІГ, ТАЙМІНГИ: 11:00-13:00 – реєстрація на забіг",
+      "be": "ЗАБЕГ, ТАЙМІНГІ: 11:00-13:00 – рэгістрацыя на забяг",
+      "ta": "ஓட்டம், நேர அட்டவணை: 11:00-13:00 – ஓட்டத்திற்கான பதிவு"
     }
   },
   {
@@ -12740,7 +13197,9 @@
       "tk": "РБ-ниң атказанган коллективи «М.Я.Финберг атындағы РБ-ниң Милли академик симфоник ве эстрада сазы оркестри» «JAZZ TIME» программасы билен",
       "tr": "RB Onurlandırılmış Topluluğu \"M.Y. Finberg adına RB Ulusal Akademik Senfonik ve Estrada Müziği Orkestrası\" \"JAZZ TIME\" programıyla",
       "uz": "RB Faxriy jamoasi «M.Ya.Finberg nomidagi RB Milliy akademik simfonik va estrada musiqasi orkestri» «JAZZ TIME» dasturi bilan",
-      "uk": "Заслужений колектив РБ \"Національний академічний оркестр симфонічної та естрадної музики РБ імені М.Я.Фінберга\" з програмою \"JAZZ TIME\""
+      "uk": "Заслужений колектив РБ \"Національний академічний оркестр симфонічної та естрадної музики РБ імені М.Я.Фінберга\" з програмою \"JAZZ TIME\"",
+      "be": "Заслужаны калектыў РБ \"Нацыянальны акадэмічны аркестр сімфанічнай і эстраднай музыкі РБ імя М.Я.Фінберга\" з праграмай \"JAZZ TIME\"",
+      "ta": "பெலாரஸ் குடியரசின் மதிப்பிற்குரிய குழு «எம்.யா.ஃபின்பெர்க் பெயரிலான பெலாரஸ் குடியரசின் தேசிய கல்விக்கழக சிம்பொனி மற்றும் எஸ்ட்ராடா இசை இசைக்குழு» «JAZZ TIME» நிகழ்ச்சியுடன்"
     }
   },
   {
@@ -12780,7 +13239,9 @@
       "tk": "«Миллион үчин леди» спектакли",
       "tr": "\"Milyonluk Kadın\" oyunu",
       "uz": "«Millionlik ledi» spektakli",
-      "uk": "Вистава \"Леді на мільйон\""
+      "uk": "Вистава \"Леді на мільйон\"",
+      "be": "Спектакль \"Лэдзі на мільён\"",
+      "ta": "«மில்லியனுக்கான லேடி» நாடகம்"
     }
   },
   {
@@ -12820,7 +13281,9 @@
       "tk": "«Миллион үчин леди» спектакли",
       "tr": "\"Milyonluk Kadın\" oyunu",
       "uz": "«Millionlik ledi» spektakli",
-      "uk": "Вистава \"Леді на мільйон\""
+      "uk": "Вистава \"Леді на мільйон\"",
+      "be": "Спектакль \"Лэдзі на мільён\"",
+      "ta": "«மில்லியனுக்கான லேடி» நாடகம்"
     }
   }
 ]
