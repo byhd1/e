@@ -101,7 +101,7 @@
       "type": "telegram",
       "url": "https://t.me/vitebsk",
       "city": "Витебск",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -111,7 +111,7 @@
       "type": "telegram",
       "url": "https://t.me/minsk_gl",
       "city": "Минск",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -121,7 +121,7 @@
       "type": "telegram",
       "url": "https://t.me/vsumasherov",
       "city": "Витебск",
-      "pages": 6,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free",
       "featured": true
@@ -131,7 +131,7 @@
       "name": "Беларусь · главные новости (Telegram)",
       "type": "telegram",
       "url": "https://t.me/belaglav",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -193,7 +193,7 @@
       "type": "telegram",
       "url": "https://t.me/gomel",
       "city": "Гомель",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -203,7 +203,7 @@
       "type": "telegram",
       "url": "https://t.me/brest_gl",
       "city": "Брест",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -213,7 +213,7 @@
       "type": "telegram",
       "url": "https://t.me/grodno",
       "city": "Гродно",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -223,7 +223,7 @@
       "type": "telegram",
       "url": "https://t.me/mogilev",
       "city": "Могилёв",
-      "pages": 5,
+      "pages": 12,
       "enabled": true,
       "price_hint": "free"
     },
@@ -294,7 +294,7 @@
       "type": "telegram",
       "url": "https://t.me/polotsk_np_novosti",
       "city": "Полоцк",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -304,7 +304,7 @@
       "type": "telegram",
       "url": "https://t.me/official_orsha",
       "city": "Орша",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -314,7 +314,7 @@
       "type": "telegram",
       "url": "https://t.me/gorodmozyr",
       "city": "Мозырь",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -324,7 +324,7 @@
       "type": "telegram",
       "url": "https://t.me/zlobin_21",
       "city": "Жлобин",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -334,7 +334,7 @@
       "type": "telegram",
       "url": "https://t.me/bobruysk",
       "city": "Бобруйск",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -344,7 +344,7 @@
       "type": "telegram",
       "url": "https://t.me/slutskgorodby",
       "city": "Слуцк",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -353,7 +353,7 @@
       "name": "Наш край · региональные новости",
       "type": "telegram",
       "url": "https://t.me/nashkraj",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -363,7 +363,7 @@
       "type": "telegram",
       "url": "https://t.me/pinskislove",
       "city": "Пинск",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -373,7 +373,7 @@
       "type": "telegram",
       "url": "https://t.me/kobrin_online",
       "city": "Кобрин",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -383,7 +383,7 @@
       "type": "telegram",
       "url": "https://t.me/lida_vesti",
       "city": "Лида",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -393,7 +393,7 @@
       "type": "telegram",
       "url": "https://t.me/molodechno",
       "city": "Молодечно",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -403,7 +403,7 @@
       "type": "telegram",
       "url": "https://t.me/t_borisov",
       "city": "Борисов",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -413,7 +413,7 @@
       "type": "telegram",
       "url": "https://t.me/vivabraslav_official",
       "city": "Браслав",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     },
@@ -423,7 +423,7 @@
       "type": "telegram",
       "url": "https://t.me/zatestilvitebsk",
       "city": "Витебск",
-      "pages": 5,
+      "pages": 12,
       "price_hint": "free",
       "enabled": true
     }

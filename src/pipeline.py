@@ -155,9 +155,17 @@ def build(cfg):
     today = util.now_minsk().date()
     days_ahead = int(settings.get("days_ahead", 180))
     events = st.list_events(
-        from_date=(today - timedelta(days=int(settings.get("history_days", 90)))).isoformat(),
+        from_date=(today - timedelta(days=7)).isoformat(),
         to_date=(today + timedelta(days=days_ahead)).isoformat(),
     )
+    # 只保留未结束的活动（多日活动按结束日期判断）
+    today_iso = today.isoformat()
+    events = [e for e in events
+              if (e.get("end_date") or e.get("date") or "") >= today_iso]
+    # 兜底清理：历史库里误收的拍卖/出售/招标类"伪活动"
+    events = [e for e in events
+              if not extract.SALE_NEWS_RE.search(
+                  (e.get("title") or "") + " " + (e.get("description") or ""))]
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
     out = build_site.render(cfg, events, st.sources_meta(), infos)
     st.close()

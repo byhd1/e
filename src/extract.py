@@ -168,6 +168,14 @@ def is_junk(text):
     return any(p in low for p in JUNK_PHRASES)
 
 
+# 商业/拍卖/促销类新闻：不是活动
+SALE_NEWS_RE = re.compile(
+    r"(выставил\w*\s+на\s+продажу|выставлен\w*\s+на\s+продажу|"
+    r"прода[её]тся|продаются|с\s+молотка|аукцион\w*|приватизац\w*|"
+    r"тендер\w*|госзакупк\w*|закупк\w*|дивиденд\w*|акци\w*|"
+    r"сделк\w*|инвестор\w*|бизнес-план|окупаемост)", re.I)
+
+
 def is_likely_event(text, ref_dt, min_score=1):
     """粗判定：是否是"活动公告"，不是新闻。"""
     if not text or len(text) < 15:
@@ -179,6 +187,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 政务/外交/官方新闻一律不算"活动"
     if OFFICIAL_NEWS_RE.search(text):
+        return False, None
+    # 拍卖/出售/招标/促销等商业新闻不算"活动"
+    if SALE_NEWS_RE.search(text):
         return False, None
     cat, score = detect_category(text)
     has_time = bool(dates.extract_times(text))

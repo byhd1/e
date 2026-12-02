@@ -2,6 +2,7 @@
 """把库里的活动渲染成一个可直接双击打开的可搜索静态网站。"""
 import csv
 import json
+import re
 from datetime import datetime, timedelta
 
 from . import util
@@ -142,12 +143,12 @@ def render(cfg, events, sources_meta, infos=None):
             "lawLink": "Belarusian legislation",
             "feedback": "Feedback",
             "tabEvents": "Events",
-            "tabInfo": "Official info",
+            "tabInfo": "Laws & rules",
             "infoLaw": "Laws",
             "infoTraffic": "Traffic rules",
             "infoRoad": "Roads",
             "infoChecks": "Checks",
-            "infoEmptyTitle": "No official updates yet",
+            "infoEmptyTitle": "No new laws or rules yet",
             "infoEmptySub": "New laws, traffic rules, road closures and checks appear here automatically",
             "infoPosted": "posted",
             "copyAddress": "Copy address",
@@ -170,6 +171,15 @@ def render(cfg, events, sources_meta, infos=None):
             "filters": "Filters",
             "fine1": "This page is generated automatically from public sources. There may be omissions or changes — please verify with the source page.",
             "fine2": "The page works offline; run run.bat to refresh the data.",
+            "tabNew": "New",
+            "newTitle": "New events (last 3 days)",
+            "newEmpty": "No new events in the last 3 days",
+            "newSub": "Grouped by city; auto-hidden after 3 days",
+            "dateFrom": "From",
+            "dateTo": "To",
+            "clearRange": "Clear",
+            "labelRange": "Date range",
+            "newCountTpl": "{n} new events (last 3 days)",
             "unitTpl": "{n} events",
             "countTpl": "{n} events found",
             "infoTpl": "{n} updates",
@@ -216,6 +226,7 @@ def render(cfg, events, sources_meta, infos=None):
         title = e.get("title", "")
         row = {
             "id": e.get("id", ""),
+            "fs": (e.get("first_seen") or "")[:10],
             "t": title,
             "d": e.get("date", "")[:10],
             "e": (e.get("end_date") or "")[:10],
@@ -242,6 +253,21 @@ def render(cfg, events, sources_meta, infos=None):
         rows.append(row)
 
     # ---- 重要信息（法规/交规/封路/检查） ----
+    # 已废止的法律信息、已超过 10 天的封路信息自动移除
+    from datetime import date, timedelta
+    today_d = util.now_minsk().date()
+    clean_infos = []
+    for it in infos:
+        blob = ((it.get("title") or "") + " " + (it.get("description") or "")).lower()
+        if re.search(r"(утратил\w*\s+силу|признан\w*\s+утративш|отмен[её]н\w*\s+(закон|норм)|"
+                     r"приостановлен\w*\s+действи)", blob):
+            continue
+        if it.get("category") == "road":
+            posted = (it.get("posted_at") or "")[:10]
+            if posted and posted < (today_d - timedelta(days=10)).isoformat():
+                continue
+        clean_infos.append(it)
+    infos = clean_infos
     info_rows = []
     seen_info = set()
     for it in infos:

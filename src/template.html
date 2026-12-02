@@ -178,6 +178,30 @@
   .dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.idle{background:#94a3b8}
   .fine{margin-top:14px;line-height:1.7}
 
+  /* 季节背景场景 */
+  .season-scene{position:absolute;left:0;right:0;bottom:0;height:230px;pointer-events:none;z-index:1;opacity:.9}
+  .season-scene svg{width:100%;height:100%;display:block}
+  .snowflake{position:absolute;top:-12px;border-radius:50%;background:rgba(255,255,255,.9);
+    animation:fall linear infinite;z-index:2;pointer-events:none}
+  @keyframes fall{to{transform:translateY(360px) translateX(18px)}}
+  /* 日期区间 */
+  .range-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .range-row input[type=date]{border:1px solid var(--line);border-radius:9px;padding:6px 9px;
+    font:600 13px/1.2 inherit;font-family:inherit;color:#334155;background:#fff;outline:none}
+  .range-row input[type=date]:focus{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.25)}
+  .range-sep{color:#94a3b8;font-weight:600}
+  .mini-btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 12px;
+    font:600 13px/1.2 inherit;font-family:inherit;color:#334155;cursor:pointer}
+  .mini-btn:hover{border-color:#c7d2fe;color:var(--accent-2)}
+  .mini-btn.ghost{color:#94a3b8}
+  /* 新活动分组 */
+  .new-groups{display:flex;flex-direction:column;gap:18px}
+  .new-group-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:750;
+    margin:2px 0 2px;color:#0f172a}
+  .new-group-title .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+  .new-badge{display:inline-block;font-size:11px;font-weight:700;color:#15803d;background:#f0fdf4;
+    border:1px solid #bbf7d0;border-radius:999px;padding:1px 8px;margin-left:4px}
+
   /* 分类标签页 */
   .tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
   .tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;
@@ -256,6 +280,7 @@
 <body data-gen="__GEN_TIME__">
 
 <header class="hero">
+  <div class="season-scene" id="seasonScene" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-bar">
       <div class="lang-switch" id="langSwitch">
@@ -287,7 +312,8 @@
     </div>
     <div class="tabs" id="tabs">
       <button class="tab on" type="button" data-tab="events" id="tabEventsBtn">📅 События</button>
-      <button class="tab" type="button" data-tab="info" id="tabInfoBtn">📌 Важно</button>
+      <button class="tab" type="button" data-tab="new" id="tabNewBtn">🆕 Новое</button>
+      <button class="tab" type="button" data-tab="info" id="tabInfoBtn">📌 Законы и правила</button>
     </div>
     <div class="filter-head" id="filterHead">
       <button class="filter-toggle" type="button" id="filterToggle">
@@ -296,6 +322,14 @@
     </div>
     <div class="filter-rows" id="eventFilters">
       <div class="frow"><span class="flabel" data-i18n="labelTime">时间</span><div class="chips" id="dateChips"></div></div>
+      <div class="frow range-row">
+        <span class="flabel" data-i18n="labelRange">Период</span>
+        <input type="date" id="dateFrom" aria-label="From">
+        <span class="range-sep">—</span>
+        <input type="date" id="dateTo" aria-label="To">
+        <button type="button" class="mini-btn" id="applyRange">OK</button>
+        <button type="button" class="mini-btn ghost" id="clearRange">✕</button>
+      </div>
       <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="catChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelCity">城市</span><div class="chips" id="cityChips"></div></div>
       <div class="frow"><span class="flabel" data-i18n="labelPrice">费用</span><div class="chips" id="freeChips"></div></div>
@@ -340,9 +374,20 @@
     <div style="margin-top:6px" id="emptySub"></div>
   </div>
 
+  <div id="newSection" hidden>
+    <div class="meta-row"><div id="newCountLine"></div></div>
+    <div id="newList" class="new-groups"></div>
+    <div id="newEmpty" class="empty" hidden>
+      <div class="big">🆕</div>
+      <div id="newEmptyTitle"></div>
+      <div style="margin-top:6px" id="newEmptySub"></div>
+    </div>
+  </div>
+
   <div id="infoSection" hidden>
     <div class="filter-rows" style="margin-top:14px">
       <div class="frow"><span class="flabel" data-i18n="labelCat">类别</span><div class="chips" id="infoCatChips"></div></div>
+      <div class="frow"><span class="flabel" data-i18n="labelCity">Город</span><div class="chips" id="infoCityChips"></div></div>
     </div>
     <div class="meta-row"><div id="infoCountLine"></div></div>
     <div id="infoList" class="infos"></div>
@@ -476,7 +521,10 @@
       weather: "天气（Ventusky）",
       currency: "货币汇率（myfin.by）",
       tabEvents: "活动",
-      tabInfo: "重要信息",
+      tabInfo: "法律法规", tabNew: "新活动",
+      newTitle: "新活动（近 3 天）", newEmpty: "近 3 天没有新活动",
+      newSub: "按城市分组 · 3 天后自动移除", newCount: function(n){ return "近 3 天新增 " + n + " 个活动"; }, labelRange: "日期范围",
+      dateFrom: "从", dateTo: "到", clearRange: "清除",
       infoLaw: "法律法规", infoTraffic: "交通规则", infoRoad: "封路路况", infoChecks: "执法检查",
       infoEmptyTitle: "暂无重要信息",
       infoEmptySub: "新法规、交规、封路和检查信息会自动出现在这里",
@@ -523,7 +571,10 @@
       weather: "Погода (Ventusky)",
       currency: "Курсы валют (myfin.by)",
       tabEvents: "События",
-      tabInfo: "Важно",
+      tabInfo: "Законы и правила", tabNew: "Новое",
+      newTitle: "Новые события (за 3 дня)", newEmpty: "За последние 3 дня новых событий нет",
+      newSub: "Сгруппировано по городам · скрывается через 3 дня", newCount: function(n){ return "Новых за 3 дня: " + n; }, labelRange: "Период",
+      dateFrom: "С", dateTo: "По", clearRange: "Сбросить",
       infoLaw: "Законы", infoTraffic: "ПДД", infoRoad: "Дороги", infoChecks: "Проверки",
       infoEmptyTitle: "Пока нет официальных сообщений",
       infoEmptySub: "Новые законы, правила, перекрытия и проверки появятся здесь автоматически",
@@ -571,7 +622,10 @@
       weather: "Weather (Ventusky)",
       currency: "Currency rates (myfin.by)",
       tabEvents: "Events",
-      tabInfo: "Official info",
+      tabInfo: "Laws & rules", tabNew: "New",
+      newTitle: "New events (last 3 days)", newEmpty: "No new events in the last 3 days",
+      newSub: "Grouped by city · auto-hidden after 3 days", newCount: function(n){ return n + " new events (last 3 days)"; }, labelRange: "Date range",
+      dateFrom: "From", dateTo: "To", clearRange: "Clear",
       infoLaw: "Laws", infoTraffic: "Traffic rules", infoRoad: "Roads", infoChecks: "Checks",
       infoEmptyTitle: "No official updates yet",
       infoEmptySub: "New laws, traffic rules, road closures and checks will appear here automatically",
@@ -619,7 +673,10 @@
       weather: "කාලගුණය (Ventusky)",
       currency: "මුදල් අනුපාත (myfin.by)",
       tabEvents: "සිදුවීම්",
-      tabInfo: "වැදගත්",
+      tabInfo: "නීති හා රීති", tabNew: "නව",
+      newTitle: "නව සිදුවීම් (දින 3)", newEmpty: "පසුගිය දින 3 තුළ නව සිදුවීම් නැත",
+      newSub: "නගර අනුව · දින 3 කින් ඉවත් වේ", newCount: function(n){ return "දින 3 තුළ නව " + n; }, labelRange: "දින පරාසය",
+      dateFrom: "සිට", dateTo: "දක්වා", clearRange: "ඉවත් කරන්න",
       infoLaw: "නීති", infoTraffic: "මාර්ග නීති", infoRoad: "මාර්ග", infoChecks: "පරීක්ෂණ",
       infoEmptyTitle: "වැදගත් නිවේදන නැත",
       infoEmptySub: "නව නීති, මාර්ග නීති, මාර්ග වැසීම් සහ පරීක්ෂණ මෙහි ස්වයංක්‍රීයව දිස්වේ",
@@ -667,7 +724,10 @@
       weather: "मौसम (Ventusky)",
       currency: "मुद्रा दर (myfin.by)",
       tabEvents: "कार्यक्रम",
-      tabInfo: "महत्वपूर्ण",
+      tabInfo: "कानून और नियम", tabNew: "नया",
+      newTitle: "नए कार्यक्रम (3 दिन)", newEmpty: "पिछले 3 दिनों में कोई नया कार्यक्रम नहीं",
+      newSub: "शहर के अनुसार · 3 दिन बाद हट जाता है", newCount: function(n){ return "पिछले 3 दिनों में नए " + n; }, labelRange: "तिथि सीमा",
+      dateFrom: "से", dateTo: "तक", clearRange: "साफ़ करें",
       infoLaw: "कानून", infoTraffic: "यातायात नियम", infoRoad: "सड़कें", infoChecks: "जाँच",
       infoEmptyTitle: "अभी कोई आधिकारिक सूचना नहीं",
       infoEmptySub: "नए कानून, यातायात नियम, सड़क बंदी और जाँच की सूचनाएँ यहाँ स्वतः दिखेंगी",
@@ -723,6 +783,7 @@
     base.unitDay = (function(b){ return function(n){ return String(b.unitTpl || "{n}").replace("{n}", n); }; })(base);
     base.count = (function(b){ return function(n){ return String(b.countTpl || "{n}").replace("{n}", n); }; })(base);
     base.infoCount = (function(b){ return function(n){ return String(b.infoTpl || "{n}").replace("{n}", n); }; })(base);
+    base.newCount = (function(b){ return function(n){ return String(b.newCountTpl || "{n}").replace("{n}", n); }; })(base);
     DATA[code] = base;
   });
 
@@ -755,7 +816,7 @@
   }
 
   var state = {q:"", date:"upcoming", cat:"all", city:"all", free:"all", src:"all",
-               tab:"events", icat:"all"};
+               tab:"events", icat:"all", icatCity:"all", from:"", to:""};
   (function initFromURL(){
     try{
       var p = new URLSearchParams(window.location.search);
@@ -768,6 +829,7 @@
       if(p.get("tab")) state.tab = p.get("tab");
       if(p.get("icat")) state.icat = p.get("icat");
       if(window.location.hash === "#info") state.tab = "info";
+      if(window.location.hash === "#new") state.tab = "new";
     }catch(e){}
   })();
 
@@ -815,14 +877,18 @@
       {k:"tomorrow", label:t("tomorrow")},
       {k:"week", label:t("week")},
       {k:"month", label:t("month")},
-      {k:"past", label:t("pastEvents")},
       {k:"all", label:t("allTime")}
     ];
   }
   function inDateRangeFor(e, k){
     if(k==="all") return true;
+    if(k==="range"){
+      if(!state.from && !state.to) return true;
+      var from = state.from || "0000-01-01";
+      var to = state.to || "9999-12-31";
+      return e.d <= to && e._end >= from;
+    }
     if(k==="upcoming") return e._end >= TODAY_ISO;
-    if(k==="past") return e._end < TODAY_ISO;
     if(k==="today") return e.d<=TODAY_ISO && e._end>=TODAY_ISO;
     if(k==="tomorrow") return e.d<=TOMORROW_ISO && e._end>=TOMORROW_ISO;
     if(k==="week") return e._end>=TODAY_ISO && e.d<=IN7_ISO;
@@ -889,7 +955,11 @@
       return {k:o.k, label:o.label, n:countFor("date", o.k)};
     });
     chipsHTML(document.getElementById("dateChips"), items, state.date, function(k){
-      state.date=k; renderAll();
+      state.date = k;
+      state.from = state.to = "";
+      var f = document.getElementById("dateFrom"), t2 = document.getElementById("dateTo");
+      if(f) f.value = ""; if(t2) t2.value = "";
+      renderAll();
     });
   }
   function renderCatChips(){
@@ -985,7 +1055,7 @@
   function syncURL(){
     try{
       // 网址保持干净：只保留 #info 这样的锚点
-      var hash = (state.tab === "info") ? "#info" : "";
+      var hash = (state.tab === "info") ? "#info" : (state.tab === "new" ? "#new" : "");
       history.replaceState(null, "", window.location.pathname + hash);
     }catch(e){}
   }
@@ -1002,16 +1072,23 @@
     var evBtn = document.getElementById("tabEventsBtn");
     var inBtn = document.getElementById("tabInfoBtn");
     if(!evBtn || !inBtn) return;
+    var newBtn = document.getElementById("tabNewBtn");
     evBtn.textContent = "📅 " + t("tabEvents");
+    newBtn.textContent = "🆕 " + t("tabNew");
     inBtn.textContent = "📌 " + t("tabInfo");
     evBtn.classList.toggle("on", state.tab === "events");
+    newBtn.classList.toggle("on", state.tab === "new");
     inBtn.classList.toggle("on", state.tab === "info");
     var isEvents = state.tab === "events";
+    var isNew = state.tab === "new";
     document.getElementById("eventFilters").style.display = isEvents ? "" : "none";
+    document.getElementById("filterHead").style.display = isEvents ? "" : "none";
     document.getElementById("metaRow").style.display = isEvents ? "" : "none";
     document.getElementById("list").style.display = isEvents ? "" : "none";
     document.getElementById("empty").style.display = isEvents ? "" : "none";
-    document.getElementById("infoSection").hidden = isEvents;
+    document.getElementById("newSection").hidden = !isNew;
+    document.getElementById("infoSection").hidden = !(state.tab === "info");
+    if(window.__renderNew) window.__renderNew();
     var tl = document.querySelectorAll(".transport-link");
     for(var ti=0; ti<tl.length; ti++){ tl[ti].style.display = isEvents ? "" : "none"; }
     renderFilterToggle();
@@ -1027,8 +1104,20 @@
     chipsHTML(document.getElementById("infoCatChips"), items, state.icat, function(k){
       state.icat = k; renderAll();
     });
+    var cityCount = {};
+    INFO.forEach(function(i){ if(i.c) cityCount[i.c] = (cityCount[i.c]||0)+1; });
+    var cityItems = [{k:"all", label:t("all"), n:INFO.length}];
+    Object.keys(cityCount).sort().forEach(function(c){
+      cityItems.push({k:c, label:cityLabel(c), n:cityCount[c]});
+    });
+    if(state.icatCity!=="all" && !cityCount[state.icatCity]) state.icatCity="all";
+    chipsHTML(document.getElementById("infoCityChips"), cityItems, state.icatCity, function(k){
+      state.icatCity = k; renderAll();
+    });
     var rows = INFO.filter(function(i){
-      return state.icat === "all" || i.cat === state.icat;
+      if(state.icat !== "all" && i.cat !== state.icat) return false;
+      if(state.icatCity !== "all" && i.c !== state.icatCity) return false;
+      return true;
     });
     document.getElementById("infoCountLine").textContent =
       (DATA[LANG].infoCount ? DATA[LANG].infoCount(rows.length) : rows.length);
@@ -1050,6 +1139,110 @@
     }).join("");
     document.getElementById("infoEmpty").hidden = rows.length > 0;
   }
+
+  // ---------------- 新活动（最近 3 天，按城市分组） ----------------
+  var NEW_DAYS = 3;
+  function isoMinusDays(n){
+    var d = new Date(TODAY); d.setDate(d.getDate() - n); return isoDate(d);
+  }
+  function newEvents(){
+    var lim = isoMinusDays(NEW_DAYS);
+    return EV.filter(function(e){
+      return e.fs && e.fs >= lim && e._end >= TODAY_ISO;
+    }).sort(function(a,b){ return (a.d+a.tm).localeCompare(b.d+b.tm); });
+  }
+  function renderNew(){
+    var list = document.getElementById("newList");
+    if(!list) return;
+    var items = newEvents();
+    var cnt = document.getElementById("newCountLine");
+    if(cnt){
+      var cfn = DATA[LANG].newCount;
+      cnt.textContent = cfn ? cfn(items.length) : String(items.length);
+    }
+    var byCity = {};
+    items.forEach(function(e){ var cc = e.c || ""; (byCity[cc] = byCity[cc] || []).push(e); });
+    var keys = Object.keys(byCity).sort(function(a,b){ return byCity[b].length - byCity[a].length; });
+    list.innerHTML = keys.map(function(cc){
+      var arr = byCity[cc];
+      var title = cc ? cityLabel(cc) : "—";
+      return '<div class="new-group"><div class="new-group-title"><span class="dot"></span>'
+        + esc(title) + ' <span class="new-badge">' + arr.length + '</span></div>'
+        + '<div class="cards">' + arr.map(cardHTML).join("") + '</div></div>';
+    }).join("");
+    var ne = document.getElementById("newEmpty");
+    if(ne) ne.hidden = items.length > 0;
+  }
+  window.__renderNew = renderNew;
+
+  // ---------------- 季节背景（白俄罗斯风景，无人物） ----------------
+  var SCENE_HEAD = '<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">';
+  var CHURCH = '<g transform="translate(930,128)">'
+    + '<rect x="-54" y="0" width="108" height="82" fill="__WALL__"/>'
+    + '<polygon points="-62,0 -46,-28 46,-28 62,0" fill="__ROOF__"/>'
+    + '<path d="M-20,0 C-20,-36 20,-36 20,0 Z" fill="__DOME__"/>'
+    + '<rect x="-4" y="4" width="8" height="20" fill="__DOOR__"/>'
+    + '<rect x="-1.5" y="-60" width="3" height="26" fill="__GOLD__"/>'
+    + '<rect x="-7" y="-52" width="14" height="3" fill="__GOLD__"/>'
+    + '</g>';
+  var PINES = '<g opacity=".9">'
+    + '<polygon points="110,215 142,120 174,215" fill="__TREE__"/>'
+    + '<polygon points="82,220 110,150 138,220" fill="__TREE2__"/>'
+    + '<polygon points="190,220 220,135 250,220" fill="__TREE__"/>'
+    + '<polygon points="300,222 328,150 356,222" fill="__TREE2__"/>'
+    + '</g>';
+  var SCENES = {
+    winter: { tree:"#12352f", tree2:"#1b4a40", wall:"#eef4fb", roof:"#dbe6f4",
+              dome:"#a9c0d9", door:"#8fa8c4", gold:"#e2c26a",
+              snow: true, sky:"linear-gradient(165deg,#0d2543 0%,#153a63 45%,#2d5d8f 100%)" },
+    spring: { tree:"#1f5d3a", tree2:"#2e7a4d", wall:"#f6f9fc", roof:"#e6eef7",
+              dome:"#b3c6dd", door:"#9db2c9", gold:"#e2c26a",
+              snow: false, sky:"linear-gradient(165deg,#123b5e 0%,#2a6f8f 45%,#4fa3b8 100%)" },
+    summer: { tree:"#1c6238", tree2:"#2f8449", wall:"#fbfdff", roof:"#eef4fb",
+              dome:"#bcd0e4", door:"#a7bcd2", gold:"#e2c26a",
+              snow: false, sky:"linear-gradient(165deg,#0f3a63 0%,#2b7fa8 45%,#5cb3c9 100%)" },
+    autumn: { tree:"#7a3d16", tree2:"#a2601f", wall:"#fbf7ef", roof:"#f0e6d2",
+              dome:"#c9b48d", door:"#b09a76", gold:"#e2c26a",
+              snow: false, sky:"linear-gradient(165deg,#1b2f52 0%,#6b4b2f 45%,#b07d3f 100%)" }
+  };
+  function sceneSVG(se){
+    return SCENE_HEAD
+      + '<path d="M0,186 Q220,150 460,176 T860,166 T1200,190 L1200,240 L0,240Z" fill="rgba(220,232,247,.45)"/>'
+      + '<path d="M0,214 Q320,186 640,206 T1200,214 L1200,240 L0,240Z" fill="rgba(255,255,255,.62)"/>'
+      + PINES + CHURCH
+      + (se.snow
+          ? '<path d="M0,228 Q360,204 720,220 T1200,226 L1200,240 L0,240Z" fill="rgba(255,255,255,.9)"/>'
+          : '<circle cx="120" cy="70" r="34" fill="rgba(255,255,255,.22)"/>')
+      + '</svg>';
+  }
+  function renderSeason(){
+    var m = new Date().getMonth() + 1;
+    var code = (m === 12 || m <= 2) ? "winter" : (m <= 5 ? "spring" : (m <= 8 ? "summer" : "autumn"));
+    var se = SCENES[code];
+    document.body.setAttribute("data-season", code);
+    var hero = document.querySelector(".hero");
+    if(hero) hero.style.background = se.sky;
+    var box = document.getElementById("seasonScene");
+    if(!box) return;
+    var svg = sceneSVG(se);
+    svg = svg.replace(/__TREE2__/g, se.tree2).replace(/__TREE__/g, se.tree)
+             .replace(/__WALL__/g, se.wall).replace(/__ROOF__/g, se.roof)
+             .replace(/__DOME__/g, se.dome).replace(/__DOOR__/g, se.door)
+             .replace(/__GOLD__/g, se.gold);
+    box.innerHTML = svg;
+    if(se.snow){
+      var frag = "";
+      for(var i=0;i<40;i++){
+        var left = Math.round(Math.random()*100), size = (2+Math.random()*4).toFixed(1);
+        var dur = (5+Math.random()*7).toFixed(1), delay = (Math.random()*7).toFixed(1);
+        var op = (0.35+Math.random()*0.55).toFixed(2);
+        frag += '<span class="snowflake" style="left:'+left+'%;width:'+size+'px;height:'+size
+              + 'px;opacity:'+op+';animation-duration:'+dur+'s;animation-delay:-'+delay+'s"></span>';
+      }
+      box.insertAdjacentHTML("beforeend", frag);
+    }
+  }
+  function renderSeasonStatic(){ try{ renderSeason(); }catch(e){} }
 
   function activeFilterCount(){
     var n = 0;
@@ -1107,6 +1300,7 @@
     document.getElementById("empty").hidden = rows.length>0;
     renderSources();
     renderTabs();
+    renderNew();
     renderInfo();
     renderFilterToggle();
     syncURL();
@@ -1130,6 +1324,11 @@
     if(iet) iet.textContent = t("infoEmptyTitle");
     var ies = document.getElementById("infoEmptySub");
     if(ies) ies.textContent = t("infoEmptySub");
+    var net = document.getElementById("newEmptyTitle");
+    if(net) net.textContent = t("newEmpty");
+    var nes = document.getElementById("newEmptySub");
+    if(nes) nes.textContent = t("newSub");
+    try{ renderSeason(); }catch(e){}
     document.getElementById("fine1").innerHTML = t("fine1");
     document.getElementById("fine2").innerHTML = t("fine2");
     document.getElementById("srcSummary").textContent = tf("srcSummary", {n:SRC.length});
@@ -1186,6 +1385,23 @@
   });
   document.addEventListener("keydown", function(ev){
     if(ev.key==="/" && document.activeElement!==input){ ev.preventDefault(); input.focus(); }
+  });
+  function applyDateRange(){
+    var f = document.getElementById("dateFrom").value;
+    var t2 = document.getElementById("dateTo").value;
+    state.from = f; state.to = t2;
+    state.date = (f || t2) ? "range" : "upcoming";
+    renderAll();
+  }
+  document.getElementById("applyRange").addEventListener("click", applyDateRange);
+  document.getElementById("dateFrom").addEventListener("change", applyDateRange);
+  document.getElementById("dateTo").addEventListener("change", applyDateRange);
+  document.getElementById("clearRange").addEventListener("click", function(){
+    document.getElementById("dateFrom").value = "";
+    document.getElementById("dateTo").value = "";
+    state.from = state.to = "";
+    state.date = "upcoming";
+    renderAll();
   });
   document.getElementById("filterToggle").addEventListener("click", function(){
     filtersCollapsed = !filtersCollapsed;
