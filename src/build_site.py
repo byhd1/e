@@ -264,6 +264,9 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     today_d = util.now_minsk().date()
     clean_infos = []
     for it in infos:
+        if it.get("_trusted"):
+            clean_infos.append(it)
+            continue
         blob = ((it.get("title") or "") + " " + (it.get("description") or "")).lower()
         if re.search(r"(утратил\w*\s+силу|признан\w*\s+утративш|отмен[её]н\w*\s+(закон|норм)|"
                      r"приостановлен\w*\s+действи)", blob):
@@ -300,16 +303,18 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
         if re.search(r"(скидк|розыгрыш|ч[её]рная\s+пятница|распродаж|"
                      r"подарк|магазин|маркетплейс|купи\w*)", blob):
             continue
-        # 交通时刻表/铁路新闻（不是法规）
+        # 交通时刻表/铁路新闻（不是法规）；但站点维修/站台/道口公告属于法规信息
         if re.search(r"(график\w*\s+движени|расписани|поезд|рейс)", blob) and \
-                not re.search(r"(перекрыт|ограничени|дорожн)", blob):
+                not re.search(r"(перекрыт|ограничени|дорожн|станц|платформ|переезд|вокзал|ремонтн)", blob):
             continue
         # 必须含法律/交管关键词，否则不是"法律信息"
         LEGAL_KEYS = re.compile(
             r"(закон|указ|постановлени|кодекс|норм|правил|требовани|штраф|"
             r"ответственност|обязан|запрет|разреш|ГАИ|ГИБДД|ПДД|рейд|"
             r"проверк|перекрыт|ограничени|дорожн\w*\s+движени|шин|"
-            r"техосмотр|патрул|пешеход|переход|стоянк|эвакуац)")
+            r"техосмотр|патрул|пешеход|переход|стоянк|эвакуац|"
+            r"станц|платформ|переезд|вокзал|ремонтн|маршрутк|оплат|"
+            r"график|тариф|минтранс)")
         if not LEGAL_KEYS.search(blob):
             continue
         if it.get("category") == "road":

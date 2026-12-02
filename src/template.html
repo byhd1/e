@@ -1037,8 +1037,7 @@
   function renderFreeChips(){
     var items=[{k:"all",label:t("all"),n:countFor("free","all")},
                {k:"1",label:t("free"),n:countFor("free","1")},
-               {k:"0",label:t("paid"),n:countFor("free","0")},
-               {k:"u",label:t("unlabeled"),n:countFor("free","u")}];
+               {k:"0",label:t("paid"),n:countFor("free","0")}];
     chipsHTML(document.getElementById("freeChips"), items, state.free, function(k){
       state.free=k; renderAll();
     });

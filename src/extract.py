@@ -235,6 +235,17 @@ TRANSPORT_SCHEDULE_RE = re.compile(
     r"отмен[а-яё]*\s+(?:рейс|поезд|автобус)|"
     r"(?:рейс|поезд|автобус)[а-яё]*\s+(?:отмен|измен|перенес|продл))", re.I)
 
+# 交通行政公告（票价上涨/系统升级/站点维修/时刻调整）：不是活动
+TRANSPORT_ADMIN_RE = re.compile(
+    r"(подорожа\w*[^.\n]{0,90}?(?:маршрутк|проезд|билет|тариф|поездк)|"
+    r"(?:маршрутк|проезд|билет|тариф|поездк)\w*[^.\n]{0,90}?подорожа\w*|"
+    r"стоимость\s+проезда|оплат\w*\s+проезда|проезд\w*\s+по\s+карт|"
+    r"единую\s+систем\w*\s+оплат|систем\w*\s+оплаты\s+проезда|"
+    r"внедр\w*\s+оплат|тариф\w*\s+на\s+проезд|"
+    r"минтранс|министерств\w*\s+транспорт|ремонтн\w*\s+работ\w*|"
+    r"изменени\w*\s+(?:в\s+)?расписани|пассажир\w*\s+станц|"
+    r"закрыт\w*\s+(?:станц|платформ)|не\s+будет\s+останавливаться)", re.I)
+
 # 促销/招聘/票价变动类新闻：不是活动
 PROMO_NEWS_RE = re.compile(
     r"(скидк\w*|распродаж\w*|магазин\w*|купи\w*|подарок|дарит|розыгрыш|"
@@ -260,6 +271,10 @@ EVENT_HINT_RE = re.compile(
     r"мастер-класс|билет|вход|мероприят|праздник|конференц|семинар|"
     r"встреч|показ|премьер|турнир|матч|чемпионат|эстафет|квиз|"
     r"вечеринк|дискотек|конкурс|акци|концертн|театр|музе|кино)", re.I)
+STRONG_EVENT_HINT_RE = re.compile(
+    r"(приглаша|концерт|спектакл|выставк|фестивал|ярмарк|экскурси|"
+    r"мастер-класс|мероприят|праздник|показ|премьер|турнир|матч|"
+    r"чемпионат|эстафет|квиз|вечеринк|дискотек|конкурс|представлен)", re.I)
 
 
 def is_likely_event(text, ref_dt, min_score=1):
@@ -285,6 +300,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 促销/招聘/票价新闻不算活动
     if PROMO_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
+        return False, None
+    # 交通行政公告不算活动（"билет"等弱词不算活动证据）
+    if TRANSPORT_ADMIN_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
     # 市政维修类新闻：没有活动提示词时不算活动
     if INFRA_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
@@ -324,6 +342,14 @@ def classify_info(text, ref_dt=None):
     low = text.lower().replace("ё", "е")
     if is_junk(text):
         return None
+    # 交通行政公告（票价/支付系统/站点维修/时刻调整）→ 法律法规（不受关键词分数限制）
+    if TRANSPORT_ADMIN_RE.search(low) and not INFO_SEVERE_RE.search(low):
+        if re.search(r"(ремонтн|расписани|станц|платформ|переезд|вокзал)", low):
+            return "road"
+        if re.search(r"(минтранс|министерств|внедр\w*|систем\w*\s+оплат|в 20\d\d\s+году)", low):
+            return "law"
+        return "traffic"
+
     severe = bool(INFO_SEVERE_RE.search(low))
     enforce = bool(INFO_ENFORCE_RE.search(low))
     if INFO_BAD.search(low) and not (enforce and not severe):
@@ -340,7 +366,7 @@ def classify_info(text, ref_dt=None):
             ok_event, _c = is_likely_event(text, ref_dt)
         except Exception:
             ok_event = False
-    if ok_event:
+    if ok_event and not TRANSPORT_ADMIN_RE.search(low):
         return None
     scores = {}
     for cat, pat in INFO_RULES:
@@ -349,6 +375,14 @@ def classify_info(text, ref_dt=None):
             scores[cat] = n
     if not scores:
         return None
+    # 交通行政公告（票价/支付系统/站点维修/时刻调整）→ 法律法规
+    if TRANSPORT_ADMIN_RE.search(low) and not severe and not INFO_BAD.search(low):
+        if re.search(r"(ремонтн|расписани|станц|платформ|переезд|вокзал)", low):
+            return "road"
+        if re.search(r"(министерств|внедр\w*|систем\w*\s+оплат|в 20\d\d\s+году)", low):
+            return "law"
+        return "traffic"
+
     # 交警执法类新闻（例如"隐蔽巡逻抓拍过马路玩手机"）即使没有"即将生效"措辞也收
     if enforce and not severe and ("checks" in scores or "traffic" in scores):
         return "checks" if "checks" in scores else "traffic"

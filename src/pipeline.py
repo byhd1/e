@@ -410,7 +410,183 @@ def build(cfg):
                     e["price"] = m.group(1).replace(",", ".") + " BYN"
     if price_fixes:
         util.log(f"价格核查：纠正 {len(price_fixes)} 条收费/免费标注")
+    default_free = 0
+    for e in events:
+        if e.get("is_free") is None:
+            e["is_free"] = 1
+            default_free += 1
+    if default_free:
+        util.log(f"价格默认：{default_free} 条无价格信息的活动按免费处理")
+    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
+    from difflib import SequenceMatcher
+
+    def _norm_title(t):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
+
+    def _completeness(e):
+        return sum(1 for k in ("venue", "address", "time", "price", "description")
+                   if e.get(k)) + (2 if e.get("end_date") else 0)
+
+    seen = {}
+    slots = {}
+    deduped = []
+    merged_dupes = []
+    for e in events:
+        nt = _norm_title(e.get("title"))
+        key = (nt, e.get("date") or "", e.get("time") or "", e.get("city") or "")
+        prev = seen.get(key)
+        slot = (e.get("date") or "", e.get("time") or "", e.get("city") or "")
+        if prev is None:
+            # 同日期/时间/城市下，标题高度相似视为同一活动（标题略有差异的重复发布）
+            for cand in slots.get(slot, []):
+                ckey = _norm_title(cand.get("title"))
+                if abs(len(ckey) - len(nt)) > 20 or not ckey or not nt:
+                    continue
+                if SequenceMatcher(None, ckey, nt).ratio() >= 0.7:
+                    prev = cand
+                    break
+        if prev is None:
+            seen[key] = e
+            slots.setdefault(slot, []).append(e)
+            deduped.append(e)
+        else:
+            merged_dupes.append(e)
+            if _completeness(e) > _completeness(prev):
+                idx = deduped.index(prev)
+                deduped[idx] = e
+                seen[key] = e
+                lst = slots.get(slot, [])
+                if prev in lst:
+                    lst[lst.index(prev)] = e
+    if merged_dupes:
+        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in merged_dupes])
+    events = deduped
+
+    # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
+    city_corrected = 0
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        c = dates.extract_city(blob)
+        if c and c != e.get("city"):
+            e["city"] = c
+            city_corrected += 1
+    if city_corrected:
+        util.log(f"城市纠正：{city_corrected} 条活动按正文重新归类")
+
+    # 城市补全：正文没写城市的，用来源频道所在城市（仅当来源城市唯一）
+    src_city = {s.get("id"): s.get("city") for s in cfg.get("sources", [])
+                if s.get("id") and s.get("city")}
+    city_fixed = 0
+    for e in events:
+        if e.get("city"):
+            continue
+        ids = [x for x in (e.get("sources") or "").split(",") if x]
+        cities = {src_city[i] for i in ids if i in src_city}
+        if len(cities) == 1:
+            e["city"] = next(iter(cities))
+            city_fixed += 1
+    if city_fixed:
+        util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
+
+    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
+    def _norm_title(t):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
+
+    def _completeness(e):
+        return sum(1 for k in ("venue", "address", "time", "price", "description")
+                   if e.get(k)) + (2 if e.get("end_date") else 0)
+
+    seen = {}
+    deduped = []
+    merged_dupes = []
+    for e in events:
+        key = (_norm_title(e.get("title")), e.get("date") or "",
+               e.get("time") or "", e.get("city") or "")
+        alt_key = ("|alt|", e.get("date") or "", e.get("time") or "",
+                   e.get("source_name") or "")
+        prev = seen.get(key) or seen.get(alt_key)
+        if prev is None:
+            seen[key] = e
+            seen[alt_key] = e
+            deduped.append(e)
+        else:
+            merged_dupes.append(e)
+            if _completeness(e) > _completeness(prev):
+                idx = deduped.index(prev)
+                deduped[idx] = e
+                seen[key] = e
+                seen[alt_key] = e
+    if merged_dupes:
+        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in merged_dupes])
+    events = deduped
+
+    # 价格核查：每次生成时按正文重新判定收费/免费，纠正历史误标
+    price_fixes = []
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        v = extract.classify_price(e.get("price"), blob)
+        if v is None:
+            continue
+        cur = e.get("is_free")
+        if cur != v:
+            price_fixes.append({
+                "title": e.get("title"),
+                "reason": "价格核查：免费→收费" if v == 0 else "价格核查：收费→免费",
+                "source": e.get("source_name"), "url": e.get("url"),
+            })
+            e["is_free"] = v
+            if v == 0 and not e.get("price"):
+                m = extract.MONEY_RE.search(blob.lower())
+                if m:
+                    e["price"] = m.group(1).replace(",", ".") + " BYN"
+    if price_fixes:
+        util.log(f"价格核查：纠正 {len(price_fixes)} 条收费/免费标注")
+    default_free = 0
+    for e in events:
+        if e.get("is_free") is None:
+            e["is_free"] = 1
+            default_free += 1
+    if default_free:
+        util.log(f"价格默认：{default_free} 条无价格信息的活动按免费处理")
+    # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
+    moved_infos = []
+    kept_after_move = []
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        ref = util.now_minsk()
+        if e.get("posted_at"):
+            try:
+                from datetime import datetime as _dt
+                ref = _dt.fromisoformat(str(e["posted_at"]))
+            except ValueError:
+                pass
+        cat = extract.classify_info(blob, ref)
+        if cat:
+            moved_infos.append({
+                "id": (e.get("id") or "") + "-info",
+                "title": e.get("title"),
+                "description": e.get("description"),
+                "category": cat,
+                "city": e.get("city"),
+                "url": e.get("url"),
+                "posted_at": e.get("posted_at"),
+                "source_name": e.get("source_name"),
+                "_trusted": True,
+            })
+        else:
+            kept_after_move.append(e)
+    if moved_infos:
+        util.log(f"内容迁移：{len(moved_infos)} 条活动改写为法律法规信息")
+    events = kept_after_move
+
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
+    infos = list(infos) + moved_infos
     out = build_site.render(cfg, events, st.sources_meta(), infos,
                             rule_rejected + price_fixes)
     st.close()
