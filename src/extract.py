@@ -200,6 +200,12 @@ TRANSPORT_SCHEDULE_RE = re.compile(
     r"отмен[а-яё]*\s+(?:рейс|поезд|автобус)|"
     r"(?:рейс|поезд|автобус)[а-яё]*\s+(?:отмен|измен|перенес|продл))", re.I)
 
+# 促销/招聘/票价变动类新闻：不是活动
+PROMO_NEWS_RE = re.compile(
+    r"(скидк\w*|распродаж\w*|магазин\w*|купи\w*|подарок|дарит|розыгрыш|"
+    r"ваканси\w*|приглашает\s+на\s+работу|требуются|зарплат\w*|"
+    r"подорожа\w*\s+проезд|проезд\w*\s+подорожа|талоны\s+на\s+проезд)", re.I)
+
 # 城市建设/规划类新闻：一律不算活动
 URBAN_NEWS_RE = re.compile(
     r"(постро[а-яё]*|строительств[а-яё]*|застройк[а-яё]*|застройщик[а-яё]*|"
@@ -241,6 +247,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 交通时刻表变更类新闻不算活动（除非有明显活动提示）
     if TRANSPORT_SCHEDULE_RE.search(text) and not EVENT_HINT_RE.search(text):
+        return False, None
+    # 促销/招聘/票价新闻不算活动
+    if PROMO_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
         return False, None
     # 市政维修类新闻：没有活动提示词时不算活动
     if INFRA_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
@@ -370,7 +379,18 @@ def strip_age(t):
 def classify_price(price, text=""):
     """0=收费, 1=免费, None=未标注。"""
     blob = f"{price or ''} {text or ''}".lower()
-    if re.search(r"бесплат|вход\s+свободн|свободн\w*\s+вход|free\s+admission", blob):
+    # 明确"免费"字样（但同一句里有价格数字时仍按收费处理）
+    explicit_free = re.search(r"бесплат|вход\s+свободн|свободн\w*\s+вход|"
+                              r"free\s+admission|вход\s+без\s+плат", blob)
+    # 文本里的价格（"вход: 5 рублей", "билет 25 BYN", "от 10 руб."）
+    money = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)", blob)
+    if money:
+        try:
+            if float(money.group(1).replace(",", ".")) > 0:
+                return 0
+        except ValueError:
+            pass
+    if explicit_free:
         return 1
     p = (price or "").strip().lower()
     if p:
@@ -500,6 +520,14 @@ def build_event(raw, source, ref_dt=None):
     if not desc:
         desc = " ".join(x for x in [raw.get("description") or "", ""] if x).strip()
 
+    _blob = (raw.get("title") or "") + " " + (raw.get("text") or "")
+    _free = is_free_event(raw.get("price"), _blob, source)
+    _price = clean_price(raw.get("price"))
+    if not _price and _free == 0:
+        _m = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)",
+                       _blob.lower())
+        if _m:
+            _price = _m.group(1).replace(",", ".") + " BYN"
     return {
         "title": title,
         "description": util.one_line(desc, 1200),
@@ -510,10 +538,8 @@ def build_event(raw, source, ref_dt=None):
         "date": primary["date"],
         "end_date": primary.get("end_date"),
         "time": time_val,
-        "price": clean_price(raw.get("price")),
-        "is_free": is_free_event(raw.get("price"),
-                                 (raw.get("title") or "") + " " + (raw.get("text") or ""),
-                                 source),
+        "price": _price,
+        "is_free": _free,
         "url": raw.get("url") or source.get("url"),
         "posted_at": raw.get("posted_at"),
     }

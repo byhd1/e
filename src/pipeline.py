@@ -10,6 +10,7 @@
     python run.py inspect <url>          分析一个新来源，自动推荐解析配置
 """
 import argparse
+import re
 import sys
 from datetime import timedelta
 
@@ -173,6 +174,8 @@ def build(cfg):
             return "规则：交通时刻表"
         if extract.INFRA_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
             return "规则：市政维修新闻"
+        if extract.PROMO_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
+            return "规则：促销/招聘/票价新闻"
         return None
     rule_rejected = []
     kept_events = []
@@ -186,8 +189,31 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
+    # 价格核查：每次生成时按正文重新判定收费/免费，纠正历史误标
+    price_fixes = []
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        v = extract.classify_price(e.get("price"), blob)
+        if v is None:
+            continue
+        cur = e.get("is_free")
+        if cur != v:
+            price_fixes.append({
+                "title": e.get("title"),
+                "reason": "价格核查：免费→收费" if v == 0 else "价格核查：收费→免费",
+                "source": e.get("source_name"), "url": e.get("url"),
+            })
+            e["is_free"] = v
+            if v == 0 and not e.get("price"):
+                m = re.search(r"(\d{1,6}(?:[.,]\d{1,2})?)\s*(?:руб|byn|бел\.?\s*руб|р\.)",
+                              blob.lower())
+                if m:
+                    e["price"] = m.group(1).replace(",", ".") + " BYN"
+    if price_fixes:
+        util.log(f"价格核查：纠正 {len(price_fixes)} 条收费/免费标注")
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
-    out = build_site.render(cfg, events, st.sources_meta(), infos, rule_rejected)
+    out = build_site.render(cfg, events, st.sources_meta(), infos,
+                            rule_rejected + price_fixes)
     st.close()
     util.log(f"网站已生成：{out}")
     return out

@@ -101,8 +101,7 @@
       "url": "https://t.me/vitebsk",
       "city": "Витебск",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "tg-minsk-gl",
@@ -111,8 +110,7 @@
       "url": "https://t.me/minsk_gl",
       "city": "Минск",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "tg-vsumasherov",
@@ -122,7 +120,6 @@
       "city": "Витебск",
       "pages": 12,
       "enabled": true,
-      "price_hint": "free",
       "featured": true
     },
     {
@@ -131,8 +128,7 @@
       "type": "telegram",
       "url": "https://t.me/belaglav",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "stadium-dinamo",
@@ -193,8 +189,7 @@
       "url": "https://t.me/gomel",
       "city": "Гомель",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "tg-brest-gl",
@@ -203,8 +198,7 @@
       "url": "https://t.me/brest_gl",
       "city": "Брест",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "tg-grodno",
@@ -213,8 +207,7 @@
       "url": "https://t.me/grodno",
       "city": "Гродно",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "tg-mogilev",
@@ -223,8 +216,7 @@
       "url": "https://t.me/mogilev",
       "city": "Могилёв",
       "pages": 12,
-      "enabled": true,
-      "price_hint": "free"
+      "enabled": true
     },
     {
       "id": "bresttheatre",
@@ -294,7 +286,6 @@
       "url": "https://t.me/polotsk_np_novosti",
       "city": "Полоцк",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -304,7 +295,6 @@
       "url": "https://t.me/official_orsha",
       "city": "Орша",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -314,7 +304,6 @@
       "url": "https://t.me/gorodmozyr",
       "city": "Мозырь",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -324,7 +313,6 @@
       "url": "https://t.me/zlobin_21",
       "city": "Жлобин",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -334,7 +322,6 @@
       "url": "https://t.me/bobruysk",
       "city": "Бобруйск",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -344,7 +331,6 @@
       "url": "https://t.me/slutskgorodby",
       "city": "Слуцк",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -353,7 +339,6 @@
       "type": "telegram",
       "url": "https://t.me/nashkraj",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -363,7 +348,6 @@
       "url": "https://t.me/pinskislove",
       "city": "Пинск",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -373,7 +357,6 @@
       "url": "https://t.me/kobrin_online",
       "city": "Кобрин",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -383,7 +366,6 @@
       "url": "https://t.me/lida_vesti",
       "city": "Лида",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -393,7 +375,6 @@
       "url": "https://t.me/molodechno",
       "city": "Молодечно",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -403,7 +384,6 @@
       "url": "https://t.me/t_borisov",
       "city": "Борисов",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -413,7 +393,6 @@
       "url": "https://t.me/vivabraslav_official",
       "city": "Браслав",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     },
     {
@@ -423,7 +402,6 @@
       "url": "https://t.me/zatestilvitebsk",
       "city": "Витебск",
       "pages": 12,
-      "price_hint": "free",
       "enabled": true
     }
   ]
