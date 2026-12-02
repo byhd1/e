@@ -13,7 +13,22 @@
         "zh-CN",
         "en",
         "hi",
-        "si"
+        "si",
+        "bn",
+        "ar",
+        "fr",
+        "he",
+        "fa",
+        "kk",
+        "ko",
+        "lt",
+        "dv",
+        "mn",
+        "ur",
+        "tk",
+        "tr",
+        "uz",
+        "uk"
       ],
       "max_chars_per_run": 20000,
       "email": ""

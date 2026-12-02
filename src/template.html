@@ -37,13 +37,11 @@
     display:flex;gap:3px;background:rgba(255,255,255,.10);
     border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:3px;
   }
-  .lang-switch button{
-    border:0;background:transparent;color:#c7d2fe;cursor:pointer;
-    font:600 12.5px/1 inherit;font-family:inherit;padding:6px 11px;border-radius:7px;
-    transition:background .15s,color .15s;
+  .lang-switch select{
+    border:0;background:#fff;color:#1e293b;cursor:pointer;outline:none;
+    font:600 12.5px/1.2 inherit;font-family:inherit;padding:7px 10px;border-radius:8px;
+    max-width:230px;
   }
-  .lang-switch button:hover{background:rgba(255,255,255,.12);color:#fff}
-  .lang-switch button.on{background:#fff;color:#1e293b}
   .hero-top{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
   .hero h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:.2px;font-weight:750}
   .hero .sub{margin:0;color:#b9c6e6;font-size:13.5px}
@@ -260,12 +258,8 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-bar">
-      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
-        <button type="button" data-lang="ru">Рус</button>
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="si">සිං</button>
-        <button type="button" data-lang="hi">हिं</button>
-        <button type="button" data-lang="zh">中文</button>
+      <div class="lang-switch" id="langSwitch">
+        <select id="langSel" aria-label="Language"></select>
       </div>
     </div>
     <div class="hero-top">
@@ -314,6 +308,10 @@
       </a>
       <a class="qlink transport-link" href="https://www.ventusky.com" target="_blank" rel="noopener noreferrer">
         🌤 <span data-i18n="weather">Погода (Ventusky)</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="qlink transport-link" href="https://myfin.by/converter" target="_blank" rel="noopener noreferrer">
+        💱 <span data-i18n="currency">Курсы валют (myfin.by)</span>
         <span class="arrow">↗</span>
       </a>
       <a class="qlink transport-link" href="https://atlasbus.by/" target="_blank" rel="noopener noreferrer">
@@ -381,6 +379,7 @@
 
 <script id="events-data" type="application/json">__EVENTS_JSON__</script>
 <script id="infos-data" type="application/json">__INFOS_JSON__</script>
+<script id="cities-data" type="application/json">__CITIES_JSON__</script>
 <script id="sources-data" type="application/json">__SOURCES_JSON__</script>
 <script id="featured-data" type="application/json">__FEATURED_JSON__</script>
 <script>
@@ -436,13 +435,18 @@
     if(!c) return "";
     if(LANG === "ru") return c;
     var m = CITY_NAMES[c];
-    return (m && m[LANG]) || c;
+    if(m && m[LANG]) return m[LANG];
+    var g = CITY_I18N[c];
+    if(g && g[LANG]) return g[LANG];
+    return c;
   }
   function cityHaystack(c){
     if(!c) return "";
     var m = CITY_NAMES[c];
     var parts = [c];
     if(m){ for(var k in m){ parts.push(m[k]); } }
+    var g = CITY_I18N[c];
+    if(g){ for(var k2 in g){ parts.push(g[k2]); } }
     return parts.join(" ");
   }
 
@@ -469,6 +473,7 @@
       lawLink: "白俄罗斯法律（pravo.by）",
       busTickets: "长途汽车票（atlasbus.by）",
       weather: "天气（Ventusky）",
+      currency: "货币汇率（myfin.by）",
       tabEvents: "活动",
       tabInfo: "重要信息",
       infoLaw: "法律法规", infoTraffic: "交通规则", infoRoad: "封路路况", infoChecks: "执法检查",
@@ -515,6 +520,7 @@
       lawLink: "Законодательство Беларуси",
       busTickets: "Автобусные билеты",
       weather: "Погода (Ventusky)",
+      currency: "Курсы валют (myfin.by)",
       tabEvents: "События",
       tabInfo: "Важно",
       infoLaw: "Законы", infoTraffic: "ПДД", infoRoad: "Дороги", infoChecks: "Проверки",
@@ -562,6 +568,7 @@
       lawLink: "Belarusian legislation",
       busTickets: "Bus tickets",
       weather: "Weather (Ventusky)",
+      currency: "Currency rates (myfin.by)",
       tabEvents: "Events",
       tabInfo: "Official info",
       infoLaw: "Laws", infoTraffic: "Traffic rules", infoRoad: "Roads", infoChecks: "Checks",
@@ -609,6 +616,7 @@
       lawLink: "බෙලරුස් නීති",
       busTickets: "බස් ටිකට්",
       weather: "කාලගුණය (Ventusky)",
+      currency: "මුදල් අනුපාත (myfin.by)",
       tabEvents: "සිදුවීම්",
       tabInfo: "වැදගත්",
       infoLaw: "නීති", infoTraffic: "මාර්ග නීති", infoRoad: "මාර්ග", infoChecks: "පරීක්ෂණ",
@@ -656,6 +664,7 @@
       lawLink: "बेलारूस का कानून",
       busTickets: "बस टिकट",
       weather: "मौसम (Ventusky)",
+      currency: "मुद्रा दर (myfin.by)",
       tabEvents: "कार्यक्रम",
       tabInfo: "महत्वपूर्ण",
       infoLaw: "कानून", infoTraffic: "यातायात नियम", infoRoad: "सड़कें", infoChecks: "जाँच",
@@ -690,6 +699,19 @@
       fmtDate: function(d){ return HI_MONTHS[d.getMonth()] + " " + d.getDate(); }
     }
   };
+
+  var LANG_LIST = [
+    ["ru","Русский"],["en","English"],["zh","中文"],["si","සිංහල"],["hi","हिन्दी"],
+    ["bn","বাংলা"],["ar","العربية"],["fr","Français"],["he","עברית"],["fa","فارسی"],
+    ["kk","Қазақша"],["ko","한국어"],["lt","Lietuvių"],["dv","ދިވެހި"],["mn","Монгол"],
+    ["ur","اردو"],["tk","Türkmençe"],["tr","Türkçe"],["uz","Oʻzbekcha"],["uk","Українська"]
+  ];
+  // 新增语言：界面文字暂用英文，活动名/地名按各自语言翻译
+  ["bn","ar","fr","he","fa","kk","ko","lt","dv","mn","ur","tk","tr","uz","uk"].forEach(function(code){
+    if(!DATA[code]) DATA[code] = DATA.en;
+  });
+
+  var CITY_I18N = JSON.parse(document.getElementById("cities-data").textContent || "{}");
 
   var CAT_ORDER = ["concert","theater","exhibition","festival","fair","cinema","show",
                    "standup","party","kids","masterclass","excursion","sport","quiz",
@@ -764,7 +786,8 @@
 
   EV.forEach(function(e){
     e._end = e.e || e.d;
-    e._hay = norm([e.t, e.tz, e.te, e.thi, e.tsi, e.v, e.a, cityHaystack(e.c), e.ds, e.s].join(" "));
+    var _tl = e.tl ? Object.keys(e.tl).map(function(k){ return e.tl[k]; }).join(" ") : "";
+    e._hay = norm([e.t, _tl, e.v, e.a, cityHaystack(e.c), e.ds, e.s].join(" "));
     e._future = e._end >= TODAY_ISO;
   });
   UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
@@ -914,11 +937,7 @@
     var url = safeUrl(e.u);
     var titleAttr = url ? ' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"' : "";
     // 按当前语言选择已翻译的标题（没有翻译就显示俄语原文）
-    var ttl = e.t;
-    if(LANG==="zh" && e.tz) ttl = e.tz;
-    else if(LANG==="en" && e.te) ttl = e.te;
-    else if(LANG==="hi" && e.thi) ttl = e.thi;
-    else if(LANG==="si" && e.tsi) ttl = e.tsi;
+    var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : e.t;
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
     var place = [e.v, cityLabel(e.c)].filter(Boolean).join(" · ");
     var addr = e.a ? '<span class="clamp" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(e.a)+"</span>" : "";
@@ -959,11 +978,7 @@
   // ---------- 重要信息（法规/交规/封路/检查） ----------
   var INFO_CATS = ["law", "traffic", "road", "checks"];
   function infoTitle(i){
-    if(LANG==="zh" && i.tz) return i.tz;
-    if(LANG==="en" && i.te) return i.te;
-    if(LANG==="hi" && i.thi) return i.thi;
-    if(LANG==="si" && i.tsi) return i.tsi;
-    return i.t;
+    return (i.tl && i.tl[LANG]) ? i.tl[LANG] : i.t;
   }
   function infoCatLabel(c){
     return t("info" + c.charAt(0).toUpperCase() + c.slice(1));

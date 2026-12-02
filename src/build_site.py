@@ -65,24 +65,41 @@ def render(cfg, events, sources_meta, infos=None):
     events = _apply_filters(events, settings)
     infos = infos or []
 
-    # ---- 翻译活动标题（结果带缓存，不会重复请求） ----
+    # ---- 翻译活动标题 + 城市名（结果带缓存，不会重复请求） ----
     tr_cfg = settings.get("translation") or {}
-    lang_map = {"zh": ("zh-CN", "z"), "en": ("en", "e"), "hi": ("hi", "hi"),
-                "si": ("si", "si")}
+    codes = tr_cfg.get("langs") or ["zh-CN", "en", "hi", "si"]
+    lang_map = {}
+    for code in codes:
+        short = "zh" if code.lower().startswith("zh") else code.lower().split("-")[0]
+        lang_map[short] = code
     translated = {}
+    cities_i18n = {}
     try:
         from .translate import Translator
         tr = Translator(settings)
         titles = [e.get("title") or "" for e in events]
         titles += [i.get("title") or "" for i in infos]
         titles = [t for t in titles if t]
+        codes_list = list(lang_map.values())
         if tr.enabled and titles:
-            all_tr = tr.translate_all(titles, [v[0] for v in lang_map.values()])
-            for short, (full, _suffix) in lang_map.items():
+            all_tr = tr.translate_all(titles, codes_list)
+            for short, full in lang_map.items():
                 translated[short] = all_tr.get(full) or {}
-            tr.save()
-            util.log(f"翻译：本次处理 {tr.used} 字符，缓存 "
-                     f"{len(tr.cache)} 条")
+        # 城市名翻译（数量少、一次性）
+        city_names = sorted({e.get("city") for e in events if e.get("city")})
+        if tr.enabled and city_names:
+            city_tr = tr.translate_all(city_names, codes_list)
+            for city in city_names:
+                per = {}
+                for short, full in lang_map.items():
+                    v = (city_tr.get(full) or {}).get(city)
+                    if v:
+                        per[short] = v
+                if per:
+                    cities_i18n[city] = per
+        tr.save()
+        util.log(f"翻译：本次处理 {tr.used} 字符，缓存 {len(tr.cache)} 条，"
+                 f"城市 {len(cities_i18n)} 个")
     except Exception as e:  # noqa: BLE001
         util.log(f"翻译跳过：{e}")
 
@@ -116,10 +133,13 @@ def render(cfg, events, sources_meta, infos=None):
             "ds": (e.get("description") or "")[:700],
             "wd": _weekday_cn(e.get("date", "")),
         }
-        for short, (_full, suffix) in lang_map.items():
+        tl = {}
+        for short in lang_map:
             v = (translated.get(short) or {}).get(title)
             if v:
-                row["t" + suffix] = v
+                tl[short] = v
+        if tl:
+            row["tl"] = tl
         rows.append(row)
 
     # ---- 重要信息（法规/交规/封路/检查） ----
@@ -140,10 +160,13 @@ def render(cfg, events, sources_meta, infos=None):
             "u": it.get("url") or "",
             "s": it.get("source_name") or "",
         }
-        for short, (_full, suffix) in lang_map.items():
+        tl = {}
+        for short in lang_map:
             v = (translated.get(short) or {}).get(title)
             if v:
-                row["t" + suffix] = v
+                tl[short] = v
+        if tl:
+            row["tl"] = tl
         info_rows.append(row)
 
     src_rows = []
@@ -176,6 +199,7 @@ def render(cfg, events, sources_meta, infos=None):
             .replace("__SRC_COUNT__", str(len(src_rows)))
             .replace("__EVENTS_JSON__", _json_for_script(rows))
             .replace("__INFOS_JSON__", _json_for_script(info_rows))
+            .replace("__CITIES_JSON__", _json_for_script(cities_i18n))
             .replace("__FEATURED_JSON__", _json_for_script(featured))
             .replace("__SOURCES_JSON__", _json_for_script(src_rows)))
 
