@@ -54,6 +54,15 @@ def main():
     if km_dates:
         failed += 1
         print(f"KM-DATE FAIL: {km_dates}")
+    # 近 45 天内的过去日期不应跳到下一年（"12月3日提及11月30日开始的活动"）
+    near = extract_datetimes("с 30 ноября по 4 декабря", REF)
+    if not near or near[0]["date"] != "2026-11-30" or near[0].get("end_date") != "2026-12-04":
+        failed += 1
+        print(f"YEAR FAIL: {near}")
+    far = extract_datetimes("5 июня", REF)
+    if not far or far[0]["date"] != "2027-06-05":
+        failed += 1
+        print(f"YEAR-FAR FAIL: {far}")
     if failed:
         raise SystemExit(1)
     print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")

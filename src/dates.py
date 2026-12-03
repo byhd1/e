@@ -136,13 +136,16 @@ def _valid_date(y, m, d):
 
 
 def _infer_year(month, day, ref, explicit_year=None):
-    """推断年份：未写年份时，若该日期比参考日期早 2 天以上，视为明年。"""
+    """推断年份：未写年份时，只有明显过去（超过 45 天）的日期才视为明年。
+
+    这样"12月3日发布、11月30日开始的多日活动"不会被错误推到下一年。
+    """
     if explicit_year:
         return explicit_year, False
     if not _valid_date(ref.year, month, day):
         return ref.year, False
     cand = datetime(ref.year, month, day)
-    if cand.date() < ref.date() - timedelta(days=2):
+    if cand.date() < ref.date() - timedelta(days=45):
         return ref.year + 1, False
     return ref.year, False
 
