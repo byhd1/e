@@ -1537,10 +1537,30 @@
     state.date = "upcoming";
     renderAll();
   });
+  function scrollToListTop(){
+    try{
+      var list = document.getElementById("list");
+      if(!list) return;
+      var y = list.getBoundingClientRect().top + window.pageYOffset - 8;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }catch(e){}
+  }
+  function scrollToFilters(){
+    try{
+      var head = document.getElementById("filterHead") || document.getElementById("filterToggle");
+      if(!head) return;
+      var y = head.getBoundingClientRect().top + window.pageYOffset - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }catch(e){}
+  }
   function setFiltersCollapsed(v){
     filtersCollapsed = v;
     try { localStorage.setItem("be_filters_collapsed", v ? "1" : "0"); } catch(e){}
     renderFilterToggle();
+    // 收起筛选后跳到第一个活动位置；展开时回到筛选区，避免页面错位
+    requestAnimationFrame(function(){
+      if(v){ scrollToListTop(); } else { scrollToFilters(); }
+    });
   }
   document.getElementById("filterToggle").addEventListener("click", function(){
     setFiltersCollapsed(!filtersCollapsed);
