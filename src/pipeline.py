@@ -194,8 +194,18 @@ def build(cfg):
             return "规则：交通时刻表"
         if extract.INFRA_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
             return "规则：市政维修新闻"
-        if extract.PROMO_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
-            return "规则：促销/招聘/票价新闻"
+        if extract.PROMO_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
+            return "规则：广告/促销"
+        if extract.INCIDENT_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
+            return "规则：事故/灾害新闻"
+        if extract.EDUCATION_NEWS_RE.search(title) and extract.EDUCATION_NEWS_HINT.search(blob) \
+                and not extract.STRONG_EVENT_HINT_RE.search(title):
+            return "规则：教育/假期新闻"
+        if re.search(r"(подвел\w*\s+итог|итоги\s+сезона)", title, re.I) \
+                and not extract.STRONG_EVENT_HINT_RE.search(title):
+            return "规则：新闻总结"
+        if extract.INCIDENT_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
+            return "规则：事故/灾害新闻"
         return None
     rule_rejected = []
     kept_events = []

@@ -60,7 +60,7 @@ PAST_REPORT_RE = re.compile(
     r"(прош[её]л|прошла|прошли|прошло|состоял(ся|ась|ось|ись)|отгремел|"
     r"завершил|завершилась|подвели\s+итог|побывал|посетил|"
     r"сразил|победил|завоевал|одержал|выиграл|проиграл|"
-    r"встретил(ся|ась|ись)|провел|провёл|провели|выступил|"
+    r"встретил(ся|ась|ись)|подвел\w*\s+итог|провел|провёл|провели|выступил|"
     r"наградил|обсудил|подписал|вручил|открыл[аи]?\s|"
     r"стал[аи]?\s+(?:победител|призёр|призер|лучш)|"
     r"итоги|результаты|награжден|награждён)", re.I)
@@ -256,6 +256,19 @@ TRANSIT_NEWS_RE = re.compile(
     r"перевозчик\w*|оплат\w*\s+проезда|проезд\w*\s+по\s+карт|"
     r"остановк\w*\s+(?:общественн|транспорт)|водител\w*\s+автобус)", re.I)
 
+# 事故/灾害类新闻：不是活动
+INCIDENT_NEWS_RE = re.compile(
+    r"(провалил\w*[^.\n]{0,40}(?:под\s+л[её]д|в\s+вод)|утонул|под\s+л[её]д|"
+    r"\bМЧС\b|спасател\w*|госпитализир\w*|травмирован|пострадал\w*|погиб\w*|"
+    r"\bДТП\b|пожар\w*|столкновени|наехал|сбил\w*|авари\w*)", re.I)
+
+# 教育/假期类新闻：不是活动
+EDUCATION_NEWS_RE = re.compile(
+    r"(каникул\w*|школьник\w*|учащихся|Минобразования|Минприроды|"
+    r"учебн\w*\s+(?:год|неделя|четверть))", re.I)
+EDUCATION_NEWS_HINT = re.compile(
+    r"(начн\w+|продл\w+|когда|сколько|дней|даты|расписани|первая\s+учебная)", re.I)
+
 # 交通行政公告（票价上涨/系统升级/站点维修/时刻调整）：不是活动
 TRANSPORT_ADMIN_RE = re.compile(
     r"(подорожа\w*[^.\n]{0,90}?(?:маршрутк|проезд|билет|тариф|поездк)|"
@@ -270,6 +283,7 @@ TRANSPORT_ADMIN_RE = re.compile(
 # 促销/招聘/票价变动类新闻：不是活动
 PROMO_NEWS_RE = re.compile(
     r"(скидк\w*|распродаж\w*|магазин\w*|купи\w*|подарок|дарит|розыгрыш|"
+    r"сертификат\w*|приложени\w*|кэшбэк|бонус\w*|акци\w*\s+в|"
     r"ваканси\w*|приглашает\s+на\s+работу|требуются|зарплат\w*|"
     r"подорожа\w*\s+проезд|проезд\w*\s+подорожа|талоны\s+на\s+проезд)", re.I)
 
@@ -319,11 +333,18 @@ def is_likely_event(text, ref_dt, min_score=1):
     # 交通时刻表变更类新闻不算活动（除非有明显活动提示）
     if TRANSPORT_SCHEDULE_RE.search(text) and not EVENT_HINT_RE.search(text):
         return False, None
-    # 促销/招聘/票价新闻不算活动
-    if PROMO_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
+    # 广告/促销/招聘不算活动（"билет"等弱词不算活动证据）
+    if PROMO_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
     # 交通行政公告不算活动（"билет"等弱词不算活动证据）
     if TRANSPORT_ADMIN_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
+    # 事故/灾害新闻不算活动
+    if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
+    # 教育/假期类新闻不算活动
+    if EDUCATION_NEWS_RE.search(text) and EDUCATION_NEWS_HINT.search(text) \
+            and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
     # 公共交通新闻（票务/线路/票价/支付）不算活动
     if TRANSIT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
@@ -341,10 +362,13 @@ def is_likely_event(text, ref_dt, min_score=1):
     past = bool(PAST_REPORT_RE.search(low))
     future = bool(FUTURE_RE.search(low))
     if past and not future:
-        # 文中有明确未来日期（如"重建完成，最近场次安排"）→ 仍算活动
+        # 只有"重建完成，最近场次/售票安排"这类才有未来场次；普通新闻总结不算
+        _sched = re.search(r"(расписани|сеанс|график\s+работ|билет|вход|"
+                           r"показ|концерт|выступл)", low)
         _dts = dates.extract_datetimes(text, ref_dt) or []
         _ref_iso = (ref_dt or util.now_minsk()).date().isoformat()
-        if not any(d.get("date") and d["date"] >= _ref_iso for d in _dts):
+        if not _sched or not any(d.get("date") and d["date"] >= _ref_iso
+                                 for d in _dts):
             return False, cat
     if not (has_time or has_date):
         return False, cat
