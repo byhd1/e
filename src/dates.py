@@ -195,6 +195,8 @@ def extract_datetimes(text, ref_dt):
         return []
     # 有些网站的卡片把文字挤在一起，如 "декабряпо 4 февраля" / "февраляот 60"
     text = re.sub(r"(?<=[а-яё])(по|от|с|до)(?=\s*\d)", r" \1", text)
+    # 距离/面积（"2.3 км"、"4.6 км"、"1000 м²"）不是日期
+    text = re.sub(r"\d+(?:[.,]\d+)?\s*(?:км|km|м²|м2|m²|m2)", " ", text, flags=re.I)
     low = text.lower().replace("ё", "е")
     ref = ref_dt or util.now_minsk()
     ref_date = ref.date()

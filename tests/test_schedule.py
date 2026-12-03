@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.dates import extract_schedule  # noqa: E402
+from src.dates import extract_datetimes, extract_schedule  # noqa: E402
 
 REF = datetime(2026, 12, 3, 12, 0)
 CINEMA = """Расписание:
@@ -48,6 +48,12 @@ def main():
     if dates3 != expect2:
         failed += 1
         print(f"RINK-INLINE FAIL: {dates3} != {expect2}")
+    # 距离（2.3 км）不能当成日期
+    km_text = ("ЗАБЕГ: 14:30 – старт забег Pro (2.3 км) 15:00 – старт забег Ultra (4.6 км)")
+    km_dates = extract_datetimes(km_text, REF)
+    if km_dates:
+        failed += 1
+        print(f"KM-DATE FAIL: {km_dates}")
     if failed:
         raise SystemExit(1)
     print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")

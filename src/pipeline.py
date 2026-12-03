@@ -561,6 +561,62 @@ def build(cfg):
             default_free += 1
     if default_free:
         util.log(f"价格默认：{default_free} 条无价格信息的活动按免费处理")
+    # 日期复核：按正文重新解析日期，修正误判、移除实际已结束的活动
+    date_fixed = 0
+    date_dropped = 0
+    _today_iso = today_iso
+    _ref = util.now_minsk()
+    _keep = []
+    for e in events:
+        url = e.get("url") or ""
+        srcs = (e.get("sources") or "")
+        if "#" in url or not any(x.startswith("tg-") for x in srcs.split(",")):
+            _keep.append(e)
+            continue
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        try:
+            cands = dates.extract_datetimes(blob, _ref)
+        except Exception:
+            cands = []
+        if not cands:
+            # 距离/尺寸（2.3 км）被误当成日期 → 该日期不可信，直接移除
+            _dd = e.get("date") or ""
+            _bad = False
+            if len(_dd) == 10:
+                _mo, _day = int(_dd[5:7]), int(_dd[8:10])
+                for _m in re.finditer(r"(\d{1,2})[.,](\d{1,2})\s*(?:км|km|м²|м2)", blob, re.I):
+                    _a, _b = int(_m.group(1)), int(_m.group(2))
+                    if (_mo, _day) in ((_a, _b), (_b, _a)):
+                        _bad = True
+                        break
+            if _bad:
+                date_dropped += 1
+                rule_rejected.append({"title": e.get("title"),
+                                      "reason": "日期复核：距离/尺寸被误判为日期",
+                                      "source": e.get("source_name"), "url": url})
+                continue
+            _keep.append(e)
+            continue
+        fut = [c for c in cands if (c.get("end_date") or c["date"]) >= _today_iso]
+        if not fut:
+            date_dropped += 1
+            rule_rejected.append({"title": e.get("title"), "reason": "日期复核：实际已结束",
+                                  "source": e.get("source_name"), "url": url})
+            continue
+        prim = dates.pick_primary(cands, _ref)
+        if prim and prim["date"] != e.get("date"):
+            e["date"] = prim["date"]
+            e["end_date"] = prim.get("end_date")
+            if prim.get("time"):
+                e["time"] = prim["time"]
+            date_fixed += 1
+        _keep.append(e)
+    events = _keep
+    if date_fixed:
+        util.log(f"日期复核：{date_fixed} 条活动日期已修正")
+    if date_dropped:
+        util.log(f"日期复核：移除 {date_dropped} 条实际已结束的活动")
+
     # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
     moved_infos = []
     kept_after_move = []
