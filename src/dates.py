@@ -326,6 +326,40 @@ def extract_datetimes(text, ref_dt):
             "time": t,
             "all_day": t is None,
         })
+    # 长周期展览/庄园：开幕日期（相对/绝对）+ 结束日期 → 合并成一条区间
+    if out and re.search(r"(выставк|экспозици|продлится|будет работать|резиденц)", low):
+        _end_max = max(o["date"] for o in out)
+        _m_open = re.search(r"(?:открыти\w*|начн\w*|старту\w*)[^.\n]{0,150}", low)
+        _start = None
+        if _m_open:
+            _seg = _m_open.group(0)
+            _rel, _ = _relative_day(_seg, ref)
+            if _rel is not None:
+                _start = _rel.isoformat()
+            else:
+                _mm = re.search(r"(?<!\d)(\d{1,2})\s*(" + MONTH_RE + r")(?:\s*(\d{4}))?",
+                                _seg, re.UNICODE)
+                if _mm:
+                    _mon = month_num(_mm.group(2))
+                    _d = int(_mm.group(1))
+                    if _mon and 1 <= _d <= 31:
+                        _yy, _ = _infer_year(_mon, _d, ref,
+                                             int(_mm.group(3)) if _mm.group(3) else None)
+                        _start = _mk_date(_yy, _mon, _d)
+        if _start and _start < _end_max:
+            try:
+                _span = (datetime.fromisoformat(_end_max) - datetime.fromisoformat(_start)).days
+            except ValueError:
+                _span = 0
+            if _span >= 7:
+                return [{
+                    "date": _end_max,
+                    "start_date": _start,
+                    "end_date": _end_max,
+                    "time": None,
+                    "all_day": True,
+                }]
+
     # 去重
     seen = set()
     uniq = []

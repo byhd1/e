@@ -524,7 +524,9 @@ TITLE_LINE_RE = re.compile(
     r"(приглаша|состоится|состоятся|пройд[её]т|возобновил|откро\w*|"
     r"старту\w*|жд[её]м|начн[её]тся|выступ\w*|будет\s+проходить)", re.I)
 TITLE_LINE_BAD_RE = re.compile(
-    r"^(расписание|внимание|подписывайтесь|билет|реконструкц|вместо)", re.I)
+    r"^(расписание|внимание|подписывайтесь|билет|реконструкц|вместо|"
+    r"торжественн|вход|выход|стоимость|дата|время|адрес|где|когда|"
+    r"запись|регистрац|справк)", re.I)
 
 
 def best_title_line(text):
@@ -633,6 +635,9 @@ def classify_price(price, text=""):
         return 0
     # 6) 泛泛的"免费"
     if re.search(r"бесплат|свободн\w*\s+вход|free\s+admission", blob):
+        return 1
+    if re.search(r"вход\w*[^.]{0,60}(?:свобод|бесплат)|"
+                 r"(?:свобод|бесплат)\w*\s+(?:будет\s+)?вход", blob):
         return 1
     return None
 
@@ -748,20 +753,33 @@ def build_event(raw, source, ref_dt=None):
     _title_src = text
     if len(_blocks) > 1:
         _best, _best_n = None, -1
-        for _b in _blocks:
+        for _idx, _b in enumerate(_blocks):
             if len(_b) < 40:
                 continue
             try:
                 _n = len(dates.extract_datetimes(_b, ref_dt)) * 2
             except Exception:
                 _n = 0
-            if re.search(r"(расписани|сеанс|катан|вход|билет)", _b, re.I):
+            if _idx == 0:
+                _n += 4
+            if re.search(r"(расписани|сеанс|катан)", _b, re.I):
                 _n += 5
+            if re.match(r"^(торжественн|открыти|вход|билет|стоимост|дата|время|"
+                        r"адрес|запись|регистрац)", _b.strip(), re.I):
+                _n -= 7
             if re.search(r"(устанавливают|реконструкц|вместо европейской|монтаж)", _b, re.I):
                 _n -= 6
             if _n > _best_n:
                 _best, _best_n = _b, _n
-        _picked = best_title_line("\n".join(_blocks)) if _blocks else None
+        _picked = None
+        _fl = (_blocks[0].split("\n")[0] if _blocks else "").strip()
+        if len(_fl) >= 25 and not re.match(
+                r"^(торжественн|открыти|вход|билет|стоимост|дата|время|адрес|"
+                r"расписани|внимание)", _fl, re.I) and not re.search(
+                r"(устанавливают|реконструкц|вместо европейской|монтаж)", _fl, re.I):
+            _picked = _fl
+        if not _picked:
+            _picked = best_title_line("\n".join(_blocks)) if _blocks else None
         if _picked:
             _title_src = _picked
         elif _best:
@@ -797,6 +815,7 @@ def build_event(raw, source, ref_dt=None):
         "venue": venue,
         "address": clean_address(address),
         "date": primary["date"],
+        "start_date": primary.get("start_date"),
         "end_date": primary.get("end_date"),
         "time": time_val,
         "price": _price,

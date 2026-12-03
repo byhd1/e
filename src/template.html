@@ -1076,6 +1076,11 @@
     // 按当前语言选择已翻译的标题（没有翻译就显示俄语原文）
     var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : e.t;
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
+    if(e.sd && e.sd!==e.d){
+      try{
+        timeTxt = DATA[LANG].fmtDate(parseDate(e.sd)) + " – " + DATA[LANG].fmtDate(parseDate(e.d)) + " · " + t("multiDay");
+      }catch(err){ timeTxt = e.sd + " – " + e.d; }
+    }
     var place = [e.v, cityLabel(e.c)].filter(Boolean).join(" · ");
     var addr = e.a ? '<span class="clamp" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(e.a)+"</span>" : "";
     var copyBtn = e.a

@@ -68,6 +68,17 @@ def main():
     if frac:
         failed += 1
         print(f"FRACTION-DATE FAIL: {frac}")
+    # 长周期展览：开幕(завтра) + "продлится до" → 单条区间，不按天拆
+    exh_text = ("В Художественном музее покажут новогодние игрушки. "
+                "Торжественное открытие состоится завтра в 17:00. "
+                "Выставка продлится до 27 декабря")
+    exh = extract_datetimes(exh_text, datetime(2026, 11, 25, 17, 30, tzinfo=MINSK_TZ))
+    ok = (len(exh) == 1 and exh[0]["date"] == "2026-12-27"
+          and exh[0].get("start_date") == "2026-11-26"
+          and exh[0].get("all_day"))
+    if not ok:
+        failed += 1
+        print(f"EXHIBITION RANGE FAIL: {exh}")
     if failed:
         raise SystemExit(1)
     print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")

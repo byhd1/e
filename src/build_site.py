@@ -235,6 +235,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "fs": (e.get("first_seen") or "")[:10],
             "t": title,
             "d": e.get("date", "")[:10],
+        "sd": (e.get("start_date") or "")[:10],
             "e": (e.get("end_date") or "")[:10],
             "tm": e.get("time") or "",
             "v": e.get("venue") or "",

@@ -109,6 +109,7 @@ def update(cfg, only=None, quiet=False):
                     for i, occ in enumerate(occs):
                         v = dict(ev)
                         v["date"] = occ["date"]
+                        v["start_date"] = occ.get("start_date") or ev.get("start_date")
                         v["end_date"] = occ.get("end_date")
                         v["time"] = occ.get("time")
                         v["url"] = (ev.get("url") or "") + ("" if i == 0 else f"#{i + 1}")
@@ -623,6 +624,8 @@ def build(cfg):
         prim = dates.pick_primary(cands, _ref)
         if prim and prim["date"] != e.get("date"):
             e["date"] = prim["date"]
+            if prim.get("start_date") and not e.get("start_date"):
+                e["start_date"] = prim["start_date"]
             e["end_date"] = prim.get("end_date")
             if prim.get("time"):
                 e["time"] = prim["time"]
