@@ -18,7 +18,7 @@ CATEGORY_WORDS = [
                  "актер", "сценическ", "мюзикл", "балет", "опер"]),
     ("exhibition", ["выставк", "экспозиц", "вернисаж", "картин", "фотовыставк",
                     "инсталляц", "музейн"]),
-    ("festival", ["фестивал", "биеннале", "форум", "праздник", "карнавал"]),
+    ("festival", ["фестивал", "биеннале", "праздник", "карнавал"]),
     ("fair", ["ярмарк", "маркет", "распродаж", "гастрономическ"]),
     ("cinema", ["кинопоказ", "показ фильма", "премьера фильма", "кинолектор",
                 "кинозал", "документальн"]),
@@ -35,7 +35,7 @@ CATEGORY_WORDS = [
     ("standup", ["стендап", "stand-up", "stand up", "юморин", "комик"]),
     ("quiz", ["квиз", "викторин", "интеллектуальн"]),
     ("show", ["шоу", "цирк", "мюзикл"]),
-    ("meeting", ["встреч", "презентац", "автограф", "творческий вечер", "поэтическ"]),
+    ("meeting", ["встреч", "презентац", "автограф", "творческий вечер", "поэтическ", "форум"]),
 ]
 
 # 明显不是活动的新词语境
@@ -179,7 +179,14 @@ def detect_category(text):
     low = _norm_low(text)
     scores = {}
     for cat, words in CATEGORY_WORDS:
-        s = sum(1 for w in words if w in low)
+        s = 0
+        for w in words:
+            try:
+                if re.search(r"(?<![а-яёa-z0-9])" + re.escape(w), low):
+                    s += 1
+            except re.error:
+                if w in low:
+                    s += 1
         if s:
             scores[cat] = s
     if not scores:
@@ -207,6 +214,11 @@ def detect_event_category(title, text="", venue=""):
                 cat = "show"
             elif any(k in _lv for k in ("музей", "галере")):
                 cat = "exhibition"
+    if not cat:
+        _blob = " ".join([title or "", text or ""])
+        if re.search(r"(ВИЧ|гепатит|анализ\w*\s+на|обследован|вакцинац|"
+                     r"диспансер|поликлиник|флюорограф|маммограф)", _blob, re.I):
+            cat = "other"
     return cat
 
 

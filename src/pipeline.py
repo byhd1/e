@@ -224,8 +224,9 @@ def build(cfg):
     if addr_fixed:
         util.log(f"地址纠正：{addr_fixed} 条活动地址已更新")
 
-    # 分类纠错：按最新关键词重新判定活动类别
+    # 分类审查：按最新关键词重新判定活动类别，并把纠正记录写入审核日志
     cat_fixed = 0
+    cat_audit = []
     for e in events:
         _title = e.get("title") or ""
         _desc = e.get("description") or ""
@@ -240,6 +241,11 @@ def build(cfg):
                     and not any(w in _blob for w in _sport_words):
                 new_cat = "concert"
         if new_cat and new_cat != e.get("category"):
+            cat_audit.append({
+                "title": e.get("title"),
+                "reason": f"分类复核：{e.get('category') or '-'} → {new_cat}",
+                "source": e.get("source_name"), "url": e.get("url"),
+            })
             e["category"] = new_cat
             cat_fixed += 1
         elif not new_cat and e.get("category") == "sport":
@@ -253,6 +259,7 @@ def build(cfg):
                 cat_fixed += 1
     if cat_fixed:
         util.log(f"分类纠正：{cat_fixed} 条活动类别已更新")
+        rule_rejected.extend(cat_audit)
 
     # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
     city_corrected = 0

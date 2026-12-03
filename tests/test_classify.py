@@ -40,6 +40,16 @@ EVENT_CASES = [
 ]
 
 
+CONTENT_CATEGORY_CASES = [
+    # 医疗检测（"гепатиты" 里包含 "пати"，不能误判成派对）
+    ("В течение двух недель можно будет бесплатно и анонимно сдать тесты на ВИЧ и гепатиты В и С", "other"),
+    ("Молодежная дискотека и вечеринка в эту субботу", "party"),
+    ("Приглашаем на новогоднюю ярмарку 20 декабря", "fair"),
+    ("Волонтеры примут участие в областном форуме", "meeting"),
+    ("Хоккей. Неман — Динамо Минск, матч 12 декабря", "sport"),
+]
+
+
 CATEGORY_CASES = [
     # 演出场地是"冰宫/体育馆"，但内容是演唱会 → 不能判成体育
     ({"title": "SHAMAN", "text": "SHAMAN. Концерт 12 декабря в 19:00."},
@@ -100,6 +110,12 @@ def main():
         if got != expect:
             failed += 1
             print(f"ADDR FAIL: {got!r} != {expect!r} | {text[:50]}")
+    for text, expected_cat in CONTENT_CATEGORY_CASES:
+        from src.extract import detect_event_category
+        got = detect_event_category(text)
+        if got != expected_cat:
+            failed += 1
+            print(f"CONTENT-CAT FAIL: {got} != {expected_cat} | {text[:50]}")
     for raw, source, expected_cat in CATEGORY_CASES:
         ev = build_event(raw, source, REF)
         got_cat = (ev or {}).get("category")
