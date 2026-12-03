@@ -250,9 +250,8 @@ TRANSPORT_SCHEDULE_RE = re.compile(
 # 公共交通新闻（票务/线路/票价/支付/时刻）：不是活动，归入法律法规
 TRANSIT_NEWS_RE = re.compile(
     r"(общественн\w*\s+транспорт|городск\w*\s+транспорт|"
-    r"талон\w*\s+на\s+проезд|проездн\w+|"
-    r"маршрутк\w*|маршрут\w*\s+(?:измен|продл|отмен|закро|ввод|работ)|"
-    r"билет\w*\s+за\s+\d|стоимость\s+билет|обменять\w*\s+(?:талон|билет)|"
+    r"талон\w*\s+на\s+проезд|проездн\w+|маршрутк\w*|"
+    r"маршрут\w*\s+(?:измен|продл|отмен|закро|ввод|работ)|"
     r"перевозчик\w*|оплат\w*\s+проезда|проезд\w*\s+по\s+карт|"
     r"остановк\w*\s+(?:общественн|транспорт)|водител\w*\s+автобус)", re.I)
 
@@ -428,6 +427,14 @@ def classify_info(text, ref_dt=None):
     low = text.lower().replace("ё", "е")
     if is_junk(text):
         return None
+    # 活动类文案（邀请/演出/展览/舞会/放映）优先判定为活动，不进法律法规
+    _event_like = re.search(
+        r"(приглаша|концерт|спектакл|выставк|фестивал|ярмарк|кинопоказ|"
+        r"показ|премьер|мастер-класс|экскурси|\bбал\b|дискотек|вечеринк)", low)
+    _transport_like = bool(TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low))
+    if _event_like and not _transport_like:
+        return None
+
     # 公共交通新闻（票务/票价/线路/支付/时刻）→ 法律法规
     if (TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low)) \
             and not INFO_SEVERE_RE.search(low):
