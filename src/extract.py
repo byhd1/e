@@ -424,6 +424,34 @@ def strip_leading_symbols(s):
     return s[i:].strip()
 
 
+TITLE_LINE_RE = re.compile(
+    r"(приглаша|состоится|состоятся|пройд[её]т|возобновил|откро\w*|"
+    r"старту\w*|жд[её]м|начн[её]тся|выступ\w*|будет\s+проходить)", re.I)
+TITLE_LINE_BAD_RE = re.compile(
+    r"^(расписание|внимание|подписывайтесь|билет|реконструкц|вместо)", re.I)
+
+
+def best_title_line(text):
+    """从整段文本中选出最像活动标题的一行。"""
+    lines = [l.strip(" ·•-—\t") for l in re.split(r"\n+", text or "") if l.strip()]
+    best, best_score = None, -1e9
+    for ln in lines:
+        if len(ln) < 14 or len(ln) > 160:
+            continue
+        score = 0.0
+        if TITLE_LINE_BAD_RE.match(ln):
+            score -= 6
+        if TITLE_LINE_RE.search(ln):
+            score += 6
+        if re.search(r"\d{1,2}\s+(?:январ|феврал|март|апрел|ма[йя]|июн|июл|"
+                     r"август|сентябр|октябр|ноябр|декабр)", ln, re.I):
+            score += 3
+        score += min(len(ln), 100) / 50.0
+        if score > best_score:
+            best, best_score = ln, score
+    return best
+
+
 def make_title(text, fallback=None):
     t = clean_text(text)
     if not t:
@@ -625,13 +653,22 @@ def build_event(raw, source, ref_dt=None):
     if len(_blocks) > 1:
         _best, _best_n = None, -1
         for _b in _blocks:
+            if len(_b) < 40:
+                continue
             try:
-                _n = len(dates.extract_datetimes(_b, ref_dt))
+                _n = len(dates.extract_datetimes(_b, ref_dt)) * 2
             except Exception:
                 _n = 0
-            if _n > _best_n and len(_b) >= 40:
+            if re.search(r"(расписани|сеанс|катан|вход|билет)", _b, re.I):
+                _n += 5
+            if re.search(r"(устанавливают|реконструкц|вместо европейской|монтаж)", _b, re.I):
+                _n -= 6
+            if _n > _best_n:
                 _best, _best_n = _b, _n
-        if _best:
+        _picked = best_title_line("\n".join(_blocks)) if _blocks else None
+        if _picked:
+            _title_src = _picked
+        elif _best:
             _title_src = _best
     title = strip_age(make_title(title_field or _title_src, fallback=raw.get("title")))
     if not title:
