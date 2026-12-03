@@ -247,6 +247,15 @@ TRANSPORT_SCHEDULE_RE = re.compile(
     r"отмен[а-яё]*\s+(?:рейс|поезд|автобус)|"
     r"(?:рейс|поезд|автобус)[а-яё]*\s+(?:отмен|измен|перенес|продл))", re.I)
 
+# 公共交通新闻（票务/线路/票价/支付/时刻）：不是活动，归入法律法规
+TRANSIT_NEWS_RE = re.compile(
+    r"(общественн\w*\s+транспорт|городск\w*\s+транспорт|"
+    r"талон\w*\s+на\s+проезд|проездн\w+|"
+    r"маршрутк\w*|маршрут\w*\s+(?:измен|продл|отмен|закро|ввод|работ)|"
+    r"билет\w*\s+за\s+\d|стоимость\s+билет|обменять\w*\s+(?:талон|билет)|"
+    r"перевозчик\w*|оплат\w*\s+проезда|проезд\w*\s+по\s+карт|"
+    r"остановк\w*\s+(?:общественн|транспорт)|водител\w*\s+автобус)", re.I)
+
 # 交通行政公告（票价上涨/系统升级/站点维修/时刻调整）：不是活动
 TRANSPORT_ADMIN_RE = re.compile(
     r"(подорожа\w*[^.\n]{0,90}?(?:маршрутк|проезд|билет|тариф|поездк)|"
@@ -316,6 +325,9 @@ def is_likely_event(text, ref_dt, min_score=1):
     # 交通行政公告不算活动（"билет"等弱词不算活动证据）
     if TRANSPORT_ADMIN_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
+    # 公共交通新闻（票务/线路/票价/支付）不算活动
+    if TRANSIT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
     # 市政维修类新闻：没有活动提示词时不算活动
     if INFRA_NEWS_RE.search(text) and not EVENT_HINT_RE.search(text):
         return False, None
@@ -354,9 +366,12 @@ def classify_info(text, ref_dt=None):
     low = text.lower().replace("ё", "е")
     if is_junk(text):
         return None
-    # 交通行政公告（票价/支付系统/站点维修/时刻调整）→ 法律法规（不受关键词分数限制）
-    if TRANSPORT_ADMIN_RE.search(low) and not INFO_SEVERE_RE.search(low):
-        if re.search(r"(ремонтн|расписани|станц|платформ|переезд|вокзал)", low):
+    # 公共交通新闻（票务/票价/线路/支付/时刻）→ 法律法规
+    if (TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low)) \
+            and not INFO_SEVERE_RE.search(low):
+        if re.search(r"(талон|билет|проезд|тариф|оплат|стоимост|обмен)", low):
+            return "law"
+        if re.search(r"(ремонтн|расписани|станц|платформ|переезд|вокзал|маршрут|остановк)", low):
             return "road"
         if re.search(r"(минтранс|министерств|внедр\w*|систем\w*\s+оплат|в 20\d\d\s+году)", low):
             return "law"
