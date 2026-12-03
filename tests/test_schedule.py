@@ -72,7 +72,7 @@ def main():
     exh_text = ("В Художественном музее покажут новогодние игрушки. "
                 "Торжественное открытие состоится завтра в 17:00. "
                 "Выставка продлится до 27 декабря")
-    exh = extract_datetimes(exh_text, datetime(2026, 11, 25, 17, 30, tzinfo=MINSK_TZ))
+    exh = extract_datetimes(exh_text, datetime(2026, 11, 25, 17, 30))
     ok = (len(exh) == 1 and exh[0]["date"] == "2026-12-27"
           and exh[0].get("start_date") == "2026-11-26"
           and exh[0].get("all_day"))
