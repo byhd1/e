@@ -115,16 +115,6 @@
       "enabled": true
     },
     {
-      "id": "tg-vsumasherov",
-      "name": "ВГУ им. П.М. Машерова · мой университет",
-      "type": "telegram",
-      "url": "https://t.me/vsumasherov",
-      "city": "Витебск",
-      "pages": 12,
-      "enabled": true,
-      "featured": true
-    },
-    {
       "id": "tg-belaglav",
       "name": "Беларусь · главные новости (Telegram)",
       "type": "telegram",
@@ -394,15 +384,6 @@
       "type": "telegram",
       "url": "https://t.me/vivabraslav_official",
       "city": "Браслав",
-      "pages": 12,
-      "enabled": true
-    },
-    {
-      "id": "tg-zatestilvitebsk",
-      "name": "Витебск · Zaтестил (Telegram)",
-      "type": "telegram",
-      "url": "https://t.me/zatestilvitebsk",
-      "city": "Витебск",
       "pages": 12,
       "enabled": true
     }
