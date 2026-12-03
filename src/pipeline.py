@@ -198,6 +198,11 @@ def build(cfg):
             return "规则：广告/促销"
         if extract.INCIDENT_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
             return "规则：事故/灾害新闻"
+        if extract.HARD_AD_RE.search(blob) and extract.AD_CONTEXT_RE.search(blob) \
+                and not extract.ORGANIZER_RE.search(title):
+            return "规则：商业促销广告"
+        if extract.NEWS_STORY_RE.search(title) and not extract.ORGANIZER_RE.search(title):
+            return "规则：个人新闻/故事"
         if extract.EDUCATION_NEWS_RE.search(title) and extract.EDUCATION_NEWS_HINT.search(blob) \
                 and not extract.STRONG_EVENT_HINT_RE.search(title):
             return "规则：教育/假期新闻"

@@ -269,6 +269,22 @@ EDUCATION_NEWS_RE = re.compile(
 EDUCATION_NEWS_HINT = re.compile(
     r"(начн\w+|продл\w+|когда|сколько|дней|даты|расписани|первая\s+учебная)", re.I)
 
+# 硬广（返现/折扣/会员卡/促销）：即使文中出现"праздник"也不算活动
+HARD_AD_RE = re.compile(
+    r"(кэшб[еэ]к|суперкэшб|промокод|скидк\w*|распродаж\w*|акци\w*|"
+    r"бонус\w*|сертификат\w*|розыгрыш\w*|приз\w*)", re.I)
+AD_CONTEXT_RE = re.compile(
+    r"(магазин|сет[ьи]\s|покуп\w*|товар\w*|карт[аы]|приложени\w*|"
+    r"сч[её]т|каталог|супермаркет|гипермаркет)", re.I)
+ORGANIZER_RE = re.compile(
+    r"(приглаша|концерт|спектакл|выставк|ярмарк|фестивал|экскурси|"
+    r"мастер-класс|показ|премьер|турнир|матч|чемпионат|квиз|вечеринк)", re.I)
+# 个人新闻/故事（"рассказала/поделилась/соцсети"）不是活动
+NEWS_STORY_RE = re.compile(
+    r"(рассказал\w*|поделил\w*|соцсет\w*|восторг\w*|комментари\w*|"
+    r"подписчик\w*|вирусн\w*|истори\w*|растрогал\w*|удивил\w*|"
+    r"threads|инстаграм|тикток|tiktok)", re.I)
+
 # 交通行政公告（票价上涨/系统升级/站点维修/时刻调整）：不是活动
 TRANSPORT_ADMIN_RE = re.compile(
     r"(подорожа\w*[^.\n]{0,90}?(?:маршрутк|проезд|билет|тариф|поездк)|"
@@ -341,6 +357,14 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 事故/灾害新闻不算活动
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
+    _first = (text or "").strip().split("\n")[0]
+    # 硬广（返现/折扣/促销）不算活动
+    if HARD_AD_RE.search(text) and AD_CONTEXT_RE.search(text) \
+            and not ORGANIZER_RE.search(_first):
+        return False, None
+    # 个人新闻/故事不算活动
+    if NEWS_STORY_RE.search(_first) and not ORGANIZER_RE.search(_first):
         return False, None
     # 教育/假期类新闻不算活动
     if EDUCATION_NEWS_RE.search(text) and EDUCATION_NEWS_HINT.search(text) \
