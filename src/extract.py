@@ -279,6 +279,17 @@ AD_CONTEXT_RE = re.compile(
 ORGANIZER_RE = re.compile(
     r"(приглаша|концерт|спектакл|выставк|ярмарк|фестивал|экскурси|"
     r"мастер-класс|показ|премьер|турнир|матч|чемпионат|квиз|вечеринк)", re.I)
+# 体育比赛结果报道：不是活动
+SPORT_RESULT_RE = re.compile(
+    r"(одержал\w*\s+(?:победу|верх)|одолел\w*|победил\w*|вышел\w*\s+в\s+финал|"
+    r"вышла\w*\s+в\s+финал|завоевал\w*|стал\w*\s+победител\w*|"
+    r"проиграл\w*|уступил\w*|прошл\w*\s+в\s+полуфинал|"
+    r"занял\w*\s+\d+\s+место)", re.I)
+SPORT_CONTEXT_RE = re.compile(
+    r"(чемпионат|финал|полуфинал|турнир|кубок|матч|соревнован|"
+    r"борьб|футбол|хокке|волейбол|баскетбол|теннис|бокс|дзюдо|"
+    r"легкоатлет|забег|первенств)", re.I)
+
 # 个人新闻/故事（"рассказала/поделилась/соцсети"）不是活动
 NEWS_STORY_RE = re.compile(
     r"(рассказал\w*|поделил\w*|соцсет\w*|восторг\w*|комментари\w*|"
@@ -365,6 +376,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 个人新闻/故事不算活动
     if NEWS_STORY_RE.search(_first) and not ORGANIZER_RE.search(_first):
+        return False, None
+    # 体育比赛结果报道不算活动
+    if SPORT_RESULT_RE.search(_first) and SPORT_CONTEXT_RE.search(_first):
         return False, None
     # 教育/假期类新闻不算活动
     if EDUCATION_NEWS_RE.search(text) and EDUCATION_NEWS_HINT.search(text) \

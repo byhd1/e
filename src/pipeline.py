@@ -203,6 +203,8 @@ def build(cfg):
             return "规则：商业促销广告"
         if extract.NEWS_STORY_RE.search(title) and not extract.ORGANIZER_RE.search(title):
             return "规则：个人新闻/故事"
+        if extract.SPORT_RESULT_RE.search(title) and extract.SPORT_CONTEXT_RE.search(title):
+            return "规则：体育比赛结果"
         if extract.EDUCATION_NEWS_RE.search(title) and extract.EDUCATION_NEWS_HINT.search(blob) \
                 and not extract.STRONG_EVENT_HINT_RE.search(title):
             return "规则：教育/假期新闻"

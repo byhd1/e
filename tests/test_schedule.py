@@ -63,6 +63,11 @@ def main():
     if not far or far[0]["date"] != "2027-06-05":
         failed += 1
         print(f"YEAR-FAR FAIL: {far}")
+    # 体育比分轮次（1/2 финала）不能当成日期
+    frac = extract_datetimes("В поединке 1/2 финала Маскевич одолел соперника", REF)
+    if frac:
+        failed += 1
+        print(f"FRACTION-DATE FAIL: {frac}")
     if failed:
         raise SystemExit(1)
     print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")
