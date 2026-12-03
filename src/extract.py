@@ -438,7 +438,8 @@ def classify_info(text, ref_dt=None):
     # 公共交通新闻（票务/票价/线路/支付/时刻）→ 法律法规
     if (TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low)) \
             and not INFO_SEVERE_RE.search(low):
-        if re.search(r"(талон|билет|проезд|тариф|оплат|стоимост|обмен)", low):
+        # 票价/涨价/票务变更 → 法律法规；线路/站务/维修 → 封路路况
+        if re.search(r"(подорожа|талон|билет|проезд|тариф|оплат|стоимост|обмен|цен[аы])", low):
             return "law"
         if re.search(r"(ремонтн|расписани|станц|платформ|переезд|вокзал|маршрут|остановк)", low):
             return "road"

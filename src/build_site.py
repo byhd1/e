@@ -264,6 +264,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     from datetime import date, timedelta
     today_d = util.now_minsk().date()
     clean_infos = []
+    info_cat_fixed = 0
     for it in infos:
         if it.get("_trusted"):
             clean_infos.append(it)
@@ -279,10 +280,14 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
         if re.search(r"(предпринимател|бизнес|стартап|грант|самозанят)", blob) and not re.search(
                 r"(закон|указ|постановлени|кодекс|вступ|изменени|норм|штраф)", blob):
             continue
-        # 用最新规则重新核验：不再符合"法律/交管"的条目自动剔除
+        # 用最新规则重新核验：不再符合"法律/交管"的条目自动剔除，并纠正分类
         try:
-            if _ex.classify_info((it.get("title") or "") + " " + (it.get("description") or "")) is None:
+            _cat_now = _ex.classify_info((it.get("title") or "") + " " + (it.get("description") or ""))
+            if _cat_now is None:
                 continue
+            if _cat_now != it.get("category"):
+                it["category"] = _cat_now
+                info_cat_fixed += 1
         except Exception:
             pass
         # 案件/事故类新闻：不是法律信息
@@ -324,6 +329,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
                 continue
         clean_infos.append(it)
     infos = clean_infos
+    if info_cat_fixed:
+        util.log(f"法规分类纠正：{info_cat_fixed} 条信息分类已更新")
     info_rows = []
     seen_info = set()
     for it in infos:
