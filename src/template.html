@@ -38,6 +38,17 @@
     border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:3px;
   }
   .lang-switch{display:flex;align-items:center;gap:6px}
+  .hero-bar{display:flex;gap:8px;align-items:center}
+  .bg-switch{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:3px}
+  .bg-ico{font-size:15px;line-height:1;opacity:.95}
+  .bg-switch select{border:0;background:#fff;color:#1e293b;cursor:pointer;outline:none;
+    font:600 12.5px/1.2 inherit;font-family:inherit;padding:7px 10px;border-radius:8px;max-width:240px}
+  .bg-switch select:disabled{opacity:.9;cursor:not-allowed}
+  @media (max-width:620px){.bg-switch select{max-width:132px;font-size:11px;padding:6px 7px}
+    .bg-ico{display:none}
+    .hero-bar{flex-wrap:wrap;justify-content:flex-end;gap:6px}
+    .lang-switch select{max-width:104px;font-size:11px;padding:6px 7px}}
   .lang-ico{font-size:15px;line-height:1;opacity:.95}
   .lang-switch select{
     border:0;background:#fff;color:#1e293b;cursor:pointer;outline:none;
@@ -192,10 +203,10 @@
   /* 季节背景场景 */
   .season-scene{position:absolute;left:0;right:0;bottom:0;height:230px;pointer-events:none;z-index:1;opacity:.9}
   .season-scene svg{width:100%;height:100%;display:block}
-  .holiday-badge{position:absolute;right:16px;top:64px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  .holiday-badge{position:static;display:inline-flex;align-items:center;gap:6px;margin-top:8px;
   padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.93);color:#0d2543;font-size:12.5px;font-weight:750;
   box-shadow:0 6px 18px rgba(0,0,0,.20)}
-@media (max-width:620px){.holiday-badge{position:static;margin:8px 0 0;font-size:11px;padding:4px 9px}.holiday-deco{display:none}}
+@media (max-width:620px){.holiday-badge{font-size:11px;padding:4px 9px;margin-top:6px}.holiday-deco{display:none}}
 .holiday-badge .hb-emoji{font-size:15px;line-height:1}
 .holiday-deco{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .holiday-deco span{position:absolute;opacity:.85;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
@@ -298,6 +309,30 @@
     footer{padding:20px 0 30px}
     table.src{font-size:11.5px}
   }
+  @media (max-width:620px){
+    .hero-bar{flex-direction:column !important;align-items:flex-end !important;gap:6px !important}
+    .lang-switch select{max-width:104px !important;font-size:11px !important;padding:6px 7px !important}
+    .bg-switch select{max-width:132px !important;font-size:11px !important;padding:6px 7px !important}
+    .wrap{max-width:100vw !important;overflow-x:hidden}
+    .hero-top{flex-wrap:wrap !important}
+    .hero-stats{flex-wrap:wrap !important;gap:6px !important}
+    .hero-stats .stat{flex:1 1 88px;min-width:0}
+    html,body{max-width:100vw !important;overflow-x:hidden !important}
+    .wrap{width:100vw !important;max-width:100vw !important;overflow-x:hidden !important;box-sizing:border-box}
+    .hero-bar{width:auto !important;flex-direction:column !important;align-items:flex-end !important}
+  }
+</style>
+<style id="mobileFix">
+@media (max-width:620px){
+  html,body{overflow-x:hidden !important;max-width:100vw !important}
+  .wrap{width:100vw !important;max-width:100vw !important;padding-left:10px !important;
+        padding-right:10px !important;box-sizing:border-box !important;overflow-x:hidden !important}
+  .hero-bar{flex-direction:column !important;align-items:flex-end !important;gap:6px !important;
+            width:auto !important;max-width:100% !important}
+  .hero-bar .lang-switch select{max-width:104px !important;font-size:11px !important;padding:6px 7px !important}
+  .hero-bar .bg-switch select{max-width:132px !important;font-size:11px !important;padding:6px 7px !important}
+  .hero-top,.hero-stats{flex-wrap:wrap !important}
+}
 </style>
 </head>
 <body data-gen="__GEN_TIME__">
@@ -306,6 +341,10 @@
   <div class="season-scene" id="seasonScene" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-bar">
+      <div class="bg-switch" id="bgSwitch">
+        <span class="bg-ico" aria-hidden="true">🎨</span>
+        <select id="bgSel" aria-label="Background"></select>
+      </div>
       <div class="lang-switch" id="langSwitch">
         <span class="lang-ico" aria-hidden="true">🌐</span>
         <select id="langSel" aria-label="Language"></select>
@@ -1298,11 +1337,13 @@
       : "<li>" + esc(t("auditEmpty")) + "</li>";
   }
 
-  // ---------------- 像素风动物：欧洲野牛 / 棕熊（栅格绘制） ----------------
-  var BISON_PAL = {B:"#3d2b1b", b:"#2a1c10", w:"#5d4227", h:"#e6d7b2",
-                   n:"#9c7d59", l:"#1d130c", e:"#f7f2e6", s:"#eef4fb"};
-  var BEAR_PAL = {B:"#6f4a28", b:"#4c3118", w:"#8b5e34", n:"#d2ab77",
-                  l:"#33200e", e:"#1a120a", s:"#eef4fb"};
+  // ---------------- 像素风动物：欧洲野牛 / 棕熊（描边 + 明暗层次） ----------------
+  var OUTLINE = "#141018";
+  var BISON_PAL = {B:"#4a3421", A:"#61492c", C:"#33230f", H:"#3c2b19",
+                   J:"#523b25", M:"#b39474", R:"#e6dab8", E:"#f4eede",
+                   L:"#1d140d", S:"#eef4fb", P:"#1a110a"};
+  var BEAR_PAL = {B:"#6f4a28", A:"#8a5e33", C:"#4c3118", L:"#d9b585",
+                  M:"#c79b6b", E:"#1a120a", W:"#f2ecdc", N:"#1a120a", P:"#33200e"};
   function sprite(w, h, pal, draw){
     var grid = [];
     for(var y = 0; y < h; y++){
@@ -1310,9 +1351,10 @@
       for(var x = 0; x < w; x++) row.push(".");
       grid.push(row);
     }
+    function inside(x, y){ return x >= 0 && x < w && y >= 0 && y < h; }
     function set(x, y, col){
       x = Math.round(x); y = Math.round(y);
-      if(x >= 0 && x < w && y >= 0 && y < h) grid[y][x] = col;
+      if(inside(x, y)) grid[y][x] = col;
     }
     var api = {
       set: set,
@@ -1324,85 +1366,119 @@
         for(var yy = Math.floor(cy - ry); yy <= cy + ry; yy++)
           for(var xx = Math.floor(cx - rx); xx <= cx + rx; xx++){
             var dx = (xx - cx) / rx, dy = (yy - cy) / ry;
-            if(dx * dx + dy * dy <= 1.05) set(xx, yy, col);
+            if(dx * dx + dy * dy <= 1.02) set(xx, yy, col);
           }
       }
     };
     draw(api);
-    return {map: grid.map(function(r){ return r.join(""); }), pal: pal};
+    // 自动描边
+    var outlined = grid.map(function(r){ return r.slice(); });
+    for(var y2 = 0; y2 < h; y2++){
+      for(var x2 = 0; x2 < w; x2++){
+        if(grid[y2][x2] !== ".") continue;
+        var near = false;
+        [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(v){
+          var nx = x2 + v[0], ny = y2 + v[1];
+          if(inside(nx, ny) && grid[ny][nx] !== ".") near = true;
+        });
+        if(near) outlined[y2][x2] = "O";
+      }
+    }
+    var colors = {};
+    for(var k in pal) colors[k] = pal[k];
+    colors.O = OUTLINE;
+    return {map: outlined.map(function(r){ return r.join(""); }), pal: colors};
   }
 
-  // 欧洲野牛：大驼峰、低头、双角、胡须、四条腿
+  // 欧洲野牛
   function bisonSprite(snow){
-    return sprite(46, 26, BISON_PAL, function(d){
-      d.ellipse(24, 15, 13, 7, "B");       // 躯干
-      d.ellipse(16, 9, 7, 5, "B");         // 肩部驼峰
-      d.ellipse(34, 15, 6, 5, "B");        // 后臀
-      d.ellipse(9, 16, 6, 5, "B");         // 头
-      d.ellipse(13, 17, 5, 4, "w");        // 前胸鬃毛
-      d.ellipse(16, 10, 5, 3, "w");        // 驼峰高光
-      d.ellipse(5, 19, 4, 3, "n");         // 口鼻
-      d.rect(2, 19, 3, 2, "n");
-      d.ellipse(8, 9, 3, 2, "h");          // 角
-      d.rect(7, 10, 2, 2, "h");
-      d.ellipse(13, 8, 3, 2, "h");
-      d.rect(8, 15, 2, 2, "e");            // 眼
-      d.rect(8, 16, 1, 1, "l");
-      d.rect(6, 21, 3, 3, "b");            // 胡须
-      d.rect(11, 21, 3, 3, "b");
-      d.rect(13, 20, 3, 6, "b");           // 腿
-      d.rect(18, 21, 3, 5, "b");
-      d.rect(28, 20, 3, 6, "b");
-      d.rect(34, 21, 3, 5, "b");
-      d.rect(13, 25, 3, 1, "l");           // 蹄
-      d.rect(18, 25, 3, 1, "l");
-      d.rect(28, 25, 3, 1, "l");
-      d.rect(34, 25, 3, 1, "l");
-      d.rect(41, 13, 2, 5, "b");           // 尾巴
+    return sprite(64, 38, BISON_PAL, function(d){
+      d.ellipse(53, 20, 9, 8, "B");          // 后臀
+      d.ellipse(35, 20, 20, 10, "B");        // 躯干
+      d.ellipse(22, 12, 11, 8, "B");         // 肩部驼峰
+      d.ellipse(17, 22, 7, 6, "B");          // 颈部
+      d.ellipse(35, 15, 18, 5, "A");         // 背部高光
+      d.ellipse(22, 9, 9, 4, "A");           // 驼峰高光
+      d.ellipse(52, 17, 7, 4, "A");
+      d.ellipse(36, 26, 17, 4, "C");         // 腹部暗部
+      d.ellipse(12, 24, 8, 7, "H");          // 头
+      d.ellipse(12, 21, 6, 3, "J");          // 头顶高光
+      d.ellipse(4, 26, 4, 3, "M");           // 口鼻
+      d.rect(0, 26, 4, 2, "M");
+      d.ellipse(16, 17, 3, 2, "H");          // 耳朵
+      d.ellipse(14, 9, 4, 2, "R");           // 双角
+      d.rect(12, 10, 2, 3, "R");
+      d.rect(11, 12, 2, 2, "R");
+      d.ellipse(21, 8, 3, 2, "R");
+      d.rect(21, 9, 2, 2, "R");
+      d.rect(9, 22, 3, 2, "E");              // 眼白
+      d.rect(10, 23, 2, 1, "P");             // 瞳孔
+      d.rect(10, 30, 4, 6, "C");             // 胡须
+      d.rect(14, 31, 3, 5, "C");
+      d.rect(20, 28, 5, 9, "B");             // 四肢
+      d.rect(27, 29, 5, 8, "B");
+      d.rect(44, 28, 5, 9, "B");
+      d.rect(51, 29, 5, 8, "B");
+      d.rect(20, 36, 5, 2, "P");             // 蹄
+      d.rect(27, 36, 5, 1, "P");
+      d.rect(44, 36, 5, 2, "P");
+      d.rect(51, 36, 5, 1, "P");
+      d.rect(61, 17, 2, 8, "C");             // 尾巴
       if(snow){
-        d.ellipse(20, 6, 5, 2, "s");
-        d.ellipse(28, 8, 4, 2, "s");
-        d.rect(24, 5, 3, 1, "s");
+        d.ellipse(26, 6, 8, 2, "S");
+        d.ellipse(39, 10, 6, 2, "S");
+        d.rect(31, 5, 5, 1, "S");
+        d.rect(45, 9, 3, 1, "S");
       }
     });
   }
 
-  // 棕熊：圆身、小耳、浅色口鼻
+  // 棕熊
   function bearSprite(){
-    return sprite(36, 25, BEAR_PAL, function(d){
-      d.ellipse(21, 15, 9, 6, "B");        // 身体
-      d.ellipse(10, 12, 5, 5, "B");        // 头
-      d.ellipse(7, 7, 2, 2, "B");          // 耳
-      d.ellipse(13, 7, 2, 2, "B");
-      d.ellipse(16, 16, 4, 4, "w");        // 胸前高光
-      d.ellipse(5, 14, 3, 2, "n");         // 口鼻
-      d.rect(4, 14, 3, 1, "n");
-      d.rect(8, 11, 2, 2, "e");            // 眼
-      d.rect(12, 11, 2, 2, "e");
-      d.rect(9, 16, 2, 1, "l");            // 鼻
-      d.rect(14, 20, 3, 5, "b");           // 腿
-      d.rect(19, 21, 3, 4, "b");
-      d.rect(26, 20, 3, 5, "b");
-      d.rect(31, 21, 3, 4, "b");
-      d.rect(14, 24, 3, 1, "l");
-      d.rect(26, 24, 3, 1, "l");
-      d.rect(30, 12, 2, 3, "b");           // 短尾
+    return sprite(48, 36, BEAR_PAL, function(d){
+      d.ellipse(27, 21, 13, 9, "B");         // 身体
+      d.ellipse(27, 16, 11, 5, "A");         // 背部高光
+      d.ellipse(28, 27, 10, 3, "C");         // 腹部暗部
+      d.ellipse(20, 24, 7, 4, "L");          // 浅色胸腹
+      d.ellipse(12, 15, 7, 7, "B");          // 头
+      d.ellipse(12, 12, 5, 3, "A");
+      d.ellipse(6, 7, 3, 3, "B");            // 耳朵
+      d.ellipse(17, 7, 3, 3, "B");
+      d.ellipse(7, 8, 1, 1, "L");
+      d.ellipse(16, 8, 1, 1, "L");
+      d.ellipse(6, 17, 4, 3, "M");           // 口鼻
+      d.rect(3, 17, 3, 2, "M");
+      d.rect(4, 15, 2, 2, "N");              // 鼻子
+      d.rect(9, 13, 2, 2, "E");              // 眼睛
+      d.rect(15, 13, 2, 2, "E");
+      d.rect(10, 12, 1, 1, "W");
+      d.rect(16, 12, 1, 1, "W");
+      d.rect(9, 19, 3, 1, "P");              // 嘴
+      d.rect(15, 24, 5, 8, "B");             // 四肢
+      d.rect(22, 25, 5, 7, "B");
+      d.rect(31, 24, 5, 8, "B");
+      d.rect(38, 25, 5, 7, "B");
+      d.rect(15, 31, 5, 2, "P");
+      d.rect(31, 31, 5, 2, "P");
+      d.ellipse(41, 16, 2, 2, "C");          // 短尾
     });
   }
 
-  // 冬眠棕熊：蜷缩在洞穴里
+  // 冬眠棕熊
   function bearSleepSprite(){
-    return sprite(30, 20, BEAR_PAL, function(d){
-      d.ellipse(16, 12, 9, 5, "B");        // 蜷起的身体
-      d.ellipse(7, 11, 4, 4, "B");         // 头
-      d.ellipse(5, 7, 2, 2, "B");          // 耳
-      d.ellipse(9, 7, 2, 2, "B");
-      d.ellipse(3, 13, 3, 2, "n");         // 口鼻
-      d.rect(2, 11, 2, 1, "l");            // 闭着的眼
-      d.rect(6, 9, 1, 1, "l");
-      d.ellipse(18, 10, 5, 3, "w");        // 背部高光
-      d.rect(12, 15, 3, 2, "b");
-      d.rect(20, 15, 3, 2, "b");
+    return sprite(46, 26, BEAR_PAL, function(d){
+      d.ellipse(25, 15, 13, 6, "B");         // 蜷起的身体
+      d.ellipse(25, 12, 11, 3, "A");         // 背部高光
+      d.ellipse(27, 18, 10, 3, "C");
+      d.ellipse(11, 14, 5, 4, "B");          // 头
+      d.ellipse(7, 9, 2, 2, "B");            // 耳
+      d.ellipse(14, 9, 2, 2, "B");
+      d.ellipse(5, 16, 3, 2, "M");           // 口鼻
+      d.rect(4, 15, 2, 1, "P");
+      d.rect(6, 13, 2, 1, "P");              // 闭眼
+      d.rect(12, 12, 1, 1, "P");
+      d.rect(18, 19, 4, 2, "B");             // 前爪
+      d.rect(30, 19, 4, 2, "B");
     });
   }
 
@@ -1428,37 +1504,34 @@
 
   function animalsSVG(code){
     if(code === "winter"){
-      // 冬季：野牛在雪地；棕熊在洞穴里冬眠
-      return '<ellipse cx="742" cy="216" rx="96" ry="20" fill="#dbe7f4"/>'
-        + '<path d="M646,218 Q742,144 838,218 Z" fill="#cbbba6"/>'
-        + '<path d="M672,218 Q742,154 812,218 Z" fill="#9d8873"/>'
-        + '<ellipse cx="742" cy="215" rx="42" ry="17" fill="#1c130d"/>'
-        + '<ellipse cx="742" cy="221" rx="36" ry="10" fill="#3a2a1c"/>'
-        + pixelGroup(PIXEL.bearSleep, 2.2, 712, 178)
+      return '<ellipse cx="742" cy="216" rx="98" ry="20" fill="#dbe7f4"/>'
+        + '<path d="M642,218 Q742,142 842,218 Z" fill="#cbbba6"/>'
+        + '<path d="M670,218 Q742,152 814,218 Z" fill="#9d8873"/>'
+        + '<ellipse cx="742" cy="215" rx="44" ry="18" fill="#1c130d"/>'
+        + '<ellipse cx="742" cy="221" rx="38" ry="10" fill="#3a2a1c"/>'
+        + pixelGroup(PIXEL.bearSleep, 1.55, 706, 187)
         + '<g fill="#ffffff" opacity=".92" font-family="monospace" font-size="12">'
-        + '<text x="788" y="186">z</text><text x="800" y="174">Z</text><text x="814" y="162">z</text></g>'
+        + '<text x="790" y="184">z</text><text x="802" y="172">Z</text><text x="816" y="160">z</text></g>'
         + '<ellipse cx="700" cy="196" rx="16" ry="5" fill="#eef4fb" opacity=".85"/>'
-        + pixelGroup(PIXEL.bisonSnow, 2.1, 430, 161)
-        + '<ellipse cx="482" cy="216" rx="60" ry="7" fill="rgba(10,25,45,.20)"/>';
+        + pixelGroup(PIXEL.bisonSnow, 1.35, 408, 164)
+        + '<ellipse cx="462" cy="216" rx="62" ry="7" fill="rgba(10,25,45,.20)"/>';
     }
     if(code === "spring"){
-      // 春季：棕熊结束冬眠出洞
-      return pixelGroup(PIXEL.bison, 2.1, 392, 162)
-        + '<ellipse cx="444" cy="216" rx="58" ry="7" fill="rgba(10,25,45,.18)"/>'
-        + pixelGroup(PIXEL.bear, 2.2, 650, 162)
-        + '<ellipse cx="700" cy="216" rx="46" ry="6" fill="rgba(10,25,45,.18)"/>';
+      return pixelGroup(PIXEL.bison, 1.35, 380, 164)
+        + '<ellipse cx="434" cy="216" rx="60" ry="7" fill="rgba(10,25,45,.18)"/>'
+        + pixelGroup(PIXEL.bear, 1.5, 646, 161)
+        + '<ellipse cx="694" cy="216" rx="48" ry="6" fill="rgba(10,25,45,.18)"/>';
     }
     if(code === "summer"){
-      return pixelGroup(PIXEL.bison, 2.2, 470, 160)
-        + '<ellipse cx="524" cy="216" rx="60" ry="7" fill="rgba(10,25,45,.18)"/>'
-        + pixelGroup(PIXEL.bear, 2.1, 680, 164)
-        + '<ellipse cx="726" cy="216" rx="44" ry="6" fill="rgba(10,25,45,.18)"/>';
+      return pixelGroup(PIXEL.bison, 1.4, 462, 163)
+        + '<ellipse cx="518" cy="216" rx="62" ry="7" fill="rgba(10,25,45,.18)"/>'
+        + pixelGroup(PIXEL.bear, 1.45, 668, 163)
+        + '<ellipse cx="714" cy="216" rx="48" ry="6" fill="rgba(10,25,45,.18)"/>';
     }
-    // 秋季：两种动物在林间觅食
-    return pixelGroup(PIXEL.bison, 2.1, 400, 162)
-      + '<ellipse cx="450" cy="216" rx="58" ry="7" fill="rgba(10,25,45,.18)"/>'
-      + pixelGroup(PIXEL.bear, 2.1, 690, 164)
-      + '<ellipse cx="734" cy="216" rx="44" ry="6" fill="rgba(10,25,45,.18)"/>';
+    return pixelGroup(PIXEL.bison, 1.35, 396, 164)
+      + '<ellipse cx="450" cy="216" rx="60" ry="7" fill="rgba(10,25,45,.18)"/>'
+      + pixelGroup(PIXEL.bear, 1.45, 682, 163)
+      + '<ellipse cx="728" cy="216" rx="48" ry="6" fill="rgba(10,25,45,.18)"/>';
   }
 
   // ---------------- 白俄罗斯节日 / 纪念日主题 ----------------
@@ -1529,6 +1602,87 @@
       sky:"linear-gradient(165deg,#081f1d 0%,#14443a 45%,#3d7a5c 100%)",
       deco:[["7%","74%",26,"🔥"],["89%","72%",24,"🔥"],["47%","6%",22,"🌿"]]}
   };
+  // ---------------- 背景选择（季节 / 节日预览；节日当天强制） ----------------
+  var BG_KEY = "be_bg_pref";
+  var bgPref = "auto";
+  try { bgPref = localStorage.getItem(BG_KEY) || "auto"; } catch(eBG){}
+  var BG_TXT = {
+    ru:{auto:"Авто (сезон)",seasons:"Сезоны",holidays:"Праздники",forced:"Праздничный фон (авто)"},
+    be:{auto:"Аўта (сезон)",seasons:"Сезоны",holidays:"Святы",forced:"Святочнае фона (аўта)"},
+    en:{auto:"Auto (season)",seasons:"Seasons",holidays:"Holidays",forced:"Holiday background (auto)"},
+    zh:{auto:"自动（按季节）",seasons:"季节",holidays:"节日/纪念日",forced:"节日背景（自动）"},
+    hi:{auto:"ऑटो (मौसम)",seasons:"मौसम",holidays:"त्योहार",forced:"त्योहार पृष्ठभूमि"},
+    si:{auto:"ස්වයංක්‍රීය (සෘතුව)",seasons:"සෘතු",holidays:"උත්සව",forced:"උත්සව පසුබිම"},
+    ta:{auto:"தானியங்கி (பருவம்)",seasons:"பருவங்கள்",holidays:"பண்டிகைகள்",forced:"பண்டிகை பின்னணி"}
+  };
+  var BG_SEASONS = [
+    ["spring",{ru:"Весна",be:"Вясна",en:"Spring",zh:"春季",hi:"वसंत",si:"වසන්තය",ta:"வசந்தம்"}],
+    ["summer",{ru:"Лето",be:"Лета",en:"Summer",zh:"夏季",hi:"ग्रीष्म",si:"ග්‍රීෂ්මය",ta:"கோடை"}],
+    ["autumn",{ru:"Осень",be:"Восень",en:"Autumn",zh:"秋季",hi:"शरद",si:"ශරත්",ta:"இலையுதிர்"}],
+    ["winter",{ru:"Зима",be:"Зіма",en:"Winter",zh:"冬季",hi:"शीत",si:"ශීත",ta:"குளிர்"}]
+  ];
+  function bgTxt(key){ var t0 = BG_TXT[LANG] || BG_TXT.en; return t0[key] || BG_TXT.en[key]; }
+  function bgName(dict){ return dict[LANG] || dict.en || dict.ru; }
+  function forcedHoliday(){
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    var rad = orthodoxEaster(y);
+    rad.setDate(rad.getDate() + 9);
+    if(m === rad.getMonth() + 1 && d === rad.getDate()) return ["radunitsa", HOLIDAYS.radunitsa];
+    if(m === 5 && d === nthSunday(y, 5, 2)) return ["flagday", HOLIDAYS.flagday];
+    var map = {"1-1":"newyear","1-7":"orthchristmas","3-8":"march8","5-1":"may1",
+      "5-9":"victory","7-3":"independence","11-7":"october","12-25":"cathchristmas",
+      "2-23":"defender","3-15":"constitution","4-2":"apr2","9-17":"unityday",
+      "4-26":"chernobyl","6-22":"wwii","7-6":"kupala","7-7":"kupala"};
+    var id = map[m + "-" + d];
+    return id ? [id, HOLIDAYS[id]] : null;
+  }
+  function renderBgSwitch(){
+    var sel = document.getElementById("bgSel");
+    if(!sel) return;
+    var forced = forcedHoliday();
+    var needBuild = (!sel.options.length || sel.getAttribute("data-lang") !== LANG);
+    if(needBuild){
+      var html = '<option value="auto">' + esc(bgTxt("auto")) + '</option>';
+      html += '<optgroup label="' + esc(bgTxt("seasons")) + '">';
+      BG_SEASONS.forEach(function(pair){
+        html += '<option value="' + pair[0] + '">' + esc(bgName(pair[1])) + '</option>';
+      });
+      html += '</optgroup><optgroup label="' + esc(bgTxt("holidays")) + '">';
+      Object.keys(HOLIDAYS).forEach(function(id){
+        html += '<option value="hol:' + id + '">' + HOLIDAYS[id].emoji + ' '
+              + esc(bgName(HOLIDAYS[id].names)) + '</option>';
+      });
+      html += '</optgroup>';
+      sel.innerHTML = html;
+      sel.setAttribute("data-lang", LANG);
+      sel.onchange = function(ev){
+        var v = ev.target.value;
+        if(forcedHoliday()) return;
+        bgPref = v;
+        try { localStorage.setItem(BG_KEY, v); } catch(eStore){}
+        renderSeason();
+      };
+    }
+    if(forced){
+      sel.value = "hol:" + forced[0];
+      sel.disabled = true;
+      sel.title = bgTxt("forced");
+    } else {
+      sel.value = (bgPref === "auto" || bgPref.indexOf("hol:") === 0 || SCENES[bgPref]) ? bgPref : "auto";
+      sel.disabled = false;
+      sel.removeAttribute("title");
+    }
+  }
+  function resolveHoliday(){
+    var forced = forcedHoliday();
+    if(forced) return {hol: forced, forced: true};
+    if(bgPref && bgPref.indexOf("hol:") === 0){
+      var id = bgPref.slice(4);
+      if(HOLIDAYS[id]) return {hol: [id, HOLIDAYS[id]], forced: false};
+    }
+    return {hol: null, forced: false};
+  }
+
   function todayHoliday(){
     var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
     var rad = orthodoxEaster(y);
@@ -1542,10 +1696,10 @@
     var id = map[m + "-" + d];
     return id ? [id, HOLIDAYS[id]] : null;
   }
-  function applyHoliday(){
+  function applyHoliday(theme){
     var hero = document.querySelector(".hero");
     if(!hero) return;
-    var hit = todayHoliday();
+    var hit = theme ? (theme.hol || null) : todayHoliday();
     var badge = document.getElementById("holidayBadge");
     var deco = document.getElementById("holidayDeco");
     if(!hit){
@@ -1561,11 +1715,14 @@
       badge = document.createElement("div");
       badge.id = "holidayBadge";
       badge.className = "holiday-badge";
-      hero.appendChild(badge);
+      var _titleBox = document.querySelector(".hero-top > div") || hero;
+      _titleBox.appendChild(badge);
     }
     badge.style.display = "";
     var nm = h.names[LANG] || h.names.en || h.names.ru;
-    badge.innerHTML = '<span class="hb-emoji">' + h.emoji + '</span><span>' + esc(nm) + '</span>';
+    var lockTxt = (theme && theme.forced) ? "🔒 " : "";
+    badge.innerHTML = '<span class="hb-emoji">' + h.emoji + '</span><span>'
+      + lockTxt + esc(nm) + '</span>';
     if(!deco){
       deco = document.createElement("div");
       deco.id = "holidayDeco";
@@ -1620,12 +1777,17 @@
   }
   function renderSeason(){
     var m = new Date().getMonth() + 1;
-    var code = (m === 12 || m <= 2) ? "winter" : (m <= 5 ? "spring" : (m <= 8 ? "summer" : "autumn"));
+    var autoCode = (m === 12 || m <= 2) ? "winter" : (m <= 5 ? "spring" : (m <= 8 ? "summer" : "autumn"));
+    var resolved = {hol: null, forced: false};
+    try { resolved = resolveHoliday(); } catch(eRes){}
+    var code = autoCode;
+    if(!resolved.forced && SCENES[bgPref]) code = bgPref;
     var se = SCENES[code];
     document.body.setAttribute("data-season", code);
     var hero = document.querySelector(".hero");
     if(hero) hero.style.background = se.sky;
-    try { applyHoliday(); } catch(eHoliday){}
+    try { applyHoliday(resolved); } catch(eHoliday){}
+    try { renderBgSwitch(); } catch(eSwitch){}
     var box = document.getElementById("seasonScene");
     if(!box) return;
     var svg = sceneSVG(se, code);
