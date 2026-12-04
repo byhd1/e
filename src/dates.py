@@ -211,7 +211,7 @@ def extract_datetimes(text, ref_dt):
 
     # 1) 日期区间：с 3 по 10 декабря / 3-10 декабря
     range_pat = re.compile(
-        r"(?:\bс\s+)?(\d{1,2})\s*(?:-|–|—|по|до)\s*(\d{1,2})\s*(" + MONTH_RE + r")"
+        r"(?:\bс\s+)?(\d{1,2})\s*(?:-|–|—|по|до|и|,)\s*(\d{1,2})\s*(" + MONTH_RE + r")"
         r"(?:\s+(\d{4}))?", re.UNICODE)
     for m in range_pat.finditer(low):
         d1, d2 = int(m.group(1)), int(m.group(2))

@@ -247,6 +247,12 @@ TRANSPORT_SCHEDULE_RE = re.compile(
     r"отмен[а-яё]*\s+(?:рейс|поезд|автобус)|"
     r"(?:рейс|поезд|автобус)[а-яё]*\s+(?:отмен|измен|перенес|продл))", re.I)
 
+# 招聘广告：不是活动（即使有"приглашает"也不放行）
+JOB_AD_RE = re.compile(
+    r"(приглаша\w*\s+на\s+работ|ваканси\w*|требу\w*\s+(?:на\s+)?работ|"
+    r"комплектовщик|зарплат\w*|оклад\w*|собеседован\w*|трудоустро\w*|"
+    r"резюме|работа\s+на\s+склад|сеть\s+магазинов\s+приглашает)", re.I)
+
 # 公共交通新闻（票务/线路/票价/支付/时刻）：不是活动，归入法律法规
 TRANSIT_NEWS_RE = re.compile(
     r"(общественн\w*\s+транспорт|городск\w*\s+транспорт|"
@@ -369,6 +375,9 @@ def is_likely_event(text, ref_dt, min_score=1):
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
     _first = (text or "").strip().split("\n")[0]
+    # 招聘广告一律不是活动
+    if JOB_AD_RE.search(text):
+        return False, None
     # 硬广（返现/折扣/促销）不算活动
     if HARD_AD_RE.search(text) and AD_CONTEXT_RE.search(text) \
             and not ORGANIZER_RE.search(_first):
@@ -690,6 +699,42 @@ def clean_address(addr):
 
 # ---------------------------------------------------------------- 归一化
 
+def _expand_occurrences(text, primary, time_val, ref_dt):
+    """优先用"场次列表"；若整条活动本身是 2–3 天连续区间，则按天展开。"""
+    occs = expand_short_ranges(dates.extract_schedule(text, ref_dt))
+    if not occs and primary and primary.get("end_date"):
+        occs = expand_short_ranges([{
+            "date": primary["date"],
+            "end_date": primary.get("end_date"),
+            "time": time_val,
+            "all_day": primary.get("all_day"),
+        }])
+    return occs
+
+
+def expand_short_ranges(occs):
+    """把跨度 2–3 天的连续活动展开为按天条目；更长区间保持"区间"显示。"""
+    from datetime import date as _date, timedelta as _td
+    out = []
+    for o in occs or []:
+        ed = o.get("end_date")
+        if ed and ed > o.get("date", ""):
+            try:
+                span = (_date.fromisoformat(ed) - _date.fromisoformat(o["date"])).days
+            except ValueError:
+                span = 0
+            if 1 <= span <= 3:
+                cur = _date.fromisoformat(o["date"])
+                end = _date.fromisoformat(ed)
+                while cur <= end:
+                    out.append({"date": cur.isoformat(), "end_date": None,
+                                "time": o.get("time"), "all_day": o.get("all_day")})
+                    cur += _td(days=1)
+                continue
+        out.append(o)
+    return out
+
+
 def build_event(raw, source, ref_dt=None):
     """把采集器原始条目转成统一事件；不是活动则返回 None。"""
     ref_dt = ref_dt or util.now_minsk()
@@ -823,5 +868,5 @@ def build_event(raw, source, ref_dt=None):
         "is_free": _free,
         "url": raw.get("url") or source.get("url"),
         "posted_at": raw.get("posted_at"),
-        "occurrences": dates.extract_schedule(text, ref_dt),
+        "occurrences": _expand_occurrences(text, primary, time_val, ref_dt),
     }

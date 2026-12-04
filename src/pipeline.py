@@ -12,7 +12,7 @@
 import argparse
 import re
 import sys
-from datetime import timedelta
+from datetime import date, timedelta
 
 from . import dates, extract, site, store, telegram, util
 
@@ -202,6 +202,8 @@ def build(cfg):
         if extract.HARD_AD_RE.search(blob) and extract.AD_CONTEXT_RE.search(blob) \
                 and not extract.ORGANIZER_RE.search(title):
             return "规则：商业促销广告"
+        if extract.JOB_AD_RE.search(blob):
+            return "规则：招聘广告"
         if extract.NEWS_STORY_RE.search(title) and not extract.ORGANIZER_RE.search(title):
             return "规则：个人新闻/故事"
         if extract.SPORT_RESULT_RE.search(title) and extract.SPORT_CONTEXT_RE.search(title):
@@ -304,6 +306,18 @@ def build(cfg):
             city_fixed += 1
     if city_fixed:
         util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
+
+    # 短区间（2–3 天）按单日展示：确保每天一张卡片，而不是"区间+某一天"
+    for e in events:
+        ed, dd = e.get("end_date"), e.get("date")
+        if ed and dd and ed > dd:
+            try:
+                span = (date.fromisoformat(ed) - date.fromisoformat(dd)).days
+            except ValueError:
+                span = 99
+            if 1 <= span <= 3:
+                e["end_date"] = None
+                e["start_date"] = None
 
     # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
     from difflib import SequenceMatcher
@@ -623,13 +637,20 @@ def build(cfg):
             continue
         prim = dates.pick_primary(cands, _ref)
         if prim and prim["date"] != e.get("date"):
-            e["date"] = prim["date"]
-            if prim.get("start_date") and not e.get("start_date"):
-                e["start_date"] = prim["start_date"]
-            e["end_date"] = prim.get("end_date")
-            if prim.get("time"):
-                e["time"] = prim["time"]
-            date_fixed += 1
+            _p_start = prim["date"]
+            _p_end = prim.get("end_date") or prim["date"]
+            _cur = e.get("date") or ""
+            if _p_start <= _cur <= _p_end:
+                # 当前日期落在解析区间内（如按天展开的条目）→ 保留，不改成区间起点
+                pass
+            else:
+                e["date"] = prim["date"]
+                if prim.get("start_date") and not e.get("start_date"):
+                    e["start_date"] = prim["start_date"]
+                e["end_date"] = prim.get("end_date")
+                if prim.get("time"):
+                    e["time"] = prim["time"]
+                date_fixed += 1
         _keep.append(e)
     events = _keep
     if date_fixed:

@@ -1298,76 +1298,121 @@
       : "<li>" + esc(t("auditEmpty")) + "</li>";
   }
 
-  // ---------------- 像素风动物：欧洲野牛 / 棕熊 ----------------
+  // ---------------- 像素风动物：欧洲野牛 / 棕熊（栅格绘制） ----------------
+  var BISON_PAL = {B:"#3d2b1b", b:"#2a1c10", w:"#5d4227", h:"#e6d7b2",
+                   n:"#9c7d59", l:"#1d130c", e:"#f7f2e6", s:"#eef4fb"};
+  var BEAR_PAL = {B:"#6f4a28", b:"#4c3118", w:"#8b5e34", n:"#d2ab77",
+                  l:"#33200e", e:"#1a120a", s:"#eef4fb"};
+  function sprite(w, h, pal, draw){
+    var grid = [];
+    for(var y = 0; y < h; y++){
+      var row = [];
+      for(var x = 0; x < w; x++) row.push(".");
+      grid.push(row);
+    }
+    function set(x, y, col){
+      x = Math.round(x); y = Math.round(y);
+      if(x >= 0 && x < w && y >= 0 && y < h) grid[y][x] = col;
+    }
+    var api = {
+      set: set,
+      rect: function(x, y, ww, hh, col){
+        for(var yy = y; yy < y + hh; yy++)
+          for(var xx = x; xx < x + ww; xx++) set(xx, yy, col);
+      },
+      ellipse: function(cx, cy, rx, ry, col){
+        for(var yy = Math.floor(cy - ry); yy <= cy + ry; yy++)
+          for(var xx = Math.floor(cx - rx); xx <= cx + rx; xx++){
+            var dx = (xx - cx) / rx, dy = (yy - cy) / ry;
+            if(dx * dx + dy * dy <= 1.05) set(xx, yy, col);
+          }
+      }
+    };
+    draw(api);
+    return {map: grid.map(function(r){ return r.join(""); }), pal: pal};
+  }
+
+  // 欧洲野牛：大驼峰、低头、双角、胡须、四条腿
+  function bisonSprite(snow){
+    return sprite(46, 26, BISON_PAL, function(d){
+      d.ellipse(24, 15, 13, 7, "B");       // 躯干
+      d.ellipse(16, 9, 7, 5, "B");         // 肩部驼峰
+      d.ellipse(34, 15, 6, 5, "B");        // 后臀
+      d.ellipse(9, 16, 6, 5, "B");         // 头
+      d.ellipse(13, 17, 5, 4, "w");        // 前胸鬃毛
+      d.ellipse(16, 10, 5, 3, "w");        // 驼峰高光
+      d.ellipse(5, 19, 4, 3, "n");         // 口鼻
+      d.rect(2, 19, 3, 2, "n");
+      d.ellipse(8, 9, 3, 2, "h");          // 角
+      d.rect(7, 10, 2, 2, "h");
+      d.ellipse(13, 8, 3, 2, "h");
+      d.rect(8, 15, 2, 2, "e");            // 眼
+      d.rect(8, 16, 1, 1, "l");
+      d.rect(6, 21, 3, 3, "b");            // 胡须
+      d.rect(11, 21, 3, 3, "b");
+      d.rect(13, 20, 3, 6, "b");           // 腿
+      d.rect(18, 21, 3, 5, "b");
+      d.rect(28, 20, 3, 6, "b");
+      d.rect(34, 21, 3, 5, "b");
+      d.rect(13, 25, 3, 1, "l");           // 蹄
+      d.rect(18, 25, 3, 1, "l");
+      d.rect(28, 25, 3, 1, "l");
+      d.rect(34, 25, 3, 1, "l");
+      d.rect(41, 13, 2, 5, "b");           // 尾巴
+      if(snow){
+        d.ellipse(20, 6, 5, 2, "s");
+        d.ellipse(28, 8, 4, 2, "s");
+        d.rect(24, 5, 3, 1, "s");
+      }
+    });
+  }
+
+  // 棕熊：圆身、小耳、浅色口鼻
+  function bearSprite(){
+    return sprite(36, 25, BEAR_PAL, function(d){
+      d.ellipse(21, 15, 9, 6, "B");        // 身体
+      d.ellipse(10, 12, 5, 5, "B");        // 头
+      d.ellipse(7, 7, 2, 2, "B");          // 耳
+      d.ellipse(13, 7, 2, 2, "B");
+      d.ellipse(16, 16, 4, 4, "w");        // 胸前高光
+      d.ellipse(5, 14, 3, 2, "n");         // 口鼻
+      d.rect(4, 14, 3, 1, "n");
+      d.rect(8, 11, 2, 2, "e");            // 眼
+      d.rect(12, 11, 2, 2, "e");
+      d.rect(9, 16, 2, 1, "l");            // 鼻
+      d.rect(14, 20, 3, 5, "b");           // 腿
+      d.rect(19, 21, 3, 4, "b");
+      d.rect(26, 20, 3, 5, "b");
+      d.rect(31, 21, 3, 4, "b");
+      d.rect(14, 24, 3, 1, "l");
+      d.rect(26, 24, 3, 1, "l");
+      d.rect(30, 12, 2, 3, "b");           // 短尾
+    });
+  }
+
+  // 冬眠棕熊：蜷缩在洞穴里
+  function bearSleepSprite(){
+    return sprite(30, 20, BEAR_PAL, function(d){
+      d.ellipse(16, 12, 9, 5, "B");        // 蜷起的身体
+      d.ellipse(7, 11, 4, 4, "B");         // 头
+      d.ellipse(5, 7, 2, 2, "B");          // 耳
+      d.ellipse(9, 7, 2, 2, "B");
+      d.ellipse(3, 13, 3, 2, "n");         // 口鼻
+      d.rect(2, 11, 2, 1, "l");            // 闭着的眼
+      d.rect(6, 9, 1, 1, "l");
+      d.ellipse(18, 10, 5, 3, "w");        // 背部高光
+      d.rect(12, 15, 3, 2, "b");
+      d.rect(20, 15, 3, 2, "b");
+    });
+  }
+
   var PIXEL = {
-    bison: { pal:{B:"#43301f", b:"#2f2113", h:"#e8d9b0", l:"#1f140d", e:"#0d0805",
-               n:"#b09472", D:"#2a1d12", d:"#1b120a", s:"#eef4fb"},
-      map:[
-        "..............................",
-        "..........BBBBBBBB............",
-        "........BBBBBBBBBBBB..........",
-        ".......BBBBBBBBBBBBBBB........",
-        "..hh..BBBBBBBBBBBBBBBBB.......",
-        ".hhh.DBBBBBBBBBBBBBBBBBB......",
-        ".hhh.DDDDBBBBBBBBBBBBBBBB.....",
-        "..e.DDDDDDBBBBBBBBBBBBBBBBB...",
-        "..nDDDDDDDbbbbbbbbbbbbbbbbbbb.",
-        "..nnDDDDDbbbbbbbbbbbbbbbbbbbbb",
-        "..nnnDDbbbbbbbbbbbbbbbbbbbbbbb",
-        "...nnnbbbbbbbbbbbbbbbbbbbbbbbb",
-        ".....ll....ll......ll....ll...",
-        ".....ll....ll......ll....ll...",
-        "....lll...lll.....lll...lll..."
-      ]},
-    bisonSnow: { pal:{B:"#43301f", b:"#2f2113", h:"#e8d9b0", l:"#1f140d", e:"#0d0805",
-               n:"#b09472", D:"#2a1d12", d:"#1b120a", s:"#eef4fb"},
-      map:[
-        "..............................",
-        "..........sBBBBBs.............",
-        "........sBBBBBBBBBss..........",
-        ".......BBBBBBBBBBBBsBs........",
-        "..hh..BBBBBBBsBBBBBBBBB.......",
-        ".hhh.DBBBBBBBBBBBBBBBBBB......",
-        ".hhh.DDDDBBBBBBBBBBBBBBBB.....",
-        "..e.DDDDDDBBBBBBBBBBBBBBBBB...",
-        "..nDDDDDDDbbbbbbbbbbbbbbbbbbb.",
-        "..nnDDDDDbbbbbbbbbbbbbbbbbbbbb",
-        "..nnnDDbbbbbbbbbbbbbbbbbbbbbbb",
-        "...nnnbbbbbbbbbbbbbbbbbbbbbbbb",
-        ".....ll....ll......ll....ll...",
-        ".....ll....ll......ll....ll...",
-        "....lll...lll.....lll...lll..."
-      ]},    bear: { pal:{B:"#8a5f36", b:"#6b4a2a", m:"#d3ad79", e:"#1a120a", l:"#3d2915"},
-      map:[
-        "..................",
-        "...bb........bb...",
-        "..bbbb......bbbb..",
-        "..bbBBBBBBBBBBbb..",
-        "...BBBBBBBBBBBB...",
-        "..BBBBBBBBBBBBBB..",
-        "..BBBBBBBBBBBBBB..",
-        "..BBmmmmmmBBmmmm..",
-        "..BBmeemmmBBmeem..",
-        "..BBmmmmmmBBmmmm..",
-        "...BBBBBBBBBBBB...",
-        "..bbbbbbbbbbbbbb..",
-        "..bb..bbbbbb..bb..",
-        "..bb..bbbbbb..bb..",
-        "..ll..ll..ll..ll..",
-        "..ll..ll..ll..ll.."
-      ]},
-    bearSleep: { pal:{B:"#7a5230", b:"#5a3d22", m:"#c9a06a", e:"#1a120a"},
-      map:[
-        "..................",
-        "....bb......bb....",
-        "...bbbbbbbbbbbb...",
-        "..bbbbbbbbbbbbbb..",
-        "..bbmmmmbbbbmmmm..",
-        "..bbmemeBBBBmeme..",
-        "...bbbbbbbbbbbb...",
-        "....bbbbbbbbbb...."
-      ]}
+    bison: bisonSprite(false),
+    bisonSnow: bisonSprite(true),
+    bear: bearSprite(),
+    bearSleep: bearSleepSprite()
   };
+
   function pixelGroup(px, scale, x, y){
     var g = '<g transform="translate('+x+','+y+') scale('+scale+')" shape-rendering="crispEdges">';
     var map = px.map, pal = px.pal;
@@ -1380,39 +1425,40 @@
     }
     return g + '</g>';
   }
+
   function animalsSVG(code){
     if(code === "winter"){
-      // 冬季：野牛在雪地散步；棕熊在洞穴里冬眠（zZz）
+      // 冬季：野牛在雪地；棕熊在洞穴里冬眠
       return '<ellipse cx="742" cy="216" rx="96" ry="20" fill="#dbe7f4"/>'
         + '<path d="M646,218 Q742,144 838,218 Z" fill="#cbbba6"/>'
         + '<path d="M672,218 Q742,154 812,218 Z" fill="#9d8873"/>'
-        + '<ellipse cx="742" cy="214" rx="40" ry="17" fill="#1c130d"/>'
-        + '<ellipse cx="742" cy="220" rx="34" ry="10" fill="#3a2a1c"/>'
-        + pixelGroup(PIXEL.bearSleep, 2.4, 722, 188)
+        + '<ellipse cx="742" cy="215" rx="42" ry="17" fill="#1c130d"/>'
+        + '<ellipse cx="742" cy="221" rx="36" ry="10" fill="#3a2a1c"/>'
+        + pixelGroup(PIXEL.bearSleep, 2.2, 712, 178)
         + '<g fill="#ffffff" opacity=".92" font-family="monospace" font-size="12">'
-        + '<text x="792" y="186">z</text><text x="804" y="174">Z</text><text x="818" y="162">z</text></g>'
+        + '<text x="788" y="186">z</text><text x="800" y="174">Z</text><text x="814" y="162">z</text></g>'
         + '<ellipse cx="700" cy="196" rx="16" ry="5" fill="#eef4fb" opacity=".85"/>'
-        + pixelGroup(PIXEL.bisonSnow, 3.3, 430, 150)
-        + '<ellipse cx="477" cy="216" rx="66" ry="7" fill="rgba(10,25,45,.20)"/>';
+        + pixelGroup(PIXEL.bisonSnow, 2.1, 430, 161)
+        + '<ellipse cx="482" cy="216" rx="60" ry="7" fill="rgba(10,25,45,.20)"/>';
     }
     if(code === "spring"){
-      // 春季：棕熊结束冬眠出洞，和野牛一起活动
-      return pixelGroup(PIXEL.bison, 3.3, 400, 158)
-        + '<ellipse cx="447" cy="214" rx="62" ry="7" fill="rgba(10,25,45,.18)"/>'
-        + pixelGroup(PIXEL.bear, 3.2, 648, 164)
-        + '<ellipse cx="703" cy="214" rx="48" ry="6" fill="rgba(10,25,45,.18)"/>';
+      // 春季：棕熊结束冬眠出洞
+      return pixelGroup(PIXEL.bison, 2.1, 392, 162)
+        + '<ellipse cx="444" cy="216" rx="58" ry="7" fill="rgba(10,25,45,.18)"/>'
+        + pixelGroup(PIXEL.bear, 2.2, 650, 162)
+        + '<ellipse cx="700" cy="216" rx="46" ry="6" fill="rgba(10,25,45,.18)"/>';
     }
     if(code === "summer"){
-      return pixelGroup(PIXEL.bison, 3.4, 470, 156)
-        + '<ellipse cx="518" cy="214" rx="66" ry="7" fill="rgba(10,25,45,.18)"/>'
-        + pixelGroup(PIXEL.bear, 3.1, 680, 168)
-        + '<ellipse cx="730" cy="214" rx="44" ry="6" fill="rgba(10,25,45,.18)"/>';
+      return pixelGroup(PIXEL.bison, 2.2, 470, 160)
+        + '<ellipse cx="524" cy="216" rx="60" ry="7" fill="rgba(10,25,45,.18)"/>'
+        + pixelGroup(PIXEL.bear, 2.1, 680, 164)
+        + '<ellipse cx="726" cy="216" rx="44" ry="6" fill="rgba(10,25,45,.18)"/>';
     }
-    // 秋季：两种动物都在林间觅食
-    return pixelGroup(PIXEL.bison, 3.2, 410, 160)
-      + '<ellipse cx="456" cy="214" rx="64" ry="7" fill="rgba(10,25,45,.18)"/>'
-      + pixelGroup(PIXEL.bear, 3.1, 692, 167)
-      + '<ellipse cx="740" cy="214" rx="46" ry="6" fill="rgba(10,25,45,.18)"/>';
+    // 秋季：两种动物在林间觅食
+    return pixelGroup(PIXEL.bison, 2.1, 400, 162)
+      + '<ellipse cx="450" cy="216" rx="58" ry="7" fill="rgba(10,25,45,.18)"/>'
+      + pixelGroup(PIXEL.bear, 2.1, 690, 164)
+      + '<ellipse cx="734" cy="216" rx="44" ry="6" fill="rgba(10,25,45,.18)"/>';
   }
 
   // ---------------- 白俄罗斯节日 / 纪念日主题 ----------------
@@ -1566,7 +1612,7 @@
       + '<path d="M0,186 Q220,150 460,176 T860,166 T1200,190 L1200,240 L0,240Z" fill="rgba(220,232,247,.45)"/>'
       + '<path d="M0,214 Q320,186 640,206 T1200,214 L1200,240 L0,240Z" fill="rgba(255,255,255,.62)"/>'
       + PINES + CHURCH
-      + animalsSVG(code || "summer")
+      + '<g transform="translate(0,-30)">' + animalsSVG(code || "summer") + '</g>'
       + (se.snow
           ? '<path d="M0,228 Q360,204 720,220 T1200,226 L1200,240 L0,240Z" fill="rgba(255,255,255,.9)"/>'
           : '<circle cx="120" cy="70" r="34" fill="rgba(255,255,255,.22)"/>')

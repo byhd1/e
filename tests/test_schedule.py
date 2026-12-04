@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.dates import extract_datetimes, extract_schedule  # noqa: E402
+from src.extract import expand_short_ranges  # noqa: E402
 
 REF = datetime(2026, 12, 3, 12, 0)
 CINEMA = """Расписание:
@@ -79,6 +80,17 @@ def main():
     if not ok:
         failed += 1
         print(f"EXHIBITION RANGE FAIL: {exh}")
+    # "19 и 20 декабря"：解析为 19→20 区间，展开成两天
+    two_day = extract_datetimes("19 и 20 декабря пройдёт новогодняя ярмарка", REF)
+    if not two_day or two_day[0]["date"] != "2026-12-19" \
+            or two_day[0].get("end_date") != "2026-12-20":
+        failed += 1
+        print(f"TWO-DAY PARSE FAIL: {two_day}")
+    else:
+        days = expand_short_ranges(two_day)
+        if [d["date"] for d in days] != ["2026-12-19", "2026-12-20"]:
+            failed += 1
+            print(f"TWO-DAY EXPAND FAIL: {days}")
     if failed:
         raise SystemExit(1)
     print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")
