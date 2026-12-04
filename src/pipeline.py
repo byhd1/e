@@ -208,8 +208,14 @@ def build(cfg):
             return "规则：个人新闻/故事"
         if extract.SPORT_RESULT_RE.search(title) and extract.SPORT_CONTEXT_RE.search(title):
             return "规则：体育比赛结果"
-        if extract.EDUCATION_NEWS_RE.search(title) and extract.EDUCATION_NEWS_HINT.search(blob) \
-                and not extract.STRONG_EVENT_HINT_RE.search(title):
+        _school = re.search(r"(школьник\w*|учащ\w+|Минобразования|Минприроды|"
+                            r"учебн\w*\s+(?:год|неделя|четверть))", blob, re.I)
+        _edu_news = re.search(r"(17\s+дней|дней\s+отдыха|"
+                              r"(?:начнутся|продлятся|начн\w+|продл\w+)[^.]{0,60}каникул|"
+                              r"каникул\w*[^.]{0,60}(?:начнут|продлят|длит))", blob, re.I)
+        if (_edu_news or (_school and extract.EDUCATION_NEWS_HINT.search(blob))) \
+                and not extract.ORGANIZER_RE.search(title) \
+                and not re.search(r"(программа\s+каникул|каникулы\s+в\s+(?:музее|парке|заповеднике))", blob, re.I):
             return "规则：教育/假期新闻"
         if re.search(r"(подвел\w*\s+итог|итоги\s+сезона)", title, re.I) \
                 and not extract.STRONG_EVENT_HINT_RE.search(title):

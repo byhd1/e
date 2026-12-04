@@ -388,9 +388,15 @@ def is_likely_event(text, ref_dt, min_score=1):
     # 体育比赛结果报道不算活动
     if SPORT_RESULT_RE.search(_first) and SPORT_CONTEXT_RE.search(_first):
         return False, None
-    # 教育/假期类新闻不算活动
-    if EDUCATION_NEWS_RE.search(text) and EDUCATION_NEWS_HINT.search(text) \
-            and not STRONG_EVENT_HINT_RE.search(text):
+    # 教育/假期类新闻不算活动（仅限学校假期新闻；提到"каникулы"的活动不受影响）
+    _school = re.search(r"(школьник\w*|учащ\w+|Минобразования|Минприроды|"
+                        r"учебн\w*\s+(?:год|неделя|четверть))", text, re.I)
+    _edu_news = re.search(r"(17\s+дней|дней\s+отдыха|"
+                          r"(?:начнутся|продлятся|начн\w+|продл\w+)[^.]{0,60}каникул|"
+                          r"каникул\w*[^.]{0,60}(?:начнут|продлят|длит))", text, re.I)
+    if (_edu_news or (_school and EDUCATION_NEWS_HINT.search(text))) \
+            and not ORGANIZER_RE.search(_first) \
+            and not re.search(r"(программа\s+каникул|каникулы\s+в\s+(?:музее|парке|заповеднике))", text, re.I):
         return False, None
     # 公共交通新闻（票务/线路/票价/支付）不算活动
     if TRANSIT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
