@@ -937,6 +937,7 @@
   })();
 
   EV.forEach(function(e){
+    e._start = e.sd || e.d;
     e._end = e.e || e.d;
     var _tl = e.tl ? Object.keys(e.tl).map(function(k){ return e.tl[k]; }).join(" ") : "";
     e._hay = norm([e.t, _tl, e.v, e.a, cityHaystack(e.c), e.ds, e.s].join(" "));
@@ -960,13 +961,13 @@
       if(!state.from && !state.to) return true;
       var from = state.from || "0000-01-01";
       var to = state.to || "9999-12-31";
-      return e.d <= to && e._end >= from;
+      return e._start <= to && e._end >= from;
     }
     if(k==="upcoming") return e._end >= TODAY_ISO;
-    if(k==="today") return e.d<=TODAY_ISO && e._end>=TODAY_ISO;
-    if(k==="tomorrow") return e.d<=TOMORROW_ISO && e._end>=TOMORROW_ISO;
-    if(k==="week") return e._end>=TODAY_ISO && e.d<=IN7_ISO;
-    if(k==="month") return e._end>=TODAY_ISO && e.d<=IN30_ISO;
+    if(k==="today") return e._start<=TODAY_ISO && e._end>=TODAY_ISO;
+    if(k==="tomorrow") return e._start<=TOMORROW_ISO && e._end>=TOMORROW_ISO;
+    if(k==="week") return e._end>=TODAY_ISO && e._start<=IN7_ISO;
+    if(k==="month") return e._end>=TODAY_ISO && e._start<=IN30_ISO;
     return true;
   }
   function inDateRange(e){ return inDateRangeFor(e, state.date); }
