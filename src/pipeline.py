@@ -12,7 +12,7 @@
 import argparse
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 from . import dates, extract, site, store, telegram, util
 
@@ -612,8 +612,14 @@ def build(cfg):
             _keep.append(e)
             continue
         blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        _ref_e = _ref
+        if e.get("posted_at"):
+            try:
+                _ref_e = datetime.fromisoformat(str(e["posted_at"]))
+            except ValueError:
+                _ref_e = _ref
         try:
-            cands = dates.extract_datetimes(blob, _ref)
+            cands = dates.extract_datetimes(blob, _ref_e)
         except Exception:
             cands = []
         if not cands:
@@ -641,7 +647,13 @@ def build(cfg):
             rule_rejected.append({"title": e.get("title"), "reason": "日期复核：实际已结束",
                                   "source": e.get("source_name"), "url": url})
             continue
-        prim = dates.pick_primary(cands, _ref)
+        prim = dates.pick_primary(cands, _ref_e)
+        if prim and prim.get("start_date"):
+            e["start_date"] = e.get("start_date") or prim["start_date"]
+            if prim.get("end_date"):
+                e["end_date"] = e["end_date"] or prim["end_date"]
+            if not prim.get("time"):
+                e["time"] = None
         if prim and prim["date"] != e.get("date"):
             _p_start = prim["date"]
             _p_end = prim.get("end_date") or prim["date"]

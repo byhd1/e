@@ -91,6 +91,16 @@ def main():
         if [d["date"] for d in days] != ["2026-12-19", "2026-12-20"]:
             failed += 1
             print(f"TWO-DAY EXPAND FAIL: {days}")
+    # "уже открыта ... будет работать до 16 января"：长集市 → 区间（开始=发帖日）
+    fair_text = ("На площади Победы уже открыта рождественская ярмарка. "
+                 "Ярмарка будет работать до 16 января: по будням с 16:00 до 21:00, "
+                 "а в выходные — с 12:00 до 22:00.")
+    fair = extract_datetimes(fair_text, datetime(2026, 12, 4, 23, 50))
+    if not fair or fair[0]["date"] != "2027-01-16" \
+            or fair[0].get("start_date") != "2026-12-04" \
+            or fair[0].get("time") is not None:
+        failed += 1
+        print(f"LONG FAIR RANGE FAIL: {fair}")
     if failed:
         raise SystemExit(1)
     print(f"排期测试通过：{len(expect) + len(expect2)} 个场次")

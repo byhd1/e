@@ -346,6 +346,8 @@ def extract_datetimes(text, ref_dt):
                         _yy, _ = _infer_year(_mon, _d, ref,
                                              int(_mm.group(3)) if _mm.group(3) else None)
                         _start = _mk_date(_yy, _mon, _d)
+        if not _start and re.search(r"(уже\s+открыт\w*|уже\s+работ\w*|открыл\w*ся)", low):
+            _start = ref.date().isoformat()
         if _start and _start < _end_max:
             try:
                 _span = (datetime.fromisoformat(_end_max) - datetime.fromisoformat(_start)).days
