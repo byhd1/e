@@ -115,7 +115,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
         UI_STRINGS = {
             "siteTitle": "Belarus Events Calendar",
             "subtitle": "Auto-aggregated from venue websites and public Telegram channels",
-            "heroQuote": "If you're unhappy, go to an event — there you'll forget yourself. If you're happy, go to an event — there you'll enjoy the world.",
+            "heroQuote": "The world deserves a closer look; life deserves to be savored slowly.",
             "updated": "Updated",
             "minskTime": "Minsk time",
             "futureEvents": "Upcoming",
