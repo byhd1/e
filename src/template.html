@@ -939,6 +939,8 @@
   EV.forEach(function(e){
     e._start = e.sd || e.d;
     e._end = e.e || e.d;
+    e._ongoing = (e._start <= TODAY_ISO && e._end >= TODAY_ISO);
+    e._disp = e._ongoing ? TODAY_ISO : e._start;
     var _tl = e.tl ? Object.keys(e.tl).map(function(k){ return e.tl[k]; }).join(" ") : "";
     e._hay = norm([e.t, _tl, e.v, e.a, cityHaystack(e.c), e.ds, e.s].join(" "));
     e._future = e._end >= TODAY_ISO;
@@ -1547,14 +1549,14 @@
         var rb = inDateRangeFor(b, "range") ? 0 : 1;
         if(ra !== rb) return ra - rb;
       }
-      if(a.d!==b.d) return a.d<b.d?-1:1;
+      if(a._disp!==b._disp) return a._disp<b._disp?-1:1;
       var ta=a.tm||"99:99", tb=b.tm||"99:99";
       return ta<tb?-1:(ta>tb?1:0);
     });
     var groups=[], idx={};
     rows.forEach(function(e){
-      if(idx[e.d]==null){ idx[e.d]=groups.length; groups.push({d:e.d, items:[]}); }
-      groups[idx[e.d]].items.push(e);
+      if(idx[e._disp]==null){ idx[e._disp]=groups.length; groups.push({d:e._disp, items:[]}); }
+      groups[idx[e._disp]].items.push(e);
     });
     var html = groups.map(function(g){
       return '<section class="day-group"><h2 class="day-head">'
