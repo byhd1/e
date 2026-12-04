@@ -1768,10 +1768,12 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1600);
   }
-  document.getElementById("list").addEventListener("click", function(ev){
+  // 地址复制按钮：全局事件委托（活动列表 / 新活动 / 其他标签页都生效）
+  document.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest(".copy-btn") : null;
     if(!btn) return;
     var addrText = btn.getAttribute("data-addr") || "";
+    if(!addrText) return;
     copyText(addrText).then(function(){
       showToast(t("copied"));
     }).catch(function(){
