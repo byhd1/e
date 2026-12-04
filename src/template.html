@@ -192,7 +192,16 @@
   /* 季节背景场景 */
   .season-scene{position:absolute;left:0;right:0;bottom:0;height:230px;pointer-events:none;z-index:1;opacity:.9}
   .season-scene svg{width:100%;height:100%;display:block}
-  .snowflake{position:absolute;top:-12px;border-radius:50%;background:rgba(255,255,255,.9);
+  .holiday-badge{position:absolute;right:16px;top:64px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.93);color:#0d2543;font-size:12.5px;font-weight:750;
+  box-shadow:0 6px 18px rgba(0,0,0,.20)}
+@media (max-width:620px){.holiday-badge{position:static;margin:8px 0 0;font-size:11px;padding:4px 9px}.holiday-deco{display:none}}
+.holiday-badge .hb-emoji{font-size:15px;line-height:1}
+.holiday-deco{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.holiday-deco span{position:absolute;opacity:.85;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.hero[data-holiday="chernobyl"] .holiday-deco span,
+.hero[data-holiday="wwii"] .holiday-deco span{filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+.snowflake{position:absolute;top:-12px;border-radius:50%;background:rgba(255,255,255,.9);
     animation:fall linear infinite;z-index:2;pointer-events:none}
   @keyframes fall{to{transform:translateY(360px) translateX(18px)}}
   /* 日期区间 */
@@ -1289,7 +1298,240 @@
       : "<li>" + esc(t("auditEmpty")) + "</li>";
   }
 
-  // ---------------- 季节背景（白俄罗斯风景，无人物） ----------------
+  // ---------------- 像素风动物：欧洲野牛 / 棕熊 ----------------
+  var PIXEL = {
+    bison: { pal:{B:"#43301f", b:"#2f2113", h:"#e8d9b0", l:"#1f140d", e:"#0d0805",
+               n:"#b09472", D:"#2a1d12", d:"#1b120a", s:"#eef4fb"},
+      map:[
+        "..............................",
+        "..........BBBBBBBB............",
+        "........BBBBBBBBBBBB..........",
+        ".......BBBBBBBBBBBBBBB........",
+        "..hh..BBBBBBBBBBBBBBBBB.......",
+        ".hhh.DBBBBBBBBBBBBBBBBBB......",
+        ".hhh.DDDDBBBBBBBBBBBBBBBB.....",
+        "..e.DDDDDDBBBBBBBBBBBBBBBBB...",
+        "..nDDDDDDDbbbbbbbbbbbbbbbbbbb.",
+        "..nnDDDDDbbbbbbbbbbbbbbbbbbbbb",
+        "..nnnDDbbbbbbbbbbbbbbbbbbbbbbb",
+        "...nnnbbbbbbbbbbbbbbbbbbbbbbbb",
+        ".....ll....ll......ll....ll...",
+        ".....ll....ll......ll....ll...",
+        "....lll...lll.....lll...lll..."
+      ]},
+    bisonSnow: { pal:{B:"#43301f", b:"#2f2113", h:"#e8d9b0", l:"#1f140d", e:"#0d0805",
+               n:"#b09472", D:"#2a1d12", d:"#1b120a", s:"#eef4fb"},
+      map:[
+        "..............................",
+        "..........sBBBBBs.............",
+        "........sBBBBBBBBBss..........",
+        ".......BBBBBBBBBBBBsBs........",
+        "..hh..BBBBBBBsBBBBBBBBB.......",
+        ".hhh.DBBBBBBBBBBBBBBBBBB......",
+        ".hhh.DDDDBBBBBBBBBBBBBBBB.....",
+        "..e.DDDDDDBBBBBBBBBBBBBBBBB...",
+        "..nDDDDDDDbbbbbbbbbbbbbbbbbbb.",
+        "..nnDDDDDbbbbbbbbbbbbbbbbbbbbb",
+        "..nnnDDbbbbbbbbbbbbbbbbbbbbbbb",
+        "...nnnbbbbbbbbbbbbbbbbbbbbbbbb",
+        ".....ll....ll......ll....ll...",
+        ".....ll....ll......ll....ll...",
+        "....lll...lll.....lll...lll..."
+      ]},    bear: { pal:{B:"#8a5f36", b:"#6b4a2a", m:"#d3ad79", e:"#1a120a", l:"#3d2915"},
+      map:[
+        "..................",
+        "...bb........bb...",
+        "..bbbb......bbbb..",
+        "..bbBBBBBBBBBBbb..",
+        "...BBBBBBBBBBBB...",
+        "..BBBBBBBBBBBBBB..",
+        "..BBBBBBBBBBBBBB..",
+        "..BBmmmmmmBBmmmm..",
+        "..BBmeemmmBBmeem..",
+        "..BBmmmmmmBBmmmm..",
+        "...BBBBBBBBBBBB...",
+        "..bbbbbbbbbbbbbb..",
+        "..bb..bbbbbb..bb..",
+        "..bb..bbbbbb..bb..",
+        "..ll..ll..ll..ll..",
+        "..ll..ll..ll..ll.."
+      ]},
+    bearSleep: { pal:{B:"#7a5230", b:"#5a3d22", m:"#c9a06a", e:"#1a120a"},
+      map:[
+        "..................",
+        "....bb......bb....",
+        "...bbbbbbbbbbbb...",
+        "..bbbbbbbbbbbbbb..",
+        "..bbmmmmbbbbmmmm..",
+        "..bbmemeBBBBmeme..",
+        "...bbbbbbbbbbbb...",
+        "....bbbbbbbbbb...."
+      ]}
+  };
+  function pixelGroup(px, scale, x, y){
+    var g = '<g transform="translate('+x+','+y+') scale('+scale+')" shape-rendering="crispEdges">';
+    var map = px.map, pal = px.pal;
+    for(var r=0;r<map.length;r++){
+      for(var c=0;c<map[r].length;c++){
+        var ch = map[r].charAt(c);
+        if(ch === "." || ch === " ") continue;
+        g += '<rect x="'+c+'" y="'+r+'" width="1" height="1" fill="'+(pal[ch]||"#000")+'"/>';
+      }
+    }
+    return g + '</g>';
+  }
+  function animalsSVG(code){
+    if(code === "winter"){
+      // 冬季：野牛在雪地散步；棕熊在洞穴里冬眠（zZz）
+      return '<ellipse cx="742" cy="216" rx="96" ry="20" fill="#dbe7f4"/>'
+        + '<path d="M646,218 Q742,144 838,218 Z" fill="#cbbba6"/>'
+        + '<path d="M672,218 Q742,154 812,218 Z" fill="#9d8873"/>'
+        + '<ellipse cx="742" cy="214" rx="40" ry="17" fill="#1c130d"/>'
+        + '<ellipse cx="742" cy="220" rx="34" ry="10" fill="#3a2a1c"/>'
+        + pixelGroup(PIXEL.bearSleep, 2.4, 722, 188)
+        + '<g fill="#ffffff" opacity=".92" font-family="monospace" font-size="12">'
+        + '<text x="792" y="186">z</text><text x="804" y="174">Z</text><text x="818" y="162">z</text></g>'
+        + '<ellipse cx="700" cy="196" rx="16" ry="5" fill="#eef4fb" opacity=".85"/>'
+        + pixelGroup(PIXEL.bisonSnow, 3.3, 430, 150)
+        + '<ellipse cx="477" cy="216" rx="66" ry="7" fill="rgba(10,25,45,.20)"/>';
+    }
+    if(code === "spring"){
+      // 春季：棕熊结束冬眠出洞，和野牛一起活动
+      return pixelGroup(PIXEL.bison, 3.3, 400, 158)
+        + '<ellipse cx="447" cy="214" rx="62" ry="7" fill="rgba(10,25,45,.18)"/>'
+        + pixelGroup(PIXEL.bear, 3.2, 648, 164)
+        + '<ellipse cx="703" cy="214" rx="48" ry="6" fill="rgba(10,25,45,.18)"/>';
+    }
+    if(code === "summer"){
+      return pixelGroup(PIXEL.bison, 3.4, 470, 156)
+        + '<ellipse cx="518" cy="214" rx="66" ry="7" fill="rgba(10,25,45,.18)"/>'
+        + pixelGroup(PIXEL.bear, 3.1, 680, 168)
+        + '<ellipse cx="730" cy="214" rx="44" ry="6" fill="rgba(10,25,45,.18)"/>';
+    }
+    // 秋季：两种动物都在林间觅食
+    return pixelGroup(PIXEL.bison, 3.2, 410, 160)
+      + '<ellipse cx="456" cy="214" rx="64" ry="7" fill="rgba(10,25,45,.18)"/>'
+      + pixelGroup(PIXEL.bear, 3.1, 692, 167)
+      + '<ellipse cx="740" cy="214" rx="46" ry="6" fill="rgba(10,25,45,.18)"/>';
+  }
+
+  // ---------------- 白俄罗斯节日 / 纪念日主题 ----------------
+  function orthodoxEaster(year){
+    var a = year % 4, b = year % 7, c = year % 19;
+    var d = (19 * c + 15) % 30;
+    var e = (2 * a + 4 * b - d + 34) % 7;
+    var month = Math.floor((d + e + 114) / 31);
+    var day = ((d + e + 114) % 31) + 1;
+    var dt = new Date(year, month - 1, day);
+    dt.setDate(dt.getDate() + 13);   // 儒略历 -> 公历（1900-2099）
+    return dt;
+  }
+  function nthSunday(year, month, n){
+    var first = new Date(year, month - 1, 1);
+    return 1 + ((7 - first.getDay()) % 7) + (n - 1) * 7;
+  }
+  var HOLIDAYS = {
+    newyear:{emoji:"🎆", names:{ru:"Новый год",be:"Новы год",en:"New Year",zh:"新年",hi:"नया साल",si:"නව වසර",ta:"புத்தாண்டு"},
+      sky:"linear-gradient(165deg,#111c40 0%,#26316f 45%,#5c3f92 100%)",
+      deco:[["3%","30%",26,"🎆"],["92%","26%",24,"🎆"],["46%","5%",20,"✨"]]},
+    orthchristmas:{emoji:"🕯️", names:{ru:"Рождество Христово",be:"Каляды",en:"Orthodox Christmas",zh:"东正教圣诞节"},
+      sky:"linear-gradient(165deg,#0b1c33 0%,#1d3a5c 45%,#4b6f96 100%)",
+      deco:[["4%","32%",24,"🕯️"],["93%","28%",22,"🕯️"],["50%","5%",20,"⭐"]]},
+    march8:{emoji:"🌷", names:{ru:"День женщин",be:"Дзень жанчын",en:"Women's Day",zh:"国际妇女节"},
+      sky:"linear-gradient(165deg,#2a1430 0%,#6b2b55 45%,#c2618a 100%)",
+      deco:[["3%","30%",26,"🌷"],["93%","27%",24,"💐"],["47%","6%",18,"🌷"]]},
+    radunitsa:{emoji:"🕯️", names:{ru:"Радуница",be:"Радаўніца",en:"Radunitsa (Remembrance Day)",zh:"祭祀先人日"},
+      sky:"linear-gradient(165deg,#132c2a 0%,#2c5348 45%,#5d8a6d 100%)",
+      deco:[["5%","32%",24,"🕯️"],["92%","29%",22,"🌿"]]},
+    may1:{emoji:"🌿", names:{ru:"Праздник труда",be:"Свята працы",en:"Labour Day",zh:"劳动节"},
+      sky:"linear-gradient(165deg,#0f3320 0%,#2a6b3f 45%,#63a86a 100%)",
+      deco:[["3%","30%",24,"🎈"],["93%","27%",22,"🌿"],["47%","6%",18,"🎈"]]},
+    victory:{emoji:"🎖️", names:{ru:"День Победы",be:"Дзень Перамогі",en:"Victory Day",zh:"胜利日"},
+      sky:"linear-gradient(165deg,#20120f 0%,#5a2218 45%,#a34b2a 100%)",
+      deco:[["4%","30%",26,"🎖️"],["92%","26%",24,"🔥"],["47%","4%",20,"⭐"]]},
+    independence:{emoji:"🇧🇾", names:{ru:"День Независимости",be:"Дзень Незалежнасці",en:"Independence Day",zh:"独立日"},
+      sky:"linear-gradient(165deg,#3d0f14 0%,#8c1f24 45%,#4c7a35 100%)",
+      deco:[["3%","30%",26,"🇧🇾"],["93%","26%",24,"🎆"],["47%","4%",20,"✨"]]},
+    october:{emoji:"🚩", names:{ru:"День Октябрьской революции",be:"Дзень Кастрычніцкай рэвалюцыі",en:"October Revolution Day",zh:"十月革命胜利日"},
+      sky:"linear-gradient(165deg,#3a0d0d 0%,#8a1c1c 45%,#c04b2f 100%)",
+      deco:[["4%","30%",26,"🚩"],["93%","26%",22,"🚩"]]},
+    cathchristmas:{emoji:"🎄", names:{ru:"Католическое Рождество",be:"Каталіцкае Раство",en:"Catholic Christmas",zh:"天主教圣诞节"},
+      sky:"linear-gradient(165deg,#0a2418 0%,#14512f 45%,#2f7a4a 100%)",
+      deco:[["4%","30%",26,"🎄"],["93%","26%",24,"🎁"],["47%","4%",20,"❄️"]]},
+    defender:{emoji:"🎖️", names:{ru:"День защитников Отечества",be:"Дзень абаронцаў Айчыны",en:"Defenders of the Fatherland Day",zh:"祖国保卫者和武装力量日"},
+      sky:"linear-gradient(165deg,#14243a 0%,#2d4b6b 45%,#6d8fae 100%)",
+      deco:[["4%","32%",24,"🎖️"],["93%","29%",22,"🇧🇾"]]},
+    constitution:{emoji:"📜", names:{ru:"День Конституции",be:"Дзень Канстытуцыі",en:"Constitution Day",zh:"宪法日"},
+      sky:"linear-gradient(165deg,#152a3f 0%,#2f5570 45%,#6f9ab0 100%)",
+      deco:[["4%","32%",24,"📜"],["93%","29%",22,"🇧🇾"]]},
+    apr2:{emoji:"🤝", names:{ru:"День единения народов Беларуси и России",be:"Дзень адзінства народаў",en:"Unity of Peoples Day",zh:"俄白民族团结日"},
+      sky:"linear-gradient(165deg,#1a2f1c 0%,#3f6b3a 45%,#7fa05f 100%)",
+      deco:[["4%","32%",24,"🤝"],["93%","29%",22,"🤝"]]},
+    flagday:{emoji:"🇧🇾", names:{ru:"День Государственного флага и герба",be:"Дзень Дзяржаўнага сцяга і герба",en:"State Flag and Emblem Day",zh:"国旗国徽日"},
+      sky:"linear-gradient(165deg,#3a0f14 0%,#8c2024 45%,#4c7a35 100%)",
+      deco:[["3%","28%",26,"🇧🇾"],["93%","24%",22,"🇧🇾"]]},
+    unityday:{emoji:"🤝", names:{ru:"День народного единства",be:"Дзень народнага адзінства",en:"People's Unity Day",zh:"人民统一日"},
+      sky:"linear-gradient(165deg,#3a0f14 0%,#8c2024 45%,#4c7a35 100%)",
+      deco:[["3%","30%",24,"🤝"],["93%","26%",22,"🇧🇾"]]},
+    chernobyl:{emoji:"🕯️", names:{ru:"День памяти Чернобыльской трагедии",be:"Дзень памяці Чарнобыльскай трагедыі",en:"Chernobyl Remembrance Day",zh:"切尔诺贝利灾难纪念日"},
+      sky:"linear-gradient(165deg,#1b1f24 0%,#333a40 45%,#6d756f 100%)",
+      deco:[["6%","32%",24,"🕯️"],["92%","29%",22,"🕯️"]]},
+    wwii:{emoji:"🕯️", names:{ru:"День памяти жертв Великой Отечественной войны",be:"Дзень памяці ахвяр Вялікай Айчыннай вайны",en:"WWII Victims Remembrance Day",zh:"伟大卫国战争受害者纪念日"},
+      sky:"linear-gradient(165deg,#1a1d22 0%,#3a3f45 45%,#7b7f7a 100%)",
+      deco:[["6%","32%",24,"🕯️"],["92%","29%",22,"🔥"]]},
+    kupala:{emoji:"🔥", names:{ru:"Купалье",be:"Купалле",en:"Kupala Night",zh:"仲夏节（库帕拉节）"},
+      sky:"linear-gradient(165deg,#081f1d 0%,#14443a 45%,#3d7a5c 100%)",
+      deco:[["7%","74%",26,"🔥"],["89%","72%",24,"🔥"],["47%","6%",22,"🌿"]]}
+  };
+  function todayHoliday(){
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    var rad = orthodoxEaster(y);
+    rad.setDate(rad.getDate() + 9);
+    if(m === rad.getMonth() + 1 && d === rad.getDate()) return ["radunitsa", HOLIDAYS.radunitsa];
+    if(m === 5 && d === nthSunday(y, 5, 2)) return ["flagday", HOLIDAYS.flagday];
+    var map = {"1-1":"newyear","1-7":"orthchristmas","3-8":"march8","5-1":"may1",
+      "5-9":"victory","7-3":"independence","11-7":"october","12-25":"cathchristmas",
+      "2-23":"defender","3-15":"constitution","4-2":"apr2","9-17":"unityday",
+      "4-26":"chernobyl","6-22":"wwii","7-6":"kupala","7-7":"kupala"};
+    var id = map[m + "-" + d];
+    return id ? [id, HOLIDAYS[id]] : null;
+  }
+  function applyHoliday(){
+    var hero = document.querySelector(".hero");
+    if(!hero) return;
+    var hit = todayHoliday();
+    var badge = document.getElementById("holidayBadge");
+    var deco = document.getElementById("holidayDeco");
+    if(!hit){
+      if(badge) badge.style.display = "none";
+      if(deco) deco.innerHTML = "";
+      hero.removeAttribute("data-holiday");
+      return;
+    }
+    var id = hit[0], h = hit[1];
+    hero.style.background = h.sky;
+    hero.setAttribute("data-holiday", id);
+    if(!badge){
+      badge = document.createElement("div");
+      badge.id = "holidayBadge";
+      badge.className = "holiday-badge";
+      hero.appendChild(badge);
+    }
+    badge.style.display = "";
+    var nm = h.names[LANG] || h.names.en || h.names.ru;
+    badge.innerHTML = '<span class="hb-emoji">' + h.emoji + '</span><span>' + esc(nm) + '</span>';
+    if(!deco){
+      deco = document.createElement("div");
+      deco.id = "holidayDeco";
+      deco.className = "holiday-deco";
+      hero.appendChild(deco);
+    }
+    deco.innerHTML = (h.deco || []).map(function(pt){
+      return '<span style="left:' + pt[0] + ';top:' + pt[1] + ';font-size:' + pt[2] + 'px">' + pt[3] + '</span>';
+    }).join("");
+  }
+
+  // ---------------- 季节背景（白俄罗斯风景 + 像素动物） ----------------
   var SCENE_HEAD = '<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">';
   var CHURCH = '<g transform="translate(930,128)">'
     + '<rect x="-54" y="0" width="108" height="82" fill="__WALL__"/>'
@@ -1319,11 +1561,12 @@
               dome:"#c9b48d", door:"#b09a76", gold:"#e2c26a",
               snow: false, sky:"linear-gradient(165deg,#1b2f52 0%,#6b4b2f 45%,#b07d3f 100%)" }
   };
-  function sceneSVG(se){
+  function sceneSVG(se, code){
     return SCENE_HEAD
       + '<path d="M0,186 Q220,150 460,176 T860,166 T1200,190 L1200,240 L0,240Z" fill="rgba(220,232,247,.45)"/>'
       + '<path d="M0,214 Q320,186 640,206 T1200,214 L1200,240 L0,240Z" fill="rgba(255,255,255,.62)"/>'
       + PINES + CHURCH
+      + animalsSVG(code || "summer")
       + (se.snow
           ? '<path d="M0,228 Q360,204 720,220 T1200,226 L1200,240 L0,240Z" fill="rgba(255,255,255,.9)"/>'
           : '<circle cx="120" cy="70" r="34" fill="rgba(255,255,255,.22)"/>')
@@ -1336,9 +1579,10 @@
     document.body.setAttribute("data-season", code);
     var hero = document.querySelector(".hero");
     if(hero) hero.style.background = se.sky;
+    try { applyHoliday(); } catch(eHoliday){}
     var box = document.getElementById("seasonScene");
     if(!box) return;
-    var svg = sceneSVG(se);
+    var svg = sceneSVG(se, code);
     svg = svg.replace(/__TREE2__/g, se.tree2).replace(/__TREE__/g, se.tree)
              .replace(/__WALL__/g, se.wall).replace(/__ROOF__/g, se.roof)
              .replace(/__DOME__/g, se.dome).replace(/__DOOR__/g, se.door)
