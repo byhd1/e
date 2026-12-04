@@ -676,6 +676,19 @@ def build(cfg):
     if date_dropped:
         util.log(f"日期复核：移除 {date_dropped} 条实际已结束的活动")
 
+    # 长周期活动（≥7 天）统一显示为区间：日期取结束日，开始日单独保存，不显示单日时间
+    for e in events:
+        ed, dd = e.get("end_date"), e.get("date")
+        if ed and dd and ed > dd:
+            try:
+                span = (date.fromisoformat(ed) - date.fromisoformat(dd)).days
+            except ValueError:
+                span = 0
+            if span >= 7:
+                e["start_date"] = e.get("start_date") or dd
+                e["date"] = ed
+                e["time"] = None
+
     # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
     moved_infos = []
     kept_after_move = []
