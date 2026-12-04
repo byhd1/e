@@ -47,6 +47,9 @@
   .hero-top{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;position:relative;z-index:1}
   .hero h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:.2px;font-weight:750}
   .hero .sub{margin:0;color:#b9c6e6;font-size:13.5px}
+  .hero-quote{margin:9px 0 0;max-width:660px;color:#d7e2f6;font-size:13.5px;line-height:1.55;
+    font-style:italic;opacity:.96}
+  @media (max-width:620px){.hero-quote{font-size:12px;line-height:1.5;margin-top:7px;max-width:100%}}
   .hero-stats{display:flex;gap:10px}
   .stat{
     background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14);
@@ -337,6 +340,7 @@
       <div>
         <h1 id="siteTitle">__SITE_TITLE__</h1>
         <p class="sub" id="subLine"></p>
+        <p class="hero-quote" id="heroQuote"></p>
       </div>
       <div class="hero-stats">
         <div class="stat"><b>__UPCOMING__</b><span data-i18n="futureEvents">未来活动</span></div>
@@ -572,6 +576,7 @@
       subtitle: "自动汇总场馆官网与 Telegram 公开频道",
       updated: "更新于",
       minskTime: "明斯克时间",
+      heroQuote: "如果你不开心，那么参加活动吧，在活动中忘掉自我。如果你很开心，那么参加活动吧，在活动中享受世界。",
       futureEvents: "未来活动", totalEvents: "收录总数", sources: "数据来源",
       searchPh: "搜索活动、场馆、地址或城市…（支持俄语/中文）",
       labelTime: "时间", labelCat: "类别", labelCity: "城市", labelPrice: "费用", labelSource: "来源",
@@ -622,6 +627,7 @@
       subtitle: "Автоматическая сводка с сайтов площадок и публичных каналов Telegram",
       updated: "Обновлено",
       minskTime: "время Минска",
+      heroQuote: "Если тебе грустно — иди на мероприятие: там ты забудешь о себе. Если тебе весело — иди на мероприятие: там ты насладишься миром.",
       futureEvents: "Ближайшие", totalEvents: "Всего", sources: "Источников",
       searchPh: "Поиск по названию, площадке, адресу или городу…",
       labelTime: "Время", labelCat: "Категория", labelCity: "Город", labelPrice: "Цена", labelSource: "Источник",
@@ -673,6 +679,7 @@
       subtitle: "Auto-aggregated from venue websites and public Telegram channels",
       updated: "Updated",
       minskTime: "Minsk time",
+      heroQuote: "If you’re unhappy, go to an event — there you’ll forget yourself. If you’re happy, go to an event — there you’ll enjoy the world.",
       futureEvents: "Upcoming", totalEvents: "In database", sources: "Sources",
       searchPh: "Search events, venues, addresses or cities…",
       labelTime: "When", labelCat: "Category", labelCity: "City", labelPrice: "Price", labelSource: "Source",
@@ -724,6 +731,7 @@
       subtitle: "ස්ථාන වෙබ් අඩවි සහ පොදු Telegram නාලිකා වලින් ස්වයංක්‍රීයව එකතු කරන ලදී",
       updated: "යාවත්කාලීන කළේ",
       minskTime: "මින්ස්ක් වේලාවෙන්",
+      heroQuote: "ඔබ දුකින් සිටී නම්, වැඩසටහනකට සහභාගී වන්න — එහිදී ඔබ ඔබව අමතක කරනු ඇත. ඔබ සතුටින් සිටී නම්, වැඩසටහනකට සහභාගී වන්න — එහිදී ඔබ ලෝකය භුක්ති විඳිනු ඇත.",
       futureEvents: "ඉදිරි උත්සව", totalEvents: "මුළු ගණන", sources: "මූලාශ්‍ර",
       searchPh: "උත්සවය, ස්ථානය, ලිපිනය හෝ නගරය සොයන්න…",
       labelTime: "වේලාව", labelCat: "වර්ගය", labelCity: "නගරය", labelPrice: "ගාස්තුව", labelSource: "මූලාශ්‍රය",
@@ -775,6 +783,7 @@
       subtitle: "स्थलों की वेबसाइटों और सार्वजनिक Telegram चैनलों से स्वतः एकत्रित",
       updated: "अद्यतन",
       minskTime: "मिन्स्क समय",
+      heroQuote: "यदि आप उदास हैं, तो किसी आयोजन में शामिल हों — वहाँ आप स्वयं को भूल जाएँगे। यदि आप खुश हैं, तो किसी आयोजन में शामिल हों — वहाँ आप दुनिया का आनंद लेंगे।",
       futureEvents: "आगामी", totalEvents: "कुल", sources: "स्रोत",
       searchPh: "कार्यक्रम, स्थल, पता या शहर खोजें…",
       labelTime: "समय", labelCat: "श्रेणी", labelCity: "शहर", labelPrice: "शुल्क", labelSource: "स्रोत",
@@ -1591,6 +1600,8 @@
     document.getElementById("siteTitle").textContent = t("siteTitle");
     document.getElementById("subLine").textContent =
       t("subtitle") + " · " + t("updated") + " " + GEN_TIME + " (" + t("minskTime") + ")";
+    var _hq = document.getElementById("heroQuote");
+    if(_hq) _hq.textContent = t("heroQuote");
     document.getElementById("q").placeholder = t("searchPh");
     document.getElementById("csvLink").textContent = t("exportCsv");
     document.getElementById("emptyTitle").textContent = t("emptyTitle");
