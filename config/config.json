@@ -386,6 +386,176 @@
       "city": "Браслав",
       "pages": 12,
       "enabled": true
+    },
+    {
+      "id": "palace-by",
+      "name": "Дворец Республики (Ticketpro)",
+      "type": "site",
+      "url": "https://ticketpro.by/ru/venues/dvorec-respubliki",
+      "city": "Минск",
+      "venue": "Дворец Республики",
+      "default_category": "concert",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//a[contains(@href,'/ru/event/') and contains(@class,'group/eventCard')]",
+        "fields": {
+          "title": ".//*[contains(@class,'line-clamp-2')]",
+          "date_text": ".//div[contains(@class,'flex-col') and contains(@class,'text-black')]",
+          "price": ".//div[contains(@class,'text-nowrap')]",
+          "venue": ".//div[contains(@class,'text-gray-1')]",
+          "url": "@href"
+        }
+      }
+    },
+    {
+      "id": "artmuseum-by",
+      "name": "Национальный художественный музей (Минск)",
+      "type": "site",
+      "url": "https://artmuseum.by/",
+      "city": "Минск",
+      "venue": "Национальный художественный музей",
+      "default_category": "exhibition",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'card-default')]",
+        "fields": {
+          "title": ".//*[contains(@class,'card-default__title')]",
+          "date_text": ".//*[contains(@class,'card-default__time')]",
+          "url": ".//a[contains(@class,'card-default__link')]/@href"
+        }
+      },
+      "price_hint": "paid"
+    },
+    {
+      "id": "beltuz-by",
+      "name": "Белорусский государственный цирк (Ticketpro)",
+      "type": "site",
+      "url": "https://ticketpro.by/ru/venues/gosudarstvennoe-zrelishhnoe-uchrezhdenie-belorusskij-gosudarstvennyj-cirk",
+      "city": "Минск",
+      "venue": "Белорусский государственный цирк",
+      "default_category": "show",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//a[contains(@href,'/ru/event/') and contains(@class,'group/eventCard')]",
+        "fields": {
+          "title": ".//*[contains(@class,'line-clamp-2')]",
+          "date_text": ".//div[contains(@class,'flex-col') and contains(@class,'text-black')]",
+          "price": ".//div[contains(@class,'text-nowrap')]",
+          "venue": ".//div[contains(@class,'text-gray-1')]",
+          "url": "@href"
+        }
+      }
+    },
+    {
+      "id": "puppet-minsk",
+      "name": "Белорусский государственный театр кукол",
+      "type": "site",
+      "url": "https://puppet-minsk.by/afisha",
+      "city": "Минск",
+      "venue": "Белорусский государственный театр кукол",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'afisha_item')]",
+        "fields": {
+          "title": ".//*[contains(@class,'afisha-title')]",
+          "date_text": ".//*[contains(@class,'afisha-day')]",
+          "time_text": ".//*[contains(@class,'afisha-time')]",
+          "url": ".//a/@href"
+        }
+      }
+    },
+    {
+      "id": "rustheatre-by",
+      "name": "Русский драматический театр им. М. Горького",
+      "type": "site",
+      "url": "https://www.rustheatre.by/",
+      "city": "Минск",
+      "venue": "Русский драматический театр им. М. Горького",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'afisha__item')]",
+        "fields": {
+          "title": ".//*[contains(@class,'afisha__item-title')]",
+          "date_text": ".//*[contains(@class,'afisha__dates')]",
+          "time_text": ".//*[contains(@class,'afisha__time')]",
+          "venue": ".//*[contains(@class,'afisha__scene')]",
+          "url": ".//*[contains(@class,'afisha__item-title')]//a/@href"
+        }
+      }
+    },
+    {
+      "id": "estrada-by",
+      "name": "Белорусская государственная эстрада",
+      "type": "site",
+      "url": "http://estrada.by/",
+      "city": "Минск",
+      "venue": "Белорусская государственная эстрада",
+      "default_category": "concert",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'item') and contains(@class,'show')]",
+        "fields": {
+          "title": ".//*[contains(@class,'performance-text')]",
+          "date_text": ".//div[contains(@class,'date')]",
+          "time_text": ".//*[contains(@class,'other-time')]",
+          "url": ".//a[contains(@class,'buy')]/@href"
+        }
+      }
+    },
+    {
+      "id": "rtbd-by",
+      "name": "РТБД · Республиканский театр белорусской драматургии",
+      "type": "site",
+      "url": "https://rtbd.by/afisha/",
+      "city": "Минск",
+      "venue": "РТБД",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//*[contains(@class,'tce-event-card')]",
+        "fields": {
+          "title": ".//*[contains(@class,'tce-event-title')]",
+          "date_text": ".//*[contains(@class,'tce-event-date-wrapper')]",
+          "time_text": ".//*[contains(@class,'tce-event-time')]",
+          "url": ".//*[contains(@class,'tce-event-title__link')]/@href"
+        }
+      }
+    },
+    {
+      "id": "bgmteatr-by",
+      "name": "Белорусский государственный молодежный театр",
+      "type": "site",
+      "url": "https://bgmteatr.by/afisha/",
+      "city": "Минск",
+      "venue": "Белорусский государственный молодежный театр",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//section[contains(@class,'elementor-top-section')]",
+        "fields": {
+          "title": ".//div[contains(@class,'elementor-top-column')][2]//p/a",
+          "date_text": ".//section[contains(@class,'elementor-inner-section')][1]//div[contains(@class,'elementor-widget-wrap')]",
+          "time_text": ".//div[contains(@class,'elementor-top-column')][2]//p[contains(text(),':')]",
+          "url": ".//div[contains(@class,'elementor-top-column')][2]//p/a/@href"
+        }
+      }
     }
   ]
 }

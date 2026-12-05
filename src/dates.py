@@ -22,10 +22,31 @@ MONTH_STEMS = [
 # 单独的 "ма" 词干会误匹配太多，用完整词形表处理五月
 MAY_FORMS = ("май", "мая", "маю", "маем", "мае")
 
+BEL_MONTHS = {
+    "студзен": 1, "сту": 1, "лютаг": 2, "лют": 2, "сакавік": 3, "сак": 3,
+    "красавік": 4, "кра": 4, "мая": 5, "май": 5, "маі": 5, "маю": 5, "маем": 5,
+    "чэрвен": 6, "чэр": 6, "ліпен": 7, "ліп": 7, "жніўн": 8, "жні": 8,
+    "верасн": 9, "вер": 9, "кастрычнік": 10, "кас": 10,
+    "лістапад": 11, "ліс": 11, "снежн": 12, "сне": 12,
+}
+EN_MONTHS = {
+    "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
+    "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7,
+    "august": 8, "aug": 8, "september": 9, "sept": 9, "sep": 9,
+    "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12,
+}
+BEL_ABBR_RE = (r"(?:сту|лют|сак|кра|чэр|ліп|жні|вер|кас|ліс|сне)"
+               r"(?![а-яё])")
+EN_MONTH_RE = (r"(?:january|february|march|april|may|june|july|august|"
+               r"september|october|november|december|jan|feb|mar|apr|jun|jul|"
+               r"aug|sept|sep|oct|nov|dec)")
 MONTH_RE = (
     r"(?:январ[а-яё]*|феврал[а-яё]*|март[а-яё]*|апрел[а-яё]*|ма[йяюе]|"
     r"июн[а-яё]*|июл[а-яё]*|август[а-яё]*|сентябр[а-яё]*|октябр[а-яё]*|"
-    r"ноябр[а-яё]*|декабр[а-яё]*)"
+    r"ноябр[а-яё]*|декабр[а-яё]*|"
+    r"студзен[а-яё]*|лютаг[а-яё]*|сакавік[а-яё]*|красавік[а-яё]*|"
+    r"чэрвен[а-яё]*|ліпен[а-яё]*|жніўн[а-яё]*|верасн[а-яё]*|"
+    r"кастрычнік[а-яё]*|лістапад[а-яё]*|снежн[а-яё]*|" + BEL_ABBR_RE + r")"
 )
 
 WEEKDAYS = [
@@ -99,6 +120,10 @@ def month_num(word):
     w = word.lower().replace("ё", "е")
     if w in MAY_FORMS:
         return 5
+    for table in (BEL_MONTHS, EN_MONTHS):
+        for stem, num in table.items():
+            if w == stem or w.startswith(stem):
+                return num
     for stem, num in MONTH_STEMS:
         if stem == "ма":
             continue
@@ -261,6 +286,39 @@ def extract_datetimes(text, ref_dt):
         if not mon or not (1 <= d <= 31):
             continue
         # 如果已被区间覆盖则跳过
+        if any(s <= m.start() < e for s, e in spans):
+            continue
+        y, _ = _infer_year(mon, d, ref, int(m.group(3)) if m.group(3) else None)
+        ds = _mk_date(y, mon, d)
+        if ds:
+            found.append((m.start(), ds, None))
+            spans.append((m.start(), m.end()))
+
+    # 2.5) 英语月份：December 5 / December 20 - January 7
+    en_range = re.compile(
+        r"\b(" + EN_MONTH_RE + r")\s+(\d{1,2})\s*(?:-|–|—|to)\s*("
+        + EN_MONTH_RE + r")\s+(\d{1,2})(?:,?\s*(\d{4}))?", re.I)
+    for m in en_range.finditer(low):
+        m1, d1 = month_num(m.group(1)), int(m.group(2))
+        m2, d2 = month_num(m.group(3)), int(m.group(4))
+        if not (m1 and m2 and 1 <= d1 <= 31 and 1 <= d2 <= 31):
+            continue
+        y = int(m.group(5)) if m.group(5) else None
+        y1, _ = _infer_year(m1, d1, ref, y)
+        ds = _mk_date(y1, m1, d1)
+        de_y = y1
+        de = _mk_date(de_y, m2, d2)
+        if de and ds and de < ds:
+            de = _mk_date(de_y + 1, m2, d2)
+        if ds:
+            found.append((m.start(), ds, de))
+            spans.append((m.start(), m.end()))
+    en_abs = re.compile(
+        r"\b(" + EN_MONTH_RE + r")\s+(\d{1,2})(?:,?\s*(\d{4}))?\b", re.I)
+    for m in en_abs.finditer(low):
+        mon, d = month_num(m.group(1)), int(m.group(2))
+        if not mon or not (1 <= d <= 31):
+            continue
         if any(s <= m.start() < e for s, e in spans):
             continue
         y, _ = _infer_year(mon, d, ref, int(m.group(3)) if m.group(3) else None)

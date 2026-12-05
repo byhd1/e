@@ -123,7 +123,11 @@ def _xpath_one(node, expr):
     if isinstance(first, str):          # 属性
         return util.one_line(first, 300) or None
     if hasattr(first, "text_content"):
-        t = util.one_line(first.text_content(), 300)
+        if hasattr(first, "itertext"):
+            parts = [util.norm_space(x) for x in first.itertext() if util.norm_space(x)]
+            t = util.one_line(" ".join(parts), 300)
+        else:
+            t = util.one_line(first.text_content(), 300)
         return t or None
     return str(first)
 
