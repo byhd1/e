@@ -577,6 +577,10 @@
       updated: "更新于",
       minskTime: "明斯克时间",
       heroQuote: "人间值得细看，生活值得慢品。",
+      heroQuote2: "休息一下，享受生活。",
+      heroQuote3: "把快乐安排进日程，也是一件重要的事。",
+      heroQuote4: "忙碌之余，也要给生活留一点空白。",
+      heroQuote5: "愿每一个今天，都值得被温柔记住。",
       futureEvents: "未来活动", totalEvents: "收录总数", sources: "数据来源",
       searchPh: "搜索活动、场馆、地址或城市…（支持俄语/中文）",
       labelTime: "时间", labelCat: "类别", labelCity: "城市", labelPrice: "费用", labelSource: "来源",
@@ -628,6 +632,10 @@
       updated: "Обновлено",
       minskTime: "время Минска",
       heroQuote: "Мир заслуживает внимательного взгляда, а жизнь — неспешного вкуса.",
+      heroQuote2: "Отдохните и наслаждайтесь жизнью.",
+      heroQuote3: "Внести радость в расписание — тоже важное дело.",
+      heroQuote4: "Даже в суете оставляйте в жизни немного пространства.",
+      heroQuote5: "Пусть каждый сегодняшний день будет достоин нежной памяти.",
       futureEvents: "Ближайшие", totalEvents: "Всего", sources: "Источников",
       searchPh: "Поиск по названию, площадке, адресу или городу…",
       labelTime: "Время", labelCat: "Категория", labelCity: "Город", labelPrice: "Цена", labelSource: "Источник",
@@ -680,6 +688,10 @@
       updated: "Updated",
       minskTime: "Minsk time",
       heroQuote: "The world deserves a closer look; life deserves to be savored slowly.",
+      heroQuote2: "Take a break and enjoy life.",
+      heroQuote3: "Scheduling happiness is also an important thing to do.",
+      heroQuote4: "Even when busy, leave a little blank space for life.",
+      heroQuote5: "May every today be worth remembering gently.",
       futureEvents: "Upcoming", totalEvents: "In database", sources: "Sources",
       searchPh: "Search events, venues, addresses or cities…",
       labelTime: "When", labelCat: "Category", labelCity: "City", labelPrice: "Price", labelSource: "Source",
@@ -732,6 +744,10 @@
       updated: "යාවත්කාලීන කළේ",
       minskTime: "මින්ස්ක් වේලාවෙන්",
       heroQuote: "ලෝකය හොඳින් බැලීම වටී; ජීවිතය සෙමින් භුක්ති විඳීම වටී.",
+      heroQuote2: "විවේක ගෙන ජීවිතය භුක්ති විඳින්න.",
+      heroQuote3: "සතුට දිනපතා වැඩසටහනට එකතු කිරීමද වැදගත් කාරණයකි.",
+      heroQuote4: "කාර්යබහුල වුවත්, ජීවිතයට මඳක් හිස් ඉඩක් තබන්න.",
+      heroQuote5: "අද සෑම දිනයක්ම මෘදු ලෙස මතක තබා ගැනීමට සුදුසු වේවා.",
       futureEvents: "ඉදිරි උත්සව", totalEvents: "මුළු ගණන", sources: "මූලාශ්‍ර",
       searchPh: "උත්සවය, ස්ථානය, ලිපිනය හෝ නගරය සොයන්න…",
       labelTime: "වේලාව", labelCat: "වර්ගය", labelCity: "නගරය", labelPrice: "ගාස්තුව", labelSource: "මූලාශ්‍රය",
@@ -784,6 +800,10 @@
       updated: "अद्यतन",
       minskTime: "मिन्स्क समय",
       heroQuote: "दुनिया को ध्यान से देखना चाहिए, ज़िंदगी को धीरे-धीरे जीना चाहिए।",
+      heroQuote2: "थोड़ा विश्राम करें और जीवन का आनंद लें।",
+      heroQuote3: "खुशियों को दिनचर्या में शामिल करना भी एक अहम काम है।",
+      heroQuote4: "व्यस्तता के बीच भी जीवन के लिए थोड़ी खाली जगह छोड़ें।",
+      heroQuote5: "हर आज इतना सुंदर हो कि कोमलता से याद रहे।",
       futureEvents: "आगामी", totalEvents: "कुल", sources: "स्रोत",
       searchPh: "कार्यक्रम, स्थल, पता या शहर खोजें…",
       labelTime: "समय", labelCat: "श्रेणी", labelCity: "शहर", labelPrice: "शुल्क", labelSource: "स्रोत",
@@ -1591,6 +1611,9 @@
   }
 
   // =============================== 静态文案 ===============================
+  // 每次打开网页随机选择一句标语
+  var HERO_QUOTE_N = 1 + Math.floor(Math.random() * 5);
+
   function applyStatic(){
     document.title = t("siteTitle");
     try{
@@ -1601,7 +1624,7 @@
     document.getElementById("subLine").textContent =
       t("subtitle") + " · " + t("updated") + " " + GEN_TIME + " (" + t("minskTime") + ")";
     var _hq = document.getElementById("heroQuote");
-    if(_hq) _hq.textContent = t("heroQuote");
+    if(_hq) _hq.textContent = t("heroQuote" + HERO_QUOTE_N);
     document.getElementById("q").placeholder = t("searchPh");
     document.getElementById("csvLink").textContent = t("exportCsv");
     document.getElementById("emptyTitle").textContent = t("emptyTitle");
