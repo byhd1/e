@@ -593,8 +593,8 @@
       currency: "货币汇率（myfin.by）",
       tabEvents: "活动",
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
-      newTitle: "新活动（近 3 天）", newEmpty: "近 3 天没有新活动",
-      newSub: "按城市分组 · 3 天后自动移除", newCount: function(n){ return "近 3 天新增 " + n + " 个活动"; }, labelRange: "日期范围",
+      newTitle: "新活动（今日新增）", newEmpty: "今天暂无新活动",
+      newSub: "按城市分组 · 仅显示今天采集的活动", newCountFmt: "今日新增 {n} 个活动", labelRange: "日期范围",
       dateFrom: "从", dateTo: "到", clearRange: "清除", datePh: "年-月-日",
       infoLaw: "法律法规", infoTraffic: "交通规则", infoRoad: "封路路况", infoChecks: "执法检查",
       infoEmptyTitle: "暂无重要信息",
@@ -648,8 +648,8 @@
       currency: "Курсы валют (myfin.by)",
       tabEvents: "События",
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
-      newTitle: "Новые события (за 3 дня)", newEmpty: "За последние 3 дня новых событий нет",
-      newSub: "Сгруппировано по городам · скрывается через 3 дня", newCount: function(n){ return "Новых за 3 дня: " + n; }, labelRange: "Период",
+      newTitle: "Новое сегодня", newEmpty: "Сегодня новых событий нет",
+      newSub: "Сгруппировано по городам · только собранные сегодня", newCountFmt: "Добавлено сегодня: {n}", labelRange: "Период",
       dateFrom: "С", dateTo: "По", clearRange: "Сбросить", datePh: "ДД.ММ.ГГГГ",
       infoLaw: "Законы", infoTraffic: "ПДД", infoRoad: "Дороги", infoChecks: "Проверки",
       infoEmptyTitle: "Пока нет официальных сообщений",
@@ -704,8 +704,8 @@
       currency: "Currency rates (myfin.by)",
       tabEvents: "Events",
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
-      newTitle: "New events (last 3 days)", newEmpty: "No new events in the last 3 days",
-      newSub: "Grouped by city · auto-hidden after 3 days", newCount: function(n){ return n + " new events (last 3 days)"; }, labelRange: "Date range",
+      newTitle: "New today", newEmpty: "No new events today",
+      newSub: "Grouped by city · only events collected today", newCountFmt: "New today: {n}", labelRange: "Date range",
       dateFrom: "From", dateTo: "To", clearRange: "Clear", datePh: "YYYY-MM-DD",
       infoLaw: "Laws", infoTraffic: "Traffic rules", infoRoad: "Roads", infoChecks: "Checks",
       infoEmptyTitle: "No official updates yet",
@@ -760,8 +760,8 @@
       currency: "මුදල් අනුපාත (myfin.by)",
       tabEvents: "සිදුවීම්",
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
-      newTitle: "නව සිදුවීම් (දින 3)", newEmpty: "පසුගිය දින 3 තුළ නව සිදුවීම් නැත",
-      newSub: "නගර අනුව · දින 3 කින් ඉවත් වේ", newCount: function(n){ return "දින 3 තුළ නව " + n; }, labelRange: "දින පරාසය",
+      newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව සිදුවීම් නැත",
+      newSub: "නගර අනුව · අද එකතු කළ පමණි", newCountFmt: "අද එකතු කළ: {n}", labelRange: "දින පරාසය",
       dateFrom: "සිට", dateTo: "දක්වා", clearRange: "ඉවත් කරන්න", datePh: "DD.MM.YYYY",
       infoLaw: "නීති", infoTraffic: "මාර්ග නීති", infoRoad: "මාර්ග", infoChecks: "පරීක්ෂණ",
       infoEmptyTitle: "වැදගත් නිවේදන නැත",
@@ -816,8 +816,8 @@
       currency: "मुद्रा दर (myfin.by)",
       tabEvents: "कार्यक्रम",
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
-      newTitle: "नए कार्यक्रम (3 दिन)", newEmpty: "पिछले 3 दिनों में कोई नया कार्यक्रम नहीं",
-      newSub: "शहर के अनुसार · 3 दिन बाद हट जाता है", newCount: function(n){ return "पिछले 3 दिनों में नए " + n; }, labelRange: "तिथि सीमा",
+      newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया कार्यक्रम नहीं",
+      newSub: "शहर के अनुसार · केवल आज एकत्र किए गए", newCountFmt: "आज नए: {n}", labelRange: "तिथि सीमा",
       dateFrom: "से", dateTo: "तक", clearRange: "साफ़ करें", datePh: "DD.MM.YYYY",
       infoLaw: "कानून", infoTraffic: "यातायात नियम", infoRoad: "सड़कें", infoChecks: "जाँच",
       infoEmptyTitle: "अभी कोई आधिकारिक सूचना नहीं",
@@ -1262,15 +1262,15 @@
     document.getElementById("infoEmpty").hidden = rows.length > 0;
   }
 
-  // ---------------- 新活动（最近 3 天，按城市分组） ----------------
-  var NEW_DAYS = 3;
-  function isoMinusDays(n){
-    var d = new Date(TODAY); d.setDate(d.getDate() - n); return isoDate(d);
-  }
+  // ---------------- 新活动（仅当天采集，按城市分组） ----------------
+  // 白俄罗斯时间 = UTC+3（无夏令时），用明斯克日期判断"今天"
+  var MINSK_TODAY_ISO = (function(){
+    var d = new Date(Date.now() + 3 * 60 * 60 * 1000);
+    return d.toISOString().slice(0, 10);
+  })();
   function newEvents(){
-    var lim = isoMinusDays(NEW_DAYS);
     return EV.filter(function(e){
-      return e.fs && e.fs >= lim && e._end >= TODAY_ISO;
+      return e.fs && e.fs === MINSK_TODAY_ISO && e._end >= MINSK_TODAY_ISO;
     }).sort(function(a,b){ return (a.d+a.tm).localeCompare(b.d+b.tm); });
   }
   function renderNew(){
@@ -1315,8 +1315,7 @@
     });
     var cnt = document.getElementById("newCountLine");
     if(cnt){
-      var cfn = DATA[LANG].newCount;
-      cnt.textContent = cfn ? cfn(rows.length) : String(rows.length);
+      cnt.textContent = tf("newCountFmt", {n: rows.length});
     }
     var byCity = {};
     rows.forEach(function(e){ var cc = e.c || ""; (byCity[cc] = byCity[cc] || []).push(e); });

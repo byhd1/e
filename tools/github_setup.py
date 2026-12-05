@@ -320,7 +320,7 @@ def main():
     print("\n" + "=" * 62)
     print("部署完成")
     print(f"  仓库：     https://github.com/{login}/{args.repo}")
-    print(f"  自动更新： 每天 UTC 04:00（明斯克 07:00），也可在 Actions 页手动运行")
+    print(f"  自动更新： 每天 09:00–21:00（明斯克时间）每小时一次，也可在 Actions 页手动运行")
     print(f"  网站地址： {html_url or 'https://' + login + '.github.io/' + args.repo + '/'}")
     print("=" * 62)
 
