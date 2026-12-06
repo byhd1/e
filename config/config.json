@@ -556,6 +556,48 @@
           "url": ".//div[contains(@class,'elementor-top-column')][2]//p/a/@href"
         }
       }
+    },
+    {
+      "id": "bobr-theatre",
+      "name": "Бобруйский театр драмы и комедии им. В.И. Дунина-Марцинкевича (Ticketpro)",
+      "type": "site",
+      "url": "https://ticketpro.by/ru/venues/mogilevskij-oblastnoj-teatr-dramy-i-komedii-im-vi-dunina-marcinkevicha",
+      "city": "Бобруйск",
+      "venue": "Бобруйский театр драмы и комедии им. В.И. Дунина-Марцинкевича",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//a[contains(@href,'/ru/event/') and contains(@class,'group/eventCard')]",
+        "fields": {
+          "title": ".//*[contains(@class,'line-clamp-2')]",
+          "date_text": ".//div[contains(@class,'flex-col') and contains(@class,'text-black')]",
+          "price": ".//div[contains(@class,'text-nowrap')]",
+          "venue": ".//div[contains(@class,'text-gray-1')]",
+          "url": "@href"
+        }
+      }
+    },
+    {
+      "id": "kukol-mogilev",
+      "name": "Могилёвский областной театр кукол",
+      "type": "site",
+      "url": "https://www.teatrkukol.by/%d0%b0%d1%84%d0%b8%d1%88%d0%b0/",
+      "city": "Могилёв",
+      "venue": "Могилёвский областной театр кукол",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "xpath",
+        "item": "//h4[.//a]",
+        "fields": {
+          "title": ".//a",
+          "date_text": ".//a",
+          "url": ".//a/@href"
+        }
+      }
     }
   ]
 }

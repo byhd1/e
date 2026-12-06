@@ -864,6 +864,8 @@ def build_event(raw, source, ref_dt=None):
         elif _best:
             _title_src = _best
     title = strip_age(make_title(title_field or _title_src, fallback=raw.get("title")))
+    if source.get("type") == "site" and title:
+        title = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}\s*$", "", title).strip()
     if not title:
         return None
 
