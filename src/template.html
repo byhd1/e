@@ -386,7 +386,7 @@
         📜 <span data-i18n="lawLink">Законодательство Беларуси</span>
         <span class="arrow">↗</span>
       </a>
-      <a class="qlink" href="https://kfc.by/" target="_blank" rel="noopener noreferrer">
+      <a class="qlink events-only-link kfc-link" href="https://kfc.by/" target="_blank" rel="noopener noreferrer">
         🍗 <span data-i18n="kfc">KFC (kfc.by)</span>
         <span class="arrow">↗</span>
       </a>
@@ -1222,6 +1222,8 @@
     if(window.__renderNew) window.__renderNew();
     var tl = document.querySelectorAll(".transport-link");
     for(var ti=0; ti<tl.length; ti++){ tl[ti].style.display = isEvents ? "" : "none"; }
+    var eo = document.querySelectorAll(".events-only-link");
+    for(var ei=0; ei<eo.length; ei++){ eo[ei].style.display = isEvents ? "" : "none"; }
     renderFilterToggle();
   }
   function renderInfo(){
