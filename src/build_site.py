@@ -148,6 +148,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "weather": "Weather (Ventusky)",
             "currency": "Currency rates",
             "lawLink": "Belarusian legislation",
+            "kfc": "KFC (kfc.by)",
             "feedback": "Feedback",
             "tabEvents": "Events",
             "tabInfo": "Laws & rules",
