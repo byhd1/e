@@ -598,6 +598,25 @@
           "url": ".//a/@href"
         }
       }
+    },
+    {
+      "id": "mdrama-by",
+      "name": "Могилёвский областной драматический театр",
+      "type": "site",
+      "url": "https://mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc",
+      "city": "Могилёв",
+      "venue": "Могилёвский областной драматический театр",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": true,
+      "parser": {
+        "mode": "wpjson",
+        "fields": {
+          "title": "title.rendered",
+          "content": "content.rendered",
+          "url": "link"
+        }
+      }
     }
   ]
 }

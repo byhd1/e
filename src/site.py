@@ -11,6 +11,7 @@
   ".//a[contains(@class,'poster-button')]/@href" → 取属性
   相对路径以 . 开头时自动补成 ".//"
 """
+import html as _html
 import json
 import re
 
@@ -189,6 +190,60 @@ def _jsonld_events(doc, base_url, city_hint=None):
 
 # ----------------------------------------------------------------- XPath
 
+def _wpjson_items(source):
+    """从 WordPress REST API 拉取事件列表（mdrama 等站点）。"""
+    parser = source.get("parser") or {}
+    api_url = parser.get("api_url") or source.get("url")
+    text, _, final = util.http_get(api_url)
+    try:
+        data = json.loads(text)
+    except Exception:
+        return []
+    if isinstance(data, dict):
+        data = data.get("items") or data.get("data") or []
+    if not isinstance(data, list):
+        return []
+
+    fields = parser.get("fields") or {}
+
+    def pick(obj, path, default=None):
+        cur = obj
+        for part in (path or "").split("."):
+            if not part:
+                continue
+            if isinstance(cur, dict):
+                cur = cur.get(part)
+            else:
+                return default
+        return cur if cur is not None else default
+
+    def strip_html(s):
+        if not isinstance(s, str):
+            return ""
+        s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+        s = re.sub(r"<[^>]+>", " ", s)
+        s = re.sub(r"\[/?[a-zA-Z][^\]]{0,120}\]", " ", s)   # 去掉 [vc_row] 等短代码
+        return util.norm_space(_html.unescape(s))
+
+    items = []
+    for idx, obj in enumerate(data):
+        if not isinstance(obj, dict):
+            continue
+        title = strip_html(pick(obj, fields.get("title", "title.rendered"), ""))
+        content = strip_html(pick(obj, fields.get("content", "content.rendered"), ""))
+        url = pick(obj, fields.get("url", "link"), "") or ""
+        if not title:
+            continue
+        items.append({
+            "external_id": "wp%s-%s" % (idx, util.sha1(title, content[:80])[:10]),
+            "title": title,
+            "text": content,
+            "date_text": content,
+            "url": util.rel_url(parser.get("base_url") or "", url) if url else None,
+        })
+    return items
+
+
 def _xpath_items(doc, parser):
     item_xpath = parser.get("item")
     if not item_xpath:
@@ -274,6 +329,18 @@ def fetch_site(source):
                 if not e.get("city"):
                     e["city"] = meta["org"].get("city") or city_hint
             return _pack(events), meta
+
+    if mode == "wpjson":
+        wp_items = _wpjson_items(source)
+        packed = []
+        for it in wp_items:
+            it["kind"] = "raw"
+            it["venue"] = source.get("venue") or meta["org"].get("name")
+            it["address"] = source.get("address") or meta["org"].get("address")
+            it["city"] = source.get("city") or meta["org"].get("city") or city_hint
+            it["url"] = it.get("url") or final_url
+            packed.append(it)
+        return packed, meta
 
     if mode in ("xpath", "auto") and parser.get("item"):
         parser = dict(parser)
