@@ -247,6 +247,22 @@ TRANSPORT_SCHEDULE_RE = re.compile(
     r"отмен[а-яё]*\s+(?:рейс|поезд|автобус)|"
     r"(?:рейс|поезд|автобус)[а-яё]*\s+(?:отмен|измен|перенес|продл))", re.I)
 
+# 历史回顾类新闻（周年纪念报道）：不是活动
+HISTORIC_NEWS_RE = re.compile(
+    r"(исполнилось\s+\d+|исполняется\s+\d+|исполнится\s+\d+|"
+    r"век\s+назад|(?:отметил\w*|отмечает)\s+\d+\s*(?:лет|год\w*))", re.I)
+
+# 铁路票务/运力新闻：不是活动，归入法律法规
+TRAIN_NEWS_RE = re.compile(
+    r"(БЖД|Белорусск\w*\s+железн\w*\s+дорог\w*|железнодорожн\w*|поезд\w*)", re.I)
+TRAIN_NEWS_HINT = re.compile(
+    r"(билет\w*|нехватк\w*|дополнительн\w*\s+(?:поезд|вагон)\w*|"
+    r"график\w*\s+движени|расписани\w*|спрос\w*|вагон\w*|назначил\w*)", re.I)
+# 只有这些"新闻性"词才判定为铁路新闻（避免误伤火车主题的活动）
+TRAIN_NEWS_STRONG = re.compile(
+    r"(нехватк\w*|жалуются|дополнительн\w*\s+(?:поезд|вагон)\w*|"
+    r"график\w*\s+движени|назначил\w*\s+более|увеличива\w*\s+количеств\w*\s+вагон)", re.I)
+
 # 招聘广告：不是活动（即使有"приглашает"也不放行）
 JOB_AD_RE = re.compile(
     r"(приглаша\w*\s+на\s+работ|ваканси\w*|требу\w*\s+(?:на\s+)?работ|"
@@ -374,6 +390,12 @@ def is_likely_event(text, ref_dt, min_score=1):
     # 事故/灾害新闻不算活动
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
+    # 历史回顾/周年报道不算活动
+    if HISTORIC_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
+    # 铁路票务/运力新闻不算活动（用新闻性词汇判断，避免误伤火车活动）
+    if TRAIN_NEWS_RE.search(text) and TRAIN_NEWS_STRONG.search(text):
+        return False, None
     _first = (text or "").strip().split("\n")[0]
     # 招聘广告一律不是活动
     if JOB_AD_RE.search(text):
@@ -449,6 +471,11 @@ def classify_info(text, ref_dt=None):
     _transport_like = bool(TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low))
     if _event_like and not _transport_like:
         return None
+
+    # 铁路票务/运力新闻 → 交通规则
+    if TRAIN_NEWS_RE.search(low) and TRAIN_NEWS_STRONG.search(low) \
+            and not INFO_SEVERE_RE.search(low):
+        return "traffic"
 
     # 公共交通新闻（票务/票价/线路/支付/时刻）→ 法律法规
     if (TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low)) \
