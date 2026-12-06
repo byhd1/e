@@ -180,6 +180,37 @@ def build(cfg):
     today_iso = today.isoformat()
     events = [e for e in events
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
+    # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
+    moved_infos = []
+    kept_after_move = []
+    for e in events:
+        blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        ref = util.now_minsk()
+        if e.get("posted_at"):
+            try:
+                from datetime import datetime as _dt
+                ref = _dt.fromisoformat(str(e["posted_at"]))
+            except ValueError:
+                pass
+        cat = extract.classify_info(blob, ref)
+        if cat:
+            moved_infos.append({
+                "id": (e.get("id") or "") + "-info",
+                "title": e.get("title"),
+                "description": e.get("description"),
+                "category": cat,
+                "city": e.get("city"),
+                "url": e.get("url"),
+                "posted_at": e.get("posted_at"),
+                "source_name": e.get("source_name"),
+                "_trusted": True,
+            })
+        else:
+            kept_after_move.append(e)
+    if moved_infos:
+        util.log(f"内容迁移：{len(moved_infos)} 条活动改写为法律法规信息")
+    events = kept_after_move
+
     # 兜底清理 + 审核日志：历史库里误收的"伪活动"
     def _pseudo_reason(e):
         title = (e.get("title") or "").strip()
@@ -199,7 +230,7 @@ def build(cfg):
             return "规则：广告/促销"
         if extract.INCIDENT_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
             return "规则：事故/灾害新闻"
-        if extract.HISTORIC_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
+        if extract.HISTORIC_NEWS_RE.search(blob):
             return "规则：历史回顾新闻"
         if extract.HARD_AD_RE.search(blob) and extract.AD_CONTEXT_RE.search(blob) \
                 and not extract.ORGANIZER_RE.search(title):
@@ -690,37 +721,6 @@ def build(cfg):
                 e["start_date"] = e.get("start_date") or dd
                 e["date"] = ed
                 e["time"] = None
-
-    # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
-    moved_infos = []
-    kept_after_move = []
-    for e in events:
-        blob = (e.get("title") or "") + " " + (e.get("description") or "")
-        ref = util.now_minsk()
-        if e.get("posted_at"):
-            try:
-                from datetime import datetime as _dt
-                ref = _dt.fromisoformat(str(e["posted_at"]))
-            except ValueError:
-                pass
-        cat = extract.classify_info(blob, ref)
-        if cat:
-            moved_infos.append({
-                "id": (e.get("id") or "") + "-info",
-                "title": e.get("title"),
-                "description": e.get("description"),
-                "category": cat,
-                "city": e.get("city"),
-                "url": e.get("url"),
-                "posted_at": e.get("posted_at"),
-                "source_name": e.get("source_name"),
-                "_trusted": True,
-            })
-        else:
-            kept_after_move.append(e)
-    if moved_infos:
-        util.log(f"内容迁移：{len(moved_infos)} 条活动改写为法律法规信息")
-    events = kept_after_move
 
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
     infos = list(infos) + moved_infos

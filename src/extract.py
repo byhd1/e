@@ -391,7 +391,7 @@ def is_likely_event(text, ref_dt, min_score=1):
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
     # 历史回顾/周年报道不算活动
-    if HISTORIC_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+    if HISTORIC_NEWS_RE.search(text):
         return False, None
     # 铁路票务/运力新闻不算活动（用新闻性词汇判断，避免误伤火车活动）
     if TRAIN_NEWS_RE.search(text) and TRAIN_NEWS_STRONG.search(text):
