@@ -263,6 +263,22 @@ TRAIN_NEWS_STRONG = re.compile(
     r"(нехватк\w*|жалуются|дополнительн\w*\s+(?:поезд|вагон)\w*|"
     r"график\w*\s+движени|назначил\w*\s+более|увеличива\w*\s+количеств\w*\s+вагон)", re.I)
 
+# 民防警报/系统测试公告：不是活动，归入执法检查
+ALERT_TEST_RE = re.compile(
+    r"(проверк\w*\s+(?:систем\w*\s+)?оповещени|"
+    r"оповещени\w*\s+населени|электросирен|громкоговорящ\w*\s+связ|"
+    r"сигнал\w*\s+«?внимание\s+всем|систем\w*\s+оповещени)", re.I)
+
+# 新店/新场所开业类商业广告：不是活动
+COMMERCIAL_OPEN_RE = re.compile(
+    r"(?:открыл\w*|появил\w*|заработал\w*|запустил\w*)[^.]{0,80}?"
+    r"(?:бар|ресторан|кафе|кофейн\w*|пиццери\w*|кальянн\w*|"
+    r"магазин|салон|торгов\w*\s+центр|место\s+отдыха|зона\s+отдыха)", re.I)
+COMMERCIAL_AD_RE = re.compile(
+    r"(интерьер|дизайн|меню|кухн\w*|УНП|ООО|режим\s+работы|"
+    r"ждём\s+вас|приходите|бронирован|кальян|танцпол|дегустац\w*|"
+    r"торговые\s+ряды)", re.I)
+
 # 招聘广告：不是活动（即使有"приглашает"也不放行）
 JOB_AD_RE = re.compile(
     r"(приглаша\w*\s+на\s+работ|ваканси\w*|требу\w*\s+(?:на\s+)?работ|"
@@ -393,6 +409,13 @@ def is_likely_event(text, ref_dt, min_score=1):
     # 历史回顾/周年报道不算活动
     if HISTORIC_NEWS_RE.search(text):
         return False, None
+    # 民防警报/系统测试公告不算活动
+    if ALERT_TEST_RE.search(text):
+        return False, None
+    # 新店/新场所开业的商业广告不算活动
+    if COMMERCIAL_OPEN_RE.search(text) and COMMERCIAL_AD_RE.search(text) \
+            and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
     # 铁路票务/运力新闻不算活动（用新闻性词汇判断，避免误伤火车活动）
     if TRAIN_NEWS_RE.search(text) and TRAIN_NEWS_STRONG.search(text):
         return False, None
@@ -464,6 +487,9 @@ def classify_info(text, ref_dt=None):
     low = text.lower().replace("ё", "е")
     if is_junk(text):
         return None
+    # 民防警报/系统测试公告 → 执法检查
+    if ALERT_TEST_RE.search(low):
+        return "checks"
     # 活动类文案（邀请/演出/展览/舞会/放映）优先判定为活动，不进法律法规
     _event_like = re.search(
         r"(приглаша|концерт|спектакл|выставк|фестивал|ярмарк|кинопоказ|"

@@ -232,6 +232,11 @@ def build(cfg):
             return "规则：事故/灾害新闻"
         if extract.HISTORIC_NEWS_RE.search(blob):
             return "规则：历史回顾新闻"
+        if extract.ALERT_TEST_RE.search(blob):
+            return "规则：民防警报测试"
+        if extract.COMMERCIAL_OPEN_RE.search(blob) and extract.COMMERCIAL_AD_RE.search(blob) \
+                and not extract.STRONG_EVENT_HINT_RE.search(blob):
+            return "规则：商业广告（新店开业）"
         if extract.HARD_AD_RE.search(blob) and extract.AD_CONTEXT_RE.search(blob) \
                 and not extract.ORGANIZER_RE.search(title):
             return "规则：商业促销广告"
