@@ -150,6 +150,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "unlabeled": "Unlabeled",
             "trainTickets": "Train tickets",
             "busTickets": "Bus tickets",
+            "flightRoutes": "Global flight routes",
             "weather": "Weather (Ventusky)",
             "currency": "Currency rates",
             "lawLink": "Belarusian legislation",
