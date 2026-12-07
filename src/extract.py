@@ -202,7 +202,7 @@ def detect_event_category(title, text="", venue=""):
         cat, _ = detect_category(" ".join([title or "", text or ""]))
     # 视频/摄影/文艺作品征集竞赛（如"смотр-конкурс видеороликов"）不是音乐会/演出
     _low_all = _norm_low(" ".join([title or "", text or ""]))
-    if cat in ("concert", "theater", "show", "festival", "cinema", "party") and re.search(
+    if (cat in ("concert", "theater", "show", "festival", "cinema", "party") or not cat) and re.search(
             r"(смотр-конкурс|конкурс\w*\s+(?:видеоролик|видео|фот|сочинен|чтец)|"
             r"видеоконкурс|фотоконкурс|конкурс\w*\s+на\s+90)", _low_all):
         cat = "other"
