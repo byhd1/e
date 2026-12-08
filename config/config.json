@@ -4,7 +4,7 @@
     "site_subtitle": "Автоматическая сводка с сайтов площадок и публичных каналов Telegram",
     "days_ahead": 180,
     "purge_past_days": 90,
-    "tg_pages": 2,
+    "tg_pages": 5,
     "translation": {
       "enabled": true,
       "provider": "deepseek",

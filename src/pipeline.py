@@ -178,6 +178,33 @@ def build(cfg):
     )
     # 只保留未结束的活动（多日活动按结束日期判断）
     today_iso = today.isoformat()
+    # 进行中的休闲活动：历史数据没有结束日期时，按开始日期+30天补齐，避免被当成已结束
+    _ongo_ext = 0
+    for e in events:
+        if e.get("end_date"):
+            continue
+        _d = (e.get("date") or "")[:10]
+        _blob = (e.get("title") or "") + " " + (e.get("description") or "")
+        if _d and _d < today_iso \
+                and extract.ONGOING_ACTIVITY_RE.search(_blob) \
+                and extract.ACTIVITY_WORD_RE.search(_blob):
+            try:
+                e["end_date"] = (date.fromisoformat(_d) + timedelta(days=30)).isoformat()
+                _ongo_ext += 1
+            except ValueError:
+                pass
+    if _ongo_ext:
+        util.log(f"进行中活动：为 {_ongo_ext} 条补齐结束日期")
+    # 标题清理：去掉开头的变体选择符/零宽字符（历史数据）
+    _title_fixed = 0
+    for e in events:
+        _t = e.get("title") or ""
+        _nt = re.sub(r"^[\ufe0f\u200d\s]+", "", _t).strip()
+        if _nt != _t:
+            e["title"] = _nt
+            _title_fixed += 1
+    if _title_fixed:
+        util.log(f"标题清理：{_title_fixed} 条标题已规范化")
     events = [e for e in events
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
     # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
@@ -230,6 +257,8 @@ def build(cfg):
             return "规则：广告/促销"
         if extract.INCIDENT_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
             return "规则：事故/灾害新闻"
+        if extract.VEHICLE_INCIDENT_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):
+            return "规则：交通事故新闻"
         if extract.HISTORIC_NEWS_RE.search(blob):
             return "规则：历史回顾新闻"
         if extract.ALERT_TEST_RE.search(blob):

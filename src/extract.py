@@ -305,6 +305,21 @@ INCIDENT_NEWS_RE = re.compile(
     r"\bМЧС\b|спасател\w*|госпитализир\w*|травмирован|пострадал\w*|погиб\w*|"
     r"\bДТП\b|пожар\w*|столкновени|наехал|сбил\w*|авари\w*)", re.I)
 
+# 车辆坠沟/翻车等交通事故报道：不是活动
+VEHICLE_INCIDENT_RE = re.compile(
+    r"(овраг\w*[^.\n]{0,60}(?:машин|автомобил|упал|падени|съехал)|"
+    r"(?:машин|автомобил)\w*[^.\n]{0,60}(?:овраг|кювет|обрыв)|"
+    r"кадры\s+падени|служебн\w*\s+машин|машин\w*\s+охраны|"
+    r"падени\w*\s+(?:в|на))", re.I)
+
+# 进行中的休闲活动（"уже можно покататься"）：无明确日期时按发帖日期兜底
+ONGOING_ACTIVITY_RE = re.compile(
+    r"(уже\s+можно|уже\s+открыт|уже\s+работает|работает\s+ежедневно|"
+    r"открыт\w*\s+ежедневно|можно\s+покататься)", re.I)
+ACTIVITY_WORD_RE = re.compile(
+    r"(катани|лыж|каток|прокат|трасс|бассейн|экскурс|выставк|музей|"
+    r"парк|аттракцион|ледов)", re.I)
+
 # 教育/假期类新闻：不是活动
 EDUCATION_NEWS_RE = re.compile(
     r"(каникул\w*|школьник\w*|учащихся|Минобразования|Минприроды|"
@@ -411,6 +426,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 事故/灾害新闻不算活动
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
+    # 车辆坠沟/翻车事故报道不算活动
+    if VEHICLE_INCIDENT_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
         return False, None
     # 历史回顾/周年报道不算活动
     if HISTORIC_NEWS_RE.search(text):
@@ -845,7 +863,17 @@ def build_event(raw, source, ref_dt=None):
     if not cands:
         cands = dates.extract_datetimes(text, ref_dt)
     if not cands:
-        return None
+        if source.get("type") == "telegram" and ONGOING_ACTIVITY_RE.search(text) \
+                and ACTIVITY_WORD_RE.search(text):
+            _d = ref_dt.date().isoformat() if hasattr(ref_dt, "date") else str(ref_dt)[:10]
+            try:
+                from datetime import date as _date, timedelta as _td
+                _end = (_date.fromisoformat(_d) + _td(days=30)).isoformat()
+            except Exception:
+                _end = None
+            cands = [{"date": _d, "end_date": _end, "time": None, "all_day": True}]
+        else:
+            return None
     if combined.strip():
         primary = dates.pick_primary(cands, ref_dt)
     else:
@@ -896,6 +924,8 @@ def build_event(raw, source, ref_dt=None):
         elif _best:
             _title_src = _best
     title = strip_age(make_title(title_field or _title_src, fallback=raw.get("title")))
+    if title:
+        title = re.sub(r"^[\ufe0f\u200d\s]+", "", title).strip()
     if source.get("type") == "site" and title:
         title = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}\s*$", "", title).strip()
     if not title:
