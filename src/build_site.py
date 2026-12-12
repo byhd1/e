@@ -151,6 +151,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "trainTickets": "Train tickets",
             "busTickets": "Bus tickets",
             "flightRoutes": "Global flight routes",
+            "travelKufar": "Hotel & guesthouse booking (Kufar Travel)",
             "weather": "Weather (Ventusky)",
             "currency": "Currency rates",
             "lawLink": "Belarusian legislation",

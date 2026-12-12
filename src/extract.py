@@ -365,6 +365,14 @@ TRANSPORT_ADMIN_RE = re.compile(
     r"изменени\w*\s+(?:в\s+)?расписани|пассажир\w*\s+станц|"
     r"закрыт\w*\s+(?:станц|платформ)|не\s+будет\s+останавливаться)", re.I)
 
+# 交通管制/封路通知：不是活动，归入"封路路况"
+ROAD_RESTRICTION_RE = re.compile(
+    r"(ограничени\w*\s+движени|запрещени\w*\s+движени|"
+    r"временн\w*\s+(?:запрещ|ограничен)\w*[^.\n]{0,60}движени|"
+    r"перекрыт\w*\s+(?:движени|дорог|улиц|проезд)|"
+    r"ограничени\w*\s+проезд|закрыт\w*\s+движени|"
+    r"ограничение\s+движения\s+транспортн)", re.I)
+
 # 促销/招聘/票价变动类新闻：不是活动
 PROMO_NEWS_RE = re.compile(
     r"(скидк\w*|распродаж\w*|магазин\w*|купи\w*|подарок|дарит|розыгрыш|"
@@ -423,6 +431,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 交通行政公告不算活动（"билет"等弱词不算活动证据）
     if TRANSPORT_ADMIN_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
+        return False, None
+    # 交通管制/封路通知不算活动（即使提到"мероприятия"）
+    if ROAD_RESTRICTION_RE.search(text):
         return False, None
     # 事故/灾害新闻不算活动
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
@@ -518,9 +529,14 @@ def classify_info(text, ref_dt=None):
     _event_like = re.search(
         r"(приглаша|концерт|спектакл|выставк|фестивал|ярмарк|кинопоказ|"
         r"показ|премьер|мастер-класс|экскурси|\bбал\b|дискотек|вечеринк)", low)
-    _transport_like = bool(TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low))
+    _transport_like = bool(TRANSIT_NEWS_RE.search(low) or TRANSPORT_ADMIN_RE.search(low)
+                           or ROAD_RESTRICTION_RE.search(low))
     if _event_like and not _transport_like:
         return None
+
+    # 交通管制/封路通知 → 封路路况
+    if ROAD_RESTRICTION_RE.search(low):
+        return "road"
 
     # 铁路票务/运力新闻 → 交通规则
     if TRAIN_NEWS_RE.search(low) and TRAIN_NEWS_STRONG.search(low) \
@@ -555,7 +571,7 @@ def classify_info(text, ref_dt=None):
             ok_event, _c = is_likely_event(text, ref_dt)
         except Exception:
             ok_event = False
-    if ok_event and not TRANSPORT_ADMIN_RE.search(low):
+    if ok_event and not TRANSPORT_ADMIN_RE.search(low) and not ROAD_RESTRICTION_RE.search(low):
         return None
     scores = {}
     for cat, pat in INFO_RULES:
