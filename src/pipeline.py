@@ -253,6 +253,8 @@ def build(cfg):
             return "规则：交通时刻表"
         if extract.ROAD_RESTRICTION_RE.search(blob):
             return "规则：交通管制通知"
+        if extract.UTILITY_SCHEDULE_RE.search(blob):
+            return "规则：营业时间公告"
         if extract.INFRA_NEWS_RE.search(blob) and not extract.EVENT_HINT_RE.search(blob):
             return "规则：市政维修新闻"
         if extract.PROMO_NEWS_RE.search(blob) and not extract.STRONG_EVENT_HINT_RE.search(blob):

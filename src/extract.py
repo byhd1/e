@@ -373,6 +373,14 @@ ROAD_RESTRICTION_RE = re.compile(
     r"ограничени\w*\s+проезд|закрыт\w*\s+движени|"
     r"ограничение\s+движения\s+транспортн)", re.I)
 
+# 公用事业/机构营业时间调整公告：不是活动，也不是法规信息
+UTILITY_SCHEDULE_RE = re.compile(
+    r"(сообща\w*\s+о\s+режиме\s+(?:рабочего\s+времени|работы)|"
+    r"режим\w*\s+рабочего\s+времени|"
+    r"(?:график|режим)\w*\s+работ\w*\s+(?:в|на)\s+(?:праздничн|новогодн|выходн)|"
+    r"при[её]м\s+граждан\s+в\s+(?:праздничн|новогодн)|"
+    r"расч[её]тно-кассов\w*\s+центр[^.\n]{0,160}?(?:режим|график|рабоч\w*\s+врем))", re.I)
+
 # 促销/招聘/票价变动类新闻：不是活动
 PROMO_NEWS_RE = re.compile(
     r"(скидк\w*|распродаж\w*|магазин\w*|купи\w*|подарок|дарит|розыгрыш|"
@@ -434,6 +442,9 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 交通管制/封路通知不算活动（即使提到"мероприятия"）
     if ROAD_RESTRICTION_RE.search(text):
+        return False, None
+    # 公用事业/机构营业时间公告不算活动
+    if UTILITY_SCHEDULE_RE.search(text):
         return False, None
     # 事故/灾害新闻不算活动
     if INCIDENT_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
@@ -525,6 +536,9 @@ def classify_info(text, ref_dt=None):
     # 民防警报/系统测试公告 → 执法检查
     if ALERT_TEST_RE.search(low):
         return "checks"
+    # 营业时间/公用事业公告不是法律法规信息
+    if UTILITY_SCHEDULE_RE.search(low):
+        return None
     # 活动类文案（邀请/演出/展览/舞会/放映）优先判定为活动，不进法律法规
     _event_like = re.search(
         r"(приглаша|концерт|спектакл|выставк|фестивал|ярмарк|кинопоказ|"
