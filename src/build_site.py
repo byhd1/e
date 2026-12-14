@@ -152,6 +152,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "busTickets": "Bus tickets",
             "flightRoutes": "Global flight routes",
             "travelKufar": "Hotel & guesthouse booking (Kufar Travel)",
+            "hostelBooking": "Hostel booking (Yandex Maps)",
             "weather": "Weather (Ventusky)",
             "currency": "Currency rates",
             "lawLink": "Belarusian legislation",
