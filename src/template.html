@@ -2420,6 +2420,36 @@
     }
     return d || start || today;
   }
+  // 旧数据迁移：进行中的多日活动若被放在已过去的日期，自动移到今天
+  function tripMigrateOngoing(tp){
+    if(!tp || !tp.days) return false;
+    var today = tripToday(), changed = false;
+    var keys = Object.keys(tp.days);
+    for(var ki = 0; ki < keys.length; ki++){
+      var k = keys[ki];
+      if(k >= today) continue;
+      var d = tp.days[k]; if(!d || !d.items || !d.items.length) continue;
+      var keep = [];
+      for(var i = 0; i < d.items.length; i++){
+        var it = d.items[i];
+        var sd = (it.sd || "").slice(0, 10), ed = (it.ed || "").slice(0, 10);
+        if(sd && ed && sd <= today && today <= ed && !it.done){
+          var td = dayObj(tp, today);
+          if(!td.city && it.c) td.city = it.c;
+          if(!td.lodging && (d.lodging || "").trim()) td.lodging = d.lodging;
+          if(!td.notes && (d.notes || "").trim()) td.notes = d.notes;
+          var dup = false;
+          for(var j = 0; j < td.items.length; j++){ if(td.items[j].eid && td.items[j].eid === it.eid){ dup = true; break; } }
+          if(!dup){ it.open = 0; td.items.push(it); }
+          changed = true;
+        } else {
+          keep.push(it);
+        }
+      }
+      d.items = keep;
+    }
+    return changed;
+  }
   // 删除没有条目的日期（避免删除活动后仍残留空日期）
   function tripPruneDays(tp){
     if(!tp || !tp.days) return false;
@@ -2743,7 +2773,11 @@
     var emptyBox = document.getElementById("tripEmpty");
     if(!body) return;
     var tp = activeTrip();
-    if(tp && tripPruneDays(tp)) saveTrips();
+    if(tp){
+      var _mig = tripMigrateOngoing(tp);
+      if(tripPruneDays(tp)) _mig = true;
+      if(_mig) saveTrips();
+    }
     var newBtn = document.getElementById("tripNewBtn");
     if(newBtn) newBtn.textContent = t("tripNew");
     var moreBtn = document.getElementById("tripMoreBtn");
