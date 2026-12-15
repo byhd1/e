@@ -418,6 +418,11 @@
     .trip-item{padding:10px 11px 9px}
     .trip-route-btn{padding:6px 8px;font-size:12px}
   }
+
+  /* 行程日期的城市小输入框 */
+  .trip-city-input{width:98px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12.5px;font-family:inherit;background:#f8fafc;color:#334155}
+  .trip-city-input:focus{outline:none;border-color:#a5b4fc;background:#fff;box-shadow:0 0 0 2px rgba(99,102,241,.12)}
+  @media (max-width:700px){ .trip-city-input{width:86px;padding:4px 7px;font-size:12px} }
 </style>
 <style id="mobileFix">
 @media (max-width:620px){
@@ -773,7 +778,7 @@
       tripPlanClose: "收起计划",
       tripOriginHint: "路线起点默认用当天住宿地址；也可以点「填写出行计划」填其他出发地",
       tripFromShort: "出发",
-      tripLodgingHint: "填一次住宿地址，当天所有路线都以它为起点",
+      tripLodgingHint: "填一次住宿地址，当天所有路线都以它为起点；地址不用写城市名，会自动补上当天城市",
       tabTrip: "我的行程",
       tripAdd: "＋ 行程",
       tripAdded: "✓ 已在行程",
@@ -898,7 +903,7 @@
       tripPlanClose: "Свернуть план",
       tripOriginHint: "Старт маршрута — адрес проживания на день; другой старт можно указать в плане поездки",
       tripFromShort: "Откуда",
-      tripLodgingHint: "Укажите адрес один раз — все маршруты дня начнутся от него",
+      tripLodgingHint: "Укажите адрес один раз — все маршруты дня начнутся от него; город можно не писать — он подставится автоматически",
       tabTrip: "Мой маршрут",
       tripAdd: "＋ В маршрут",
       tripAdded: "✓ В маршруте",
@@ -1024,7 +1029,7 @@
       tripPlanClose: "Hide travel plan",
       tripOriginHint: "Routes start from today's stay address; you can set another start in the travel plan",
       tripFromShort: "From",
-      tripLodgingHint: "Fill it once — all routes for the day start here",
+      tripLodgingHint: "Fill it once — all routes for the day start here; no need to type the city, it is added automatically",
       tabTrip: "My trip",
       tripAdd: "＋ Trip",
       tripAdded: "✓ In trip",
@@ -1150,7 +1155,7 @@
       tripPlanClose: "ගමන් සැලසුම සඟවන්න",
       tripOriginHint: "මාර්ගයේ ආරම්භය දිනයේ නවාතැන් ලිපිනයයි; වෙනත් ආරම්භයක් ගමන් සැලසුමේ දමන්න",
       tripFromShort: "පිටත්වීම",
-      tripLodgingHint: "එක් වරක් පුරවන්න — දිනයේ සියලු මාර්ග මෙතැනින් ආරම්භ වේ",
+      tripLodgingHint: "එක් වරක් පුරවන්න — දිනයේ සියලු මාර්ග මෙතැනින් ආරම්භ වේ; නගරය ලිවීම අවශ්‍ය නැත, ස්වයංක්‍රීයව එකතු වේ",
       tabTrip: "මගේ සංචාරය",
       tripAdd: "＋ සංචාරයට",
       tripAdded: "✓ සංචාරයේ",
@@ -1276,7 +1281,7 @@
       tripPlanClose: "यात्रा योजना छिपाएँ",
       tripOriginHint: "रूट दिन के ठहरने के पते से शुरू होता है; दूसरा शुरुआती पता यात्रा योजना में भरें",
       tripFromShort: "कहाँ से",
-      tripLodgingHint: "एक बार भरें — दिन के सभी रूट यहीं से शुरू होंगे",
+      tripLodgingHint: "एक बार भरें — दिन के सभी रूट यहीं से शुरू होंगे; शहर लिखने की ज़रूरत नहीं, अपने आप जुड़ जाता है",
       tabTrip: "मेरी यात्रा",
       tripAdd: "＋ यात्रा",
       tripAdded: "✓ यात्रा में",
@@ -2413,42 +2418,107 @@
     saveTrips();
     return true;
   }
-  function tripItemDest(it){
-    var addr = (it.a || "").trim(), venue = (it.v || "").trim(), city = (it.c || "").trim();
-    if(addr) return city ? addr + ", " + city : addr;
-    if(venue) return city ? venue + ", " + city : venue;
+  // 城市坐标表：路线 URL 带上地图中心，避免地址被匹配到其他城市
+  var TRIP_CITY_COORDS = {
+    "минск":[27.5615,53.9023], "брест":[23.6889,52.0976], "витебск":[30.2029,55.1848],
+    "гродно":[23.8258,53.6666], "могилев":[30.3319,53.9006], "гомель":[30.9937,52.4345],
+    "бобруйск":[29.2214,53.1384], "барановичи":[26.0136,53.1327], "орша":[30.4219,54.5081],
+    "жлобин":[30.0246,52.8926], "пинск":[26.0951,52.1115], "борисов":[28.5100,54.2279],
+    "лида":[25.2990,53.8836], "мозырь":[29.2633,52.0495], "полоцк":[28.7856,55.4856],
+    "новополоцк":[28.6575,55.5318], "кобрин":[24.3564,52.2138], "слуцк":[27.5596,53.0274],
+    "молодечно":[26.8540,54.3167], "браслав":[27.0520,55.6390], "заславль":[27.2860,54.0080],
+    "дзержинск":[27.2290,53.6830], "смолевичи":[28.0030,54.0250], "жодино":[28.3430,54.0980],
+    "несвиж":[26.7290,53.2140], "мир":[26.4710,53.4540], "столбцы":[26.7290,53.4830],
+    "ивацевичи":[25.3380,52.7090], "береза":[24.9790,52.5310], "лунинец":[26.7990,52.2470],
+    "столин":[26.8440,51.8910], "пружаны":[24.4570,52.5560], "клецк":[26.6320,53.0630],
+    "горки":[30.9860,54.2830], "кричев":[31.7130,53.7080], "осиповичи":[28.6430,53.3010],
+    "речица":[30.3910,52.3630], "светлогорск":[29.7380,52.6320], "калинковичи":[29.3340,52.1320]
+  };
+  function tripCityNorm(s){ return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim(); }
+  function tripTextHasCity(text){
+    var n = tripCityNorm(text);
+    if(!n) return false;
+    for(var k in TRIP_CITY_COORDS){
+      if(!Object.prototype.hasOwnProperty.call(TRIP_CITY_COORDS,k)) continue;
+      try{ if(new RegExp("(^|[^а-яa-z])" + k + "([^а-яa-z]|$)").test(n)) return true; }catch(e){}
+    }
+    if(/(^|[\s,;(])г\.?\s*[а-яa-z]/i.test(n) || n.indexOf("город") >= 0) return true;
+    return false;
+  }
+  function tripWithCity(text, city){
+    var t0 = String(text||"").trim();
+    var cc = String(city||"").trim();
+    if(!cc) return t0;
+    if(!t0) return cc;
+    if(tripTextHasCity(t0)) return t0;
+    return t0 + ", " + cc;
+  }
+  function tripCityCoords(city){
+    var n = tripCityNorm(city);
+    if(!n) return null;
+    for(var k in TRIP_CITY_COORDS){
+      if(Object.prototype.hasOwnProperty.call(TRIP_CITY_COORDS,k) && n.indexOf(k) >= 0) return TRIP_CITY_COORDS[k];
+    }
+    return null;
+  }
+  function tripCityQuery(city){
+    var co = tripCityCoords(city);
+    if(!co) return "";
+    return "&ll=" + co[0].toFixed(4) + "%2C" + co[1].toFixed(4) + "&z=11";
+  }
+  function tripDayCity(tp, day){
+    var d = (tp && tp.days && tp.days[day]) || {};
+    if((d.city || "").trim()) return d.city.trim();
+    var items = d.items || [], cnt = {};
+    for(var i=0;i<items.length;i++){ var cc = (items[i].c || "").trim(); if(cc) cnt[cc] = (cnt[cc]||0)+1; }
+    var best = "", n = 0;
+    for(var k in cnt){ if(cnt[k] > n){ best = k; n = cnt[k]; } }
+    return best;
+  }
+  function tripItemDest(it, dayCity){
+    var addr = (it.a || "").trim(), venue = (it.v || "").trim();
+    var city = (it.c || "").trim() || (dayCity || "").trim();
+    var base = addr || venue || "";
+    if(!base && it.custom && it.t && /(ул\.|улиц|просп|пр-т|переул|бульвар|шоссе|площад|д\.\s*\d|дом\s*\d|аэропорт|вокзал|станц|парк)/i.test(it.t)) base = it.t;
+    if(base) return tripWithCity(base, city);
     if(city) return city;
     return it.t || "";
   }
-  function yandexRouteUrl(origin, dest, mode){
+  function yandexRouteUrl(origin, dest, mode, city){
     var rtt = mode === "walk" ? "pd" : (mode === "car" ? "auto" : "mt");
-    return "https://yandex.by/maps/?rtext=" + encodeURIComponent(origin || "") + "~" + encodeURIComponent(dest || "") + "&rtt=" + rtt;
+    return "https://yandex.by/maps/?mode=routes&rtext=" + encodeURIComponent(origin || "") + "~" + encodeURIComponent(dest || "") + "&rtt=" + rtt + tripCityQuery(city);
   }
-  function yandexMultiUrl(origin, dests, mode){
+  function yandexMultiUrl(origin, dests, mode, city){
     var rtt = mode === "walk" ? "pd" : (mode === "car" ? "auto" : "mt");
     var parts = [origin].concat(dests);
-    return "https://yandex.by/maps/?rtext=" + parts.map(function(x){ return encodeURIComponent(x || ""); }).join("~") + "&rtt=" + rtt;
+    return "https://yandex.by/maps/?mode=routes&rtext=" + parts.map(function(x){ return encodeURIComponent(x || ""); }).join("~") + "&rtt=" + rtt + tripCityQuery(city);
   }
-  function yandexMapUrl(dest){
-    return "https://yandex.by/maps/?text=" + encodeURIComponent(dest || "");
+  function yandexMapUrl(dest, city){
+    return "https://yandex.by/maps/?text=" + encodeURIComponent(dest || "") + tripCityQuery(city);
   }
-  function routeOrigin(d, it){ return (it && (it.from || "").trim()) || (d && (d.lodging || "").trim()) || ""; }
+  function routeOrigin(d, it, dayCity){
+    var raw = (it && (it.from || "").trim()) || (d && (d.lodging || "").trim()) || "";
+    return raw ? tripWithCity(raw, dayCity) : "";
+  }
   function tripOpenRoute(day, iid, mode){
     var tp = activeTrip(); if(!tp) return;
     var d = tp.days[day]; var it = findItem(tp, day, iid);
     if(!d || !it) return;
-    var origin = routeOrigin(d, it), dest = tripItemDest(it);
+    var dayCity = tripDayCity(tp, day);
+    var origin = routeOrigin(d, it, dayCity), dest = tripItemDest(it, dayCity);
     if(!origin){ showToast(t("tripNeedOrigin")); return; }
-    window.open(yandexRouteUrl(origin, dest, mode), "_blank", "noopener");
+    window.open(yandexRouteUrl(origin, dest, mode, (it.c || dayCity)), "_blank", "noopener");
   }
   function tripOpenDayRoute(day){
     var tp = activeTrip(); if(!tp) return;
     var d = tp.days[day]; if(!d) return;
+    var dayCity = tripDayCity(tp, day);
     var origin = (d.lodging || "").trim();
     if(!origin){ showToast(t("tripNeedOrigin")); return; }
-    var dests = (d.items || []).filter(function(it){ return !it.done; }).map(tripItemDest).filter(Boolean);
+    origin = tripWithCity(origin, dayCity);
+    var dests = (d.items || []).filter(function(it){ return !it.done; }).map(function(it){ return tripItemDest(it, dayCity); }).filter(Boolean);
     if(!dests.length) return;
-    window.open(yandexMultiUrl(origin, dests, "mt"), "_blank", "noopener");
+    window.open(yandexMultiUrl(origin, dests, "mt", dayCity), "_blank", "noopener");
   }
   function tripDayDates(tp){
     var ks = Object.keys(tp.days || {});
@@ -2460,7 +2530,7 @@
     var items = (d.items || []).map(function(it, idx){ return tripItemHTML(tp, day, d, it, idx, d.items.length); }).join("");
     var countTxt = (d.items || []).length ? DATA[LANG].unitDay(d.items.length) : "";
     return '<section class="trip-day" data-day="' + esc(day) + '">'
-      + '<div class="trip-day-head"><div class="trip-day-title"><span class="dh-date">' + esc(fmtDate(day)) + '</span><span class="dh-wd">' + esc(fmtWeekday(day)) + '</span>' + (countTxt ? '<span class="dh-count">' + esc(countTxt) + '</span>' : '') + '</div>'
+      + '<div class="trip-day-head"><div class="trip-day-title"><span class="dh-date">' + esc(fmtDate(day)) + '</span><span class="dh-wd">' + esc(fmtWeekday(day)) + '</span>' + (countTxt ? '<span class="dh-count">' + esc(countTxt) + '</span>' : '') + '<input type="text" class="trip-city-input" data-tf="city" data-day="' + esc(day) + '" value="' + esc(tripDayCity(tp, day)) + '" placeholder="' + esc(t("labelCity")) + '" aria-label="' + esc(t("labelCity")) + '"></div>'
       + (d.items && d.items.length ? '<button type="button" class="mini-btn trip-day-route" data-act="day-route" data-day="' + esc(day) + '">' + esc(t("tripDayRoute")) + '</button>' : '') + '</div>'
       + '<div class="trip-day-meta">'
       +   '<input type="text" class="trip-input trip-lodging" data-tf="lodging" data-day="' + esc(day) + '" value="' + esc(d.lodging || "") + '" placeholder="' + esc(t("tripLodging")) + '">'
@@ -2483,7 +2553,8 @@
     return parts.join(" · ");
   }
   function tripItemHTML(tp, day, d, it, idx, total){
-    var dest = tripItemDest(it);
+    var dayCity = tripDayCity(tp, day);
+    var dest = tripItemDest(it, dayCity);
     var titleHtml;
     if(it.custom){
       titleHtml = '<input type="text" class="trip-input trip-custom-title" data-f="t" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.t || "") + '" placeholder="' + esc(t("tripCustomTitle")) + '">';
@@ -2505,7 +2576,7 @@
     var modeOpts = [["", t("tripModeAny")], ["bus", t("tripModeBus")], ["walk", t("tripModeWalk")], ["car", t("tripModeCar")], ["train", t("tripModeTrain")]].map(function(o){
       return '<option value="' + esc(o[0]) + '"' + ((it.mode || "") === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
     }).join("");
-    var origin = routeOrigin(d, it);
+    var origin = routeOrigin(d, it, dayCity);
     var originHint = origin ? "" : '<div class="trip-origin-hint">💡 ' + esc(t("tripOriginHint")) + '</div>';
     var planPanel = '<div class="trip-plan"' + (open ? '' : ' hidden') + '>'
       + '<div class="trip-item-grid">'
@@ -2533,7 +2604,7 @@
       +   '<button type="button" class="trip-route-btn primary" data-act="route" data-mode="bus" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteBus")) + '</button>'
       +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="walk" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteWalk")) + '</button>'
       +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="car" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteCar")) + '</button>'
-      +   '<a class="trip-route-btn" href="' + esc(yandexMapUrl(dest)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("tripMap")) + '</a>'
+      +   '<a class="trip-route-btn" href="' + esc(yandexMapUrl(dest, (it.c || dayCity))) + '" target="_blank" rel="noopener noreferrer">' + esc(t("tripMap")) + '</a>'
       +   '<button type="button" class="trip-plan-toggle" data-act="toggle-plan" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(toggleTxt) + '</button>'
       + '</div>'
       + originHint

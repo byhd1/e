@@ -141,7 +141,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "tripPlanClose": "Hide travel plan",
             "tripOriginHint": "Routes start from today's stay address; you can set another start in the travel plan",
             "tripFromShort": "From",
-            "tripLodgingHint": "Fill it once — all routes for the day start here",
+            "tripLodgingHint": "Fill it once — all routes for the day start here; no need to type the city, it is added automatically",
             "tabTrip": "My trip",
             "tripAdd": "＋ Trip",
             "tripAdded": "✓ In trip",
