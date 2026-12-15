@@ -768,6 +768,8 @@
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
       newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      tripOngoing: "进行中 · 至 {date}",
+      tripLocating: "正在定位地址…",
       tripMore: "⋯ 更多",
       tripGuide1: "在活动页点「＋ 行程」挑选活动",
       tripGuide2: "填好每天的住宿地址",
@@ -893,6 +895,8 @@
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
       newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      tripOngoing: "Идёт · до {date}",
+      tripLocating: "Определяем адрес…",
       tripMore: "⋯ Ещё",
       tripGuide1: "Нажмите «＋ В маршрут» на карточке события",
       tripGuide2: "Укажите адрес проживания на день",
@@ -1019,6 +1023,8 @@
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
       newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      tripOngoing: "Ongoing · until {date}",
+      tripLocating: "Locating addresses…",
       tripMore: "⋯ More",
       tripGuide1: "Tap “＋ Trip” on an event card",
       tripGuide2: "Fill in your stay address for each day",
@@ -1145,6 +1151,8 @@
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
       newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      tripOngoing: "ක්‍රියාත්මකයි · {date} දක්වා",
+      tripLocating: "ලිපින සොයමින්…",
       tripMore: "⋯ තව",
       tripGuide1: "සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබන්න",
       tripGuide2: "එක් එක් දිනයේ නවාතැන් ලිපිනය පුරවන්න",
@@ -1271,6 +1279,8 @@
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
       newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      tripOngoing: "जारी · {date} तक",
+      tripLocating: "पते खोजे जा रहे हैं…",
       tripMore: "⋯ और",
       tripGuide1: "इवेंट कार्ड पर «＋ यात्रा» दबाएँ",
       tripGuide2: "हर दिन ठहरने का पता भरें",
@@ -2399,12 +2409,34 @@
     for(var k in days) if(days[k] && days[k].items) n += days[k].items.length;
     return n;
   }
+  // 选择活动加入行程的日期：进行中的多日活动放到今天；未开始的放开始日；单日活动放当天
+  function tripPickEventDay(e){
+    var today = tripToday();
+    var start = (e.sd || "").slice(0, 10), end = (e.e || "").slice(0, 10), d = (e.d || "").slice(0, 10);
+    if(start && end && start !== end){
+      if(start <= today && today <= end) return today;
+      if(start > today) return start;
+      return end || today;
+    }
+    return d || start || today;
+  }
+  // 删除没有条目的日期（避免删除活动后仍残留空日期）
+  function tripPruneDays(tp){
+    if(!tp || !tp.days) return false;
+    var changed = false;
+    for(var k in tp.days){
+      if(!Object.prototype.hasOwnProperty.call(tp.days, k)) continue;
+      var d = tp.days[k];
+      if(!d || !d.items || !d.items.length){ delete tp.days[k]; changed = true; }
+    }
+    return changed;
+  }
   function addEventToTrip(eid){
     var e = null;
     for(var i=0;i<EV.length;i++) if(EV[i].id === eid){ e = EV[i]; break; }
     if(!e) return false;
     var tp = ensureTrip();
-    var day = e.sd || e.d || tripToday();
+    var day = tripPickEventDay(e);
     var d = dayObj(tp, day);
     for(var j=0;j<d.items.length;j++) if(d.items[j].eid === eid) return false;
     if(!d.city && e.c) d.city = e.c;
@@ -2500,6 +2532,73 @@
     var raw = (it && (it.from || "").trim()) || (d && (d.lodging || "").trim()) || "";
     return raw ? tripWithCity(raw, dayCity) : "";
   }
+  // ---------- 手机端路线：先用 OSM Nominatim 把地址转成坐标，再交给 Yandex（APP 对文字地址支持差） ----------
+  var TRIP_IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(navigator.userAgent || "");
+  var TRIP_GEO_KEY = "be_trip_geo_v1";
+  function tripGeoCacheLoad(){
+    try{ var o = JSON.parse(localStorage.getItem(TRIP_GEO_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; }catch(e){ return {}; }
+  }
+  function tripGeoCacheSave(cache){
+    try{
+      var ks = Object.keys(cache);
+      if(ks.length > 400){ var n = {}; ks.slice(-300).forEach(function(k){ n[k] = cache[k]; }); cache = n; }
+      localStorage.setItem(TRIP_GEO_KEY, JSON.stringify(cache));
+    }catch(e){}
+  }
+  function tripFetchJson(url, ms){
+    return new Promise(function(resolve){
+      var done = false, ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = setTimeout(function(){ if(done) return; done = true; try{ if(ctrl) ctrl.abort(); }catch(e){} resolve(null); }, ms || 4500);
+      var p;
+      try{
+        p = fetch(url, {headers:{ "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined});
+      }catch(e){ clearTimeout(timer); resolve(null); return; }
+      p.then(function(r){ return r && r.ok ? r.json() : null; }).then(function(d){
+        if(done) return; done = true; clearTimeout(timer); resolve(d);
+      }).catch(function(){ if(done) return; done = true; clearTimeout(timer); resolve(null); });
+    });
+  }
+  function tripGeocodeOne(q){
+    var key = tripCityNorm(q);
+    if(!key) return Promise.resolve(null);
+    var cache = tripGeoCacheLoad();
+    if(Object.prototype.hasOwnProperty.call(cache, key)) return Promise.resolve(cache[key]);
+    var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=ru&countrycodes=by&q=" + encodeURIComponent(q);
+    return tripFetchJson(url, 4500).then(function(d){
+      var hit = null;
+      if(Array.isArray(d) && d.length){
+        var lat = parseFloat(d[0].lat), lon = parseFloat(d[0].lon);
+        if(isFinite(lat) && isFinite(lon)) hit = {lat:lat, lon:lon};
+      }
+      if(hit){ cache[key] = hit; tripGeoCacheSave(cache); }
+      return hit;
+    });
+  }
+  function tripGeocodeList(list){
+    var out = [], i = 0;
+    function step(){
+      if(i >= list.length) return Promise.resolve(out);
+      var q = list[i++];
+      return tripGeocodeOne(q).then(function(r){
+        out.push(r);
+        return new Promise(function(res){ setTimeout(res, 150); });
+      }).then(step);
+    }
+    return step();
+  }
+  function tripCoordStr(pt){ return pt.lat.toFixed(6) + "," + pt.lon.toFixed(6); }
+  function yandexCoordUrl(points, mode, city){
+    var rtt = mode === "walk" ? "pd" : (mode === "car" ? "auto" : "mt");
+    return "https://yandex.by/maps/?mode=routes&rtext=" + encodeURIComponent(points.map(tripCoordStr).join("~")) + "&rtt=" + rtt + tripCityQuery(city);
+  }
+  function tripGo(url){
+    if(TRIP_IS_MOBILE){
+      try{ var w = window.open(url, "_self"); if(w) return; }catch(e){}
+      try{ window.location.href = url; }catch(e){}
+    }else{
+      window.open(url, "_blank", "noopener");
+    }
+  }
   function tripOpenRoute(day, iid, mode){
     var tp = activeTrip(); if(!tp) return;
     var d = tp.days[day]; var it = findItem(tp, day, iid);
@@ -2507,7 +2606,16 @@
     var dayCity = tripDayCity(tp, day);
     var origin = routeOrigin(d, it, dayCity), dest = tripItemDest(it, dayCity);
     if(!origin){ showToast(t("tripNeedOrigin")); return; }
-    window.open(yandexRouteUrl(origin, dest, mode, (it.c || dayCity)), "_blank", "noopener");
+    var cityCtx = it.c || dayCity;
+    if(TRIP_IS_MOBILE){
+      showToast(t("tripLocating"));
+      tripGeocodeList([origin, dest]).then(function(res){
+        var url = (res[0] && res[1]) ? yandexCoordUrl([res[0], res[1]], mode, cityCtx) : yandexRouteUrl(origin, dest, mode, cityCtx);
+        tripGo(url);
+      });
+      return;
+    }
+    tripGo(yandexRouteUrl(origin, dest, mode, cityCtx));
   }
   function tripOpenDayRoute(day){
     var tp = activeTrip(); if(!tp) return;
@@ -2518,7 +2626,17 @@
     origin = tripWithCity(origin, dayCity);
     var dests = (d.items || []).filter(function(it){ return !it.done; }).map(function(it){ return tripItemDest(it, dayCity); }).filter(Boolean);
     if(!dests.length) return;
-    window.open(yandexMultiUrl(origin, dests, "mt", dayCity), "_blank", "noopener");
+    if(TRIP_IS_MOBILE){
+      showToast(t("tripLocating"));
+      var pts = [origin].concat(dests.slice(0, 6));
+      tripGeocodeList(pts).then(function(res){
+        var okAll = res.length > 1 && res.every(function(x){ return !!x; });
+        var url = okAll ? yandexCoordUrl(res, "mt", dayCity) : yandexMultiUrl(origin, dests, "mt", dayCity);
+        tripGo(url);
+      });
+      return;
+    }
+    tripGo(yandexMultiUrl(origin, dests, "mt", dayCity));
   }
   function tripDayDates(tp){
     var ks = Object.keys(tp.days || {});
@@ -2568,7 +2686,13 @@
     if(it.v) subParts.push(it.v);
     if(it.c) subParts.push(cityLabel(it.c));
     if(it.a) subParts.push(it.a);
-    var timeTxt = it.tm ? it.tm : (ended ? t("tripEnded") : t("tripTbd"));
+    var _sd = (it.sd || "").slice(0, 10), _ed = (it.ed || "").slice(0, 10);
+    var multiTxt = "";
+    if(_sd && _ed && _sd !== _ed){
+      if(_sd <= tripToday() && tripToday() <= _ed) multiTxt = tf("tripOngoing", {date: fmtDate(_ed)});
+      else multiTxt = fmtDate(_sd) + " – " + fmtDate(_ed);
+    }
+    var timeTxt = multiTxt ? multiTxt : (it.tm ? it.tm : (ended ? t("tripEnded") : t("tripTbd")));
     var hasPlan = tripPlanHas(it);
     var planSummary = hasPlan ? tripPlanSummary(it) : "";
     var open = !!it.open;
@@ -2619,6 +2743,7 @@
     var emptyBox = document.getElementById("tripEmpty");
     if(!body) return;
     var tp = activeTrip();
+    if(tp && tripPruneDays(tp)) saveTrips();
     var newBtn = document.getElementById("tripNewBtn");
     if(newBtn) newBtn.textContent = t("tripNew");
     var moreBtn = document.getElementById("tripMoreBtn");
@@ -2686,6 +2811,7 @@
         return {id:newTripId(), eid:String(it.eid||""), custom:it.custom?1:0, t:String(it.t||""), tm:String(it.tm||""), v:String(it.v||""), a:String(it.a||""), c:String(it.c||""), u:String(it.u||""), cat:String(it.cat||"other"), ds:String(it.ds||""), d:String(it.d||day), sd:String(it.sd||""), ed:String(it.ed||""), from:String(it.from||""), mode:String(it.mode||""), line:String(it.line||""), note:String(it.note||""), booking:String(it.booking||""), done:it.done?1:0};
       })};
     }
+    tripPruneDays(clean);
     TRIPS.trips.push(clean);
     TRIPS.active = clean.id;
     saveTrips();
@@ -2855,6 +2981,7 @@
         if(!tp) return;
         var dd2 = tp.days[day]; if(!dd2) return;
         dd2.items = dd2.items.filter(function(x){ return x.id !== iid; });
+        tripPruneDays(tp);
         saveTrips(); renderAll();
         return;
       }

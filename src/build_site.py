@@ -131,6 +131,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "totalEvents": "In database",
             "sources": "Sources",
             "newCountFmt": "Published today: {n}",
+            "tripOngoing": "Ongoing · until {date}",
+            "tripLocating": "Locating addresses…",
             "tripMore": "⋯ More",
             "tripGuide1": "Tap “＋ Trip” on an event card",
             "tripGuide2": "Fill in your stay address for each day",
