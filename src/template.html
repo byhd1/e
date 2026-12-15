@@ -360,6 +360,64 @@
     .trip-toolbar .trip-btn{padding:6px 9px;font-size:12px}
     .trip-select{max-width:100%;flex:1 1 140px}
   }
+
+  /* ================= 我的行程 UX 改版 ================= */
+  .trip-more{position:relative}
+  .trip-more summary{list-style:none;cursor:pointer;user-select:none}
+  .trip-more summary::-webkit-details-marker{display:none}
+  .trip-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.14);padding:6px;min-width:170px;display:flex;flex-direction:column;gap:2px}
+  .trip-more-menu button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:8px;font-size:13px;font-family:inherit;color:#334155;cursor:pointer;font-weight:500}
+  .trip-more-menu button:hover{background:#f1f5f9;color:#0f172a}
+  .trip-more-menu button.danger{color:#b91c1c}
+  .trip-more-menu button.danger:hover{background:#fef2f2}
+  .trip-more-menu button:disabled{opacity:.4;cursor:default}
+  .trip-guide{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:12px;padding:10px 13px;background:#f5f7ff;border:1px solid #e0e7ff;border-radius:12px}
+  .trip-guide-step{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#475569;line-height:1.4}
+  .trip-guide-step b{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#4f46e5;color:#fff;font-size:11px;font-weight:700;flex:0 0 auto}
+  .trip-day{padding:15px 15px 13px;border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .trip-day + .trip-day{margin-top:14px}
+  .trip-day-head{padding-bottom:10px;border-bottom:1px dashed #eef1f6;margin-bottom:11px}
+  .trip-day-title .dh-date{font-size:16px}
+  .trip-day-route{font-size:12.5px;padding:6px 10px;border-radius:9px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;font-weight:600}
+  .trip-day-route:hover{background:#e0e7ff;border-color:#a5b4fc;color:#3730a3}
+  .trip-day-meta .trip-input{background:#f8fafc}
+  .trip-day-meta .trip-input:focus{background:#fff}
+  .trip-lodging-hint{font-size:11.5px;color:#94a3b8;margin-top:5px;line-height:1.4}
+  .trip-items{margin:12px 0 10px;gap:9px}
+  .trip-item{background:#fff;border:1px solid #e8ecf3;border-radius:12px;padding:11px 12px 10px;box-shadow:none}
+  .trip-item.done{background:#f8fafc}
+  .trip-item-head{gap:9px;align-items:flex-start}
+  .trip-check{margin-top:3px}
+  .trip-check input{width:16px;height:16px;accent-color:#4f46e5;cursor:pointer}
+  .trip-item-title{font-size:14.5px;line-height:1.45;font-weight:660}
+  .trip-item-sub{font-size:12.5px;color:#64748b;margin-top:5px;gap:4px 10px}
+  .trip-item-tools{opacity:.55;transition:opacity .15s}
+  .trip-item:hover .trip-item-tools{opacity:1}
+  .trip-item-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+  .trip-route-btn{border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);color:#334155}
+  .trip-route-btn.primary{background:#eef2ff;border-color:#c7d2fe;color:#4338ca}
+  .trip-route-btn.primary:hover{background:#e0e7ff}
+  .trip-plan-toggle{margin-left:auto;border:1px dashed #cbd5e1;background:#fbfcfe;color:#475569;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .trip-plan-toggle:hover{border-color:#a5b4fc;color:#4338ca;background:#f8faff}
+  .trip-plan{margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #eef1f6;border-radius:10px}
+  .trip-plan .trip-item-grid{margin-top:0}
+  .trip-origin-hint{font-size:12px;color:#94a3b8;margin-top:8px;line-height:1.45}
+  .trip-plan-summary{font-size:12.5px;color:#4338ca;background:#f5f3ff;border:1px solid #ede9fe;border-radius:8px;padding:4px 9px;margin-top:7px;display:inline-block;max-width:100%;line-height:1.45}
+  .trip-add-custom{margin-top:2px;border:1px dashed #cbd5e1;background:transparent;color:#64748b;border-radius:9px;padding:6px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .trip-add-custom:hover{border-color:#a5b4fc;color:#4338ca;background:#f8faff}
+  .trip-empty-title{font-size:15px;color:#475569;line-height:1.7;max-width:470px;margin:0 auto}
+  .trip-empty-days{padding:28px 10px 10px;text-align:center;color:#64748b;font-size:14px;line-height:1.7}
+  .trip-empty-days .trip-btn{margin-top:12px}
+  .trip-hint{margin-top:8px}
+  @media (max-width:700px){
+    .trip-item-tools{opacity:1}
+    .trip-plan-toggle{margin-left:0}
+    .trip-guide{gap:5px 14px;padding:9px 11px}
+    .trip-guide-step{font-size:12px}
+    .trip-day{padding:13px 12px 11px}
+    .trip-item{padding:10px 11px 9px}
+    .trip-route-btn{padding:6px 8px;font-size:12px}
+  }
 </style>
 <style id="mobileFix">
 @media (max-width:620px){
@@ -516,19 +574,30 @@
     <div class="trip-toolbar">
       <select id="tripSel" class="trip-select" aria-label="trip"></select>
       <button type="button" class="trip-btn primary" data-act="new-trip" id="tripNewBtn"></button>
-      <button type="button" class="trip-btn" data-act="rename-trip" id="tripRenameBtn"></button>
-      <button type="button" class="trip-btn" data-act="del-trip" id="tripDelBtn"></button>
       <span style="flex:1"></span>
-      <button type="button" class="trip-btn" data-act="export" id="tripExportBtn"></button>
-      <button type="button" class="trip-btn" data-act="import" id="tripImportBtn"></button>
-      <button type="button" class="trip-btn" data-act="share" id="tripShareBtn"></button>
-      <input type="file" id="tripFile" accept=".json,application/json" hidden>
+      <details class="trip-more" id="tripMore">
+        <summary class="trip-btn" id="tripMoreBtn">⋯</summary>
+        <div class="trip-more-menu">
+          <button type="button" data-act="rename-trip" id="tripRenameBtn"></button>
+          <button type="button" data-act="share" id="tripShareBtn"></button>
+          <button type="button" data-act="export" id="tripExportBtn"></button>
+          <button type="button" data-act="import" id="tripImportBtn"></button>
+          <button type="button" data-act="del-trip" id="tripDelBtn" class="danger"></button>
+          <input type="file" id="tripFile" accept=".json,application/json" hidden>
+        </div>
+      </details>
+    </div>
+    <div class="trip-guide">
+      <div class="trip-guide-step"><b>1</b><span data-i18n="tripGuide1">在活动页点「＋ 行程」挑选活动</span></div>
+      <div class="trip-guide-step"><b>2</b><span data-i18n="tripGuide2">填好每天的住宿地址</span></div>
+      <div class="trip-guide-step"><b>3</b><span data-i18n="tripGuide3">点「公交路线」查看实时出行方案</span></div>
     </div>
     <div class="trip-hint" id="tripHint"></div>
     <div id="tripBody"></div>
     <div id="tripEmpty" class="empty" hidden>
       <div class="big">🧳</div>
-      <div id="tripEmptyTitle"></div>
+      <div id="tripEmptyTitle" class="trip-empty-title"></div>
+      <div style="margin-top:14px"><button type="button" class="trip-btn primary" data-act="go-events" id="tripGoBtn"></button></div>
     </div>
   </div>
 
@@ -694,10 +763,21 @@
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
       newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      tripMore: "⋯ 更多",
+      tripGuide1: "在活动页点「＋ 行程」挑选活动",
+      tripGuide2: "填好每天的住宿地址",
+      tripGuide3: "点「公交路线」查看实时出行方案",
+      tripGoEvents: "去活动页挑选活动",
+      tripPlanOpen: "＋ 填写出行计划",
+      tripPlanEdit: "修改出行计划",
+      tripPlanClose: "收起计划",
+      tripOriginHint: "路线起点默认用当天住宿地址；也可以点「填写出行计划」填其他出发地",
+      tripFromShort: "出发",
+      tripLodgingHint: "填一次住宿地址，当天所有路线都以它为起点",
       tabTrip: "我的行程",
       tripAdd: "＋ 行程",
       tripAdded: "✓ 已在行程",
-      tripNoTrips: "还没有行程。在活动卡片上点「＋ 行程」添加活动，或点上方「＋ 新建行程」开始规划。",
+      tripNoTrips: "还没有行程。先去「活动」页点「＋ 行程」挑几个活动，或点「＋ 新建行程」从空白开始规划。",
       tripNew: "＋ 新建行程",
       tripRename: "重命名",
       tripDelete: "删除",
@@ -713,9 +793,9 @@
       tripShareFail: "无法自动复制，请手动复制链接",
       tripBadImport: "导入失败：文件格式不正确",
       tripStorageHint: "行程仅保存在本浏览器，不会上传服务器；建议定期导出备份。",
-      tripLodging: "住宿地址（酒店/民宿，用于规划路线）",
-      tripNotes: "当天备注",
-      tripAddCustom: "＋ 自定义条目",
+      tripLodging: "🏨 住宿地址（用于规划路线）",
+      tripNotes: "📝 当天备注（可选）",
+      tripAddCustom: "＋ 添加自定义条目",
       tripCustomPrompt: "输入自定义条目名称（如：去机场、逛超市）",
       tripEmptyDay: "这一天还没有安排",
       tripFrom: "出发地（默认用当天住宿）",
@@ -808,10 +888,21 @@
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
       newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      tripMore: "⋯ Ещё",
+      tripGuide1: "Нажмите «＋ В маршрут» на карточке события",
+      tripGuide2: "Укажите адрес проживания на день",
+      tripGuide3: "Нажмите «Общественный транспорт» для актуального маршрута",
+      tripGoEvents: "Выбрать события",
+      tripPlanOpen: "＋ Заполнить план поездки",
+      tripPlanEdit: "Изменить план поездки",
+      tripPlanClose: "Свернуть план",
+      tripOriginHint: "Старт маршрута — адрес проживания на день; другой старт можно указать в плане поездки",
+      tripFromShort: "Откуда",
+      tripLodgingHint: "Укажите адрес один раз — все маршруты дня начнутся от него",
       tabTrip: "Мой маршрут",
       tripAdd: "＋ В маршрут",
       tripAdded: "✓ В маршруте",
-      tripNoTrips: "Маршрутов пока нет. Нажмите «＋ В маршрут» на карточке события или создайте новый маршрут.",
+      tripNoTrips: "Маршрутов пока нет. Нажмите «＋ В маршрут» на карточке события или создайте новый маршрут с нуля.",
       tripNew: "＋ Новый маршрут",
       tripRename: "Переименовать",
       tripDelete: "Удалить",
@@ -827,9 +918,9 @@
       tripShareFail: "Не удалось скопировать — скопируйте ссылку вручную",
       tripBadImport: "Ошибка импорта: неверный формат файла",
       tripStorageHint: "Маршруты хранятся только в этом браузере и не отправляются на сервер; делайте экспорт для резервной копии.",
-      tripLodging: "Адрес проживания (отель/гостевой дом, для маршрута)",
-      tripNotes: "Заметки на день",
-      tripAddCustom: "＋ Своя запись",
+      tripLodging: "🏨 Адрес проживания (для маршрутов)",
+      tripNotes: "📝 Заметки на день (необязательно)",
+      tripAddCustom: "＋ Добавить свою запись",
       tripCustomPrompt: "Название своей записи (например: аэропорт, магазин)",
       tripEmptyDay: "На этот день пока ничего нет",
       tripFrom: "Откуда (по умолчанию — проживание)",
@@ -923,10 +1014,21 @@
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
       newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      tripMore: "⋯ More",
+      tripGuide1: "Tap “＋ Trip” on an event card",
+      tripGuide2: "Fill in your stay address for each day",
+      tripGuide3: "Tap “Transit route” for live directions",
+      tripGoEvents: "Browse events",
+      tripPlanOpen: "＋ Add travel plan",
+      tripPlanEdit: "Edit travel plan",
+      tripPlanClose: "Hide travel plan",
+      tripOriginHint: "Routes start from today's stay address; you can set another start in the travel plan",
+      tripFromShort: "From",
+      tripLodgingHint: "Fill it once — all routes for the day start here",
       tabTrip: "My trip",
       tripAdd: "＋ Trip",
       tripAdded: "✓ In trip",
-      tripNoTrips: "No trips yet. Tap “＋ Trip” on an event card or create a new trip.",
+      tripNoTrips: "No trips yet. Tap “＋ Trip” on event cards to pick events, or create an empty trip and plan from scratch.",
       tripNew: "＋ New trip",
       tripRename: "Rename",
       tripDelete: "Delete",
@@ -942,9 +1044,9 @@
       tripShareFail: "Could not copy automatically — copy the link manually",
       tripBadImport: "Import failed: invalid file",
       tripStorageHint: "Trips are stored only in this browser and are never uploaded; export a backup regularly.",
-      tripLodging: "Stay address (hotel/guesthouse, used for routes)",
-      tripNotes: "Notes for the day",
-      tripAddCustom: "＋ Custom item",
+      tripLodging: "🏨 Stay address (for routes)",
+      tripNotes: "📝 Notes for the day (optional)",
+      tripAddCustom: "＋ Add custom item",
       tripCustomPrompt: "Custom item title (e.g. airport, groceries)",
       tripEmptyDay: "Nothing planned for this day",
       tripFrom: "From (defaults to stay address)",
@@ -1038,10 +1140,21 @@
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
       newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      tripMore: "⋯ තව",
+      tripGuide1: "සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබන්න",
+      tripGuide2: "එක් එක් දිනයේ නවාතැන් ලිපිනය පුරවන්න",
+      tripGuide3: "නවතම මාර්ග සඳහා «පොදු ප්‍රවාහන මාර්ගය» ඔබන්න",
+      tripGoEvents: "සිදුවීම් තෝරන්න",
+      tripPlanOpen: "＋ ගමන් සැලසුම එක් කරන්න",
+      tripPlanEdit: "ගමන් සැලසුම වෙනස් කරන්න",
+      tripPlanClose: "ගමන් සැලසුම සඟවන්න",
+      tripOriginHint: "මාර්ගයේ ආරම්භය දිනයේ නවාතැන් ලිපිනයයි; වෙනත් ආරම්භයක් ගමන් සැලසුමේ දමන්න",
+      tripFromShort: "පිටත්වීම",
+      tripLodgingHint: "එක් වරක් පුරවන්න — දිනයේ සියලු මාර්ග මෙතැනින් ආරම්භ වේ",
       tabTrip: "මගේ සංචාරය",
       tripAdd: "＋ සංචාරයට",
       tripAdded: "✓ සංචාරයේ",
-      tripNoTrips: "තවම සංචාර නැත. සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබන්න හෝ නව සංචාරයක් සාදන්න.",
+      tripNoTrips: "තවම සංචාර නැත. සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබා සිදුවීම් තෝරන්න, නැතහොත් නව සංචාරයක් සාදන්න.",
       tripNew: "＋ නව සංචාරය",
       tripRename: "නම වෙනස් කරන්න",
       tripDelete: "මකන්න",
@@ -1057,9 +1170,9 @@
       tripShareFail: "ස්වයංක්‍රීයව පිටපත් කළ නොහැක — සබැඳිය අතින් පිටපත් කරන්න",
       tripBadImport: "ආනයනය අසාර්ථකයි: වැරදි ගොනු ආකෘතිය",
       tripStorageHint: "සංචාර ගබඩා වන්නේ මෙම බ්‍රවුසරයේ පමණි; සේවාදායකයට යවන්නේ නැත. නිතර අපනයනය කර උපස්ථයක් තබා ගන්න.",
-      tripLodging: "නවාතැන් ලිපිනය (හෝටලය/ගෙවල්, මාර්ග සඳහා)",
-      tripNotes: "දිනය සඳහා සටහන්",
-      tripAddCustom: "＋ අභිරුචි අයිතමය",
+      tripLodging: "🏨 නවාතැන් ලිපිනය (මාර්ග සඳහා)",
+      tripNotes: "📝 දිනයේ සටහන් (අත්‍යවශ්‍ය නොවේ)",
+      tripAddCustom: "＋ අභිරුචි අයිතමයක් එක් කරන්න",
       tripCustomPrompt: "අභිරුචි අයිතමයේ නම (උදා: ගුවන්තොටුපළ, සුපිරි වෙළඳසැල)",
       tripEmptyDay: "මෙදිනට තවම සැලසුම් නැත",
       tripFrom: "පිටත් වන ස්ථානය (පෙරනිමියෙන් නවාතැන)",
@@ -1153,10 +1266,21 @@
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
       newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      tripMore: "⋯ और",
+      tripGuide1: "इवेंट कार्ड पर «＋ यात्रा» दबाएँ",
+      tripGuide2: "हर दिन ठहरने का पता भरें",
+      tripGuide3: "ताज़ा मार्ग के लिए «पब्लिक ट्रांसपोर्ट रूट» दबाएँ",
+      tripGoEvents: "इवेंट चुनें",
+      tripPlanOpen: "＋ यात्रा योजना भरें",
+      tripPlanEdit: "यात्रा योजना बदलें",
+      tripPlanClose: "यात्रा योजना छिपाएँ",
+      tripOriginHint: "रूट दिन के ठहरने के पते से शुरू होता है; दूसरा शुरुआती पता यात्रा योजना में भरें",
+      tripFromShort: "कहाँ से",
+      tripLodgingHint: "एक बार भरें — दिन के सभी रूट यहीं से शुरू होंगे",
       tabTrip: "मेरी यात्रा",
       tripAdd: "＋ यात्रा",
       tripAdded: "✓ यात्रा में",
-      tripNoTrips: "अभी कोई यात्रा नहीं। इवेंट कार्ड पर «＋ यात्रा» दबाएँ या नई यात्रा बनाएँ।",
+      tripNoTrips: "अभी कोई यात्रा नहीं। इवेंट कार्ड पर «＋ यात्रा» दबाकर इवेंट चुनें, या नई यात्रा बनाकर शुरू करें।",
       tripNew: "＋ नई यात्रा",
       tripRename: "नाम बदलें",
       tripDelete: "हटाएँ",
@@ -1172,9 +1296,9 @@
       tripShareFail: "स्वतः कॉपी नहीं हो सका — लिंक मैन्युअल रूप से कॉपी करें",
       tripBadImport: "आयात विफल: गलत फ़ाइल",
       tripStorageHint: "यात्राएँ केवल इस ब्राउज़र में सहेजी जाती हैं, सर्वर पर नहीं जातीं; समय-समय पर निर्यात कर बैकअप लें।",
-      tripLodging: "ठहरने का पता (होटल/गेस्टहाउस, मार्ग हेतु)",
-      tripNotes: "दिन के नोट्स",
-      tripAddCustom: "＋ कस्टम आइटम",
+      tripLodging: "🏨 ठहरने का पता (मार्ग हेतु)",
+      tripNotes: "📝 दिन के नोट्स (वैकल्पिक)",
+      tripAddCustom: "＋ कस्टम आइटम जोड़ें",
       tripCustomPrompt: "कस्टम आइटम का नाम (जैसे: एयरपोर्ट, दुकान)",
       tripEmptyDay: "इस दिन के लिए कुछ तय नहीं",
       tripFrom: "कहाँ से (डिफ़ॉल्ट: ठहरने का पता)",
@@ -2337,14 +2461,26 @@
     var countTxt = (d.items || []).length ? DATA[LANG].unitDay(d.items.length) : "";
     return '<section class="trip-day" data-day="' + esc(day) + '">'
       + '<div class="trip-day-head"><div class="trip-day-title"><span class="dh-date">' + esc(fmtDate(day)) + '</span><span class="dh-wd">' + esc(fmtWeekday(day)) + '</span>' + (countTxt ? '<span class="dh-count">' + esc(countTxt) + '</span>' : '') + '</div>'
-      + '<button type="button" class="mini-btn" data-act="day-route" data-day="' + esc(day) + '">' + esc(t("tripDayRoute")) + '</button></div>'
+      + (d.items && d.items.length ? '<button type="button" class="mini-btn trip-day-route" data-act="day-route" data-day="' + esc(day) + '">' + esc(t("tripDayRoute")) + '</button>' : '') + '</div>'
       + '<div class="trip-day-meta">'
       +   '<input type="text" class="trip-input trip-lodging" data-tf="lodging" data-day="' + esc(day) + '" value="' + esc(d.lodging || "") + '" placeholder="' + esc(t("tripLodging")) + '">'
       +   '<input type="text" class="trip-input trip-notes" data-tf="notes" data-day="' + esc(day) + '" value="' + esc(d.notes || "") + '" placeholder="' + esc(t("tripNotes")) + '">'
       + '</div>'
+      + '<div class="trip-lodging-hint">' + esc(t("tripLodgingHint")) + '</div>'
       + '<div class="trip-items">' + (items || '<div class="trip-empty-day">' + esc(t("tripEmptyDay")) + '</div>') + '</div>'
-      + '<button type="button" class="mini-btn ghost" data-act="add-custom" data-day="' + esc(day) + '">' + esc(t("tripAddCustom")) + '</button>'
+      + '<button type="button" class="trip-add-custom" data-act="add-custom" data-day="' + esc(day) + '">' + esc(t("tripAddCustom")) + '</button>'
       + '</section>';
+  }
+  function tripPlanHas(it){ return !!(it.from || it.mode || it.line || it.note || it.booking); }
+  function tripModeLabel(m){ return m ? t("tripMode" + m.charAt(0).toUpperCase() + m.slice(1)) : ""; }
+  function tripPlanSummary(it){
+    var parts = [];
+    if(it.mode) parts.push(tripModeLabel(it.mode));
+    if(it.line) parts.push(it.line);
+    if(it.from) parts.push(t("tripFromShort") + ": " + it.from);
+    if(it.note) parts.push("📝 " + it.note);
+    if(it.booking) parts.push("🎫 " + it.booking);
+    return parts.join(" · ");
   }
   function tripItemHTML(tp, day, d, it, idx, total){
     var dest = tripItemDest(it);
@@ -2362,21 +2498,16 @@
     if(it.c) subParts.push(cityLabel(it.c));
     if(it.a) subParts.push(it.a);
     var timeTxt = it.tm ? it.tm : (ended ? t("tripEnded") : t("tripTbd"));
+    var hasPlan = tripPlanHas(it);
+    var planSummary = hasPlan ? tripPlanSummary(it) : "";
+    var open = !!it.open;
+    var toggleTxt = open ? t("tripPlanClose") : (hasPlan ? t("tripPlanEdit") : t("tripPlanOpen"));
     var modeOpts = [["", t("tripModeAny")], ["bus", t("tripModeBus")], ["walk", t("tripModeWalk")], ["car", t("tripModeCar")], ["train", t("tripModeTrain")]].map(function(o){
       return '<option value="' + esc(o[0]) + '"' + ((it.mode || "") === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
     }).join("");
-    return '<article class="trip-item' + (it.done ? ' done' : '') + (ended ? ' ended' : '') + '" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">'
-      + '<div class="trip-item-head">'
-      +   '<label class="trip-check" title="' + esc(t("tripDone")) + '"><input type="checkbox" data-act="done" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '"' + (it.done ? ' checked' : '') + '></label>'
-      +   '<div class="trip-item-main">' + titleHtml
-      +     '<div class="trip-item-sub">' + (it.custom ? '<span class="trip-tag">' + esc(t("tripCustom")) + '</span>' : '') + '<span>' + esc(timeTxt) + '</span>' + (subParts.length ? '<span>' + esc(subParts.join(" · ")) + '</span>' : '') + (ended ? '<span class="trip-ended-tag">' + esc(t("tripEnded")) + '</span>' : '') + '</div>'
-      +   '</div>'
-      +   '<div class="trip-item-tools">'
-      +     '<button type="button" class="icon-btn" data-act="up" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMoveUp")) + '"' + (idx === 0 ? ' disabled' : '') + '>↑</button>'
-      +     '<button type="button" class="icon-btn" data-act="down" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMoveDown")) + '"' + (idx === total - 1 ? ' disabled' : '') + '>↓</button>'
-      +     '<button type="button" class="icon-btn danger" data-act="remove" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripRemove")) + '">✕</button>'
-      +   '</div>'
-      + '</div>'
+    var origin = routeOrigin(d, it);
+    var originHint = origin ? "" : '<div class="trip-origin-hint">💡 ' + esc(t("tripOriginHint")) + '</div>';
+    var planPanel = '<div class="trip-plan"' + (open ? '' : ' hidden') + '>'
       + '<div class="trip-item-grid">'
       +   '<input type="text" class="trip-input" data-f="from" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.from || "") + '" placeholder="' + esc(t("tripFrom")) + '">'
       +   '<select class="trip-input" data-f="mode" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMode")) + '">' + modeOpts + '</select>'
@@ -2384,12 +2515,29 @@
       +   '<input type="text" class="trip-input" data-f="note" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.note || "") + '" placeholder="' + esc(t("tripNote")) + '">'
       +   '<input type="text" class="trip-input" data-f="booking" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.booking || "") + '" placeholder="' + esc(t("tripBooking")) + '">'
       + '</div>'
+      + '</div>';
+    return '<article class="trip-item' + (it.done ? ' done' : '') + (ended ? ' ended' : '') + '" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">'
+      + '<div class="trip-item-head">'
+      +   '<label class="trip-check" title="' + esc(t("tripDone")) + '"><input type="checkbox" data-act="done" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '"' + (it.done ? ' checked' : '') + '></label>'
+      +   '<div class="trip-item-main">' + titleHtml
+      +     '<div class="trip-item-sub">' + (it.custom ? '<span class="trip-tag">' + esc(t("tripCustom")) + '</span>' : '') + '<span>' + esc(timeTxt) + '</span>' + (subParts.length ? '<span>' + esc(subParts.join(" · ")) + '</span>' : '') + (ended ? '<span class="trip-ended-tag">' + esc(t("tripEnded")) + '</span>' : '') + '</div>'
+      +     (planSummary ? '<div class="trip-plan-summary">🧭 ' + esc(planSummary) + '</div>' : '')
+      +   '</div>'
+      +   '<div class="trip-item-tools">'
+      +     '<button type="button" class="icon-btn" data-act="up" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMoveUp")) + '"' + (idx === 0 ? ' disabled' : '') + '>↑</button>'
+      +     '<button type="button" class="icon-btn" data-act="down" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMoveDown")) + '"' + (idx === total - 1 ? ' disabled' : '') + '>↓</button>'
+      +     '<button type="button" class="icon-btn danger" data-act="remove" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripRemove")) + '">✕</button>'
+      +   '</div>'
+      + '</div>'
       + '<div class="trip-item-actions">'
-      +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="bus" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteBus")) + '</button>'
+      +   '<button type="button" class="trip-route-btn primary" data-act="route" data-mode="bus" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteBus")) + '</button>'
       +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="walk" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteWalk")) + '</button>'
       +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="car" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteCar")) + '</button>'
       +   '<a class="trip-route-btn" href="' + esc(yandexMapUrl(dest)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("tripMap")) + '</a>'
+      +   '<button type="button" class="trip-plan-toggle" data-act="toggle-plan" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(toggleTxt) + '</button>'
       + '</div>'
+      + originHint
+      + planPanel
       + '</article>';
   }
   function renderTrip(){
@@ -2402,35 +2550,42 @@
     var tp = activeTrip();
     var newBtn = document.getElementById("tripNewBtn");
     if(newBtn) newBtn.textContent = t("tripNew");
+    var moreBtn = document.getElementById("tripMoreBtn");
+    if(moreBtn) moreBtn.textContent = t("tripMore");
     var rnBtn = document.getElementById("tripRenameBtn");
-    if(rnBtn) rnBtn.textContent = t("tripRename");
+    if(rnBtn){ rnBtn.textContent = t("tripRename"); rnBtn.disabled = !tp; }
     var delBtn = document.getElementById("tripDelBtn");
-    if(delBtn) delBtn.textContent = t("tripDelete");
+    if(delBtn){ delBtn.textContent = t("tripDelete"); delBtn.disabled = !tp; }
     var exBtn = document.getElementById("tripExportBtn");
-    if(exBtn) exBtn.textContent = t("tripExport");
+    if(exBtn){ exBtn.textContent = t("tripExport"); exBtn.disabled = !tp; }
     var imBtn = document.getElementById("tripImportBtn");
     if(imBtn) imBtn.textContent = t("tripImport");
     var shBtn = document.getElementById("tripShareBtn");
-    if(shBtn) shBtn.textContent = t("tripShare");
+    if(shBtn){ shBtn.textContent = t("tripShare"); shBtn.disabled = !tp; }
+    var goBtn = document.getElementById("tripGoBtn");
+    if(goBtn) goBtn.textContent = t("tripGoEvents");
     if(sel){
       sel.innerHTML = TRIPS.trips.map(function(x){
         return '<option value="' + esc(x.id) + '"' + (tp && x.id === tp.id ? ' selected' : '') + '>' + esc(x.title || t("tripDefaultName")) + '</option>';
       }).join("");
       sel.disabled = !TRIPS.trips.length;
+      sel.style.display = TRIPS.trips.length ? "" : "none";
     }
     var hint = document.getElementById("tripHint");
     if(hint) hint.textContent = t("tripStorageHint");
     var et = document.getElementById("tripEmptyTitle");
+    var goWrap = goBtn ? goBtn.parentNode : null;
     if(!tp){
       body.innerHTML = "";
       if(et) et.textContent = t("tripNoTrips");
       if(emptyBox) emptyBox.hidden = false;
+      if(goWrap) goWrap.style.display = "";
       return;
     }
     if(emptyBox) emptyBox.hidden = true;
     var days = tripDayDates(tp);
     if(!days.length){
-      body.innerHTML = '<div class="trip-empty-days">' + esc(t("tripNoTrips")) + '</div>';
+      body.innerHTML = '<div class="trip-empty-days"><div>' + esc(t("tripNoTrips")) + '</div><button type="button" class="trip-btn primary" data-act="go-events">' + esc(t("tripGoEvents")) + '</button></div>';
       return;
     }
     body.innerHTML = days.map(function(day){ return tripDayHTML(tp, day); }).join("");
@@ -2566,6 +2721,14 @@
       var day = btn.getAttribute("data-day");
       var iid = btn.getAttribute("data-iid");
       var tp = activeTrip();
+      if(act === "go-events"){ state.tab = "events"; renderAll(); return; }
+      if(act === "toggle-plan"){
+        if(!tp) return;
+        var itp = findItem(tp, day, iid); if(!itp) return;
+        itp.open = itp.open ? 0 : 1;
+        saveTrips(); renderAll();
+        return;
+      }
       if(act === "new-trip"){
         var title = window.prompt(t("tripNamePrompt"), t("tripDefaultName"));
         if(title === null) return;
