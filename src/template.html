@@ -312,6 +312,54 @@
     .wrap{width:100vw !important;max-width:100vw !important;overflow-x:hidden !important;box-sizing:border-box}
     .hero-bar{width:auto !important;flex-direction:column !important;align-items:flex-end !important}
   }
+
+  /* ================= 我的行程 ================= */
+  .trip-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .trip-select{max-width:220px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fff;color:#0f172a}
+  .trip-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:600;color:#334155;cursor:pointer;font-family:inherit;transition:all .15s}
+  .trip-btn:hover{border-color:#c7d2fe;color:var(--accent-2);background:#f8faff}
+  .trip-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .trip-btn.primary:hover{background:#1e293b;color:#fff}
+  .trip-hint{font-size:12px;color:#94a3b8;margin-top:8px;line-height:1.5}
+  .trip-day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+  .trip-day-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .trip-day-title{display:flex;align-items:center;gap:8px}
+  .trip-day-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .trip-input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;font-family:inherit;background:#fff;color:#0f172a}
+  .trip-input:focus{outline:none;border-color:#a5b4fc;box-shadow:0 0 0 2px rgba(99,102,241,.12)}
+  .trip-items{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .trip-empty-day{font-size:13px;color:#94a3b8;padding:8px 2px}
+  .trip-item{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfcfe}
+  .trip-item.done{opacity:.62;background:#f8fafc}
+  .trip-item.done .trip-item-title{text-decoration:line-through}
+  .trip-item.ended{background:#f8fafc}
+  .trip-item-head{display:flex;gap:8px;align-items:flex-start}
+  .trip-check{margin-top:2px;flex:0 0 auto}
+  .trip-item-main{flex:1;min-width:0}
+  .trip-item-title{font-weight:650;font-size:14px;color:#0f172a;text-decoration:none}
+  .trip-item-title:hover{color:var(--accent-2)}
+  .trip-item-sub{font-size:12px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px}
+  .trip-tag{background:#eef2ff;color:#4338ca;border-radius:999px;padding:1px 8px;font-size:11px}
+  .trip-ended-tag{color:#b91c1c;font-weight:600}
+  .trip-item-tools{display:flex;gap:4px;flex:0 0 auto}
+  .icon-btn{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;color:#475569;font-family:inherit;font-size:12px;padding:0}
+  .icon-btn:hover{border-color:#c7d2fe;color:var(--accent-2)}
+  .icon-btn:disabled{opacity:.35;cursor:default}
+  .icon-btn.danger:hover{border-color:#fca5a5;color:#b91c1c}
+  .trip-item-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  .trip-item-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .trip-route-btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;color:#334155;cursor:pointer;text-decoration:none;font-family:inherit}
+  .trip-route-btn:hover{border-color:#c7d2fe;color:var(--accent-2);background:#f8faff}
+  .trip-empty-days{padding:36px 10px;text-align:center;color:#64748b;font-size:14px}
+  .trip-add{font-size:11.5px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:8px;padding:3px 8px;cursor:pointer;font-weight:600;font-family:inherit;white-space:nowrap}
+  .trip-add:hover{background:#e0e7ff}
+  .trip-add.added{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+  @media (max-width:700px){
+    .trip-day-meta,.trip-item-grid{grid-template-columns:1fr}
+    .trip-toolbar{gap:6px}
+    .trip-toolbar .trip-btn{padding:6px 9px;font-size:12px}
+    .trip-select{max-width:100%;flex:1 1 140px}
+  }
 </style>
 <style id="mobileFix">
 @media (max-width:620px){
@@ -363,6 +411,7 @@
     <div class="tabs" id="tabs">
       <button class="tab on" type="button" data-tab="events" id="tabEventsBtn">📅 События</button>
       <button class="tab" type="button" data-tab="new" id="tabNewBtn">🆕 Новое</button>
+      <button class="tab" type="button" data-tab="trip" id="tabTripBtn">🧳 Мой маршрут</button>
       <button class="tab" type="button" data-tab="info" id="tabInfoBtn">📌 Законы и правила</button>
     </div>
     <div class="quick-links">
@@ -460,6 +509,26 @@
       <div class="big">🆕</div>
       <div id="newEmptyTitle"></div>
       <div style="margin-top:6px" id="newEmptySub"></div>
+    </div>
+  </div>
+
+  <div id="tripSection" hidden>
+    <div class="trip-toolbar">
+      <select id="tripSel" class="trip-select" aria-label="trip"></select>
+      <button type="button" class="trip-btn primary" data-act="new-trip" id="tripNewBtn"></button>
+      <button type="button" class="trip-btn" data-act="rename-trip" id="tripRenameBtn"></button>
+      <button type="button" class="trip-btn" data-act="del-trip" id="tripDelBtn"></button>
+      <span style="flex:1"></span>
+      <button type="button" class="trip-btn" data-act="export" id="tripExportBtn"></button>
+      <button type="button" class="trip-btn" data-act="import" id="tripImportBtn"></button>
+      <button type="button" class="trip-btn" data-act="share" id="tripShareBtn"></button>
+      <input type="file" id="tripFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="trip-hint" id="tripHint"></div>
+    <div id="tripBody"></div>
+    <div id="tripEmpty" class="empty" hidden>
+      <div class="big">🧳</div>
+      <div id="tripEmptyTitle"></div>
     </div>
   </div>
 
@@ -624,7 +693,56 @@
       tabEvents: "活动",
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
-      newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动", labelRange: "日期范围",
+      newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      tabTrip: "我的行程",
+      tripAdd: "＋ 行程",
+      tripAdded: "✓ 已在行程",
+      tripNoTrips: "还没有行程。在活动卡片上点「＋ 行程」添加活动，或点上方「＋ 新建行程」开始规划。",
+      tripNew: "＋ 新建行程",
+      tripRename: "重命名",
+      tripDelete: "删除",
+      tripExport: "导出",
+      tripImport: "导入",
+      tripShare: "分享",
+      tripNamePrompt: "行程名称",
+      tripDefaultName: "我的旅行",
+      tripConfirmDelete: "确定删除这个行程？",
+      tripConfirmShare: "导入分享的行程「{title}」？",
+      tripImported: "已导入行程：{title}",
+      tripShareCopied: "分享链接已复制",
+      tripShareFail: "无法自动复制，请手动复制链接",
+      tripBadImport: "导入失败：文件格式不正确",
+      tripStorageHint: "行程仅保存在本浏览器，不会上传服务器；建议定期导出备份。",
+      tripLodging: "住宿地址（酒店/民宿，用于规划路线）",
+      tripNotes: "当天备注",
+      tripAddCustom: "＋ 自定义条目",
+      tripCustomPrompt: "输入自定义条目名称（如：去机场、逛超市）",
+      tripEmptyDay: "这一天还没有安排",
+      tripFrom: "出发地（默认用当天住宿）",
+      tripMode: "交通方式",
+      tripModeAny: "未定",
+      tripModeBus: "公交/地铁",
+      tripModeWalk: "步行",
+      tripModeCar: "自驾/打车",
+      tripModeTrain: "火车/长途",
+      tripLine: "线路/车次（如：1路公交、地铁2号线）",
+      tripNote: "备注（先玩哪里、注意事项）",
+      tripBooking: "预订信息（订单号/电话）",
+      tripRouteBus: "🚌 公交路线",
+      tripRouteWalk: "🚶 步行路线",
+      tripRouteCar: "🚗 自驾路线",
+      tripMap: "📍 地图",
+      tripDayRoute: "🗺 今日路线",
+      tripNeedOrigin: "请先填写当天住宿地址，或本项「出发地」",
+      tripEnded: "已结束",
+      tripTbd: "时间待定",
+      tripRemove: "移除",
+      tripDone: "已完成",
+      tripMoveUp: "上移",
+      tripMoveDown: "下移",
+      tripCustom: "自定义",
+      tripNoData: "暂无可导出的行程数据",
+      tripCustomTitle: "条目名称", labelRange: "日期范围",
       dateFrom: "从", dateTo: "到", clearRange: "清除", datePh: "年-月-日",
       infoLaw: "法律法规", infoTraffic: "交通规则", infoRoad: "封路路况", infoChecks: "执法检查",
       infoEmptyTitle: "暂无重要信息",
@@ -689,7 +807,56 @@
       tabEvents: "События",
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
-      newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}", labelRange: "Период",
+      newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      tabTrip: "Мой маршрут",
+      tripAdd: "＋ В маршрут",
+      tripAdded: "✓ В маршруте",
+      tripNoTrips: "Маршрутов пока нет. Нажмите «＋ В маршрут» на карточке события или создайте новый маршрут.",
+      tripNew: "＋ Новый маршрут",
+      tripRename: "Переименовать",
+      tripDelete: "Удалить",
+      tripExport: "Экспорт",
+      tripImport: "Импорт",
+      tripShare: "Поделиться",
+      tripNamePrompt: "Название маршрута",
+      tripDefaultName: "Моё путешествие",
+      tripConfirmDelete: "Удалить этот маршрут?",
+      tripConfirmShare: "Импортировать маршрут «{title}»?",
+      tripImported: "Маршрут импортирован: {title}",
+      tripShareCopied: "Ссылка скопирована",
+      tripShareFail: "Не удалось скопировать — скопируйте ссылку вручную",
+      tripBadImport: "Ошибка импорта: неверный формат файла",
+      tripStorageHint: "Маршруты хранятся только в этом браузере и не отправляются на сервер; делайте экспорт для резервной копии.",
+      tripLodging: "Адрес проживания (отель/гостевой дом, для маршрута)",
+      tripNotes: "Заметки на день",
+      tripAddCustom: "＋ Своя запись",
+      tripCustomPrompt: "Название своей записи (например: аэропорт, магазин)",
+      tripEmptyDay: "На этот день пока ничего нет",
+      tripFrom: "Откуда (по умолчанию — проживание)",
+      tripMode: "Транспорт",
+      tripModeAny: "Не выбрано",
+      tripModeBus: "Автобус/метро",
+      tripModeWalk: "Пешком",
+      tripModeCar: "Авто/такси",
+      tripModeTrain: "Поезд/автобус",
+      tripLine: "Маршрут/рейс (напр.: автобус 1, метро 2)",
+      tripNote: "Заметка (что сначала, важное)",
+      tripBooking: "Бронь (номер/телефон)",
+      tripRouteBus: "🚌 Общественный транспорт",
+      tripRouteWalk: "🚶 Пешком",
+      tripRouteCar: "🚗 На авто",
+      tripMap: "📍 Карта",
+      tripDayRoute: "🗺 Маршрут дня",
+      tripNeedOrigin: "Укажите адрес проживания на день или поле «Откуда»",
+      tripEnded: "Завершено",
+      tripTbd: "Время уточняется",
+      tripRemove: "Удалить",
+      tripDone: "Выполнено",
+      tripMoveUp: "Выше",
+      tripMoveDown: "Ниже",
+      tripCustom: "Своё",
+      tripNoData: "Нет данных для экспорта",
+      tripCustomTitle: "Название", labelRange: "Период",
       dateFrom: "С", dateTo: "По", clearRange: "Сбросить", datePh: "ДД.ММ.ГГГГ",
       infoLaw: "Законы", infoTraffic: "ПДД", infoRoad: "Дороги", infoChecks: "Проверки",
       infoEmptyTitle: "Пока нет официальных сообщений",
@@ -755,7 +922,56 @@
       tabEvents: "Events",
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
-      newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}", labelRange: "Date range",
+      newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      tabTrip: "My trip",
+      tripAdd: "＋ Trip",
+      tripAdded: "✓ In trip",
+      tripNoTrips: "No trips yet. Tap “＋ Trip” on an event card or create a new trip.",
+      tripNew: "＋ New trip",
+      tripRename: "Rename",
+      tripDelete: "Delete",
+      tripExport: "Export",
+      tripImport: "Import",
+      tripShare: "Share",
+      tripNamePrompt: "Trip name",
+      tripDefaultName: "My trip",
+      tripConfirmDelete: "Delete this trip?",
+      tripConfirmShare: "Import shared trip “{title}”?",
+      tripImported: "Trip imported: {title}",
+      tripShareCopied: "Share link copied",
+      tripShareFail: "Could not copy automatically — copy the link manually",
+      tripBadImport: "Import failed: invalid file",
+      tripStorageHint: "Trips are stored only in this browser and are never uploaded; export a backup regularly.",
+      tripLodging: "Stay address (hotel/guesthouse, used for routes)",
+      tripNotes: "Notes for the day",
+      tripAddCustom: "＋ Custom item",
+      tripCustomPrompt: "Custom item title (e.g. airport, groceries)",
+      tripEmptyDay: "Nothing planned for this day",
+      tripFrom: "From (defaults to stay address)",
+      tripMode: "Transport",
+      tripModeAny: "Not set",
+      tripModeBus: "Bus/metro",
+      tripModeWalk: "Walk",
+      tripModeCar: "Car/taxi",
+      tripModeTrain: "Train/coach",
+      tripLine: "Route/line (e.g. bus 1, metro line 2)",
+      tripNote: "Note (what first, tips)",
+      tripBooking: "Booking (ref/phone)",
+      tripRouteBus: "🚌 Transit route",
+      tripRouteWalk: "🚶 Walking route",
+      tripRouteCar: "🚗 Driving route",
+      tripMap: "📍 Map",
+      tripDayRoute: "🗺 Day route",
+      tripNeedOrigin: "Set today's stay address or the item's “From” first",
+      tripEnded: "Ended",
+      tripTbd: "Time TBD",
+      tripRemove: "Remove",
+      tripDone: "Done",
+      tripMoveUp: "Up",
+      tripMoveDown: "Down",
+      tripCustom: "Custom",
+      tripNoData: "No trip data to export",
+      tripCustomTitle: "Title", labelRange: "Date range",
       dateFrom: "From", dateTo: "To", clearRange: "Clear", datePh: "YYYY-MM-DD",
       infoLaw: "Laws", infoTraffic: "Traffic rules", infoRoad: "Roads", infoChecks: "Checks",
       infoEmptyTitle: "No official updates yet",
@@ -821,7 +1037,56 @@
       tabEvents: "සිදුවීම්",
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
-      newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}", labelRange: "දින පරාසය",
+      newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      tabTrip: "මගේ සංචාරය",
+      tripAdd: "＋ සංචාරයට",
+      tripAdded: "✓ සංචාරයේ",
+      tripNoTrips: "තවම සංචාර නැත. සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබන්න හෝ නව සංචාරයක් සාදන්න.",
+      tripNew: "＋ නව සංචාරය",
+      tripRename: "නම වෙනස් කරන්න",
+      tripDelete: "මකන්න",
+      tripExport: "අපනයනය",
+      tripImport: "ආනයනය",
+      tripShare: "බෙදාගන්න",
+      tripNamePrompt: "සංචාරයේ නම",
+      tripDefaultName: "මගේ සංචාරය",
+      tripConfirmDelete: "මෙම සංචාරය මකන්නද?",
+      tripConfirmShare: "බෙදාගත් සංචාරය «{title}» ආනයනය කරන්නද?",
+      tripImported: "සංචාරය ආනයනය කළා: {title}",
+      tripShareCopied: "සබැඳිය පිටපත් කළා",
+      tripShareFail: "ස්වයංක්‍රීයව පිටපත් කළ නොහැක — සබැඳිය අතින් පිටපත් කරන්න",
+      tripBadImport: "ආනයනය අසාර්ථකයි: වැරදි ගොනු ආකෘතිය",
+      tripStorageHint: "සංචාර ගබඩා වන්නේ මෙම බ්‍රවුසරයේ පමණි; සේවාදායකයට යවන්නේ නැත. නිතර අපනයනය කර උපස්ථයක් තබා ගන්න.",
+      tripLodging: "නවාතැන් ලිපිනය (හෝටලය/ගෙවල්, මාර්ග සඳහා)",
+      tripNotes: "දිනය සඳහා සටහන්",
+      tripAddCustom: "＋ අභිරුචි අයිතමය",
+      tripCustomPrompt: "අභිරුචි අයිතමයේ නම (උදා: ගුවන්තොටුපළ, සුපිරි වෙළඳසැල)",
+      tripEmptyDay: "මෙදිනට තවම සැලසුම් නැත",
+      tripFrom: "පිටත් වන ස්ථානය (පෙරනිමියෙන් නවාතැන)",
+      tripMode: "ප්‍රවාහන ක්‍රමය",
+      tripModeAny: "තෝරා නැත",
+      tripModeBus: "බස්/මෙට්‍රෝ",
+      tripModeWalk: "පා ගමන",
+      tripModeCar: "රථය/ටැක්සි",
+      tripModeTrain: "දුම්රිය/දිගු දුර බස්",
+      tripLine: "මාර්ගය/දුම්රිය (උදා: බස් 1, මෙට්‍රෝ 2)",
+      tripNote: "සටහන (මුලින්ම කුමක්ද, වැදගත්)",
+      tripBooking: "වෙන්කිරීම (අංකය/දුරකථනය)",
+      tripRouteBus: "🚌 පොදු ප්‍රවාහන මාර්ගය",
+      tripRouteWalk: "🚶 පා ගමන් මාර්ගය",
+      tripRouteCar: "🚗 රථයෙන් මාර්ගය",
+      tripMap: "📍 සිතියම",
+      tripDayRoute: "🗺 දිනයේ මාර්ගය",
+      tripNeedOrigin: "පළමුව දිනයේ නවාතැන් ලිපිනය හෝ «පිටත් වන ස්ථානය» පුරවන්න",
+      tripEnded: "අවසන්",
+      tripTbd: "වේලාව තවම නැත",
+      tripRemove: "ඉවත් කරන්න",
+      tripDone: "සම්පූර්ණයි",
+      tripMoveUp: "ඉහළට",
+      tripMoveDown: "පහළට",
+      tripCustom: "අභිරුචි",
+      tripNoData: "අපනයනයට සංචාර දත්ත නැත",
+      tripCustomTitle: "නම", labelRange: "දින පරාසය",
       dateFrom: "සිට", dateTo: "දක්වා", clearRange: "ඉවත් කරන්න", datePh: "DD.MM.YYYY",
       infoLaw: "නීති", infoTraffic: "මාර්ග නීති", infoRoad: "මාර්ග", infoChecks: "පරීක්ෂණ",
       infoEmptyTitle: "වැදගත් නිවේදන නැත",
@@ -887,7 +1152,56 @@
       tabEvents: "कार्यक्रम",
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
-      newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}", labelRange: "तिथि सीमा",
+      newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      tabTrip: "मेरी यात्रा",
+      tripAdd: "＋ यात्रा",
+      tripAdded: "✓ यात्रा में",
+      tripNoTrips: "अभी कोई यात्रा नहीं। इवेंट कार्ड पर «＋ यात्रा» दबाएँ या नई यात्रा बनाएँ।",
+      tripNew: "＋ नई यात्रा",
+      tripRename: "नाम बदलें",
+      tripDelete: "हटाएँ",
+      tripExport: "निर्यात",
+      tripImport: "आयात",
+      tripShare: "साझा करें",
+      tripNamePrompt: "यात्रा का नाम",
+      tripDefaultName: "मेरी यात्रा",
+      tripConfirmDelete: "यह यात्रा हटाएँ?",
+      tripConfirmShare: "साझा यात्रा “{title}” आयात करें?",
+      tripImported: "यात्रा आयात हुई: {title}",
+      tripShareCopied: "लिंक कॉपी हो गया",
+      tripShareFail: "स्वतः कॉपी नहीं हो सका — लिंक मैन्युअल रूप से कॉपी करें",
+      tripBadImport: "आयात विफल: गलत फ़ाइल",
+      tripStorageHint: "यात्राएँ केवल इस ब्राउज़र में सहेजी जाती हैं, सर्वर पर नहीं जातीं; समय-समय पर निर्यात कर बैकअप लें।",
+      tripLodging: "ठहरने का पता (होटल/गेस्टहाउस, मार्ग हेतु)",
+      tripNotes: "दिन के नोट्स",
+      tripAddCustom: "＋ कस्टम आइटम",
+      tripCustomPrompt: "कस्टम आइटम का नाम (जैसे: एयरपोर्ट, दुकान)",
+      tripEmptyDay: "इस दिन के लिए कुछ तय नहीं",
+      tripFrom: "कहाँ से (डिफ़ॉल्ट: ठहरने का पता)",
+      tripMode: "यात्रा का साधन",
+      tripModeAny: "तय नहीं",
+      tripModeBus: "बस/मेट्रो",
+      tripModeWalk: "पैदल",
+      tripModeCar: "कार/टैक्सी",
+      tripModeTrain: "ट्रेन/लंबी बस",
+      tripLine: "रूट/लाइन (जैसे: बस 1, मेट्रो 2)",
+      tripNote: "नोट (पहले क्या, सुझाव)",
+      tripBooking: "बुकिंग (नंबर/फ़ोन)",
+      tripRouteBus: "🚌 पब्लिक ट्रांसपोर्ट रूट",
+      tripRouteWalk: "🚶 पैदल रूट",
+      tripRouteCar: "🚗 कार रूट",
+      tripMap: "📍 नक्शा",
+      tripDayRoute: "🗺 दिन का रूट",
+      tripNeedOrigin: "पहले दिन का ठहरने का पता या «कहाँ से» भरें",
+      tripEnded: "समाप्त",
+      tripTbd: "समय तय नहीं",
+      tripRemove: "हटाएँ",
+      tripDone: "पूरा",
+      tripMoveUp: "ऊपर",
+      tripMoveDown: "नीचे",
+      tripCustom: "कस्टम",
+      tripNoData: "निर्यात के लिए यात्रा डेटा नहीं",
+      tripCustomTitle: "नाम", labelRange: "तिथि सीमा",
       dateFrom: "से", dateTo: "तक", clearRange: "साफ़ करें", datePh: "DD.MM.YYYY",
       infoLaw: "कानून", infoTraffic: "यातायात नियम", infoRoad: "सड़कें", infoChecks: "जाँच",
       infoEmptyTitle: "अभी कोई आधिकारिक सूचना नहीं",
@@ -993,6 +1307,7 @@
       if(p.get("icat")) state.icat = p.get("icat");
       if(window.location.hash === "#info") state.tab = "info";
       if(window.location.hash === "#new") state.tab = "new";
+      if(window.location.hash === "#trip") state.tab = "trip";
     }catch(e){}
   })();
 
@@ -1224,6 +1539,8 @@
     if(e.f===1) price = '<span class="price free">'+esc(t("free"))+"</span>";
     else if(e.p) price = '<span class="price">'+esc(e.p)+"</span>";
     else if(e.f===0) price = '<span class="price">'+esc(t("paid"))+"</span>";
+    var tripIn = tripHasEvent(e.id);
+    var tripBtn = '<button class="trip-add' + (tripIn ? ' added' : '') + '" type="button" data-eid="' + esc(e.id) + '">' + esc(tripIn ? t("tripAdded") : t("tripAdd")) + '</button>';
     var desc = e.ds ? '<p class="card-desc">'+esc(e.ds)+"</p>" : "";
     var isFeat = FEATURED.some(function(f){
       return String(e.sid||"").split(",").indexOf(f.id)>=0;
@@ -1238,6 +1555,7 @@
       + desc
       + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
       + price
+      + tripBtn
       + '<span class="src" title="'+esc(srcName)+'">'+esc(srcName)+"</span>"
       + '<a class="card-report" href="'+esc(mailtoReport(e, ttl))+'" title="'+esc(t("report"))+'">⚑</a>'
       + "</div>"
@@ -1247,7 +1565,7 @@
   function syncURL(){
     try{
       // 网址保持干净：只保留 #info 这样的锚点
-      var hash = (state.tab === "info") ? "#info" : (state.tab === "new" ? "#new" : "");
+      var hash = (state.tab === "info") ? "#info" : (state.tab === "new" ? "#new" : (state.tab === "trip" ? "#trip" : ""));
       history.replaceState(null, "", window.location.pathname + hash);
     }catch(e){}
   }
@@ -1265,14 +1583,19 @@
     var inBtn = document.getElementById("tabInfoBtn");
     if(!evBtn || !inBtn) return;
     var newBtn = document.getElementById("tabNewBtn");
+    var tripBtn = document.getElementById("tabTripBtn");
     evBtn.textContent = "📅 " + t("tabEvents");
     newBtn.textContent = "🆕 " + t("tabNew");
     inBtn.textContent = "📌 " + t("tabInfo");
+    var tripN = tripCount();
+    if(tripBtn) tripBtn.textContent = "🧳 " + t("tabTrip") + (tripN ? " (" + tripN + ")" : "");
     evBtn.classList.toggle("on", state.tab === "events");
     newBtn.classList.toggle("on", state.tab === "new");
     inBtn.classList.toggle("on", state.tab === "info");
+    if(tripBtn) tripBtn.classList.toggle("on", state.tab === "trip");
     var isEvents = state.tab === "events";
     var isNew = state.tab === "new";
+    var isTrip = state.tab === "trip";
     document.getElementById("eventFilters").style.display = isEvents ? "" : "none";
     document.getElementById("filterHead").style.display = isEvents ? "" : "none";
     document.getElementById("metaRow").style.display = isEvents ? "" : "none";
@@ -1280,6 +1603,8 @@
     document.getElementById("empty").style.display = isEvents ? "" : "none";
     document.getElementById("newSection").hidden = !isNew;
     document.getElementById("infoSection").hidden = !(state.tab === "info");
+    document.getElementById("tripSection").hidden = !isTrip;
+    if(isTrip) renderTrip();
     if(window.__renderNew) window.__renderNew();
     var tl = document.querySelectorAll(".transport-link");
     for(var ti=0; ti<tl.length; ti++){ tl[ti].style.display = isEvents ? "" : "none"; }
@@ -1890,6 +2215,434 @@
     });
   });
 
+  // =============================== 我的行程（本地存储） ===============================
+  var TRIP_KEY = "be_trips_v1";
+  var TRIPS = loadTrips();
+  function tripToday(){ var d = new Date(Date.now() + 3*60*60*1000); return d.toISOString().slice(0,10); }
+  function loadTrips(){
+    try{
+      var raw = localStorage.getItem(TRIP_KEY);
+      if(raw){
+        var o = JSON.parse(raw);
+        if(o && o.v === 1 && Array.isArray(o.trips)) return o;
+      }
+    }catch(e){}
+    return {v:1, active:"", trips:[]};
+  }
+  function saveTrips(){
+    try{ localStorage.setItem(TRIP_KEY, JSON.stringify(TRIPS)); return true; }
+    catch(e){ return false; }
+  }
+  function newTripId(){ return "t" + Date.now().toString(36) + Math.floor(Math.random()*1e4).toString(36); }
+  function activeTrip(){
+    if(!TRIPS.active) return null;
+    for(var i=0;i<TRIPS.trips.length;i++) if(TRIPS.trips[i].id===TRIPS.active) return TRIPS.trips[i];
+    return null;
+  }
+  function ensureTrip(){
+    var tp = activeTrip();
+    if(tp) return tp;
+    tp = {id:newTripId(), title:t("tripDefaultName"), created:tripToday(), days:{}};
+    TRIPS.trips.push(tp); TRIPS.active = tp.id; saveTrips();
+    return tp;
+  }
+  function dayObj(tp, day){
+    if(!tp.days[day]) tp.days[day] = {city:"", lodging:"", notes:"", items:[]};
+    return tp.days[day];
+  }
+  function findItem(tp, day, iid){
+    var d = tp.days[day]; if(!d) return null;
+    for(var i=0;i<d.items.length;i++) if(d.items[i].id===iid) return d.items[i];
+    return null;
+  }
+  function tripHasEvent(eid){
+    var tp = activeTrip(); if(!tp || !eid) return false;
+    var days = tp.days || {};
+    for(var k in days){ if(!Object.prototype.hasOwnProperty.call(days,k)) continue;
+      var arr = days[k].items || [];
+      for(var i=0;i<arr.length;i++) if(arr[i].eid === eid) return true;
+    }
+    return false;
+  }
+  function tripCount(){
+    var tp = activeTrip(); if(!tp) return 0;
+    var n = 0, days = tp.days || {};
+    for(var k in days) if(days[k] && days[k].items) n += days[k].items.length;
+    return n;
+  }
+  function addEventToTrip(eid){
+    var e = null;
+    for(var i=0;i<EV.length;i++) if(EV[i].id === eid){ e = EV[i]; break; }
+    if(!e) return false;
+    var tp = ensureTrip();
+    var day = e.sd || e.d || tripToday();
+    var d = dayObj(tp, day);
+    for(var j=0;j<d.items.length;j++) if(d.items[j].eid === eid) return false;
+    if(!d.city && e.c) d.city = e.c;
+    d.items.push({
+      id: newTripId(), eid: e.id, custom: 0,
+      t: e.t || "", tm: e.tm || "", v: e.v || "", a: e.a || "",
+      c: e.c || "", u: e.u || "", cat: e.cat || "other",
+      ds: e.ds || "", d: e.d || day, sd: e.sd || "", ed: e.e || "",
+      from: "", mode: "", line: "", note: "", booking: "", done: 0
+    });
+    saveTrips();
+    return true;
+  }
+  function tripItemDest(it){
+    var addr = (it.a || "").trim(), venue = (it.v || "").trim(), city = (it.c || "").trim();
+    if(addr) return city ? addr + ", " + city : addr;
+    if(venue) return city ? venue + ", " + city : venue;
+    if(city) return city;
+    return it.t || "";
+  }
+  function yandexRouteUrl(origin, dest, mode){
+    var rtt = mode === "walk" ? "pd" : (mode === "car" ? "auto" : "mt");
+    return "https://yandex.by/maps/?rtext=" + encodeURIComponent(origin || "") + "~" + encodeURIComponent(dest || "") + "&rtt=" + rtt;
+  }
+  function yandexMultiUrl(origin, dests, mode){
+    var rtt = mode === "walk" ? "pd" : (mode === "car" ? "auto" : "mt");
+    var parts = [origin].concat(dests);
+    return "https://yandex.by/maps/?rtext=" + parts.map(function(x){ return encodeURIComponent(x || ""); }).join("~") + "&rtt=" + rtt;
+  }
+  function yandexMapUrl(dest){
+    return "https://yandex.by/maps/?text=" + encodeURIComponent(dest || "");
+  }
+  function routeOrigin(d, it){ return (it && (it.from || "").trim()) || (d && (d.lodging || "").trim()) || ""; }
+  function tripOpenRoute(day, iid, mode){
+    var tp = activeTrip(); if(!tp) return;
+    var d = tp.days[day]; var it = findItem(tp, day, iid);
+    if(!d || !it) return;
+    var origin = routeOrigin(d, it), dest = tripItemDest(it);
+    if(!origin){ showToast(t("tripNeedOrigin")); return; }
+    window.open(yandexRouteUrl(origin, dest, mode), "_blank", "noopener");
+  }
+  function tripOpenDayRoute(day){
+    var tp = activeTrip(); if(!tp) return;
+    var d = tp.days[day]; if(!d) return;
+    var origin = (d.lodging || "").trim();
+    if(!origin){ showToast(t("tripNeedOrigin")); return; }
+    var dests = (d.items || []).filter(function(it){ return !it.done; }).map(tripItemDest).filter(Boolean);
+    if(!dests.length) return;
+    window.open(yandexMultiUrl(origin, dests, "mt"), "_blank", "noopener");
+  }
+  function tripDayDates(tp){
+    var ks = Object.keys(tp.days || {});
+    ks.sort();
+    return ks;
+  }
+  function tripDayHTML(tp, day){
+    var d = tp.days[day];
+    var items = (d.items || []).map(function(it, idx){ return tripItemHTML(tp, day, d, it, idx, d.items.length); }).join("");
+    var countTxt = (d.items || []).length ? DATA[LANG].unitDay(d.items.length) : "";
+    return '<section class="trip-day" data-day="' + esc(day) + '">'
+      + '<div class="trip-day-head"><div class="trip-day-title"><span class="dh-date">' + esc(fmtDate(day)) + '</span><span class="dh-wd">' + esc(fmtWeekday(day)) + '</span>' + (countTxt ? '<span class="dh-count">' + esc(countTxt) + '</span>' : '') + '</div>'
+      + '<button type="button" class="mini-btn" data-act="day-route" data-day="' + esc(day) + '">' + esc(t("tripDayRoute")) + '</button></div>'
+      + '<div class="trip-day-meta">'
+      +   '<input type="text" class="trip-input trip-lodging" data-tf="lodging" data-day="' + esc(day) + '" value="' + esc(d.lodging || "") + '" placeholder="' + esc(t("tripLodging")) + '">'
+      +   '<input type="text" class="trip-input trip-notes" data-tf="notes" data-day="' + esc(day) + '" value="' + esc(d.notes || "") + '" placeholder="' + esc(t("tripNotes")) + '">'
+      + '</div>'
+      + '<div class="trip-items">' + (items || '<div class="trip-empty-day">' + esc(t("tripEmptyDay")) + '</div>') + '</div>'
+      + '<button type="button" class="mini-btn ghost" data-act="add-custom" data-day="' + esc(day) + '">' + esc(t("tripAddCustom")) + '</button>'
+      + '</section>';
+  }
+  function tripItemHTML(tp, day, d, it, idx, total){
+    var dest = tripItemDest(it);
+    var titleHtml;
+    if(it.custom){
+      titleHtml = '<input type="text" class="trip-input trip-custom-title" data-f="t" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.t || "") + '" placeholder="' + esc(t("tripCustomTitle")) + '">';
+    } else {
+      var u = safeUrl(it.u);
+      var ttl = it.t || "";
+      titleHtml = u ? '<a class="trip-item-title" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(ttl) + '</a>' : '<span class="trip-item-title">' + esc(ttl) + '</span>';
+    }
+    var ended = (it.d && it.d < tripToday()) || (it.ed && it.ed < tripToday());
+    var subParts = [];
+    if(it.v) subParts.push(it.v);
+    if(it.c) subParts.push(cityLabel(it.c));
+    if(it.a) subParts.push(it.a);
+    var timeTxt = it.tm ? it.tm : (ended ? t("tripEnded") : t("tripTbd"));
+    var modeOpts = [["", t("tripModeAny")], ["bus", t("tripModeBus")], ["walk", t("tripModeWalk")], ["car", t("tripModeCar")], ["train", t("tripModeTrain")]].map(function(o){
+      return '<option value="' + esc(o[0]) + '"' + ((it.mode || "") === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+    }).join("");
+    return '<article class="trip-item' + (it.done ? ' done' : '') + (ended ? ' ended' : '') + '" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">'
+      + '<div class="trip-item-head">'
+      +   '<label class="trip-check" title="' + esc(t("tripDone")) + '"><input type="checkbox" data-act="done" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '"' + (it.done ? ' checked' : '') + '></label>'
+      +   '<div class="trip-item-main">' + titleHtml
+      +     '<div class="trip-item-sub">' + (it.custom ? '<span class="trip-tag">' + esc(t("tripCustom")) + '</span>' : '') + '<span>' + esc(timeTxt) + '</span>' + (subParts.length ? '<span>' + esc(subParts.join(" · ")) + '</span>' : '') + (ended ? '<span class="trip-ended-tag">' + esc(t("tripEnded")) + '</span>' : '') + '</div>'
+      +   '</div>'
+      +   '<div class="trip-item-tools">'
+      +     '<button type="button" class="icon-btn" data-act="up" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMoveUp")) + '"' + (idx === 0 ? ' disabled' : '') + '>↑</button>'
+      +     '<button type="button" class="icon-btn" data-act="down" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMoveDown")) + '"' + (idx === total - 1 ? ' disabled' : '') + '>↓</button>'
+      +     '<button type="button" class="icon-btn danger" data-act="remove" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripRemove")) + '">✕</button>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="trip-item-grid">'
+      +   '<input type="text" class="trip-input" data-f="from" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.from || "") + '" placeholder="' + esc(t("tripFrom")) + '">'
+      +   '<select class="trip-input" data-f="mode" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" title="' + esc(t("tripMode")) + '">' + modeOpts + '</select>'
+      +   '<input type="text" class="trip-input" data-f="line" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.line || "") + '" placeholder="' + esc(t("tripLine")) + '">'
+      +   '<input type="text" class="trip-input" data-f="note" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.note || "") + '" placeholder="' + esc(t("tripNote")) + '">'
+      +   '<input type="text" class="trip-input" data-f="booking" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '" value="' + esc(it.booking || "") + '" placeholder="' + esc(t("tripBooking")) + '">'
+      + '</div>'
+      + '<div class="trip-item-actions">'
+      +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="bus" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteBus")) + '</button>'
+      +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="walk" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteWalk")) + '</button>'
+      +   '<button type="button" class="trip-route-btn" data-act="route" data-mode="car" data-day="' + esc(day) + '" data-iid="' + esc(it.id) + '">' + esc(t("tripRouteCar")) + '</button>'
+      +   '<a class="trip-route-btn" href="' + esc(yandexMapUrl(dest)) + '" target="_blank" rel="noopener noreferrer">' + esc(t("tripMap")) + '</a>'
+      + '</div>'
+      + '</article>';
+  }
+  function renderTrip(){
+    var sec = document.getElementById("tripSection");
+    if(!sec) return;
+    var sel = document.getElementById("tripSel");
+    var body = document.getElementById("tripBody");
+    var emptyBox = document.getElementById("tripEmpty");
+    if(!body) return;
+    var tp = activeTrip();
+    var newBtn = document.getElementById("tripNewBtn");
+    if(newBtn) newBtn.textContent = t("tripNew");
+    var rnBtn = document.getElementById("tripRenameBtn");
+    if(rnBtn) rnBtn.textContent = t("tripRename");
+    var delBtn = document.getElementById("tripDelBtn");
+    if(delBtn) delBtn.textContent = t("tripDelete");
+    var exBtn = document.getElementById("tripExportBtn");
+    if(exBtn) exBtn.textContent = t("tripExport");
+    var imBtn = document.getElementById("tripImportBtn");
+    if(imBtn) imBtn.textContent = t("tripImport");
+    var shBtn = document.getElementById("tripShareBtn");
+    if(shBtn) shBtn.textContent = t("tripShare");
+    if(sel){
+      sel.innerHTML = TRIPS.trips.map(function(x){
+        return '<option value="' + esc(x.id) + '"' + (tp && x.id === tp.id ? ' selected' : '') + '>' + esc(x.title || t("tripDefaultName")) + '</option>';
+      }).join("");
+      sel.disabled = !TRIPS.trips.length;
+    }
+    var hint = document.getElementById("tripHint");
+    if(hint) hint.textContent = t("tripStorageHint");
+    var et = document.getElementById("tripEmptyTitle");
+    if(!tp){
+      body.innerHTML = "";
+      if(et) et.textContent = t("tripNoTrips");
+      if(emptyBox) emptyBox.hidden = false;
+      return;
+    }
+    if(emptyBox) emptyBox.hidden = true;
+    var days = tripDayDates(tp);
+    if(!days.length){
+      body.innerHTML = '<div class="trip-empty-days">' + esc(t("tripNoTrips")) + '</div>';
+      return;
+    }
+    body.innerHTML = days.map(function(day){ return tripDayHTML(tp, day); }).join("");
+  }
+  function downloadTrip(){
+    var tp = activeTrip();
+    if(!tp){ showToast(t("tripNoData")); return; }
+    var payload = {app:"belarus-events", v:1, exported:new Date().toISOString(), trip: tp};
+    try{
+      var blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "trip-" + String(tp.title || "trip").replace(/[^\w\u0400-\u04FF-]+/g, "_") + ".json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 500);
+    }catch(e){ showToast(t("tripNoData")); }
+  }
+  function importTripObject(obj){
+    var trip = obj && obj.trip ? obj.trip : obj;
+    if(!trip || typeof trip !== "object" || !trip.days || typeof trip.days !== "object") return false;
+    var clean = {id:newTripId(), title: String(trip.title || t("tripDefaultName")), created: trip.created || tripToday(), days:{}};
+    for(var day in trip.days){
+      if(!Object.prototype.hasOwnProperty.call(trip.days, day)) continue;
+      var src = trip.days[day] || {};
+      var arr = Array.isArray(src.items) ? src.items : [];
+      clean.days[day] = {city: String(src.city || ""), lodging: String(src.lodging || ""), notes: String(src.notes || ""), items: arr.map(function(it){
+        return {id:newTripId(), eid:String(it.eid||""), custom:it.custom?1:0, t:String(it.t||""), tm:String(it.tm||""), v:String(it.v||""), a:String(it.a||""), c:String(it.c||""), u:String(it.u||""), cat:String(it.cat||"other"), ds:String(it.ds||""), d:String(it.d||day), sd:String(it.sd||""), ed:String(it.ed||""), from:String(it.from||""), mode:String(it.mode||""), line:String(it.line||""), note:String(it.note||""), booking:String(it.booking||""), done:it.done?1:0};
+      })};
+    }
+    TRIPS.trips.push(clean);
+    TRIPS.active = clean.id;
+    saveTrips();
+    return true;
+  }
+  function shareTrip(){
+    var tp = activeTrip();
+    if(!tp){ showToast(t("tripNoData")); return; }
+    try{
+      var json = JSON.stringify({trip:tp});
+      var code = btoa(unescape(encodeURIComponent(json)));
+      var url = window.location.origin + window.location.pathname + "#trip=" + code;
+      copyText(url).then(function(){ showToast(t("tripShareCopied")); }).catch(function(){
+        try{ window.prompt(t("tripShareFail"), url); }catch(e){}
+      });
+    }catch(e){ showToast(t("tripNoData")); }
+  }
+  function tripImportFromHash(){
+    try{
+      var m = String(window.location.hash || "").match(/^#trip=(.+)$/);
+      if(!m) return false;
+      var json = decodeURIComponent(escape(atob(m[1])));
+      var obj = JSON.parse(json);
+      var trip = obj && obj.trip ? obj.trip : obj;
+      if(!trip || !trip.days) return false;
+      var title = trip.title || t("tripDefaultName");
+      if(!window.confirm(tf("tripConfirmShare", {title: title}))) return false;
+      if(importTripObject(obj)){
+        showToast(tf("tripImported", {title: title}));
+        state.tab = "trip";
+        try{ history.replaceState(null, "", window.location.pathname + "#trip"); }catch(e){}
+        return true;
+      }
+    }catch(e){ return false; }
+    return false;
+  }
+  (function bindTripEvents(){
+    var sec = document.getElementById("tripSection");
+    if(!sec) return;
+    sec.addEventListener("input", function(ev){
+      var el = ev.target;
+      if(!el || !el.getAttribute) return;
+      var tp = activeTrip(); if(!tp) return;
+      var day = el.getAttribute("data-day");
+      var iid = el.getAttribute("data-iid");
+      if(el.hasAttribute("data-tf")){
+        var d = dayObj(tp, day);
+        var f = el.getAttribute("data-tf");
+        if(f === "lodging" || f === "notes" || f === "city") { d[f] = el.value; saveTrips(); }
+        return;
+      }
+      if(iid){
+        var it = findItem(tp, day, iid); if(!it) return;
+        var f2 = el.getAttribute("data-f");
+        if(f2){ it[f2] = el.value; saveTrips(); }
+      }
+    });
+    sec.addEventListener("change", function(ev){
+      var el = ev.target;
+      if(!el || !el.getAttribute) return;
+      var tp = activeTrip(); if(!tp) return;
+      var day = el.getAttribute("data-day");
+      var iid = el.getAttribute("data-iid");
+      var act = el.getAttribute("data-act");
+      if(act === "done"){
+        var it = findItem(tp, day, iid); if(!it) return;
+        it.done = el.checked ? 1 : 0;
+        var box = el.closest ? el.closest(".trip-item") : null;
+        if(box) box.classList.toggle("done", !!it.done);
+        saveTrips();
+        return;
+      }
+      if(el.id === "tripSel"){
+        TRIPS.active = el.value; saveTrips(); renderAll();
+        return;
+      }
+      if(el.id === "tripFile"){
+        var f = el.files && el.files[0]; if(!f) return;
+        var r = new FileReader();
+        r.onload = function(){
+          try{
+            var obj = JSON.parse(String(r.result || ""));
+            if(importTripObject(obj)){
+              var nt = activeTrip();
+              showToast(tf("tripImported", {title: nt ? nt.title : ""}));
+              el.value = "";
+              state.tab = "trip"; renderAll();
+            } else { showToast(t("tripBadImport")); }
+          }catch(e){ showToast(t("tripBadImport")); }
+        };
+        r.readAsText(f);
+        return;
+      }
+      if(iid && el.getAttribute("data-f") === "mode"){
+        var it2 = findItem(tp, day, iid); if(it2){ it2.mode = el.value; saveTrips(); }
+      }
+    });
+    sec.addEventListener("click", function(ev){
+      var el = ev.target;
+      if(!el || !el.closest) return;
+      var btn = el.closest("[data-act]");
+      if(!btn) return;
+      var act = btn.getAttribute("data-act");
+      var day = btn.getAttribute("data-day");
+      var iid = btn.getAttribute("data-iid");
+      var tp = activeTrip();
+      if(act === "new-trip"){
+        var title = window.prompt(t("tripNamePrompt"), t("tripDefaultName"));
+        if(title === null) return;
+        title = (title || "").trim() || t("tripDefaultName");
+        var nt = {id:newTripId(), title:title, created:tripToday(), days:{}};
+        TRIPS.trips.push(nt); TRIPS.active = nt.id; saveTrips();
+        state.tab = "trip"; renderAll();
+        return;
+      }
+      if(act === "rename-trip"){
+        if(!tp) return;
+        var nt2 = window.prompt(t("tripNamePrompt"), tp.title || t("tripDefaultName"));
+        if(nt2 === null) return;
+        tp.title = (nt2 || "").trim() || t("tripDefaultName"); saveTrips(); renderAll();
+        return;
+      }
+      if(act === "del-trip"){
+        if(!tp) return;
+        if(!window.confirm(t("tripConfirmDelete"))) return;
+        TRIPS.trips = TRIPS.trips.filter(function(x){ return x.id !== tp.id; });
+        TRIPS.active = TRIPS.trips.length ? TRIPS.trips[0].id : "";
+        saveTrips(); renderAll();
+        return;
+      }
+      if(act === "export"){ downloadTrip(); return; }
+      if(act === "import"){
+        var fi = document.getElementById("tripFile"); if(fi) fi.click();
+        return;
+      }
+      if(act === "share"){ shareTrip(); return; }
+      if(act === "add-custom"){
+        if(!tp) return;
+        var name = window.prompt(t("tripCustomPrompt"), "");
+        if(name === null) return;
+        name = (name || "").trim(); if(!name) return;
+        var dd = dayObj(tp, day);
+        dd.items.push({id:newTripId(), eid:"", custom:1, t:name, tm:"", v:"", a:"", c:dd.city||"", u:"", cat:"other", ds:"", d:day, sd:"", ed:"", from:"", mode:"", line:"", note:"", booking:"", done:0});
+        saveTrips(); renderAll();
+        return;
+      }
+      if(act === "up" || act === "down"){
+        if(!tp) return;
+        var it = findItem(tp, day, iid); if(!it) return;
+        var arr = tp.days[day].items;
+        var idx = arr.indexOf(it);
+        var ni = act === "up" ? idx - 1 : idx + 1;
+        if(ni < 0 || ni >= arr.length) return;
+        arr[idx] = arr[ni]; arr[ni] = it;
+        saveTrips(); renderAll();
+        return;
+      }
+      if(act === "remove"){
+        if(!tp) return;
+        var dd2 = tp.days[day]; if(!dd2) return;
+        dd2.items = dd2.items.filter(function(x){ return x.id !== iid; });
+        saveTrips(); renderAll();
+        return;
+      }
+      if(act === "day-route"){ tripOpenDayRoute(day); return; }
+      if(act === "route"){ tripOpenRoute(day, iid, btn.getAttribute("data-mode") || "bus"); return; }
+    });
+  })();
+
+  // 活动卡片上的「＋ 行程」按钮（全局事件委托）
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest(".trip-add") : null;
+    if(!btn) return;
+    var eid = btn.getAttribute("data-eid") || "";
+    if(addEventToTrip(eid)){
+      showToast(t("tripAdded"));
+      renderAll();
+    } else {
+      showToast(t("tripAdded"));
+    }
+  });
+
+  tripImportFromHash();
   renderAll();
 })();
 </script>
