@@ -423,6 +423,16 @@
   .trip-city-input{width:98px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12.5px;font-family:inherit;background:#f8fafc;color:#334155}
   .trip-city-input:focus{outline:none;border-color:#a5b4fc;background:#fff;box-shadow:0 0 0 2px rgba(99,102,241,.12)}
   @media (max-width:700px){ .trip-city-input{width:86px;padding:4px 7px;font-size:12px} }
+
+  /* 我的行程：出行/预订快捷链接 */
+  .trip-links-wrap{margin-top:12px;padding:10px 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px}
+  .trip-links-title{font-size:12px;font-weight:600;color:#64748b;margin-bottom:8px;letter-spacing:.2px}
+  .trip-links{margin-top:0}
+  .trip-links .qlink{font-size:12.5px;padding:6px 10px;border-radius:9px}
+  @media (max-width:700px){
+    .trip-links-wrap{padding:9px 10px}
+    .trip-links .qlink{font-size:12px;padding:6px 9px}
+  }
 </style>
 <style id="mobileFix">
 @media (max-width:620px){
@@ -597,6 +607,10 @@
       <div class="trip-guide-step"><b>2</b><span data-i18n="tripGuide2">填好每天的住宿地址</span></div>
       <div class="trip-guide-step"><b>3</b><span data-i18n="tripGuide3">点「公交路线」查看实时出行方案</span></div>
     </div>
+    <div class="trip-links-wrap">
+      <div class="trip-links-title"><span data-i18n="tripTools">出行与预订工具</span></div>
+      <div id="tripLinks" class="quick-links trip-links"></div>
+    </div>
     <div class="trip-hint" id="tripHint"></div>
     <div id="tripBody"></div>
     <div id="tripEmpty" class="empty" hidden>
@@ -768,6 +782,7 @@
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
       newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      tripTools: "出行与预订工具",
       tripOngoing: "进行中 · 至 {date}",
       tripLocating: "正在定位地址…",
       tripMore: "⋯ 更多",
@@ -895,6 +910,7 @@
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
       newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      tripTools: "Транспорт и бронирование",
       tripOngoing: "Идёт · до {date}",
       tripLocating: "Определяем адрес…",
       tripMore: "⋯ Ещё",
@@ -1023,6 +1039,7 @@
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
       newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      tripTools: "Travel & booking tools",
       tripOngoing: "Ongoing · until {date}",
       tripLocating: "Locating addresses…",
       tripMore: "⋯ More",
@@ -1151,6 +1168,7 @@
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
       newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      tripTools: "ගමන් සහ වෙන්කිරීම් මෙවලම්",
       tripOngoing: "ක්‍රියාත්මකයි · {date} දක්වා",
       tripLocating: "ලිපින සොයමින්…",
       tripMore: "⋯ තව",
@@ -1279,6 +1297,7 @@
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
       newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      tripTools: "यात्रा और बुकिंग टूल",
       tripOngoing: "जारी · {date} तक",
       tripLocating: "पते खोजे जा रहे हैं…",
       tripMore: "⋯ और",
@@ -2765,9 +2784,28 @@
       + planPanel
       + '</article>';
   }
+  function renderTripLinks(){
+    var box = document.getElementById("tripLinks");
+    var src = document.querySelector(".quick-links");
+    if(!box || !src) return;
+    var links = src.querySelectorAll("a.transport-link, a.events-only-link");
+    var html = "";
+    for(var i = 0; i < links.length; i++){
+      var a = links[i].cloneNode(true);
+      a.className = "qlink";
+      a.removeAttribute("style");
+      a.setAttribute("data-trip-link", "1");
+      html += a.outerHTML;
+    }
+    box.innerHTML = html;
+    box.style.display = html ? "" : "none";
+    var wrap = box.parentNode;
+    if(wrap && wrap.classList) wrap.style.display = html ? "" : "none";
+  }
   function renderTrip(){
     var sec = document.getElementById("tripSection");
     if(!sec) return;
+    renderTripLinks();
     var sel = document.getElementById("tripSel");
     var body = document.getElementById("tripBody");
     var emptyBox = document.getElementById("tripEmpty");
