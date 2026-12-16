@@ -354,6 +354,7 @@
   .trip-add{font-size:11.5px;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:8px;padding:3px 8px;cursor:pointer;font-weight:600;font-family:inherit;white-space:nowrap}
   .trip-add:hover{background:#e0e7ff}
   .trip-add.added{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+  .trip-add.added:hover{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
   @media (max-width:700px){
     .trip-day-meta,.trip-item-grid{grid-template-columns:1fr}
     .trip-toolbar{gap:6px}
@@ -782,6 +783,9 @@
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
       newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      tripRemoved: "已从行程移除",
+      tripAddTitle: "加入我的行程",
+      tripRemoveTitle: "再次点击取消添加",
       tripTools: "出行与预订工具",
       tripOngoing: "进行中 · 至 {date}",
       tripLocating: "正在定位地址…",
@@ -910,6 +914,9 @@
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
       newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      tripRemoved: "Удалено из маршрута",
+      tripAddTitle: "Добавить в маршрут",
+      tripRemoveTitle: "Нажмите ещё раз, чтобы убрать",
       tripTools: "Транспорт и бронирование",
       tripOngoing: "Идёт · до {date}",
       tripLocating: "Определяем адрес…",
@@ -1039,6 +1046,9 @@
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
       newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      tripRemoved: "Removed from trip",
+      tripAddTitle: "Add to my trip",
+      tripRemoveTitle: "Click again to remove",
       tripTools: "Travel & booking tools",
       tripOngoing: "Ongoing · until {date}",
       tripLocating: "Locating addresses…",
@@ -1168,6 +1178,9 @@
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
       newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      tripRemoved: "සංචාරයෙන් ඉවත් කළා",
+      tripAddTitle: "මගේ සංචාරයට එක් කරන්න",
+      tripRemoveTitle: "ඉවත් කිරීමට නැවත ඔබන්න",
       tripTools: "ගමන් සහ වෙන්කිරීම් මෙවලම්",
       tripOngoing: "ක්‍රියාත්මකයි · {date} දක්වා",
       tripLocating: "ලිපින සොයමින්…",
@@ -1297,6 +1310,9 @@
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
       newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      tripRemoved: "यात्रा से हटाया गया",
+      tripAddTitle: "मेरी यात्रा में जोड़ें",
+      tripRemoveTitle: "हटाने के लिए फिर दबाएँ",
       tripTools: "यात्रा और बुकिंग टूल",
       tripOngoing: "जारी · {date} तक",
       tripLocating: "पते खोजे जा रहे हैं…",
@@ -1698,7 +1714,7 @@
     else if(e.p) price = '<span class="price">'+esc(e.p)+"</span>";
     else if(e.f===0) price = '<span class="price">'+esc(t("paid"))+"</span>";
     var tripIn = tripHasEvent(e.id);
-    var tripBtn = '<button class="trip-add' + (tripIn ? ' added' : '') + '" type="button" data-eid="' + esc(e.id) + '">' + esc(tripIn ? t("tripAdded") : t("tripAdd")) + '</button>';
+    var tripBtn = '<button class="trip-add' + (tripIn ? ' added' : '') + '" type="button" data-eid="' + esc(e.id) + '" title="' + esc(tripIn ? t("tripRemoveTitle") : t("tripAddTitle")) + '">' + esc(tripIn ? t("tripAdded") : t("tripAdd")) + '</button>';
     var desc = e.ds ? '<p class="card-desc">'+esc(e.ds)+"</p>" : "";
     var isFeat = FEATURED.some(function(f){
       return String(e.sid||"").split(",").indexOf(f.id)>=0;
@@ -2499,6 +2515,23 @@
     saveTrips();
     return true;
   }
+  // 再次点击活动卡片按钮：从当前行程中移除该活动
+  function removeEventFromTrip(eid){
+    var tp = activeTrip(); if(!tp || !tp.days) return false;
+    var removed = 0;
+    for(var k in tp.days){
+      if(!Object.prototype.hasOwnProperty.call(tp.days, k)) continue;
+      var d = tp.days[k]; if(!d || !d.items) continue;
+      var before = d.items.length;
+      d.items = d.items.filter(function(it){ return it.eid !== eid; });
+      removed += before - d.items.length;
+    }
+    if(removed > 0){
+      tripPruneDays(tp);
+      saveTrips();
+    }
+    return removed > 0;
+  }
   // 城市坐标表：路线 URL 带上地图中心，避免地址被匹配到其他城市
   var TRIP_CITY_COORDS = {
     "минск":[27.5615,53.9023], "брест":[23.6889,52.0976], "витебск":[30.2029,55.1848],
@@ -3062,16 +3095,19 @@
     });
   })();
 
-  // 活动卡片上的「＋ 行程」按钮（全局事件委托）
+  // 活动卡片上的「＋ 行程」按钮（全局事件委托）：未加入→加入；已加入→再次点击取消
   document.addEventListener("click", function(ev){
     var btn = ev.target.closest ? ev.target.closest(".trip-add") : null;
     if(!btn) return;
     var eid = btn.getAttribute("data-eid") || "";
+    if(tripHasEvent(eid)){
+      if(removeEventFromTrip(eid)) showToast(t("tripRemoved"));
+      renderAll();
+      return;
+    }
     if(addEventToTrip(eid)){
       showToast(t("tripAdded"));
       renderAll();
-    } else {
-      showToast(t("tripAdded"));
     }
   });
 
