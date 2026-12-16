@@ -427,7 +427,16 @@
 
   /* 我的行程：出行/预订快捷链接 */
   .trip-links-wrap{margin-top:12px;padding:10px 12px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px}
+  .trip-links-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .trip-links-title{font-size:12px;font-weight:600;color:#64748b;margin-bottom:8px;letter-spacing:.2px}
+  .trip-links-head .trip-links-title{margin-bottom:8px}
+  .trip-links-toggle{border:1px solid transparent;background:transparent;color:#64748b;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:8px;margin-bottom:4px}
+  .trip-links-toggle:hover{background:#eef2ff;color:#4338ca;border-color:#e0e7ff}
+  .trip-links-toggle .chev{font-size:10px;line-height:1}
+  .trip-links-wrap.collapsed{padding:8px 12px}
+  .trip-links-wrap.collapsed .trip-links-title{margin-bottom:0}
+  .trip-links-wrap.collapsed .trip-links-toggle{margin-bottom:0}
+  .trip-links-wrap.collapsed #tripLinks{display:none}
   .trip-links{margin-top:0}
   .trip-links .qlink{font-size:12.5px;padding:6px 10px;border-radius:9px}
   @media (max-width:700px){
@@ -608,8 +617,11 @@
       <div class="trip-guide-step"><b>2</b><span data-i18n="tripGuide2">填好每天的住宿地址</span></div>
       <div class="trip-guide-step"><b>3</b><span data-i18n="tripGuide3">点「公交路线」查看实时出行方案</span></div>
     </div>
-    <div class="trip-links-wrap">
-      <div class="trip-links-title"><span data-i18n="tripTools">出行与预订工具</span></div>
+    <div class="trip-links-wrap" id="tripLinksWrap">
+      <div class="trip-links-head">
+        <div class="trip-links-title"><span data-i18n="tripTools">出行与预订工具</span></div>
+        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true"><span id="tripToolsToggleLabel">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
+      </div>
       <div id="tripLinks" class="quick-links trip-links"></div>
     </div>
     <div class="trip-hint" id="tripHint"></div>
@@ -783,6 +795,8 @@
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
       newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      tripToolsCollapse: "收起",
+      tripToolsExpand: "展开",
       tripRemoved: "已从行程移除",
       tripAddTitle: "加入我的行程",
       tripRemoveTitle: "再次点击取消添加",
@@ -914,6 +928,8 @@
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
       newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      tripToolsCollapse: "Свернуть",
+      tripToolsExpand: "Развернуть",
       tripRemoved: "Удалено из маршрута",
       tripAddTitle: "Добавить в маршрут",
       tripRemoveTitle: "Нажмите ещё раз, чтобы убрать",
@@ -1046,6 +1062,8 @@
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
       newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      tripToolsCollapse: "Collapse",
+      tripToolsExpand: "Expand",
       tripRemoved: "Removed from trip",
       tripAddTitle: "Add to my trip",
       tripRemoveTitle: "Click again to remove",
@@ -1178,6 +1196,8 @@
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
       newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      tripToolsCollapse: "හකුළන්න",
+      tripToolsExpand: "දිග හරින්න",
       tripRemoved: "සංචාරයෙන් ඉවත් කළා",
       tripAddTitle: "මගේ සංචාරයට එක් කරන්න",
       tripRemoveTitle: "ඉවත් කිරීමට නැවත ඔබන්න",
@@ -1310,6 +1330,8 @@
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
       newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      tripToolsCollapse: "समेटें",
+      tripToolsExpand: "फैलाएँ",
       tripRemoved: "यात्रा से हटाया गया",
       tripAddTitle: "मेरी यात्रा में जोड़ें",
       tripRemoveTitle: "हटाने के लिए फिर दबाएँ",
@@ -2817,6 +2839,8 @@
       + planPanel
       + '</article>';
   }
+  var tripToolsCollapsed = false;
+  try { tripToolsCollapsed = localStorage.getItem("be_trip_tools_collapsed") === "1"; } catch(e){}
   function renderTripLinks(){
     var box = document.getElementById("tripLinks");
     var src = document.querySelector(".quick-links");
@@ -2832,8 +2856,19 @@
     }
     box.innerHTML = html;
     box.style.display = html ? "" : "none";
-    var wrap = box.parentNode;
-    if(wrap && wrap.classList) wrap.style.display = html ? "" : "none";
+    var wrap = document.getElementById("tripLinksWrap") || box.parentNode;
+    if(wrap && wrap.classList){
+      wrap.style.display = html ? "" : "none";
+      wrap.classList.toggle("collapsed", !!tripToolsCollapsed);
+    }
+    var btn = document.getElementById("tripToolsToggle");
+    if(btn){
+      btn.setAttribute("aria-expanded", tripToolsCollapsed ? "false" : "true");
+      var lb = document.getElementById("tripToolsToggleLabel");
+      if(lb) lb.textContent = tripToolsCollapsed ? t("tripToolsExpand") : t("tripToolsCollapse");
+      var ch = document.getElementById("tripToolsChev");
+      if(ch) ch.textContent = tripToolsCollapsed ? "▾" : "▴";
+    }
   }
   function renderTrip(){
     var sec = document.getElementById("tripSection");
@@ -3014,6 +3049,14 @@
         var it2 = findItem(tp, day, iid); if(it2){ it2.mode = el.value; saveTrips(); }
       }
     });
+    var toolsToggle = document.getElementById("tripToolsToggle");
+    if(toolsToggle){
+      toolsToggle.addEventListener("click", function(){
+        tripToolsCollapsed = !tripToolsCollapsed;
+        try { localStorage.setItem("be_trip_tools_collapsed", tripToolsCollapsed ? "1" : "0"); }catch(e){}
+        renderTripLinks();
+      });
+    }
     sec.addEventListener("click", function(ev){
       var el = ev.target;
       if(!el || !el.closest) return;

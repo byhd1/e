@@ -131,6 +131,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "totalEvents": "In database",
             "sources": "Sources",
             "newCountFmt": "Published today: {n}",
+            "tripToolsCollapse": "Collapse",
+            "tripToolsExpand": "Expand",
             "tripRemoved": "Removed from trip",
             "tripAddTitle": "Add to my trip",
             "tripRemoveTitle": "Click again to remove",
