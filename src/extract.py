@@ -1139,7 +1139,9 @@ def build_event(raw, source, ref_dt=None):
     if title:
         title = re.sub(r"^[\ufe0f\u200d\s]+", "", title).strip()
     if source.get("type") == "site" and title:
-        title = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}\s*$", "", title).strip()
+        # 去掉站点标题末尾的日期/场次（如 " - 18 декабря, 11:00, 14:00"）
+        title = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}"
+                       r"(?:\s*,\s*\d{1,2}:\d{2})*\s*$", "", title).strip()
     # 标题只写了日期（“19 декабря 2026 — 4 января 2027 года”）→ 用正文里的第一句非日期标题
     if title and _title_is_date_only(title):
         for _line in (text or "").split("\n"):

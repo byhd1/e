@@ -512,6 +512,10 @@ def build(cfg):
         _clean_t = re.sub(r"^[^0-9A-Za-zА-Яа-яЁё]+", "", _t)
         _desc = e.get("description") or ""
         _better = None
+        _t2 = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}"
+                     r"(?:\s*,\s*\d{1,2}:\d{2})*\s*$", "", _t).strip()
+        if _t2 and _t2 != _t and len(_t2) >= 3:
+            _better = _t2
         if re.search(r"Расписани[ея]\s*:", _t):
             _cut = re.split(r"\s*Расписани[ея]\s*:", _t)[0].strip()
             if len(_cut) >= 12:
