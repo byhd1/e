@@ -8,8 +8,8 @@ sys.path.insert(0, ROOT)
 
 from src import dates, extract, venue_addresses as va  # noqa: E402
 from src.pipeline import (  # noqa: E402
-    _title_rank, _titles_similar, merge_long_range_dupes, merge_same_url_dupes,
-    title_invalid_reason, venue_city,
+    _title_rank, _titles_similar, clean_infos, merge_long_range_dupes,
+    merge_same_url_dupes, title_invalid_reason, venue_city,
 )
 
 
@@ -246,6 +246,34 @@ def test_pipeline_helpers():
         _dt(2026, 12, 18, 10, 0)) == []
 
 
+def test_infos_and_fallback():
+    from datetime import datetime as _dt
+    import json
+    infos = [
+        {"title": "В свежем номере газеты", "description": "", "category": "road"},
+        {"title": "Польша откроет ещё один пункт пропуска на границе с Беларусью",
+         "description": "С 1 января через переход Кузница — Брузги снова смогут ездить автобусы и грузовики.",
+         "category": "checks"},
+        {"title": "Внимание, сегодня перекроют трассу Р-23 между Слуцком и Солигорском.",
+         "description": "Как информирует ГАИ Минской области, с 12:00 до 12:30 движение будет закрыто.",
+         "category": "checks"},
+        {"title": "Ограничение движения", "description": "", "category": "road"},
+    ]
+    kept, dropped, fixed = clean_infos(infos, _dt(2026, 12, 18, 3, 0))
+    assert len(dropped) == 1 and len(kept) == 3, (len(kept), len(dropped))
+    cats = {k["title"]: k["category"] for k in kept}
+    assert cats["Польша откроет ещё один пункт пропуска на границе с Беларусью"] == "law"
+    assert cats["Внимание, сегодня перекроют трассу Р-23 между Слуцком и Солигорском."] == "road"
+    assert "Ограничение движения" in cats
+
+    cfg = json.load(open(ROOT + "/config/config.json", encoding="utf-8"))
+    by = {s["id"]: s for s in cfg["sources"]}
+    for sid, url in [("puppet-minsk", "https://ticketpro.by/ru/venues/belorusskij-gosudarstvennyj-teatr-kukol"),
+                     ("bgmteatr-by", "https://ticketpro.by/ru/venues/belorusskij-gosudarstvennyj-molodezhnyj-teatr")]:
+        fb = by[sid].get("fallback") or {}
+        assert fb.get("source") == "ticketpro" and fb.get("url") == url, (sid, fb)
+
+
 if __name__ == "__main__":
     test_long_merge()
     test_titles_similar()
@@ -254,4 +282,5 @@ if __name__ == "__main__":
     test_url_merge()
     test_url_category_and_title()
     test_pipeline_helpers()
-    print("去重/城市/场馆地址/分类URL/采集规则测试通过：7 组用例")
+    test_infos_and_fallback()
+    print("去重/城市/场馆地址/分类URL/采集规则/法规清理/来源兜底测试通过：8 组用例")

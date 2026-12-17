@@ -26,7 +26,37 @@ def load_config():
     return cfg
 
 
-def _dispatch_fetch(src, settings):
+def _dispatch_fetch(src, settings, all_sources=None):
+    """返回 (items, meta)。主站失败/为空时，若配置了 fallback（如 Ticketpro 场馆页）则自动兜底。"""
+    fb = src.get("fallback")
+    try:
+        items, meta = _dispatch_fetch_primary(src, settings)
+        if items or not fb:
+            return items, meta
+        err = "主站未返回条目"
+    except Exception as e:  # noqa: BLE001
+        if not fb or not all_sources:
+            raise
+        err = str(e)
+    tmpl = next((s for s in (all_sources or []) if s.get("id") == fb.get("source")), None)
+    if not tmpl:
+        raise RuntimeError(f"主站失败（{str(err)[:120]}），且找不到备用来源模板 {fb.get('source')}")
+    util.log(f"    ! 主站失败：{str(err)[:90]}；改用备用来源 {fb.get('source')} …")
+    sub = dict(tmpl)
+    for k in ("url", "venue", "city", "address", "default_category", "price_hint", "request"):
+        if fb.get(k) is not None:
+            sub[k] = fb[k]
+    sub["urls"] = [sub["url"]] if sub.get("url") else sub.get("urls")
+    items, meta = site.fetch_site(sub)
+    if not items:
+        raise RuntimeError(f"主站失败（{str(err)[:100]}），备用来源也无数据")
+    meta = dict(meta or {})
+    meta["fallback"] = f"{fb.get('source')}:{fb.get('url')}"
+    util.log(f"    ↳ 备用来源成功：{len(items)} 条")
+    return items, meta
+
+
+def _dispatch_fetch_primary(src, settings):
     """返回 (items, meta)。"""
     stype = (src.get("type") or "").lower()
     if stype == "telegram":
@@ -81,7 +111,7 @@ def update(cfg, only=None, quiet=False):
         name = src.get("name") or src["id"]
         util.log(f"[{idx}/{len(sources)}] {name} <{src.get('type')}>")
         try:
-            items, meta = _dispatch_fetch(src, settings)
+            items, meta = _dispatch_fetch(src, settings, cfg.get("sources", []))
         except Exception as e:  # noqa: BLE001
             util.log(f"    ✗ 抓取失败: {e}")
             st.save_source_meta(src, False, error=str(e)[:500])
@@ -206,6 +236,32 @@ def _titles_similar(t1, t2):
             if inter >= 2 and union and inter / union >= 0.5:
                 return True
     return False
+
+
+def clean_infos(infos, ref_dt=None):
+    """法规栏清理：剔除新闻/个案/广告误收；按最新规则重判分类。"""
+    kept, dropped, cat_fixed = [], [], 0
+    for i in infos:
+        blob = (i.get("title") or "") + " " + (i.get("description") or "")
+        if extract.INFO_SPAM_RE.search(blob):
+            dropped.append(i)
+            continue
+        try:
+            cat = extract.classify_info(blob, ref_dt)
+        except Exception:
+            cat = None
+        low = blob.lower()
+        if (cat is None or cat in ("checks", "traffic")):
+            if "пункт пропуска" in low:
+                cat = "law"
+            elif "запрет" in low and ("выход" in low or "ловл" in low or "лед" in low):
+                cat = "law"
+        if cat and cat != i.get("category"):
+            i = dict(i)
+            i["category"] = cat
+            cat_fixed += 1
+        kept.append(i)
+    return kept, dropped, cat_fixed
 
 
 def title_invalid_reason(e):
@@ -1069,6 +1125,11 @@ def build(cfg):
 
     infos = st.list_infos(int(settings.get("infos_limit", 200)))
     infos = list(infos) + moved_infos
+    infos, _info_dropped, _info_cat = clean_infos(infos, util.now_minsk())
+    if _info_dropped:
+        util.log(f"法规清理：隐藏 {len(_info_dropped)} 条新闻/个案误收")
+    if _info_cat:
+        util.log(f"法规分类：{_info_cat} 条重新归类")
     out = build_site.render(cfg, events, st.sources_meta(), infos,
                             rule_rejected + price_fixes)
     st.close()

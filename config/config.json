@@ -478,8 +478,8 @@
       "price_hint": "paid",
       "enabled": true,
       "request": {
-        "timeout": 30,
-        "retries": 3,
+        "timeout": 20,
+        "retries": 2,
         "headers": {
           "Referer": "https://puppet-minsk.by/",
           "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8"
@@ -493,6 +493,19 @@
           "title": ".//td[2]",
           "date_text": ".//td[1]",
           "url": ".//td[2]//a/@href"
+        }
+      },
+      "fallback": {
+        "source": "ticketpro",
+        "url": "https://ticketpro.by/ru/venues/belorusskij-gosudarstvennyj-teatr-kukol",
+        "city": "Минск",
+        "venue": "Белорусский государственный театр кукол",
+        "address": "ул. Энгельса, 20",
+        "default_category": "theater",
+        "price_hint": "paid",
+        "request": {
+          "timeout": 30,
+          "retries": 2
         }
       }
     },
@@ -571,8 +584,8 @@
       "price_hint": "paid",
       "enabled": true,
       "request": {
-        "timeout": 60,
-        "retries": 2
+        "timeout": 45,
+        "retries": 1
       },
       "parser": {
         "mode": "xpath",
@@ -582,6 +595,19 @@
           "date_text": ".//section[contains(@class,'elementor-inner-section')][1]//div[contains(@class,'elementor-widget-wrap')]",
           "time_text": ".//div[contains(@class,'elementor-top-column')][2]//p[contains(text(),':')]",
           "url": ".//div[contains(@class,'elementor-top-column')][2]//p/a/@href"
+        }
+      },
+      "fallback": {
+        "source": "ticketpro",
+        "url": "https://ticketpro.by/ru/venues/belorusskij-gosudarstvennyj-molodezhnyj-teatr",
+        "city": "Минск",
+        "venue": "Белорусский государственный молодежный театр",
+        "address": "ул. Козлова, 17",
+        "default_category": "theater",
+        "price_hint": "paid",
+        "request": {
+          "timeout": 30,
+          "retries": 2
         }
       }
     },

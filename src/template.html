@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Афиша событий Беларуси: концерты, спектакли, выставки, ярмарки и фестивали. Автоматическое обновление с сайтов площадок и Telegram-каналов.">
+<meta property="og:title" content="__SITE_TITLE__">
+<meta property="og:description" content="Афиша событий Беларуси: концерты, спектакли, выставки, ярмарки и фестивали. Обновляется каждый час.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1220">
 <title>__SITE_TITLE__</title>
 <style>
   :root{
@@ -110,7 +115,11 @@
   .meta-row a:hover{text-decoration:underline}
 
   /* ---------------- list ---------------- */
-  .day-group{margin-bottom:26px}
+  .day-group{margin-bottom:26px;content-visibility:auto;contain-intrinsic-size:auto 640px}
+  .new-group{content-visibility:auto;contain-intrinsic-size:auto 420px}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
   .day-head{display:flex;align-items:baseline;gap:9px;margin:0 2px 11px}
   .dh-date{font-size:17px;font-weight:750;letter-spacing:.2px}
   .dh-wd{font-size:12.5px;color:#fff;background:linear-gradient(135deg,#3b82f6,#2563eb);
@@ -1884,7 +1893,8 @@
     document.getElementById("infoSection").hidden = !(state.tab === "info");
     document.getElementById("tripSection").hidden = !isTrip;
     if(isTrip) renderTrip();
-    if(window.__renderNew) window.__renderNew();
+    if(isNew && window.__renderNew) window.__renderNew();
+    if(state.tab === "info") renderInfo();
     var tl = document.querySelectorAll(".transport-link");
     for(var ti=0; ti<tl.length; ti++){ tl[ti].style.display = isEvents ? "" : "none"; }
     var eo = document.querySelectorAll(".events-only-link");
@@ -2333,8 +2343,6 @@
     if(csvl) csvl.style.display = rows.length ? "" : "none";
     renderSources();
     renderTabs();
-    renderNew();
-    renderInfo();
     renderFilterToggle();
     renderAudit();
     syncURL();
@@ -2576,10 +2584,22 @@
     for(var i=0;i<TRIPS.trips.length;i++) if(TRIPS.trips[i].id===TRIPS.active) return TRIPS.trips[i];
     return null;
   }
+  function isDefaultTripName(s){
+    s = (s || "").trim();
+    if(!s) return true;
+    for(var l in DATA){
+      if(DATA[l] && DATA[l].tripDefaultName === s) return true;
+    }
+    return false;
+  }
+  function tripTitle(tp){
+    var ttl = (tp && tp.title || "").trim();
+    return isDefaultTripName(ttl) ? t("tripDefaultName") : ttl;
+  }
   function ensureTrip(){
     var tp = activeTrip();
     if(tp) return tp;
-    tp = {id:newTripId(), title:t("tripDefaultName"), created:tripToday(), days:{}};
+    tp = {id:newTripId(), title:"", created:tripToday(), days:{}};
     TRIPS.trips.push(tp); TRIPS.active = tp.id; saveTrips();
     return tp;
   }
@@ -3045,7 +3065,7 @@
     if(goBtn) goBtn.textContent = t("tripGoEvents");
     if(sel){
       sel.innerHTML = TRIPS.trips.map(function(x){
-        return '<option value="' + esc(x.id) + '"' + (tp && x.id === tp.id ? ' selected' : '') + '>' + esc(x.title || t("tripDefaultName")) + '</option>';
+        return '<option value="' + esc(x.id) + '"' + (tp && x.id === tp.id ? ' selected' : '') + '>' + esc(tripTitle(x)) + '</option>';
       }).join("");
       sel.disabled = !TRIPS.trips.length;
       sel.style.display = TRIPS.trips.length ? "" : "none";
@@ -3077,7 +3097,7 @@
       var blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "trip-" + String(tp.title || "trip").replace(/[^\w\u0400-\u04FF-]+/g, "_") + ".json";
+      a.download = "trip-" + String(tripTitle(tp) || "trip").replace(/[^\w\u0400-\u04FF-]+/g, "_") + ".json";
       document.body.appendChild(a); a.click();
       setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 500);
     }catch(e){ showToast(t("tripNoData")); }
@@ -3085,7 +3105,9 @@
   function importTripObject(obj){
     var trip = obj && obj.trip ? obj.trip : obj;
     if(!trip || typeof trip !== "object" || !trip.days || typeof trip.days !== "object") return false;
-    var clean = {id:newTripId(), title: String(trip.title || t("tripDefaultName")), created: trip.created || tripToday(), days:{}};
+    var _ttl = String(trip.title || "").trim();
+    if(isDefaultTripName(_ttl)) _ttl = "";
+    var clean = {id:newTripId(), title: _ttl, created: trip.created || tripToday(), days:{}};
     for(var day in trip.days){
       if(!Object.prototype.hasOwnProperty.call(trip.days, day)) continue;
       var src = trip.days[day] || {};
@@ -3120,7 +3142,7 @@
       var obj = JSON.parse(json);
       var trip = obj && obj.trip ? obj.trip : obj;
       if(!trip || !trip.days) return false;
-      var title = trip.title || t("tripDefaultName");
+      var title = tripTitle(trip);
       if(!window.confirm(tf("tripConfirmShare", {title: title}))) return false;
       if(importTripObject(obj)){
         showToast(tf("tripImported", {title: title}));
@@ -3220,7 +3242,8 @@
       if(act === "new-trip"){
         var title = window.prompt(t("tripNamePrompt"), t("tripDefaultName"));
         if(title === null) return;
-        title = (title || "").trim() || t("tripDefaultName");
+        title = (title || "").trim();
+        if(isDefaultTripName(title)) title = "";
         var nt = {id:newTripId(), title:title, created:tripToday(), days:{}};
         TRIPS.trips.push(nt); TRIPS.active = nt.id; saveTrips();
         state.tab = "trip"; renderAll();
@@ -3228,9 +3251,11 @@
       }
       if(act === "rename-trip"){
         if(!tp) return;
-        var nt2 = window.prompt(t("tripNamePrompt"), tp.title || t("tripDefaultName"));
+        var nt2 = window.prompt(t("tripNamePrompt"), tripTitle(tp));
         if(nt2 === null) return;
-        tp.title = (nt2 || "").trim() || t("tripDefaultName"); saveTrips(); renderAll();
+        var _nt2 = (nt2 || "").trim();
+        tp.title = isDefaultTripName(_nt2) ? "" : _nt2;
+        saveTrips(); renderAll();
         return;
       }
       if(act === "del-trip"){
