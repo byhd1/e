@@ -270,6 +270,11 @@ def build(cfg):
         if extract.COMMERCIAL_OPEN_RE.search(blob) and extract.COMMERCIAL_AD_RE.search(blob) \
                 and not extract.STRONG_EVENT_HINT_RE.search(blob):
             return "规则：商业广告（新店开业）"
+        if extract.AUTO_AD_RE.search(blob) and not extract.AUTO_EVENT_HINT_RE.search(blob):
+            return "规则：汽车广告"
+        if extract.LEGAL_AD_RE.search(blob) and extract.COMMERCIAL_OFFER_RE.search(blob) \
+                and not extract.COMMERCIAL_EVENT_GUARD_RE.search(blob):
+            return "规则：商业广告（企业促销）"
         if extract.HARD_AD_RE.search(blob) and extract.AD_CONTEXT_RE.search(blob) \
                 and not extract.ORGANIZER_RE.search(title):
             return "规则：商业促销广告"
