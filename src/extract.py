@@ -705,6 +705,11 @@ def classify_info(text, ref_dt=None):
     if _event_like and not _transport_like:
         return None
 
+    # 边境口岸/禁渔禁冰等规定 → 法律法规（避免被“ГАИ/штраф”等误归为检查）
+    if re.search(r"(пункт\w*\s+пропуска|"
+                 r"(?:запрет\w*|запрещ\w*)[^.]{0,50}(?:выход\w*[^.]{0,15}л[её]д|ловл\w*|рыбалк))", low):
+        return "law"
+
     # 交通管制/封路通知 → 封路路况
     if ROAD_RESTRICTION_RE.search(low):
         return "road"
