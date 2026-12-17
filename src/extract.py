@@ -13,23 +13,29 @@ from . import dates, util
 CATEGORY_WORDS = [
     ("concert", ["концерт", "выступ", "оркестр", "ансамбл", "солист", "вокал",
                  "песн", "музыкальн", "симфони", "джаз", "рок-", "фестиваль бард",
-                 "филармони"]),
+                 "филармони", "concert", "хит", "плейлист", "живой музык",
+                 "живую музык", "живая музык"]),
     ("theater", ["спектакл", "постановк", "премьер", "театр", "драм", "актёр",
                  "актер", "сценическ", "мюзикл", "балет", "опер"]),
     ("exhibition", ["выставк", "экспозиц", "вернисаж", "картин", "фотовыставк",
                     "инсталляц", "музейн", "автовыставк", "автошоу", "мотошоу"]),
-    ("festival", ["фестивал", "биеннале", "праздник", "карнавал"]),
-    ("fair", ["ярмарк", "маркет", "распродаж", "гастрономическ"]),
+    ("festival", ["фестивал", "биеннале", "праздник", "карнавал", "шествие",
+                  "парад", "гуляни", "декораци", "автопробег", "автокарнавал",
+                  "автопарад"]),
+    ("fair", ["ярмарк", "маркет", "распродаж", "гастрономическ", "фримаркет",
+              "буккроссинг", "базар"]),
     ("cinema", ["кинопоказ", "показ фильма", "премьера фильма", "кинолектор",
                 "кинозал", "документальн"]),
     ("excursion", ["экскурси", "прогулк", "обзорн", "тур выходного дня"]),
-    ("masterclass", ["мастер-класс", "мастер класс", "лекци", "семинар",
-                     "воркшоп", "тренинг", "заняти"]),
-    ("kids", ["для детей", "детск", "утренник", "ёлка", "елка", "малыш"]),
+    ("masterclass", ["мастер-класс", "мастер класс", "лекц", "семинар",
+                     "семінар", "воркшоп", "тренинг", "заняти", "круглы стол",
+                     "круглый стол", "круглы\u0301 стол"]),
+    ("kids", ["для детей", "детск", "утренник", "ёлка", "елка", "малыш",
+              "сказк", "игров"]),
     ("sport", ["турнир", "соревнован", "матч", "забег", "чемпионат", "спартакиад",
                "хокке", "коньк", "катан", "фигурн", "биатлон", "лыж", "футбол",
                "волейбол", "баскетбол", "плаван", "борьб", "фехтован", "теннис",
-               "шахмат", "бокс", "дзюдо", "легкоатлет", "автопробег", "автогонк",
+               "шахмат", "бокс", "дзюдо", "легкоатлет", "автогонк",
                "драг-рейс", "ралли", "мотокросс", "картинг"]),
     ("party", ["вечеринк", "дискотек", " dj", "пати", "танцпол", "танцев",
                "танц", "батл"]),
@@ -38,6 +44,16 @@ CATEGORY_WORDS = [
     ("show", ["шоу", "цирк", "мюзикл"]),
     ("meeting", ["встреч", "презентац", "автограф", "творческий вечер", "поэтическ", "форум"]),
 ]
+
+# 新闻综述/全国性活动/多活动 афиша 汇总：不是单个可参加活动
+NEWS_DIGEST_RE = re.compile(
+    r"(?:откроют|открыли|зажгли)\s+(?:более\s+)?\d+\s+[^.]{0,40}"
+    r"(?:ярмарок|базаров|ёлочн|ёлок)|"
+    r"(?:ярмарок|базаров)\s+и\s+\d+\s+ёлочн|"
+    r"(?:стартует|пройд[её]т|проводится)\s+в\s+Беларуси|"
+    r"по\s+всей\s+стране|"
+    r"афиша\s+праздничн\w*|программа\s+праздничн\w*|"
+    r"расписание\s+праздничн\w*", re.I)
 
 # 明显不是活动的新词语境
 NEGATIVE_WORDS = [
@@ -77,6 +93,20 @@ OFFICIAL_NEWS_RE = re.compile(
     r"подписал\w*\s+(?:указ|соглашени|документ)|направил(?:ся|ась)|"
     r"возглавил\w*|официальн\w*\s+мероприят)", re.I)
 
+# 政务会议/行政公告：不是面向公众的活动
+OFFICIAL_MEETING_RE = re.compile(
+    r"(всебелорусск\w*\s+народн\w*\s+собрани|народн\w*\s+собрани|"
+    r"заседан\w*[^.]{0,60}(?:исполнительн\w*\s+комитет|областн\w*\s+совет|"
+    r"районн\w*\s+совет|городск\w*\s+совет|сельск\w*\s+совет|"
+    r"палат\w*\s+представител|совет\w*\s+республик|совет\w*\s+министр|"
+    r"общественн\w*\s+совет|координационн\w*\s+совет)|"
+    r"исполнительн\w*\s+комитет\w*[^.]{0,40}заседан|"
+    r"прямая\s+телефонная\s+линия|"
+    r"делегат\w*[^.]{0,60}(?:всебелорусск|народн\w*\s+собрани|съезд|форум)|"
+    r"единый\s+день\s+голосован|"
+    r"выборы\s+депутат|"
+    r"сесси\w*\s+(?:совет|палат))", re.I)
+
 # —— 「重要信息」板块（不是活动）：法规、交规、封路、检查 ——
 INFO_RULES = [
     ("law", re.compile(
@@ -92,8 +122,10 @@ INFO_RULES = [
         r"детск\w*\s+кресл|ремень\w*\s+безопасност|камер\w*\s+фиксац|"
         r"фиксац\w*\s+скорост|радар|перекр[её]ст|маневр)", re.I)),
     ("road", re.compile(
-        r"(перекро\w*|ограничени\w*\s+движени|ремонт\w*\s+дорог|дорожн\w+\s+работ|"
-        r"закрыт\w*\s+(?:улиц|дорог|движени)|объезд|движение\s+ограничат)", re.I)),
+        r"(перекро\w*|перекрыт\w*|огранич\w*\s+(?:движени|проезд|парковк)|"
+        r"запрещ\w*\s+(?:движени|проезд|парковк)|будет\s+закрыт\w*|"
+        r"закрыт\w*\s+(?:улиц|дорог|движени|участок)|ремонт\w*\s+дорог|дорожн\w+\s+работ|"
+        r"объезд|движение\s+(?:ограничат|перекроют|закроют))", re.I)),
     ("checks", re.compile(
         r"(\bГАИ\b|\bГИБДД\b|инспектор\w*|патрул\w*|рейд\w*|"
         r"проверк\w*\s+(?:водител|шин|автомоб|документ|техосмотр)|"
@@ -176,6 +208,54 @@ def _norm_low(text):
     return (text or "").lower().replace("ё", "е")
 
 
+# URL 路径里的体裁线索（Ticketpro 等站点常用转写 slug，如 bilety-na-kontsert-...）
+URL_CATEGORY_RULES = [
+    ("standup", r"(stendap|stand-?up|komik)"),
+    ("theater", r"(spektakl|balet|opera|teatr)"),
+    ("kids", r"(skazk|detsk|dlya-detej|novogodnyaya-elka|utrennik)"),
+    ("concert", r"(kontsert|concert|filarmoni|estrad|plejlist|pleylist|hity|hit-|muzyka)"),
+    ("show", r"(tsirk|cirque|shou)"),
+    ("exhibition", r"(vystavk|vystav|exhibition)"),
+    ("festival", r"(festival)"),
+    ("fair", r"(yarmark|fair|market)"),
+    ("cinema", r"(kinopokaz|kino|film)"),
+    ("sport", r"(chempionat|turnir|match|hokkej|futbol|zabeg|sport)"),
+    ("excursion", r"(ekskurs|progulk)"),
+    ("masterclass", r"(master-klass|lekci|seminar|trening)"),
+    ("quiz", r"(kviz|viktorin)"),
+    ("party", r"(vecherink|disko|pati)"),
+]
+
+
+def category_from_url(url):
+    """从活动 URL 的 slug 推断类别（无把握时返回 None）。"""
+    u = (url or "").lower()
+    if not u:
+        return None
+    path = re.sub(r"^https?://[^/]+", "", u)
+    path = path.split("?")[0]
+    for cat, pat in URL_CATEGORY_RULES:
+        if re.search(pat, path):
+            return cat
+    return None
+
+
+def _title_is_date_only(t):
+    """标题是否只是日期/时间（如“19 декабря 2026 — 4 января 2027 года”）。"""
+    s = (t or "").strip()
+    if not s:
+        return True
+    if len(s) > 70:
+        return False
+    rest = re.sub(r"(?i)(январ\w*|феврал\w*|март\w*|апрел\w*|ма[йя]\w*|июн\w*|"
+                  r"июл\w*|август\w*|сентябр\w*|октябр\w*|ноябр\w*|декабр\w*|"
+                  r"год\w*|г\.)", " ", s)
+    rest = re.sub(r"[\d\s.,:;—–\-–/()«»\"']+", " ", rest)
+    rest = re.sub(r"(?i)\b(с|по|до|и|во|в|на)\b", " ", rest)
+    letters = re.findall(r"[А-Яа-яЁёA-Za-z]", rest)
+    return len(letters) < 8
+
+
 def detect_category(text):
     low = _norm_low(text)
     scores = {}
@@ -208,24 +288,26 @@ def detect_event_category(title, text="", venue=""):
             r"видеоконкурс|фотоконкурс|конкурс\w*\s+на\s+90)", _low_all):
         cat = "other"
     if not cat and venue:
-        cat, _ = detect_category(venue)
-        if not cat:
-            _lv = venue.lower()
-            if any(k in _lv for k in ("кинотеатр", "дом кино", "кинозал")):
-                cat = "cinema"
-            elif "филармони" in _lv:
-                cat = "concert"
-            elif any(k in _lv for k in ("драмтеатр", "театр")):
-                cat = "theater"
-            elif "цирк" in _lv:
-                cat = "show"
-            elif any(k in _lv for k in ("музей", "галере")):
-                cat = "exhibition"
+        _lv = venue.lower()
+        if any(k in _lv for k in ("кинотеатр", "дом кино", "кинозал")):
+            cat = "cinema"
+        elif any(k in _lv for k in ("филармони", "эстрад", "концертн")):
+            cat = "concert"
+        elif "цирк" in _lv:
+            cat = "show"
+        elif any(k in _lv for k in ("музей", "галере")):
+            cat = "exhibition"
+        elif any(k in _lv for k in ("драмтеатр", "театр")):
+            cat = "theater"
+        else:
+            cat, _ = detect_category(venue)
     if not cat:
         _blob = " ".join([title or "", text or ""])
-        if re.search(r"(ВИЧ|гепатит|анализ\w*\s+на|обследован|вакцинац|"
+        if re.search(r"((?<![а-яёa-z])ВИЧ(?![а-яёa-z])|гепатит|анализ\w*\s+на|обследован|вакцинац|"
                      r"диспансер|поликлиник|флюорограф|маммограф)", _blob, re.I):
             cat = "other"
+    if cat == "concert" and re.search(r"(декораци|светов\w*\s+инсталляц|инсталляци)", title or "", re.I):
+        cat = "festival"
     return cat
 
 
@@ -363,7 +445,8 @@ HARD_AD_RE = re.compile(
     r"бонус\w*|сертификат\w*|розыгрыш\w*|приз\w*)", re.I)
 AD_CONTEXT_RE = re.compile(
     r"(магазин|сет[ьи]\s|покуп\w*|товар\w*|карт[аы]|приложени\w*|"
-    r"сч[её]т|каталог|супермаркет|гипермаркет)", re.I)
+    r"сч[её]т|каталог|супермаркет|гипермаркет|торгов\w*\s+центр|"
+    r"ТРЦ|ТРК|молл|универмаг|ЦУМ)", re.I)
 ORGANIZER_RE = re.compile(
     r"(приглаша|концерт|спектакл|выставк|ярмарк|фестивал|экскурси|"
     r"мастер-класс|показ|премьер|турнир|матч|чемпионат|квиз|вечеринк)", re.I)
@@ -381,7 +464,8 @@ SPORT_CONTEXT_RE = re.compile(
 # 个人新闻/故事（"рассказала/поделилась/соцсети"）不是活动
 NEWS_STORY_RE = re.compile(
     r"(рассказал\w*|поделил\w*|соцсет\w*|восторг\w*|комментари\w*|"
-    r"подписчик\w*|вирусн\w*|истори\w*|растрогал\w*|удивил\w*|"
+    r"подписчик\w*|вирусн\w*|растрогал\w*|удивил\w*|"
+    r"(?:эта\s+)?истори\w*\s+(?:о|про)\b|"
     r"threads|инстаграм|тикток|tiktok)", re.I)
 
 # 交通行政公告（票价上涨/系统升级/站点维修/时刻调整）：不是活动
@@ -397,11 +481,13 @@ TRANSPORT_ADMIN_RE = re.compile(
 
 # 交通管制/封路通知：不是活动，归入"封路路况"
 ROAD_RESTRICTION_RE = re.compile(
-    r"(ограничени\w*\s+движени|запрещени\w*\s+движени|"
+    r"(?:огранич\w*|запрет\w*|запрещ\w*)\s+(?:движени|проезд|парковк)|"
+    r"(?:перекро\w*|перекрыт\w*|закро\w*)\s+(?:участок|движени|улиц|дорог|проезд)|"
+    r"движение\s+(?:ограничат|перекроют|закроют)|"
+    r"будет\s+закрыт\w*[^.]{0,40}(?:улиц|участок|движени|проезд)|"
     r"временн\w*\s+(?:запрещ|ограничен)\w*[^.\n]{0,60}движени|"
-    r"перекрыт\w*\s+(?:движени|дорог|улиц|проезд)|"
     r"ограничени\w*\s+проезд|закрыт\w*\s+движени|"
-    r"ограничение\s+движения\s+транспортн)", re.I)
+    r"ограничение\s+движения\s+транспортн", re.I)
 
 # 公用事业/机构营业时间调整公告：不是活动，也不是法规信息
 UTILITY_SCHEDULE_RE = re.compile(
@@ -440,7 +526,8 @@ EVENT_HINT_RE = re.compile(
 STRONG_EVENT_HINT_RE = re.compile(
     r"(приглаша|концерт|спектакл|выставк|фестивал|ярмарк|экскурси|"
     r"мастер-класс|мероприят|праздник|показ|премьер|турнир|матч|"
-    r"чемпионат|эстафет|квиз|вечеринк|дискотек|конкурс|представлен)", re.I)
+    r"чемпионат|эстафет|квиз|вечеринк|дискотек|конкурс|представлен|"
+    r"благотворительн)", re.I)
 
 
 def is_likely_event(text, ref_dt, min_score=1):
@@ -454,6 +541,13 @@ def is_likely_event(text, ref_dt, min_score=1):
         return False, None
     # 政务/外交/官方新闻一律不算"活动"
     if OFFICIAL_NEWS_RE.search(text):
+        return False, None
+    # 政务会议/行政公告不算"活动"（ВНС、исполком、прямая телефонная линия…）
+    if OFFICIAL_MEETING_RE.search(text):
+        return False, None
+    # 新闻综述/全国性活动/афиша 汇总不算单个活动
+    if NEWS_DIGEST_RE.search(text) and not re.search(
+            r"(?:вход|билет|приглаша|состоится|пройд[её]т)\b[^.]{0,60}(?:свободн|бесплатн|руб|byn|\d)", text, re.I):
         return False, None
     # 拍卖/出售/招标/促销等商业新闻不算"活动"
     if SALE_NEWS_RE.search(text):
@@ -506,9 +600,10 @@ def is_likely_event(text, ref_dt, min_score=1):
     # 招聘广告一律不是活动
     if JOB_AD_RE.search(text):
         return False, None
-    # 硬广（返现/折扣/促销）不算活动
+    # 硬广（返现/折扣/促销）不算活动（公益慈善 акция 除外）
     if HARD_AD_RE.search(text) and AD_CONTEXT_RE.search(text) \
-            and not ORGANIZER_RE.search(_first):
+            and not ORGANIZER_RE.search(_first) \
+            and not re.search(r"благотворительн", text, re.I):
         return False, None
     # 个人新闻/故事不算活动
     if NEWS_STORY_RE.search(_first) and not ORGANIZER_RE.search(_first):
@@ -575,6 +670,9 @@ def classify_info(text, ref_dt=None):
         return None
     if LEGAL_AD_RE.search(low) and COMMERCIAL_OFFER_RE.search(low) \
             and not COMMERCIAL_EVENT_GUARD_RE.search(low):
+        return None
+    # 政务会议/行政公告不是法规信息（也不应进活动）
+    if OFFICIAL_MEETING_RE.search(low):
         return None
     # 民防警报/系统测试公告 → 执法检查
     if ALERT_TEST_RE.search(low):
@@ -692,7 +790,9 @@ TITLE_LINE_RE = re.compile(
 TITLE_LINE_BAD_RE = re.compile(
     r"^(расписание|внимание|подписывайтесь|билет|реконструкц|вместо|"
     r"торжественн|вход|выход|стоимость|дата|время|адрес|где|когда|"
-    r"запись|регистрац|справк)", re.I)
+    r"запись|регистрац|справк|всем|жд[её]м\s+вас|приходите|"
+    r"не\s+пропустите|добро\s+пожаловать|дорогие|уважаемые|"
+    r"по\s+адресу|место\s+проведени|локаци|касса|билеты)", re.I)
 
 
 def best_title_line(text):
@@ -700,20 +800,35 @@ def best_title_line(text):
     lines = [l.strip(" ·•-—\t") for l in re.split(r"\n+", text or "") if l.strip()]
     best, best_score = None, -1e9
     for ln in lines:
-        if len(ln) < 14 or len(ln) > 160:
+        if len(ln) < 14 or len(ln) > 200:
             continue
+        lclean = re.sub(r"^[^0-9A-Za-zА-Яа-яЁё]+", "", ln)
         score = 0.0
-        if TITLE_LINE_BAD_RE.match(ln):
+        if TITLE_LINE_BAD_RE.match(lclean):
             score -= 6
-        if TITLE_LINE_RE.search(ln):
+        if re.match(r"^(всем|жд[её]м\s+вас|приходите|не\s+пропустите|"
+                    r"добро\s+пожаловать)", lclean, re.I):
+            score -= 12
+        if TITLE_LINE_RE.search(lclean):
             score += 6
         if re.search(r"\d{1,2}\s+(?:январ|феврал|март|апрел|ма[йя]|июн|июл|"
-                     r"август|сентябр|октябр|ноябр|декабр)", ln, re.I):
+                     r"август|сентябр|октябр|ноябр|декабр)", lclean, re.I):
             score += 3
         score += min(len(ln), 100) / 50.0
         if score > best_score:
             best, best_score = ln, score
     return best
+
+
+def best_title_from_text(text):
+    """从整段文本选标题：先按行；单行正文则按句子拆开再选。"""
+    best = best_title_line(text or "")
+    if best:
+        return best
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text or "") if p.strip()]
+    if len(parts) > 1:
+        return best_title_line("\n".join(parts))
+    return None
 
 
 def make_title(text, fallback=None):
@@ -770,13 +885,35 @@ MONEY_RE = re.compile(
 PRICE_TITLE_RE = re.compile(r"(це[нн]\w*|прайс|стоимост\w*|тариф\w*|расценк\w*)", re.I)
 
 
+def strip_non_ticket_amounts(text):
+    """去掉不属于门票的金额（奖品/证书/树价等），避免被当成票价。"""
+    t = text or ""
+    t = re.sub(
+        r"(?:сертификат\w*|приз\w*|подар\w*|розыгрыш\w*|выигрыш\w*|"
+        r"джекпот\w*)[^.;\n]{0,90}?\d[\d\s.,]*\s*"
+        r"(?:руб\w*|byn|бел\.?\s*руб|р\.|br\.?|бр|\$|€|usd|eur|долл\w*|евро)",
+        " ", t, flags=re.I)
+    t = re.sub(
+        r"(?:стартов\w*\s+цена|ёлки?\s+от|цена\s+ёлки|дерев\w*)[^.;\n]{0,40}?"
+        r"\d[\d\s.,]*\s*(?:руб\w*|byn|р\.|br\.?|бр)",
+        " ", t, flags=re.I)
+    return t
+
+
 def classify_price(price, text=""):
     """0=收费, 1=免费, None=未标注。"""
     blob = f"{price or ''} {text or ''}".lower()
-    money = MONEY_RE.search(blob)
+    ticket_blob = strip_non_ticket_amounts(blob).lower()
+    # 条件免费："девушкам — бесплатно, парням — 15 BYN" → 收费
+    if re.search(r"бесплат", blob) and re.search(
+            r"(?:парн\w*|мужчин\w*|девушк\w*|женщин\w*)[^.]{0,50}?"
+            r"\d{1,5}(?:[.,]\d{1,2})?\s*(?:руб|byn|бел|р\.|br|бр|\$|€|usd|eur|долл|евро)",
+            blob):
+        return 0
+    money = MONEY_RE.search(ticket_blob)
     has_money = bool(money) and _num_positive(money.group(1))
     # 价格表：出现 2 个以上带货币的数字 → 一定是收费服务
-    price_items = [m.group(1) for m in MONEY_RE.finditer(blob)
+    price_items = [m.group(1) for m in MONEY_RE.finditer(ticket_blob)
                    if _num_positive(m.group(1))]
     if len(price_items) >= 2:
         return 0
@@ -793,7 +930,7 @@ def classify_price(price, text=""):
     # 3) 提到购票方式（但没写"免费入场"）→ 收费
     if TICKET_PAID_RE.search(blob):
         return 0
-    # 4) 任意位置的价格
+    # 4) 任意位置的价格（已剔除奖品/树价）
     if has_money:
         return 0
     # 5) 标题/正文提到"价格、资费、价目"且有任意货币数字 → 收费
@@ -985,13 +1122,15 @@ def build_event(raw, source, ref_dt=None):
                 _best, _best_n = _b, _n
         _picked = None
         _fl = (_blocks[0].split("\n")[0] if _blocks else "").strip()
+        _flc = re.sub(r"^[^0-9A-Za-zА-Яа-яЁё]+", "", _fl)
         if len(_fl) >= 25 and not re.match(
                 r"^(торжественн|открыти|вход|билет|стоимост|дата|время|адрес|"
-                r"расписани|внимание)", _fl, re.I) and not re.search(
-                r"(устанавливают|реконструкц|вместо европейской|монтаж)", _fl, re.I):
+                r"расписани|внимание|всем|жд[её]м\s+вас|приходите|не\s+пропустите|"
+                r"добро\s+пожаловать)", _flc, re.I) and not re.search(
+                r"(устанавливают|реконструкц|вместо европейской|монтаж)", _flc, re.I):
             _picked = _fl
         if not _picked:
-            _picked = best_title_line("\n".join(_blocks)) if _blocks else None
+            _picked = best_title_from_text("\n".join(_blocks)) if _blocks else None
         if _picked:
             _title_src = _picked
         elif _best:
@@ -1001,6 +1140,19 @@ def build_event(raw, source, ref_dt=None):
         title = re.sub(r"^[\ufe0f\u200d\s]+", "", title).strip()
     if source.get("type") == "site" and title:
         title = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}\s*$", "", title).strip()
+    # 标题只写了日期（“19 декабря 2026 — 4 января 2027 года”）→ 用正文里的第一句非日期标题
+    if title and _title_is_date_only(title):
+        for _line in (text or "").split("\n"):
+            _cand = _line.strip()
+            if len(_cand) < 12 or len(_cand) > 160:
+                continue
+            if _title_is_date_only(_cand):
+                continue
+            if re.match(r"^(расписани|внимание|торжественн|открыти|вход|билет|"
+                        r"стоимост|дата|время|адрес|запись|регистрац)", _cand, re.I):
+                continue
+            title = strip_age(make_title(_cand, fallback=title))
+            break
     if not title:
         return None
 
@@ -1020,7 +1172,7 @@ def build_event(raw, source, ref_dt=None):
     _free = is_free_event(raw.get("price"), _blob, source)
     _price = clean_price(raw.get("price"))
     if not _price and _free == 0:
-        _m = MONEY_RE.search(_blob.lower())
+        _m = MONEY_RE.search(strip_non_ticket_amounts(_blob.lower()))
         if _m:
             _price = _m.group(1).replace(",", ".") + " BYN"
     return {

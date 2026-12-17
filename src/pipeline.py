@@ -166,6 +166,306 @@ def update(cfg, only=None, quiet=False):
     return total_new
 
 
+_TITLE_STOP = {
+    "новогодн", "новогодний", "новогодняя", "новогодние", "праздник", "праздничн",
+    "концерт", "встреча", "вечер", "открытие", "программа", "афиша", "события",
+    "мероприятие", "будет", "состоится", "пройдет", "приглашает", "только",
+    "посмотрите", "красиво", "завтра", "уже", "открывается", "открыта", "ждет",
+    "ждём", "ждать", "город", "городе", "минске", "минск", "беларуси", "беларусь",
+}
+
+
+def _title_norm(t):
+    return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
+
+
+def _title_tokens(t):
+    words = re.findall(r"[a-zа-яё0-9]{4,}", (t or "").lower())
+    return {w for w in words if w not in _TITLE_STOP}
+
+
+def _titles_similar(t1, t2):
+    """标题是否指向同一活动：完全相同 / 包含 / 高相似 / 较长标题且实词重合度高。"""
+    from difflib import SequenceMatcher
+    a, b = _title_norm(t1), _title_norm(t2)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    _m = min(len(a), len(b))
+    _thr = 0.94 if _m < 30 else (0.88 if _m < 45 else 0.85)
+    if SequenceMatcher(None, a, b).ratio() >= _thr:
+        return True
+    if len(a) >= 20 and len(b) >= 20 and (a in b or b in a):
+        return True
+    if len(a) >= 30 and len(b) >= 30:
+        ta, tb = _title_tokens(t1), _title_tokens(t2)
+        if ta and tb:
+            inter = len(ta & tb)
+            union = len(ta | tb)
+            if inter >= 2 and union and inter / union >= 0.5:
+                return True
+    return False
+
+
+def title_invalid_reason(e):
+    """无效标题判定：短标题规则只针对 Telegram；站点结构化短剧名/数字标题放行。"""
+    title = (e.get("title") or "").strip()
+    letters = re.findall(r"[А-Яа-яЁёA-Za-z]", title)
+    srcs = [x for x in (e.get("sources") or "").split(",") if x]
+    is_tg = any(x.startswith("tg-") for x in srcs)
+    has_place = bool((e.get("venue") or e.get("address")) and e.get("date"))
+    if is_tg and (len(letters) < 3 or len(title) < 6):
+        return "规则：无效标题"
+    if not is_tg and not letters and not has_place:
+        return "规则：无效标题"
+    return None
+
+
+def venue_city(venue):
+    """从场馆名取城市：优先末尾城市（"... , г.Гродно"），其次场馆名里的城市/形容词。"""
+    v = (venue or "").strip()
+    if not v:
+        return None
+    names = sorted(dates.CITIES, key=len, reverse=True)
+    m = re.search(r"(?:,\s*|\s+)(?:г\.\s*)?(" + "|".join(re.escape(x) for x in names) + r")\s*$", v, re.I)
+    if m:
+        return dates.canonical_city(m.group(1))
+    return dates.extract_city(v)
+
+
+def _title_rank(t):
+    """标题质量分：用于同链接重复时选更好的标题（避开“Расписание: …”“日期范围”等）。"""
+    s = (t or "").strip()
+    if not s:
+        return -20.0
+    score = 0.0
+    if re.match(r"(?i)^(расписание|дата|время|адрес|вход|билет|стоимость|начало|место|"
+                r"телефон|контакты|внимание)", s):
+        score -= 10
+    if extract._title_is_date_only(s):
+        score -= 8
+    if re.match(r"(?i)^(с\s+\d|\d{1,2}\s+[а-яё]+\s+\d{4}\s*[—–-])", s):
+        score -= 6
+    if re.match(r"^(Желающие|Участники|Гости|Все,|Каждый|Внимание|Дорогие|Уважаемые|"
+                r"Напоминаем|Сообщаем|Уже\s)", s):
+        score -= 4
+    if len(s) < 12:
+        score -= 4
+    if len(s) > 100:
+        score -= 3
+    if len(s) > 160:
+        score -= 5
+    if re.search(r"[А-ЯЁ]", s):
+        score += 1
+    if s.isupper() or len(re.findall(r"[А-ЯЁA-Z]{2,}", s)) >= 2:
+        score += 2
+    if s.endswith(("!", "?")):
+        score += 0.5
+    if re.search(r"(концерт|спектакл|выставк|ярмарк|фестивал|мастер-класс|показ|турнир|"
+                 r"матч|праздник|встреч|экскурси|игров|сказк|шоу|вечер|программа|олимпиад|"
+                 r"дискотек|бал|забег|каток|кинопоказ|приключен|конкурс|чемпионат|фест|"
+                 r"балет|опер|борьб|хокке|футбол)", s, re.I):
+        score += 2
+    if re.search(r"(приглаша|состоится|пройд[её]т|откро[её]тся|начн[её]тся|жд[её]т|ждут|"
+                 r"открыва\w*)", s, re.I):
+        score += 2
+    score += min(len(s), 80) / 50.0
+    return score
+
+
+def merge_same_url_dupes(events):
+    """同一链接（同日期+时间）的重复条目合并。
+
+    - 同一 Telegram 帖子（t.me）或同一活动详情页（/event/、/events/、/spectacles/、/item/ 等）
+      同日期同时间出现两条 → 合并，标题取质量分更高的（避开“Расписание: …”）；
+    - 不合并同一页面的不同场次（日期或时间不同），也不合并列表页 URL 上的不同活动。
+    返回 (保留列表, 被合并列表)。
+    """
+    def _base(u):
+        u = (u or "").strip()
+        return re.sub(r"#\d+$", "", u)
+
+    def _unique_page(u):
+        return ("t.me/" in u or "/event/" in u or "/events/" in u or
+                "/spectacles/" in u or "/item/" in u or "newsdesk_id=" in u)
+
+    def _ok(a, b):
+        if _titles_similar(a.get("title"), b.get("title")):
+            return True
+        # 明显低质量标题（日期范围、“Расписание: …”等）允许与同帖主标题合并
+        if _title_rank(a.get("title")) <= -5 or _title_rank(b.get("title")) <= -5:
+            return True
+        return _unique_page(_base(a.get("url")))
+
+    out = []
+    dupes = []
+    seen = {}
+    for e in events:
+        u = _base(e.get("url"))
+        key = (u, e.get("date") or "", e.get("time") or "") if u else None
+        prev = seen.get(key) if key else None
+        if prev is not None and _ok(prev, e):
+            dupes.append(e)
+            # 标题：取质量分更高者
+            if _title_rank(e.get("title")) > _title_rank(prev.get("title")) and e.get("title"):
+                prev["title"] = e["title"]
+            # 字段补全：缺失/更短描述用更完整的
+            for k in ("venue", "address", "price", "description", "posted_at", "source_name"):
+                if not prev.get(k) and e.get(k):
+                    prev[k] = e[k]
+            if e.get("description") and len(str(e["description"])) > len(str(prev.get("description") or "")):
+                prev["description"] = e["description"]
+            if (prev.get("category") in (None, "", "other")) and e.get("category") not in (None, "", "other"):
+                prev["category"] = e["category"]
+            if prev.get("is_free") is None and e.get("is_free") is not None:
+                prev["is_free"] = e["is_free"]
+            srcs = []
+            for x in ((prev.get("sources") or "").split(",") + (e.get("sources") or "").split(",")):
+                x = x.strip()
+                if x and x not in srcs:
+                    srcs.append(x)
+            prev["sources"] = ",".join(srcs)
+            continue
+        if key and key not in seen:
+            seen[key] = e
+        out.append(e)
+    return out, dupes
+
+
+def merge_long_range_dupes(events):
+    """合并长周期（多日）重复活动。
+
+    - 同标题/同城/同场馆（地址不冲突）且日期区间重叠的长活动 → 合并为并集区间；
+    - 长活动区间内（或恰好在起止日）的同名单日活动 → 吸收进长活动，避免同一活动出现两张卡片；
+    - 单日活动不在此合并（由 build 中的单日去重处理）。
+    返回 (保留列表, 被合并列表)。
+    """
+    from difflib import SequenceMatcher
+
+    def _norm_title(t):
+        return _title_norm(t)
+
+    def _venue_key(v):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (v or "").lower())
+
+    def _completeness(e):
+        return sum(1 for k in ("venue", "address", "time", "price", "description")
+                   if e.get(k)) + (2 if e.get("end_date") else 0)
+
+    def _range_of(e):
+        # DB 行：date=开始日、end_date=结束日；构建后：start_date=开始日、date=结束日
+        s = (e.get("start_date") or e.get("date") or "")[:10]
+        t = (e.get("end_date") or e.get("date") or s)[:10]
+        if s and t and s > t:
+            s, t = t, s
+        return s, t
+
+    def _merge_sources(a, b):
+        out = []
+        for x in ((a.get("sources") or "").split(",") + (b.get("sources") or "").split(",")):
+            x = x.strip()
+            if x and x not in out:
+                out.append(x)
+        return ",".join(out)
+
+    def _place_ok(a, b):
+        # 城市必须一致；场馆/地址若双方都有值则必须一致（单边缺失放行）
+        if (a.get("city") or "") != (b.get("city") or ""):
+            return False
+        va, vb = _venue_key(a.get("venue")), _venue_key(b.get("venue"))
+        if va and vb and va != vb:
+            return False
+        aa, ab = _venue_key(a.get("address")), _venue_key(b.get("address"))
+        if aa and ab and aa != ab:
+            return False
+        return True
+
+    def _absorb_fields(found, e, keep_time=False):
+        """把 e 的缺失字段补进 found；标题优先保留更简洁的那个；区间保持并集。"""
+        keep_title = found.get("title")
+        for k in ("title", "venue", "address", "price", "description", "url",
+                  "category", "is_free", "source_name"):
+            if not found.get(k) and e.get(k):
+                found[k] = e[k]
+        # 若 e 信息更完整，采用其字段，但保留更简洁标题
+        if _completeness(e) > _completeness(found):
+            for k in ("title", "venue", "address", "price", "description", "url",
+                      "category", "is_free", "source_name", "posted_at"):
+                if e.get(k) not in (None, ""):
+                    found[k] = e[k]
+        # 标题：若一方是另一方的前缀/子串，选更短更干净的
+        a, b = _norm_title(keep_title), _norm_title(e.get("title"))
+        if len(a) >= 10 and len(b) >= 10:
+            if a in b and len(a) < len(b):
+                found["title"] = keep_title
+            elif b in a and len(b) < len(a):
+                found["title"] = e.get("title")
+        if keep_time and not found.get("time") and e.get("time"):
+            found["time"] = e["time"]
+        found["sources"] = _merge_sources(found, e)
+
+    groups = []
+    dupes = []
+    singles = []
+    for e in events:
+        s, t = _range_of(e)
+        if not (s and t and s < t):
+            singles.append(e)
+            continue
+        found = None
+        for g in groups:
+            gs, gt = _range_of(g)
+            if not (gs <= t and s <= gt):
+                continue
+            if not _place_ok(g, e):
+                continue
+            if not _titles_similar(g.get("title"), e.get("title")):
+                continue
+            found = g
+            break
+        if found is None:
+            groups.append(e)
+            continue
+        dupes.append(e)
+        gs, gt = _range_of(found)
+        ns, nt2 = min(gs, s), max(gt, t)
+        _absorb_fields(found, e)
+        found["start_date"] = ns
+        found["end_date"] = nt2
+        found["date"] = nt2
+        found["time"] = None
+
+    # 吸收落在长活动区间内 / 起止日的同名单日活动
+    remain_singles = []
+    for e in singles:
+        s, t = _range_of(e)
+        d = s or t
+        found = None
+        for g in groups:
+            gs, gt = _range_of(g)
+            if not (gs and gt and gs <= d <= gt):
+                continue
+            if not _place_ok(g, e):
+                continue
+            if not _titles_similar(g.get("title"), e.get("title")):
+                continue
+            found = g
+            break
+        if found is None:
+            remain_singles.append(e)
+            continue
+        dupes.append(e)
+        gs, gt = _range_of(found)
+        _absorb_fields(found, e, keep_time=False)
+        found["start_date"] = gs
+        found["end_date"] = gt
+        found["date"] = gt
+        found["time"] = None
+
+    return groups + remain_singles, dupes
+
+
 def build(cfg):
     from . import build_site
     settings = cfg["settings"]
@@ -205,6 +505,34 @@ def build(cfg):
             _title_fixed += 1
     if _title_fixed:
         util.log(f"标题清理：{_title_fixed} 条标题已规范化")
+    # 标题优化（历史库）：CTA/纯日期标题 → 从正文选更像标题的一行；导语式标题提取活动句
+    _title_cta = 0
+    for e in events:
+        _t = (e.get("title") or "").strip()
+        _clean_t = re.sub(r"^[^0-9A-Za-zА-Яа-яЁё]+", "", _t)
+        _desc = e.get("description") or ""
+        _better = None
+        if re.search(r"Расписани[ея]\s*:", _t):
+            _cut = re.split(r"\s*Расписани[ея]\s*:", _t)[0].strip()
+            if len(_cut) >= 12:
+                _better = _cut
+        if not _better and (re.match(r"^(?:всем|жд[её]м\s+вас|приходите|не\s+пропустите|добро\s+пожаловать)",
+                    _clean_t, re.I) or extract._title_is_date_only(_t)):
+            _alt = extract.best_title_from_text(_desc)
+            if _alt and not extract._title_is_date_only(_alt) and len(_alt) >= 12:
+                _better = extract.strip_age(extract.make_title(_alt, fallback=_t))
+        if not _better:
+            _m = re.search(
+                r"((?:В|На|Сегодня|Завтра)\s+(?:субботу|воскресенье|пятницу|четверг|среду|"
+                r"понедельник|выходных)[^.!?]{0,40}?(?:пройд[её]т|состоится|откро[её]тся|"
+                r"начн[её]тся)[^.!?]{0,90})", _t)
+            if _m and len(_t) > 60:
+                _better = _m.group(1).strip()
+        if _better and _better != _t:
+            e["title"] = _better
+            _title_cta += 1
+    if _title_cta:
+        util.log(f"标题修正：{_title_cta} 条标题已从正文优化")
     events = [e for e in events
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
     # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
@@ -241,10 +569,16 @@ def build(cfg):
     # 兜底清理 + 审核日志：历史库里误收的"伪活动"
     def _pseudo_reason(e):
         title = (e.get("title") or "").strip()
-        letters = re.findall(r"[А-Яа-яЁёA-Za-z]", title)
-        if len(letters) < 3 or len(title) < 6:
-            return "规则：无效标题"
+        _inv = title_invalid_reason(e)
+        if _inv:
+            return _inv
         blob = title + " " + (e.get("description") or "")
+        if extract.OFFICIAL_MEETING_RE.search(blob):
+            return "规则：政务会议/公告"
+        if extract.NEWS_DIGEST_RE.search(blob) and not re.search(
+                r"(?:вход|билет|приглаша|состоится|пройд[её]т)\b[^.]{0,60}"
+                r"(?:свободн|бесплатн|руб|byn|\d)", blob, re.I):
+            return "规则：新闻综述/活动汇总"
         if extract.SALE_NEWS_RE.search(blob):
             return "规则：拍卖/出售/招标"
         if extract.URBAN_NEWS_RE.search(blob):
@@ -276,7 +610,8 @@ def build(cfg):
                 and not extract.COMMERCIAL_EVENT_GUARD_RE.search(blob):
             return "规则：商业广告（企业促销）"
         if extract.HARD_AD_RE.search(blob) and extract.AD_CONTEXT_RE.search(blob) \
-                and not extract.ORGANIZER_RE.search(title):
+                and not extract.ORGANIZER_RE.search(title) \
+                and not re.search(r"благотворительн", blob, re.I):
             return "规则：商业促销广告"
         if extract.JOB_AD_RE.search(blob):
             return "规则：招聘广告"
@@ -284,6 +619,9 @@ def build(cfg):
             return "规则：个人新闻/故事"
         if extract.SPORT_RESULT_RE.search(title) and extract.SPORT_CONTEXT_RE.search(title):
             return "规则：体育比赛结果"
+        if re.search(r"(?:максимум\s+в\s+серии|с\s+победой[^.]{0,40}(?:серия|максимум|билеты))",
+                     blob, re.I) and not re.search(r"(приглаша|состоится|пройд[её]т|начн[её]тся)", blob, re.I):
+            return "规则：体育评论/赛果"
         _school = re.search(r"(школьник\w*|учащ\w+|Минобразования|Минприроды|"
                             r"учебн\w*\s+(?:год|неделя|четверть))", blob, re.I)
         _edu_news = re.search(r"(17\s+дней|дней\s+отдыха|"
@@ -311,20 +649,57 @@ def build(cfg):
         else:
             kept_events.append(e)
     events = kept_events
-    # 地址纠错：按正文重新提取地址（排除"面积"等误判）
+    # 地址纠错：按正文重新提取地址（排除"面积"等误判与明显噪声）
+    from . import venue_addresses as _va
     addr_fixed = 0
     for e in events:
         blob = (e.get("title") or "") + " " + (e.get("description") or "")
         new_addr = dates.extract_address(blob)
         old_addr = e.get("address")
+        if new_addr and not _va.is_valid_address(new_addr):
+            new_addr = None
         if new_addr and new_addr != old_addr:
             e["address"] = new_addr
             addr_fixed += 1
-        elif not new_addr and old_addr and re.search(r"(м²|м2|площадью|около\s*\d)", old_addr, re.I):
+        elif not new_addr and old_addr and (
+                not _va.is_valid_address(old_addr)
+                or re.search(r"(м²|м2|площадью|около\s*\d)", old_addr, re.I)):
             e["address"] = None
             addr_fixed += 1
     if addr_fixed:
         util.log(f"地址纠正：{addr_fixed} 条活动地址已更新")
+
+    # 场馆→地址补齐 + 场馆名清洗（官方地址表见 src/venue_addresses.py）
+    addr_by_venue = 0
+    venue_fixed = 0
+    for e in events:
+        v = (e.get("venue") or "").strip()
+        title = e.get("title") or ""
+        hit = _va.lookup(v, e.get("city"), title)
+        if not hit:
+            hit = _va.lookup(e.get("source_name") or "", e.get("city"), title)
+        if not hit:
+            for _sid in (e.get("sources") or "").split(","):
+                _sid = _sid.strip()
+                hit = _va.lookup_source(_sid, e.get("city"), title)
+                if hit:
+                    break
+        if hit:
+            if hit.get("venue") and (hit.get("force_venue") or not v or _va.is_bad_venue(v)):
+                if e.get("venue") != hit["venue"]:
+                    e["venue"] = hit["venue"]
+                    venue_fixed += 1
+            cur_a = (e.get("address") or "").strip()
+            if hit.get("address") and (not cur_a or not _va.is_valid_address(cur_a)):
+                e["address"] = hit["address"]
+                addr_by_venue += 1
+        if e.get("venue") and _va.is_bad_venue(e.get("venue")):
+            e["venue"] = ""
+            venue_fixed += 1
+    if addr_by_venue:
+        util.log(f"场馆地址补全：{addr_by_venue} 条活动按场馆补齐街道地址")
+    if venue_fixed:
+        util.log(f"场馆名清理：{venue_fixed} 条场馆名已修正/清空")
 
     # 分类审查：按最新关键词重新判定活动类别，并把纠正记录写入审核日志
     cat_fixed = 0
@@ -334,14 +709,47 @@ def build(cfg):
         _desc = e.get("description") or ""
         _venue = (e.get("venue") or "").lower()
         _src = (e.get("source_name") or "").lower()
-        new_cat = extract.detect_event_category(_title, _desc, e.get("venue") or "")
+        # 标题+正文优先；其次 URL 体裁 slug；再次场馆兜底（场馆类型明确时覆盖旧分类，如音乐剧院→theater）
+        new_cat = extract.detect_event_category(_title, _desc, "")
+        if not new_cat:
+            new_cat = extract.category_from_url(e.get("url"))
+        if not new_cat:
+            new_cat = extract.detect_event_category("", "", e.get("venue") or "")
+        if not new_cat and (e.get("category") in (None, "", "other")):
+            # 场馆/来源兜底（只纠正 other，不动已有明确分类）
+            if any(k in _venue for k in ("эстрад", "филармони", "концертн")):
+                new_cat = "concert"
+            elif "цирк" in _venue:
+                new_cat = "show"
+            elif "кукол" in _venue:
+                new_cat = "theater"
+            elif "театр" in _venue or "театр" in _src:
+                new_cat = "theater"
+            elif any(k in _venue for k in ("арена", "стадион", "ледов", "спорт")):
+                new_cat = "sport"
+            elif "музей" in _venue:
+                new_cat = "exhibition"
         if not new_cat:
             _blob = (_title + " " + _desc).lower()
             _sport_words = ("матч", "турнир", "чемпионат", "хокке", "футбол",
                             "волейбол", "баскетбол", "борьб", "забег", "спартакиад")
-            if ("ticketpro" in _src) and ("ледов" in _venue or "дворец спорта" in _venue) \
-                    and not any(w in _blob for w in _sport_words):
-                new_cat = "concert"
+            _team = re.search(r"^[А-ЯЁA-Z][\w-]+\s*[-–—]\s*[А-ЯЁA-Z]", _title) or re.search(
+                r"(?:^|[\s«\"])(?:Неман|Динамо|БАТЭ|Шахт[её]р|Торпедо|Юность|Металлург|"
+                r"Авиатор|Искра|РГУОР)(?:$|[\s»\"\-–—])", _title)
+            if ("ticketpro" in _src) and ("ледов" in _venue or "дворец спорта" in _venue):
+                # 冰宫既办演唱会也办冰球赛：队名对阵/体育词 → sport，其余按 concert
+                if _team or any(w in _blob for w in _sport_words):
+                    new_cat = "sport"
+                else:
+                    new_cat = "concert"
+            elif _team and any(k in _venue for k in ("ледов", "арена", "стадион", "дворец спорта")):
+                new_cat = "sport"
+        # 剧场/音乐厅保护：舞蹈类词不把戏剧/音乐会误标成 party
+        if new_cat == "party":
+            _vt = _venue + " " + _src
+            if ("театр" in _vt or "концертн" in _vt or "филармони" in _vt) \
+                    and not re.search(r"(вечеринк|дискотек|пати|танцпол|\bdj\b|батл|шоу)", _title, re.I):
+                new_cat = "theater" if "театр" in _vt else "concert"
         if new_cat and new_cat != e.get("category"):
             cat_audit.append({
                 "title": e.get("title"),
@@ -363,16 +771,26 @@ def build(cfg):
         util.log(f"分类纠正：{cat_fixed} 条活动类别已更新")
         rule_rejected.extend(cat_audit)
 
-    # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
+    # 城市识别：场馆所在城市优先（演出/比赛以场馆为准），再按正文纠正
     city_corrected = 0
-    for e in events:
+    _from_venue = set()
+    for _idx, e in enumerate(events):
+        _vc = venue_city(e.get("venue") or "")
+        if _vc:
+            _from_venue.add(_idx)
+            if _vc != e.get("city"):
+                e["city"] = _vc
+                city_corrected += 1
+    for _idx, e in enumerate(events):
+        if _idx in _from_venue:
+            continue
         blob = (e.get("title") or "") + " " + (e.get("description") or "")
         c = dates.extract_city(blob)
         if c and c != e.get("city"):
             e["city"] = c
             city_corrected += 1
     if city_corrected:
-        util.log(f"城市纠正：{city_corrected} 条活动按正文重新归类")
+        util.log(f"城市纠正：{city_corrected} 条活动按场馆/正文重新归类")
 
     # 城市补全：正文没写城市的，用来源频道所在城市（仅当来源城市唯一）
     src_city = {s.get("id"): s.get("city") for s in cfg.get("sources", [])
@@ -400,12 +818,30 @@ def build(cfg):
             if 1 <= span <= 3:
                 e["end_date"] = None
                 e["start_date"] = None
+    # 长周期（多日）重复活动合并：同标题/同城/同场馆且区间重叠 → 合并为并集区间
+    events, _long_dupes = merge_long_range_dupes(events)
+    if _long_dupes:
+        util.log(f"去重：合并 {len(_long_dupes)} 条长周期重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并（长周期区间）",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in _long_dupes])
+    # 同链接重复（同一帖子/详情页、同日期同时间）→ 合并，标题取质量更高者
+    events, _url_dupes = merge_same_url_dupes(events)
+    if _url_dupes:
+        util.log(f"去重：合并 {len(_url_dupes)} 条同链接重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并（同链接）",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in _url_dupes])
+
 
     # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
     from difflib import SequenceMatcher
 
     def _norm_title(t):
         return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
+
+    def _venue_key(v):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (v or "").lower())
 
     def _completeness(e):
         return sum(1 for k in ("venue", "address", "time", "price", "description")
@@ -421,12 +857,19 @@ def build(cfg):
         prev = seen.get(key)
         slot = (e.get("date") or "", e.get("time") or "", e.get("city") or "")
         if prev is None:
-            # 同日期/时间/城市下，标题高度相似视为同一活动（标题略有差异的重复发布）
+            # 同日期/时间/城市下，标题相同/包含/高相似/实词重合 → 视为同一活动
             for cand in slots.get(slot, []):
                 ckey = _norm_title(cand.get("title"))
-                if abs(len(ckey) - len(nt)) > 20 or not ckey or not nt:
+                if not ckey or not nt:
                     continue
-                if SequenceMatcher(None, ckey, nt).ratio() >= 0.7:
+                if _titles_similar(cand.get("title"), e.get("title")):
+                    # 场地/地址不冲突才合并（避免同名活动在不同场馆被误合）
+                    cv, ev = _venue_key(cand.get("venue")), _venue_key(e.get("venue"))
+                    if cv and ev and cv != ev:
+                        continue
+                    ca, ea = _venue_key(cand.get("address")), _venue_key(e.get("address"))
+                    if ca and ea and ca != ea:
+                        continue
                     prev = cand
                     break
         if prev is None:
@@ -435,13 +878,40 @@ def build(cfg):
             deduped.append(e)
         else:
             merged_dupes.append(e)
+            # 标题：一方为另一方前缀/子串时，保留更简洁的标题
+            pa, pb = _norm_title(prev.get("title")), _norm_title(e.get("title"))
+            short_t = None
+            if len(pa) >= 10 and len(pb) >= 10:
+                if pa in pb and len(pa) < len(pb):
+                    short_t = prev.get("title")
+                elif pb in pa and len(pb) < len(pa):
+                    short_t = e.get("title")
+            # 补全缺失字段 + 合并来源
+            for k in ("venue", "address", "price", "description", "sources"):
+                if not prev.get(k) and e.get(k):
+                    prev[k] = e[k]
+                if not e.get(k) and prev.get(k):
+                    e[k] = prev[k]
+            out_src = []
+            for x in ((prev.get("sources") or "").split(",") + (e.get("sources") or "").split(",")):
+                x = x.strip()
+                if x and x not in out_src:
+                    out_src.append(x)
+            merged_src = ",".join(out_src)
             if _completeness(e) > _completeness(prev):
                 idx = deduped.index(prev)
+                if short_t:
+                    e["title"] = short_t
+                e["sources"] = merged_src
                 deduped[idx] = e
                 seen[key] = e
                 lst = slots.get(slot, [])
                 if prev in lst:
                     lst[lst.index(prev)] = e
+            else:
+                if short_t:
+                    prev["title"] = short_t
+                prev["sources"] = merged_src
     if merged_dupes:
         util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
         rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
@@ -449,75 +919,31 @@ def build(cfg):
                               for d in merged_dupes])
     events = deduped
 
-    # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
-    city_corrected = 0
-    for e in events:
-        blob = (e.get("title") or "") + " " + (e.get("description") or "")
-        c = dates.extract_city(blob)
-        if c and c != e.get("city"):
-            e["city"] = c
-            city_corrected += 1
-    if city_corrected:
-        util.log(f"城市纠正：{city_corrected} 条活动按正文重新归类")
-
-    # 城市补全：正文没写城市的，用来源频道所在城市（仅当来源城市唯一）
-    src_city = {s.get("id"): s.get("city") for s in cfg.get("sources", [])
-                if s.get("id") and s.get("city")}
-    city_fixed = 0
-    for e in events:
-        if e.get("city"):
-            continue
-        ids = [x for x in (e.get("sources") or "").split(",") if x]
-        cities = {src_city[i] for i in ids if i in src_city}
-        if len(cities) == 1:
-            e["city"] = next(iter(cities))
-            city_fixed += 1
-    if city_fixed:
-        util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
-
-    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
-    def _norm_title(t):
-        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
-
-    def _completeness(e):
-        return sum(1 for k in ("venue", "address", "time", "price", "description")
-                   if e.get(k)) + (2 if e.get("end_date") else 0)
-
-    seen = {}
-    deduped = []
-    merged_dupes = []
-    for e in events:
-        key = (_norm_title(e.get("title")), e.get("date") or "",
-               e.get("time") or "", e.get("city") or "")
-        alt_key = ("|alt|", e.get("date") or "", e.get("time") or "",
-                   e.get("source_name") or "")
-        prev = seen.get(key) or seen.get(alt_key)
-        if prev is None:
-            seen[key] = e
-            seen[alt_key] = e
-            deduped.append(e)
-        else:
-            merged_dupes.append(e)
-            if _completeness(e) > _completeness(prev):
-                idx = deduped.index(prev)
-                deduped[idx] = e
-                seen[key] = e
-                seen[alt_key] = e
-    if merged_dupes:
-        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
-        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
-                               "source": d.get("source_name"), "url": d.get("url")}
-                              for d in merged_dupes])
-    events = deduped
-
-    # 价格核查：每次生成时按正文重新判定收费/免费，纠正历史误标
+    # 价格核查：按正文/票价/来源提示重新判定收费/免费；无依据的历史"默认免费"改回未标注
+    src_hint = {s.get("id"): (s.get("price_hint") or "") for s in cfg.get("sources", [])
+                if s.get("id")}
     price_fixes = []
     for e in events:
         blob = (e.get("title") or "") + " " + (e.get("description") or "")
         v = extract.classify_price(e.get("price"), blob)
         if v is None:
-            continue
+            if e.get("price"):
+                v = 0
+            else:
+                hints = {src_hint.get(x, "") for x in (e.get("sources") or "").split(",") if x}
+                if "free" in hints:
+                    v = 1
+                elif "paid" in hints:
+                    v = 0
         cur = e.get("is_free")
+        if v is None:
+            if cur == 1:
+                price_fixes.append({
+                    "title": e.get("title"), "reason": "价格核查：免费→未标注",
+                    "source": e.get("source_name"), "url": e.get("url"),
+                })
+                e["is_free"] = None
+            continue
         if cur != v:
             price_fixes.append({
                 "title": e.get("title"),
@@ -526,155 +952,18 @@ def build(cfg):
             })
             e["is_free"] = v
             if v == 0 and not e.get("price"):
-                m = extract.MONEY_RE.search(blob.lower())
+                m = extract.MONEY_RE.search(extract.strip_non_ticket_amounts(blob.lower()))
                 if m:
                     e["price"] = m.group(1).replace(",", ".") + " BYN"
     if price_fixes:
         util.log(f"价格核查：纠正 {len(price_fixes)} 条收费/免费标注")
-    default_free = 0
+    default_paid = 0
     for e in events:
-        if e.get("is_free") is None:
-            e["is_free"] = 1
-            default_free += 1
-    if default_free:
-        util.log(f"价格默认：{default_free} 条无价格信息的活动按免费处理")
-    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
-    from difflib import SequenceMatcher
-
-    def _norm_title(t):
-        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
-
-    def _completeness(e):
-        return sum(1 for k in ("venue", "address", "time", "price", "description")
-                   if e.get(k)) + (2 if e.get("end_date") else 0)
-
-    seen = {}
-    slots = {}
-    deduped = []
-    merged_dupes = []
-    for e in events:
-        nt = _norm_title(e.get("title"))
-        key = (nt, e.get("date") or "", e.get("time") or "", e.get("city") or "")
-        prev = seen.get(key)
-        slot = (e.get("date") or "", e.get("time") or "", e.get("city") or "")
-        if prev is None:
-            # 同日期/时间/城市下，标题高度相似视为同一活动（标题略有差异的重复发布）
-            for cand in slots.get(slot, []):
-                ckey = _norm_title(cand.get("title"))
-                if abs(len(ckey) - len(nt)) > 20 or not ckey or not nt:
-                    continue
-                if SequenceMatcher(None, ckey, nt).ratio() >= 0.7:
-                    prev = cand
-                    break
-        if prev is None:
-            seen[key] = e
-            slots.setdefault(slot, []).append(e)
-            deduped.append(e)
-        else:
-            merged_dupes.append(e)
-            if _completeness(e) > _completeness(prev):
-                idx = deduped.index(prev)
-                deduped[idx] = e
-                seen[key] = e
-                lst = slots.get(slot, [])
-                if prev in lst:
-                    lst[lst.index(prev)] = e
-    if merged_dupes:
-        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
-        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
-                               "source": d.get("source_name"), "url": d.get("url")}
-                              for d in merged_dupes])
-    events = deduped
-
-    # 城市识别：正文里明确写了城市 → 以正文为准（纠正历史误分类）
-    city_corrected = 0
-    for e in events:
-        blob = (e.get("title") or "") + " " + (e.get("description") or "")
-        c = dates.extract_city(blob)
-        if c and c != e.get("city"):
-            e["city"] = c
-            city_corrected += 1
-    if city_corrected:
-        util.log(f"城市纠正：{city_corrected} 条活动按正文重新归类")
-
-    # 城市补全：正文没写城市的，用来源频道所在城市（仅当来源城市唯一）
-    src_city = {s.get("id"): s.get("city") for s in cfg.get("sources", [])
-                if s.get("id") and s.get("city")}
-    city_fixed = 0
-    for e in events:
-        if e.get("city"):
-            continue
-        ids = [x for x in (e.get("sources") or "").split(",") if x]
-        cities = {src_city[i] for i in ids if i in src_city}
-        if len(cities) == 1:
-            e["city"] = next(iter(cities))
-            city_fixed += 1
-    if city_fixed:
-        util.log(f"城市补全：{city_fixed} 条活动按来源城市归类")
-
-    # 去重：同一活动被多个来源/重复发布时只保留信息最完整的一条
-    def _norm_title(t):
-        return re.sub(r"[^a-zа-яё0-9]+", "", (t or "").lower())
-
-    def _completeness(e):
-        return sum(1 for k in ("venue", "address", "time", "price", "description")
-                   if e.get(k)) + (2 if e.get("end_date") else 0)
-
-    seen = {}
-    deduped = []
-    merged_dupes = []
-    for e in events:
-        key = (_norm_title(e.get("title")), e.get("date") or "",
-               e.get("time") or "", e.get("city") or "")
-        alt_key = ("|alt|", e.get("date") or "", e.get("time") or "",
-                   e.get("source_name") or "")
-        prev = seen.get(key) or seen.get(alt_key)
-        if prev is None:
-            seen[key] = e
-            seen[alt_key] = e
-            deduped.append(e)
-        else:
-            merged_dupes.append(e)
-            if _completeness(e) > _completeness(prev):
-                idx = deduped.index(prev)
-                deduped[idx] = e
-                seen[key] = e
-                seen[alt_key] = e
-    if merged_dupes:
-        util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
-        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
-                               "source": d.get("source_name"), "url": d.get("url")}
-                              for d in merged_dupes])
-    events = deduped
-
-    # 价格核查：每次生成时按正文重新判定收费/免费，纠正历史误标
-    price_fixes = []
-    for e in events:
-        blob = (e.get("title") or "") + " " + (e.get("description") or "")
-        v = extract.classify_price(e.get("price"), blob)
-        if v is None:
-            continue
-        cur = e.get("is_free")
-        if cur != v:
-            price_fixes.append({
-                "title": e.get("title"),
-                "reason": "价格核查：免费→收费" if v == 0 else "价格核查：收费→免费",
-                "source": e.get("source_name"), "url": e.get("url"),
-            })
-            e["is_free"] = v
-            if v == 0 and not e.get("price"):
-                m = extract.MONEY_RE.search(blob.lower())
-                if m:
-                    e["price"] = m.group(1).replace(",", ".") + " BYN"
-    if price_fixes:
-        util.log(f"价格核查：纠正 {len(price_fixes)} 条收费/免费标注")
-    default_free = 0
-    for e in events:
-        if e.get("is_free") is None:
-            e["is_free"] = 1
-            default_free += 1
-    if default_free:
-        util.log(f"价格默认：{default_free} 条无价格信息的活动按免费处理")
+        if e.get("is_free") is None and e.get("price"):
+            e["is_free"] = 0
+            default_paid += 1
+    if default_paid:
+        util.log(f"价格默认：{default_paid} 条有票价的活动按收费处理")
     # 日期复核：按正文重新解析日期，修正误判、移除实际已结束的活动
     date_fixed = 0
     date_dropped = 0
@@ -751,6 +1040,15 @@ def build(cfg):
         util.log(f"日期复核：{date_fixed} 条活动日期已修正")
     if date_dropped:
         util.log(f"日期复核：移除 {date_dropped} 条实际已结束的活动")
+    # 复核可能把日期改回过去（如综述帖取到最早日期）→ 再次过滤
+    _expired = [e for e in events if (e.get("end_date") or e.get("date") or "") < today_iso]
+    if _expired:
+        _exp_ids = {id(x) for x in _expired}
+        for x in _expired:
+            rule_rejected.append({"title": x.get("title"), "reason": "日期复核：日期已过期",
+                                  "source": x.get("source_name"), "url": x.get("url")})
+        events = [e for e in events if id(e) not in _exp_ids]
+        util.log(f"日期复核：移除 {len(_expired)} 条复核后已过期的活动")
 
     # 长周期活动（≥7 天）统一显示为区间：日期取结束日，开始日单独保存，不显示单日时间
     for e in events:

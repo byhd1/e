@@ -463,6 +463,29 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
 
     tpl_path = util.ROOT / "src" / "template.html"
     tpl = tpl_path.read_text(encoding="utf-8")
+    # 审核日志：同一(标题,原因)只保留一条；规则拒收优先展示，避免被合并/改类挤出上限
+    _seen_rej = set()
+    _clean_rej = []
+    for r in (rejected or []):
+        k = (r.get("title"), r.get("reason"))
+        if k in _seen_rej:
+            continue
+        _seen_rej.add(k)
+        _clean_rej.append(r)
+
+    def _rej_prio(r):
+        rs = r.get("reason") or ""
+        if "合并" in rs:
+            return 3
+        if "分类复核" in rs or "价格核查" in rs:
+            return 2
+        if rs.startswith("规则：") or "日期复核" in rs or "关键词" in rs:
+            return 0
+        return 1
+
+    _clean_rej.sort(key=_rej_prio)
+    rejected = _clean_rej
+
     html = (tpl
             .replace("__SITE_TITLE__", _esc_html(title))
             .replace("__SITE_SUBTITLE__", _esc_html(subtitle))

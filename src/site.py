@@ -10,10 +10,20 @@
   ".//*[contains(@class,'poster-title')]"    → 取文本
   ".//a[contains(@class,'poster-button')]/@href" → 取属性
   相对路径以 . 开头时自动补成 ".//"
+
+每个来源可选配置 request 对象（不配置时保持 util.http_get 的默认行为）：
+  request: {
+    "timeout": 60,          # 单次读超时秒数，默认 25
+    "retries": 3,           # 失败重试次数，默认 2
+    "headers": {"Referer": "https://example.by/"},  # 追加请求头
+    "retry_on_403": true    # 遇到 403 时换浏览器头重试（反爬/WAF）
+  }
 """
 import html as _html
 import json
 import re
+import time
+from urllib.parse import urlsplit
 
 from lxml import html as LH
 
@@ -131,6 +141,59 @@ def _xpath_one(node, expr):
             t = util.one_line(first.text_content(), 300)
         return t or None
     return str(first)
+
+
+# ----------------------------------------------------------------- 请求
+
+_FALLBACK_UAS = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
+)
+
+
+def _origin(url):
+    p = urlsplit(url or "")
+    if not p.scheme or not p.netloc:
+        return ""
+    return f"{p.scheme}://{p.netloc}"
+
+
+def _fetch_html(source):
+    """按来源 request 配置抓取页面；未配置时沿用 util.http_get 默认行为。
+
+    403 通常是反爬/WAF 误杀：配置 retry_on_403 后，重试时补上 Referer、
+    Accept-Language 并轮换浏览器 UA，避免一次 403 就判定来源失败。
+    """
+    url = source["url"]
+    req = source.get("request") or {}
+    if not req:
+        return util.http_get(url)
+    timeout = float(req.get("timeout") or 25)
+    retries = int(req.get("retries") if req.get("retries") is not None else 2)
+    base_headers = dict(req.get("headers") or {})
+    retry_403 = bool(req.get("retry_on_403"))
+    last_err = None
+    for attempt in range(retries + 1):
+        headers = dict(base_headers)
+        if attempt and last_err is not None and str(last_err).startswith("HTTP 403 "):
+            origin = _origin(url)
+            if origin:
+                headers.setdefault("Referer", origin + "/")
+            headers.setdefault("Accept-Language", "ru-RU,ru;q=0.9,en;q=0.8")
+            headers["User-Agent"] = _FALLBACK_UAS[(attempt - 1) % len(_FALLBACK_UAS)]
+        try:
+            return util.http_get(url, timeout=timeout, retries=0,
+                                 extra_headers=headers or None)
+        except RuntimeError as e:
+            last_err = e
+            msg = str(e)
+            # 4xx 不重试；只有配置了 retry_on_403 才重试 403
+            if msg.startswith("HTTP 4") and not (msg.startswith("HTTP 403 ") and retry_403):
+                raise
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_err
 
 
 # ----------------------------------------------------------------- JSON-LD
@@ -287,8 +350,7 @@ def _xpath_items(doc, parser):
 
 def fetch_site(source):
     """返回 (raw_items, meta)。raw_items 里 kind='event' 或 kind='raw'。"""
-    url = source["url"]
-    html_text, _, final_url = util.http_get(url)
+    html_text, _, final_url = _fetch_html(source)
     doc = LH.fromstring(html_text)
     parser = source.get("parser") or {}
     mode = (parser.get("mode") or "auto").lower()
