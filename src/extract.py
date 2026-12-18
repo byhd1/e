@@ -940,6 +940,10 @@ def classify_price(price, text=""):
         return 0
     money = MONEY_RE.search(ticket_blob)
     has_money = bool(money) and _num_positive(money.group(1))
+    # 条件免费："в день открытия — бесплатно; в остальные дни: детский 3 руб., взрослый 5 руб."
+    # 不能把整场活动标成免费（P10：gck.by «Стеклянные браслеты Витебска»）。
+    if has_money and re.search(r"в\s+день\s+открыти|в\s+остальные\s+дни", blob):
+        return 0
     # 价格表：出现 2 个以上带货币的数字 → 一定是收费服务
     price_items = [m.group(1) for m in MONEY_RE.finditer(ticket_blob)
                    if _num_positive(m.group(1))]
@@ -1094,6 +1098,8 @@ def build_event(raw, source, ref_dt=None):
             return None
     else:
         cat_hint = None
+        if raw.get("category_hint"):
+            cat_hint = raw.get("category_hint")
 
     # 日期：优先用站点给的日期字段，其次从正文解析
     combined = " ".join(x for x in [date_field, time_field] if x)
@@ -1191,14 +1197,14 @@ def build_event(raw, source, ref_dt=None):
     city = (dates.extract_city(" ".join([venue or "", text]), raw.get("city"))
             or raw.get("city") or (source or {}).get("city"))
     address = raw.get("address") or dates.extract_address(text)
-    cat = detect_event_category(title, text, venue)
+    cat = detect_event_category(title, text + " " + (raw.get("description") or ""), venue)
     desc = body
     if title and desc.startswith(title[:40]):
         desc = desc[len(title):].lstrip(" .:—-")
     if not desc:
         desc = " ".join(x for x in [raw.get("description") or "", ""] if x).strip()
 
-    _blob = (raw.get("title") or "") + " " + (raw.get("text") or "")
+    _blob = (raw.get("title") or "") + " " + (raw.get("text") or "") + " " + (raw.get("description") or "")
     _free = is_free_event(raw.get("price"), _blob, source)
     _price = clean_price(raw.get("price"))
     if not _price and _free == 0:

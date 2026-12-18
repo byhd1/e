@@ -93,9 +93,10 @@
       "city": "Витебск",
       "default_category": "concert",
       "enabled": true,
-      "parser": {
-        "mode": "xpath",
-        "item": "//*[contains(@class,'poster-main')]",
+        "parser": {
+          "mode": "xpath",
+          "verify_free_detail": true,
+          "item": "//*[contains(@class,'poster-main')]",
         "fields": {
           "title": ".//*[contains(@class,'poster-title')]",
           "date_text": ".//*[contains(@class,'poster-date')]",

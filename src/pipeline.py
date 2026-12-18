@@ -128,6 +128,8 @@ def update(cfg, only=None, quiet=False):
                     except ValueError:
                         ref_dt = util.now_minsk()
                 ev = extract.build_event(raw, src, ref_dt)
+                if raw.get("price_verified"):
+                    ev["_price_verified"] = True
             except Exception as e:  # noqa: BLE001
                 util.log(f"    ! 解析异常: {e}")
                 continue
@@ -149,7 +151,9 @@ def update(cfg, only=None, quiet=False):
                 kept += 1
                 for v in variants:
                     try:
-                        _, created = st.upsert_event(v, src)
+                        eid, created = st.upsert_event(v, src)
+                        if v.get("_price_verified"):
+                            st.apply_verified_details(eid, v)
                         if created:
                             new += 1
                     except Exception as e:  # noqa: BLE001

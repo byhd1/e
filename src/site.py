@@ -346,6 +346,92 @@ def _xpath_items(doc, parser):
     return items
 
 
+# ---------------------------------------------------------------- 详情页核价
+_DETAIL_MONEY_RE = re.compile(r"(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:руб\w*|byn|р\.|br\.?)", re.I)
+_FREE_CLAIM_RE = re.compile(r"бесплат|free", re.I)
+
+
+def _detail_price_note(detail_html):
+    """读取详情页门票说明：识别“开幕日免费、其余日收费”并把活动改为收费价。
+
+    背景：gck.by 列表页只写“Вход бесплатный”，但也可能是“В день открытия — бесплатно;
+    в остальные дни: детский 3 руб., взрослый 5 руб.”。只信列表页会把整场展览误标免费。
+    返回 (price, note)；无法判断时返回 None。
+    """
+    try:
+        doc = LH.fromstring(detail_html)
+        for bad in doc.xpath("//script|//style|//noscript"):
+            bad.drop_tree()
+        # lxml.text_content() 不保留块级换行；先按标签拆行，才能识别“В остальные дни:”
+        raw_html = LH.tostring(doc, encoding="unicode")
+        text = re.sub(r"<[^>]+>", "\n", raw_html)
+        text = _html.unescape(text)
+    except Exception:  # noqa: BLE001
+        return None
+    lines = [re.sub(r"\s+", " ", x).strip() for x in text.splitlines()]
+    lines = [x for x in lines if x]
+    blob = "\n".join(lines)
+    low = blob.lower()
+    if not re.search(r"в\s+остальные\s+дни|в\s+день\s+открыти", low):
+        return None
+    idx = next((i for i, x in enumerate(lines) if re.search(r"в\s+остальные\s+дни", x, re.I)), -1)
+    tail = lines[idx + 1: idx + 10] if idx >= 0 else []
+    kids = next((x for x in tail if "детск" in x.lower() and _DETAIL_MONEY_RE.search(x) and len(x) <= 120), "")
+    adult = next((x for x in tail if "взросл" in x.lower() and _DETAIL_MONEY_RE.search(x) and len(x) <= 120), "")
+    money_lines = [x for x in ([kids, adult] if (kids or adult) else tail) if x and _DETAIL_MONEY_RE.search(x)]
+    amounts = []
+    for x in money_lines:
+        for m in _DETAIL_MONEY_RE.finditer(x):
+            try:
+                v = float(m.group(1).replace(",", "."))
+            except (TypeError, ValueError):
+                continue
+            if 0 < v <= 1000 and v not in amounts:
+                amounts.append(v)
+    if not amounts:
+        return None
+    amounts.sort()
+    price = (f"{amounts[0]:.2f}–{amounts[-1]:.2f} BYN" if len(amounts) >= 2
+             else f"{amounts[0]:.2f} BYN")
+    opening = next((x for x in lines if re.search(r"в\s+день\s+открыти", x, re.I) and len(x) <= 220), "")
+    note_parts = []
+    if opening:
+        s = re.sub(r"\s*[–—-]\s*", " — ", opening).strip()
+        if not s.endswith((".", "!", "?")):
+            s += "."
+        note_parts.append(s)
+    extra = [re.sub(r"\s*[–—-]\s*", " — ", x).strip(" ;") for x in (kids, adult) if x]
+    extra = [x if x.endswith(".") else x + "." for x in extra]
+    if extra:
+        note_parts.append("В остальные дни: " + "; ".join(extra) + ".")
+    return price, (" ".join(note_parts).replace("..", ".") if note_parts else None)
+
+
+def _verify_free_detail(items, source, parser):
+    """列表价写“免费”的条目，抓详情页复核；返回影响条目数。"""
+    fixed = 0
+    req = source.get("request") or {}
+    for it in items:
+        if not it.get("url") or not _FREE_CLAIM_RE.search(it.get("price") or ""):
+            continue
+        try:
+            d_html, _, _ = _fetch_html({"url": it["url"], "request": req})
+            res = _detail_price_note(d_html)
+        except Exception:  # noqa: BLE001
+            res = None
+        if res:
+            price, note = res
+            it["price"] = price
+            it["price_verified"] = True
+            # 卡片上不再出现“免费”字样（含详情说明）；只保留收费价与正确的展览分类。
+            # 说明文字仅用于识别题材，不落库，避免中文卡片出现俄文“вход бесплатный”。
+            if "выставк" in (note or "").lower():
+                it["category_hint"] = "exhibition"
+            fixed += 1
+            util.log(f"    详情页核价：列表写免费 → {price}（{it.get('title') or ''}）")
+    return fixed
+
+
 # ----------------------------------------------------------------- 入口
 
 def fetch_site(source):
@@ -408,6 +494,8 @@ def fetch_site(source):
         parser = dict(parser)
         parser["base_url"] = final_url
         parser_items = _xpath_items(doc, parser)
+        if parser.get("verify_free_detail") or source.get("verify_free_detail"):
+            _verify_free_detail(parser_items, source, parser)
         packed = []
         for it in parser_items:
             it["kind"] = "raw"

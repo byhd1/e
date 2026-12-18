@@ -183,6 +183,15 @@ class Store:
              source["id"], source.get("name"), ev.get("posted_at"), now, now))
         return eid, True
 
+    def apply_verified_details(self, eid, ev):
+        """P10：详情页已核实的票价/说明/分类，覆盖旧值（列表页曾把条件免费误写成免费）。"""
+        self.conn.execute(
+            "UPDATE events SET last_seen=?, description=?,"
+            " price=COALESCE(NULLIF(?,''), price), is_free=?,"
+            " category=COALESCE(NULLIF(?,''), category) WHERE id=?",
+            (util.iso_now(), ev.get("description") or "", ev.get("price"), ev.get("is_free"),
+             ev.get("category"), eid))
+
     def list_events(self, from_date=None, to_date=None, limit=5000):
         q = "SELECT * FROM events WHERE 1=1"
         args = []
