@@ -453,6 +453,11 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
                 tl[short] = v
         if tl:
             row["tl"] = tl
+        # P7：被合并重复活动的 id / URL；前端用它们把旧行程条目迁到保留活动
+        if e.get("_alt_ids"):
+            row["al"] = e["_alt_ids"]
+        if e.get("_alt_urls"):
+            row["au"] = e["_alt_urls"]
         rows.append(row)
 
     # ---- 重要信息（法规/交规/封路/检查） ----

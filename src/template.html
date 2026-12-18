@@ -4462,6 +4462,99 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     for(var k in days) if(days[k] && days[k].items) n += days[k].items.length;
     return n;
   }
+  // P7：把旧行程条目对齐到最新活动数据（被合并的重复活动按 aliases 映射；日期修正则移动日期）
+  function _tripUrlKey(u){
+    return String(u || "").replace(/#\d+$/, "").replace(/\/+$/, "").toLowerCase();
+  }
+  function tripEventLookup(){
+    var byId = {}, byUrl = {};
+    for(var i = 0; i < EV.length; i++){
+      var e = EV[i]; if(!e || !e.id) continue;
+      byId[e.id] = e;
+      if(e.al) for(var j = 0; j < e.al.length; j++){ if(e.al[j]) byId[e.al[j]] = e; }
+      var us = []; if(e.u) us.push(e.u); if(e.au) us = us.concat(e.au);
+      for(var k = 0; k < us.length; k++){
+        var uk = _tripUrlKey(us[k]);
+        if(uk && !byUrl[uk]) byUrl[uk] = e;
+      }
+    }
+    return {byId: byId, byUrl: byUrl};
+  }
+  function tripReconcile(tp){
+    if(!tp || !tp.days) return false;
+    var lk = tripEventLookup(), changed = false;
+    var oldDays = tp.days, oldKeys = Object.keys(oldDays), newDays = {};
+    for(var i = 0; i < oldKeys.length; i++){
+      var dk = oldKeys[i], od = oldDays[dk] || {};
+      newDays[dk] = {city: od.city || "", lodging: od.lodging || "", notes: od.notes || "", items: []};
+    }
+    var buckets = {};
+    for(var oi = 0; oi < oldKeys.length; oi++){
+      var oday = oldKeys[oi], od2 = oldDays[oday] || {}, arr = od2.items || [];
+      for(var j = 0; j < arr.length; j++){
+        var it = arr[j]; if(!it) continue;
+        var ev = null;
+        if(!it.custom){
+          if(it.eid && lk.byId[it.eid]) ev = lk.byId[it.eid];
+          else if(it.u && lk.byUrl[_tripUrlKey(it.u)]) ev = lk.byUrl[_tripUrlKey(it.u)];
+        }
+        var targetDay = oday;
+        if(ev){
+          targetDay = tripPickEventDay(ev) || ev.d || oday;
+          if(it.eid !== ev.id){ it.eid = ev.id; changed = true; }
+          var fmap = {t: ev.t || it.t, tm: ev.tm || "", v: ev.v || "", a: ev.a || "",
+                      c: ev.c || it.c, u: ev.u || it.u, cat: ev.cat || it.cat, ds: ev.ds || it.ds,
+                      d: ev.d || it.d, sd: ev.sd || "", ed: ev.e || ""};
+          for(var f in fmap){
+            if(!Object.prototype.hasOwnProperty.call(fmap, f)) continue;
+            if(it[f] !== fmap[f]){ it[f] = fmap[f]; changed = true; }
+          }
+          if(targetDay !== oday){
+            if(!newDays[targetDay]) newDays[targetDay] = {city: "", lodging: "", notes: "", items: []};
+            if(!newDays[targetDay].city && od2.city){ newDays[targetDay].city = od2.city; changed = true; }
+            if(!newDays[targetDay].lodging && od2.lodging){ newDays[targetDay].lodging = od2.lodging; changed = true; }
+            if(!newDays[targetDay].notes && od2.notes){ newDays[targetDay].notes = od2.notes; changed = true; }
+            changed = true;
+          }
+        }
+        if(!buckets[targetDay]) buckets[targetDay] = [];
+        buckets[targetDay].push(it);
+      }
+    }
+    for(var day in buckets){
+      if(!Object.prototype.hasOwnProperty.call(buckets, day)) continue;
+      var list = buckets[day], seen = {}, keep = [];
+      for(var n = 0; n < list.length; n++){
+        var it2 = list[n];
+        var key = it2.custom ? ("c:" + it2.id) : ("e:" + (it2.eid || it2.u || it2.id));
+        if(Object.prototype.hasOwnProperty.call(seen, key)){
+          var prev = keep[seen[key]], flds = ["from", "mode", "line", "note", "booking"];
+          for(var q = 0; q < flds.length; q++){
+            if(!prev[flds[q]] && it2[flds[q]]) prev[flds[q]] = it2[flds[q]];
+          }
+          if(it2.done) prev.done = 1;
+          if(it2.open) prev.open = 1;
+          if(!prev.t && it2.t) prev.t = it2.t;
+          changed = true;
+          continue;
+        }
+        seen[key] = keep.length; keep.push(it2);
+      }
+      newDays[day].items = keep;
+    }
+    if(changed){
+      // 删除没有条目的日期（旧的日期元数据在移动时已尽量复制到目标日；与 tripPruneDays 行为一致）
+      for(var d2 in newDays){
+        if(!Object.prototype.hasOwnProperty.call(newDays, d2)) continue;
+        var x = newDays[d2];
+        if(!x.items || !x.items.length){
+          delete newDays[d2];
+        }
+      }
+      tp.days = newDays;
+    }
+    return changed;
+  }
   // 选择活动加入行程的日期：进行中的多日活动放到今天；未开始的放开始日；单日活动放当天
   function tripPickEventDay(e){
     var today = tripToday();
@@ -4918,9 +5011,10 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     if(!body) return;
     var tp = activeTrip();
     if(tp){
+      var _rec = tripReconcile(tp);
       var _mig = tripMigrateOngoing(tp);
       if(tripPruneDays(tp)) _mig = true;
-      if(_mig) saveTrips();
+      if(_rec || _mig) saveTrips();
     }
     var _tEmpty = !tp || !tripDayDates(tp).length;
     sec.classList.toggle("trip-is-empty", _tEmpty);
@@ -5568,6 +5662,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     city: function(c){ return cityLabel(c); }
   };
   tripImportFromHash();
+  try{ var _t0 = activeTrip(); if(_t0 && tripReconcile(_t0)) saveTrips(); }catch(e){}
   renderAll();
   if(window.__pendingEvent){
     var _pend = window.__pendingEvent; window.__pendingEvent = "";

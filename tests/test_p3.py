@@ -34,7 +34,8 @@ def test_single_file_offline_and_size_budget():
     h = raw.decode("utf-8")
     assert len(raw) < 2_000_000, f"index.html {len(raw)} B 超过 2MB 观察上限"
     gz = len(gzip.compress(raw, 9))
-    assert gz < 560_000, f"gzip {gz} B 超过 560KB 观察上限"
+    # P7 起数据增长 + 去重/迁移逻辑；预算从 560KB 调到 600KB（仍保持轻量单文件）
+    assert gz < 600_000, f"gzip {gz} B 超过 600KB 观察上限"
     # 单文件：无外部 script / stylesheet / img
     assert not re.search(r'<script[^>]+\bsrc\s*=', h, re.I), "出现外链 script"
     assert not re.search(r'<link[^>]+rel=["\']stylesheet', h, re.I), "出现外链 stylesheet"

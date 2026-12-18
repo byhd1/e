@@ -2,7 +2,7 @@
   "version": 1,
   "reviewed_at": "2026-12-18",
   "reviewer": "DSH P2 editorial review",
-  "note": "P2 人工复核 35 条；P6 数据刷新发现 1 条新入库（slutskgorodby/23123 无人机巡逻计划），复核为 drop；当前保持 17 条展示。",
+  "note": "P2 人工复核 35 条；P6 数据刷新新增 1 条 drop（slutskgorodby/23123 无人机计划）；P7 数据刷新新增 1 条 drop（belaglav/2144 体育禁令）；当前保持 17 条展示、全部复核。",
   "items": {
     "https://t.me/lida_vesti/20983": {
       "keep": true,
@@ -213,6 +213,10 @@
     "https://t.me/slutskgorodby/23123": {
       "keep": false,
       "reason": "Минск 明年才计划启动无人机巡逻，属未来计划新闻，不是现行法规或可执行规则；不纳入旅行法规卡片"
+    },
+    "https://t.me/belaglav/2144": {
+      "keep": false,
+      "reason": "白俄罗斯运动队参加欧盟赛事禁令：体育/政治新闻，与旅行者的法规、交通、安全无关；不纳入法规卡片"
     }
   }
 }

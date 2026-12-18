@@ -600,6 +600,28 @@ def _title_rank(t):
     return score
 
 
+def _merge_alt_aliases(dst, src):
+    """记录被合并活动的 id/URL，供前端把旧行程条目迁移到保留下来的活动。"""
+    ids = set(dst.get("_alt_ids") or [])
+    urls = set(dst.get("_alt_urls") or [])
+    if src.get("id"):
+        ids.add(str(src["id"]))
+    if src.get("url"):
+        urls.add(str(src["url"]))
+    for x in (src.get("_alt_ids") or []):
+        if x:
+            ids.add(str(x))
+    for x in (src.get("_alt_urls") or []):
+        if x:
+            urls.add(str(x))
+    ids.discard(str(dst.get("id") or ""))
+    urls.discard(str(dst.get("url") or ""))
+    if ids:
+        dst["_alt_ids"] = sorted(ids)
+    if urls:
+        dst["_alt_urls"] = sorted(urls)
+
+
 def merge_same_url_dupes(events):
     """同一链接（同日期+时间）的重复条目合并。
 
@@ -633,6 +655,7 @@ def merge_same_url_dupes(events):
         prev = seen.get(key) if key else None
         if prev is not None and _ok(prev, e):
             dupes.append(e)
+            _merge_alt_aliases(prev, e)
             # 标题：取质量分更高者
             if _title_rank(e.get("title")) > _title_rank(prev.get("title")) and e.get("title"):
                 prev["title"] = e["title"]
@@ -709,6 +732,7 @@ def merge_long_range_dupes(events):
 
     def _absorb_fields(found, e, keep_time=False):
         """把 e 的缺失字段补进 found；标题优先保留更简洁的那个；区间保持并集。"""
+        _merge_alt_aliases(found, e)
         keep_title = found.get("title")
         for k in ("title", "venue", "address", "price", "description", "url",
                   "category", "is_free", "source_name"):
@@ -790,6 +814,112 @@ def merge_long_range_dupes(events):
         found["time"] = None
 
     return groups + remain_singles, dupes
+
+
+_TG_RECAP_EVIDENCE_RE = re.compile(
+    r"(обстановк\w*\s+на\s+праздник|обстановка\s+на\s+|как\s+прош[её]л|как\s+прошло|"
+    r"как\s+это\s+было|праздник\s+(?:уже\s+)?прош[её]л|праздник\s+состоялся|"
+    r"атмосфер\w+\s+праздник|фоторепортаж|видеорепортаж|делимся\s+фото|"
+    r"делимся\s+видео|смотрите\s+как\s+прош|как\s+проходят)", re.I)
+_TG_RELATIVE_FUTURE_RE = re.compile(r"\b(завтра|послезавтра|сегодня)\b", re.I)
+
+
+def merge_telegram_recap_dupes(events):
+    """合并 Telegram 跨日“复盘/重复发布”产生的假未来活动。
+
+    典型：原帖 12/17 预告“завтра”（12/18 17:00）的活动；12/18 17:50 又发一条
+    带同一段“завтра”文案 + “Обстановка на празднике…”的复盘帖。后者按发布时间
+    “завтра”被机械地算到 12/19，形成同活动两张卡。这里仅在当时满足以下全部证据时
+    把后帖并入原活动：
+      - 两条均为 t.me 的不同帖子（不是同帖多场次 #n）；同城、同时间；日期相差 1–3 天；
+      - 标题相似（含截断/包含）且描述高重叠（前 260 字符包含或相似）；
+      - 较早的活动是提前预告（posted_at 早于活动开始）；较晚的帖子在活动开始后发布；
+      - 后帖文本含复盘标记或相对未来日词（завтра/сегодня/послезавтра）。
+    不合并不同日期、提前发布的剧院/票务正常场次，也不合并同帖多场次。
+    返回 (保留列表, 被合并列表)；保留活动带 _alt_ids/_alt_urls 供旧行程迁移。
+    """
+    from datetime import datetime as _dt, time as _time
+    from difflib import SequenceMatcher
+
+    def _base(u):
+        return re.sub(r"#\d+$", "", (u or "").strip())
+
+    def _start(e, tz):
+        try:
+            hh, mm = (e.get("time") or "00:00").split(":")[:2]
+            return _dt.combine(_dt.fromisoformat(e["date"]).date(),
+                               _time(int(hh), int(mm)), tzinfo=tz)
+        except Exception:
+            return None
+
+    def _dt_of(e):
+        try:
+            return _dt.fromisoformat(str(e.get("posted_at")))
+        except Exception:
+            return None
+
+    def _rec_norm(s):
+        return re.sub(r"[^a-zа-яё0-9]+", "", (s or "").lower())
+
+    def _is_recap_dup(prev, e):
+        pu, eu = prev.get("url") or "", e.get("url") or ""
+        if "t.me/" not in pu or "t.me/" not in eu:
+            return False
+        if _base(pu) == _base(eu):
+            return False  # 同帖多场次（#n）是排期，不合并
+        if (prev.get("city") or "") != (e.get("city") or "") or not (prev.get("city") or ""):
+            return False
+        if (prev.get("time") or "") != (e.get("time") or "") or not (prev.get("time") or ""):
+            return False
+        try:
+            d1 = _dt.fromisoformat(prev["date"]).date()
+            d2 = _dt.fromisoformat(e["date"]).date()
+        except Exception:
+            return False
+        dd = (d2 - d1).days
+        if dd < 1 or dd > 3:
+            return False
+        p1, p2 = _dt_of(prev), _dt_of(e)
+        if not p1 or not p2:
+            return False
+        start1 = _start(prev, p1.tzinfo)
+        if not start1:
+            return False
+        if not (p1 < start1 and p2 >= start1):
+            return False  # 原帖须提前预告；后帖须在活动开始后（复盘）
+        if not _titles_similar(prev.get("title"), e.get("title")):
+            return False
+        da = _rec_norm((prev.get("description") or "")[:260])
+        db = _rec_norm((e.get("description") or "")[:260])
+        if not da or not db:
+            return False
+        if not (da in db or db in da or SequenceMatcher(None, da, db).ratio() >= 0.86):
+            return False
+        rec = (e.get("title") or "") + " " + (e.get("description") or "")
+        return bool(_TG_RECAP_EVIDENCE_RE.search(rec) or _TG_RELATIVE_FUTURE_RE.search(rec))
+
+    order = sorted(range(len(events)),
+                   key=lambda i: ((events[i].get("date") or ""), (events[i].get("time") or ""), i))
+    drop = set()
+    by_key = {}
+    for idx in order:
+        if idx in drop:
+            continue
+        e = events[idx]
+        key = (e.get("city") or "", e.get("time") or "")
+        found = None
+        for pidx in by_key.get(key, []):
+            if _is_recap_dup(events[pidx], e):
+                found = pidx
+                break
+        if found is not None:
+            _merge_alt_aliases(events[found], e)
+            drop.add(idx)
+            continue
+        by_key.setdefault(key, []).append(idx)
+    out = [e for i, e in enumerate(events) if i not in drop]
+    dupes = [events[i] for i in range(len(events)) if i in drop]
+    return out, dupes
 
 
 def build(cfg):
@@ -1211,6 +1341,7 @@ def build(cfg):
                 if short_t:
                     e["title"] = short_t
                 e["sources"] = merged_src
+                _merge_alt_aliases(e, prev)
                 deduped[idx] = e
                 seen[key] = e
                 lst = slots.get(slot, [])
@@ -1220,6 +1351,7 @@ def build(cfg):
                 if short_t:
                     prev["title"] = short_t
                 prev["sources"] = merged_src
+                _merge_alt_aliases(prev, e)
     if merged_dupes:
         util.log(f"去重：合并 {len(merged_dupes)} 条重复活动")
         rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并",
@@ -1227,7 +1359,15 @@ def build(cfg):
                               for d in merged_dupes])
     events = deduped
 
-    # 价格核查：按正文/票价/来源提示重新判定收费/免费；无依据的历史"默认免费"改回未标注
+    # Telegram 跨日复盘/重复发布：后帖复制“завтра”文案 → 误生成次日假活动；并入原活动并记录别名
+    events, _recap_dupes = merge_telegram_recap_dupes(events)
+    if _recap_dupes:
+        util.log(f"去重：合并 {len(_recap_dupes)} 条 Telegram 复盘/跨日重复活动")
+        rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并（Telegram 复盘/跨日）",
+                               "source": d.get("source_name"), "url": d.get("url")}
+                              for d in _recap_dupes])
+
+    # 价格核查：按正文/票价/来源提示重新判定收费/免费；无依据的历史“默认免费”改回未标注
     src_hint = {s.get("id"): (s.get("price_hint") or "") for s in cfg.get("sources", [])
                 if s.get("id")}
     price_fixes = []
