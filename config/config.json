@@ -670,6 +670,10 @@
           "content": "content.rendered",
           "url": "link"
         }
+      },
+      "request": {
+        "timeout": 45,
+        "retries": 3
       }
     },
     {
@@ -683,7 +687,13 @@
         "https://ticketpro.by/ru/venues/teatr-yunogo-zritelya",
         "https://ticketpro.by/ru/venues/novyj-dramaticheskij-teatr",
         "https://ticketpro.by/ru/venues/dramaticheskij-teatr-belorusskoj-armii",
-        "https://ticketpro.by/ru/venues/molodezhnyj-teatr-estrady"
+        "https://ticketpro.by/ru/venues/molodezhnyj-teatr-estrady",
+        "https://ticketpro.by/ru/venues/gomelskaya-oblastnaya-filarmoniya",
+        "https://ticketpro.by/ru/venues/ledovyj-dvorec-gomel",
+        "https://ticketpro.by/ru/venues/ledovyj-dvorec-mogilev",
+        "https://ticketpro.by/ru/venues/koncertnyj-zal-mogilev",
+        "https://ticketpro.by/ru/venues/okc-gomel",
+        "https://ticketpro.by/ru/venues/bobrujsk-arena"
       ],
       "enabled": true,
       "request": {
