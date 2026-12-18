@@ -346,6 +346,10 @@ def main():
                 test_dedupe.test_pipeline_helpers, test_dedupe.test_infos_and_fallback,
                 test_dedupe.test_title_and_info_cleanup, test_dedupe.test_assets_seo_modal):
         _fn()
+    import test_p1
+    test_p1.main()
+    import test_p1b
+    test_p1b.main()
     print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
 
 

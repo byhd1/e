@@ -78,7 +78,7 @@ const mod = await ev(`(function(){
   return {hidden:ov.hidden, modalOpen:document.body.classList.contains('modal-open'), title:(document.getElementById('evTitle')||{}).textContent||'',
     top:Math.round(r.top), bottom:Math.round(r.bottom), left:Math.round(r.left), width:Math.round(r.width), innerH:window.innerHeight, innerW:window.innerWidth,
     desc:!!document.querySelector('.ev-desc'), srcHref:((document.querySelector('.ev-btn.primary')||{}).getAttribute||function(){return null;}).call(document.querySelector('.ev-btn.primary')||null,'href'),
-    maps:document.querySelectorAll('.ev-maplink').length, buttons:Array.prototype.map.call(document.querySelectorAll('.ev-actions .ev-btn'),function(b){return b.textContent.trim();}),
+    maps:document.querySelectorAll('.ev-maplink').length, buttons:Array.prototype.map.call(document.querySelectorAll('.ev-actions .ev-btn, .ev-share-row .ev-share-link'),function(b){return b.textContent.trim();}),
     url:location.search};
 })()`);
 check("点击卡片打开详情弹窗（底部抽屉）", mod.hidden === false && mod.modalOpen === true && mod.title === first.title && mod.url.indexOf("event=") >= 0, JSON.stringify({title: mod.title, url: mod.url}));
@@ -161,13 +161,13 @@ await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, dev
 await send("Page.navigate", { url: "http://127.0.0.1:8765/index.html?lang=ru&d4=" + Date.now() });
 await sleep(2600);
 const d = await ev(`(function(){
-  var c=document.querySelector('#list .card').getBoundingClientRect(); var q=document.querySelector('.quick-links').getBoundingClientRect();
+  var c=document.querySelector('#list .card').getBoundingClientRect(); var qs=document.querySelector('.quick-links'); var q=qs.getBoundingClientRect();
   var b=document.getElementById('nyBanner'); var chips=document.querySelectorAll('#quickChips .qchip').length;
-  return {docW:document.documentElement.scrollWidth, innerW:window.innerWidth, cardTop:Math.round(c.top), quickH:Math.round(q.height), chips:chips, bannerHidden:b.hidden,
+  return {docW:document.documentElement.scrollWidth, innerW:window.innerWidth, cardTop:Math.round(c.top), quickH:Math.round(q.height), quickSW:qs.scrollWidth, quickCW:qs.clientWidth, chips:chips, bannerHidden:b.hidden,
     ld:!!document.querySelector('script[type="application/ld+json"]'), canonical:(document.querySelector('link[rel=canonical]')||{}).href||''};
 })()`);
 check("桌面端无横向溢出且首屏可见活动", d.docW <= d.innerW && d.cardTop < 800, JSON.stringify({cardTop: d.cardTop, docW: d.docW}));
-check("桌面快捷链接单行、chips 与横幅正常", d.quickH <= 60 && d.chips === 9 && d.bannerHidden === false, JSON.stringify({quickH: d.quickH, chips: d.chips, banner: d.bannerHidden}));
+check("桌面快捷链接完整展示（P1 换行、chips 与横幅正常）", d.quickH <= 110 && d.quickSW <= d.quickCW + 2 && d.chips === 9 && d.bannerHidden === false, JSON.stringify({quickH: d.quickH, quickSW: d.quickSW, quickCW: d.quickCW, chips: d.chips, banner: d.bannerHidden}));
 check("SEO 结构化数据与 canonical 存在", d.ld && d.canonical === "https://byhd1.github.io/e/", d.canonical);
 // 桌面弹窗居中（先点击卡片）
 await ev("document.querySelector('#list .card .card-info').click(); true"); await sleep(600);

@@ -287,6 +287,41 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "unitTpl": "{n} events",
             "countTpl": "{n} events found",
             "infoTpl": "{n} updates",
+            "skipTo": "Skip to search and events",
+            "langTitle": "Interface language",
+            "langSearchPh": "Find a language…",
+            "langHint": "Language names are shown in their own language. Your choice is remembered on this device and kept in the link.",
+            "langNoMatch": "No language found",
+            "mtLabel": "Machine translation",
+            "origLabel": "Original",
+            "transLabel": "Translation",
+            "noTrans": "No translation yet — showing the Russian original",
+            "originalRu": "Russian original",
+            "transNote": "Machine translation — for reference only; check the original",
+            "placeNote": "Venue, address and description are kept in the original language.",
+            "offlineTitle": "You're offline",
+            "offlineNote": "Showing the last saved copy of the page.",
+            "retry": "Retry",
+            "quickChipsLabel": "Quick picks",
+            "priceFromTpl": "from {price}",
+            "copyLink": "Copy link",
+            "shareNative": "Share…",
+            "qualityShort": "Needs proofreading",
+            "qualityNote": "Some translations for this language are still being added or reviewed.",
+            "sourceType": "Source type",
+            "sourceLink": "Source link",
+            "scope": "Applies to",
+            "checkedDate": "Checked on",
+            "originalEntry": "Original",
+            "notProvided": "Not provided",
+            "notChecked": "Not checked",
+            "noOriginalLink": "No original link",
+            "telegramChannel": "Telegram city/news channel",
+            "unverified": "Not verified",
+            "checkOfficial": "Check official sources before relying on this.",
+            "sourceDetails": "Source & verification",
+            "machineRefOnly": "Machine translation — for reference only",
+            "originalTitle": "Original title",
         }
         UI_CATS = {"concert": "Concert", "theater": "Theatre", "exhibition": "Exhibition",
                    "festival": "Festival", "fair": "Fair", "cinema": "Cinema",
@@ -297,6 +332,49 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
                      "August", "September", "October", "November", "December"]
         UI_WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday",
                        "Friday", "Saturday"]
+        DV_UI_FIX = {
+            "siteTitle": "ބެލަރުސް އިވެންޓް ކަލަންޑަރ",
+            "subtitle": "ވެނިއު ވެބްސައިޓްތަކާއި އާންމު Telegram ޗެނަލްތަކުން އޮޓޯމެޓިކުން އެއްކުރެވިފައި",
+            "updated": "އަޕްޑޭޓްކުރެވިފައި",
+            "minskTime": "މިންސްކް ގަޑި",
+            "futureEvents": "ކުރިއަށް އޮތް",
+            "totalEvents": "ޑޭޓާބޭސްގައި",
+            "sources": "ސޯސްތައް",
+            "searchPh": "އިވެންޓް، ވެނިއު، އެޑްރެސް ނުވަތަ ސިޓީ ހޯދާ…",
+            "labelTime": "ގަޑި",
+            "labelCat": "ބާވަތް",
+            "labelCity": "ސިޓީ",
+            "labelPrice": "އަގު",
+            "labelSource": "ސޯސް",
+            "all": "ހުރިހާ",
+            "today": "މިއަދު",
+            "tomorrow": "މާދަމާ",
+            "week": "ދެން އަންނަ 7 ދުވަސް",
+            "month": "ދެން އަންނަ 30 ދުވަސް",
+            "upcomingAll": "ކުރިއަށް އޮތް",
+            "pastEvents": "ނިމިފައި",
+            "allTime": "ހުރިހާ ދުވަސް",
+            "free": "ހިލޭ",
+            "paid": "ފައިސާދޭންޖެހޭ",
+            "unlabeled": "ލޭބަލް ނެތް",
+            "trainTickets": "ޓްރެއިން ޓިކެޓް",
+            "busTickets": "ބަސް ޓިކެޓް",
+            "weather": "މޫސުން (Ventusky)",
+            "currency": "ފައިސާގެ ރޭޓް",
+            "lawLink": "ބެލަރުސް ގާނޫނުތައް",
+            "feedback": "ފީޑްބެކް",
+            "tabEvents": "އިވެންޓްތައް",
+            "infoLaw": "ގާނޫނުތައް",
+            "infoTraffic": "ޓްރެފިކް ގަވައިދުތައް",
+            "infoRoad": "މަގުތައް",
+            "infoChecks": "ޗެކްތައް",
+            "infoEmptySub": "އައު ގާނޫނުތައް، ޓްރެފިކް ގަވައިދުތައް، މަގު ބަންދުކުރުންތައް އަދި ޗެކްތައް މިތަނަށް އޮޓޯމެޓިކުން އަންނާނެ",
+            "infoPosted": "ޕޯސްޓްކުރެވިފައި",
+            "copyAddress": "އެޑްރެސް ކޮޕީކުރޭ",
+            "copied": "އެޑްރެސް ކޮޕީކުރެވިއްޖެ",
+            "thSource": "ސޯސް",
+            "thKept": "އިވެންޓްތައް",
+        }
         ui_tr = True  # 缓存命中即可，无 Key 的 CI 环境也能复用已翻译文案
         if ui_tr:
             for code in NEW_CODES:
@@ -304,6 +382,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
                         + UI_MONTHS + UI_WEEKDAYS)
                 got = tr.translate(srcs, code)
                 strings = {k: got.get(v, v) for k, v in UI_STRINGS.items()}
+                if code == "dv":
+                    strings.update(DV_UI_FIX)
                 cats = {k: got.get(v, v) for k, v in UI_CATS.items()}
                 months = [got.get(m, m) for m in UI_MONTHS]
                 weekdays = [got.get(w, w) for w in UI_WEEKDAYS]
@@ -447,6 +527,10 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "d": (it.get("posted_at") or "")[:10],
             "u": it.get("url") or "",
             "s": it.get("source_name") or "",
+            # P1-B：可信度字段。只记录已有事实，不编造：scope/checked 当前数据未提供 → 空串（前端显示“未提供/未核对”）。
+            "st": ("telegram" if ("t.me/" in (it.get("url") or "") or "telegram.me/" in (it.get("url") or "")) else "site"),
+            "scope": "",
+            "checked": "",
         }
         tl = {}
         for short in lang_map:
