@@ -1,7 +1,7 @@
 {
   "version": 1,
   "checked": "2026-12-18",
-  "note": "Official Belarusian portals verified on 2026-12-18. 9/10 returned HTTP 200 on the final recheck; gpk.gov.by returned 200 on the first check but later reset TLS connections from our network, so it is kept as the authoritative border portal with that availability caveat. Labels are proper names; the list is intentionally short and official-only.",
+  "note": "Official Belarusian portals verified on 2026-12-18. P2 first listed 10; P4 added MFA (visas/entry), State Customs Committee (border/customs) and the National Bank (official exchange rates): 13 total. gpk.gov.by returned 200 initially, reset TLS intermittently from our network, then returned 200 again on the P4 recheck; it remains the authoritative border portal with that availability caveat. Labels are proper names; the list is intentionally short and official-only.",
   "items": [
     {
       "label": "National Tourism Agency",
@@ -17,6 +17,16 @@
       "label": "State Border Committee — checkpoints & queues",
       "url": "https://gpk.gov.by/",
       "domain": "gpk.gov.by"
+    },
+    {
+      "label": "Ministry of Foreign Affairs — visas & entry",
+      "url": "https://mfa.gov.by/en/",
+      "domain": "mfa.gov.by"
+    },
+    {
+      "label": "State Customs Committee — customs & border rules",
+      "url": "https://customs.gov.by/",
+      "domain": "customs.gov.by"
     },
     {
       "label": "Ministry of Internal Affairs — traffic police, fines & documents",
@@ -52,6 +62,11 @@
       "label": "Minsktrans — Minsk public transport",
       "url": "https://minsktrans.by/",
       "domain": "minsktrans.by"
+    },
+    {
+      "label": "National Bank — official exchange rates",
+      "url": "https://www.nbrb.by/",
+      "domain": "nbrb.by"
     }
   ]
 }

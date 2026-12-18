@@ -46,12 +46,12 @@ const zh = await ev(`(function(){
 check("P2 中文法规：17 条，全部“编辑已复核”、无“未核对”徽标", zh.n === 17 && zh.ok >= 17 && zh.warn === 0 && /17/.test(zh.countLine), `n=${zh.n}, ok=${zh.ok}, warn=${zh.warn}, count=${zh.countLine}`);
 check("P2 复核卡片：Telegram 城市/新闻频道 + 编辑已复核 + 机器翻译；来源/官方声明保留", zh.badges.includes("Telegram 城市/新闻频道") && zh.badges.includes("编辑已复核") && zh.badges.includes("机器翻译，仅供参考") && zh.disc.includes("请以官方发布为准。"), zh.badges.join(" | "));
 check("P2 复核字段：适用范围=白俄罗斯、核对日期=2026-12-18；不再显示未提供/未核对", zh.dd.includes("白俄罗斯") && zh.dd.includes("2026-12-18") && !zh.dd.includes("未提供") && !zh.dd.includes("未核对"), zh.dd.slice(0, 7).join(" / "));
-check("官方门户折叠块存在、默认收起、摘要 ≥44px、计数 10", zh.osExists && !zh.osOpen && zh.osSumH >= 44 && zh.osCount === "10" && zh.osTitle === "官方来源", `sumH=${zh.osSumH}, title=${zh.osTitle}`);
+check("官方门户折叠块存在、默认收起、摘要 ≥44px、计数 13", zh.osExists && !zh.osOpen && zh.osSumH >= 44 && zh.osCount === "13" && zh.osTitle === "官方来源", `sumH=${zh.osSumH}, title=${zh.osTitle}`);
 check("官方门户说明明确“不是官方公告”并指向官方门户；检查日期 2026-12-18", zh.osIntro.includes("不是官方公告") && zh.osMeta.includes("2026-12-18"), zh.osIntro.slice(0, 50));
 await ev("document.querySelector('#officialSources > summary').click(); true"); await sleep(300);
 const osZh = await ev(`(function(){var os=document.getElementById('officialSources'); var links=Array.from(os.querySelectorAll('.official-sources-grid a')); return {open:os.open,n:links.length,https:links.every(function(a){return a.href.indexOf('https://')===0;}),rel:links.every(function(a){return a.target==='_blank'&&/noopener/.test(a.rel)&&/noreferrer/.test(a.rel);}),minH:Math.min.apply(null,links.map(function(a){return Math.round(a.getBoundingClientRect().height);})),names:links.slice(0,3).map(function(a){return a.querySelector('.os-name').textContent;}),domains:links.map(function(a){return a.querySelector('.os-domain').textContent.replace(/[↗\\s]/g,'');}),docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
-check("官方门户展开：10 个 HTTPS 链接、全部新标签 noopener noreferrer、触控 ≥44px", osZh.open && osZh.n === 10 && osZh.https && osZh.rel && osZh.minH >= 44, `n=${osZh.n}, minH=${osZh.minH}, rel=${osZh.rel}`);
-check("官方门户覆盖 10 个已核对官方域名（旅游/边境/内务/交通/紧急/法律/气象/铁路/公交）", ["belarustourism.by","belarus.travel","gpk.gov.by","mvd.gov.by","mintrans.gov.by","mchs.gov.by","pravo.by","belgidromet.by","rw.by","minsktrans.by"].every(function(d){return osZh.domains.indexOf(d)>=0;}), osZh.domains.join(","));
+check("官方门户展开：13 个 HTTPS 链接、全部新标签 noopener noreferrer、触控 ≥44px", osZh.open && osZh.n === 13 && osZh.https && osZh.rel && osZh.minH >= 44, `n=${osZh.n}, minH=${osZh.minH}, rel=${osZh.rel}`);
+check("官方门户覆盖 13 个已核对官方域名（旅游/边境/签证/海关/内务/交通/紧急/法律/气象/铁路/公交/央行）", ["belarustourism.by","belarus.travel","gpk.gov.by","mfa.gov.by","customs.gov.by","mvd.gov.by","mintrans.gov.by","mchs.gov.by","pravo.by","belgidromet.by","rw.by","minsktrans.by","nbrb.by"].every(function(d){return osZh.domains.indexOf(d)>=0;}), osZh.domains.join(","));
 check("中文信息页 390 无横向溢出", zh.docW <= zh.innerW + 1 && osZh.docW <= osZh.innerW + 1, `doc=${zh.docW}/${zh.innerW}; os=${osZh.docW}/${osZh.innerW}`);
 
 // ---------- 2) 俄语：复核徽标/字段本地化 ----------
@@ -64,18 +64,18 @@ check("俄语官方门户标题本地化", ru.title === "Официальные 
 await go(390, 844, true, "?lang=ar"); await ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(400);
 await ev("document.querySelector('#officialSources > summary').click(); true"); await sleep(250);
 const ar = await ev(`(function(){var c=document.querySelector('#infoList .info-card'), d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); var links=Array.from(os.querySelectorAll('.official-sources-grid a')); return {dir:document.documentElement.dir,badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,n:links.length,minH:Math.min.apply(null,links.map(function(a){return Math.round(a.getBoundingClientRect().height);})),docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
-check("阿拉伯语 RTL 法规：本地化复核徽标/范围/日期，无横向溢出", ar.dir === "rtl" && ar.n === 10 && ar.docW <= ar.innerW + 1 && ar.dd.includes("بيلاروسيا") && ar.dd.includes("2026-12-18") && ar.badges.some(x => x.includes("مراجعته تحريريًا")), JSON.stringify({dir: ar.dir, docW: ar.docW, innerW: ar.innerW, badges: ar.badges.slice(0, 3)}));
-check("阿拉伯语官方门户：标题/10 链接/44px", ar.title === "البوابات الرسمية" && ar.n === 10 && ar.minH >= 44, `n=${ar.n}, minH=${ar.minH}`);
+check("阿拉伯语 RTL 法规：本地化复核徽标/范围/日期，无横向溢出", ar.dir === "rtl" && ar.n === 13 && ar.docW <= ar.innerW + 1 && ar.dd.includes("بيلاروسيا") && ar.dd.includes("2026-12-18") && ar.badges.some(x => x.includes("مراجعته تحريريًا")), JSON.stringify({dir: ar.dir, docW: ar.docW, innerW: ar.innerW, badges: ar.badges.slice(0, 3)}));
+check("阿拉伯语官方门户：标题/13 链接/44px", ar.title === "البوابات الرسمية" && ar.n === 13 && ar.minH >= 44, `n=${ar.n}, minH=${ar.minH}`);
 
 // ---------- 4) 优先语种：每张卡片都有本地化标题（不再出现“原文”缺失徽标） ----------
 for (const lg of ["be", "kk", "mn", "uk", "dv"]) {
   await go(390, 844, true, "?lang=" + lg, 350);
   const q = await ev(`(function(){var evd=JSON.parse(document.getElementById('events-data').textContent||'[]'); return {lang:document.documentElement.lang,missing:evd.filter(function(e){return !(e.tl&&e.tl[document.documentElement.lang]);}).length,orig:document.querySelectorAll('#list .tr-badge.orig').length,mt:document.querySelectorAll('#list .tr-badge.mt').length,cards:document.querySelectorAll('#list .card').length,docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
-  check(`${lg}：648 活动标题翻译全覆盖、无“原文”缺失徽标、无溢出`, q.lang === lg && q.missing === 0 && q.orig === 0 && q.cards >= 640 && q.docW <= q.innerW + 1, JSON.stringify(q));
+  check(`${lg}：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出`, q.lang === lg && q.missing === 0 && q.orig === 0 && q.cards >= 640 && q.docW <= q.innerW + 1, JSON.stringify(q));
 }
 await go(390, 844, true, "?lang=kk&tab=info", 350);
 const kkInfo = await ev(`(function(){var os=document.getElementById('officialSources'); return {n:document.querySelectorAll('#infoList .info-card').length,checked:document.querySelectorAll('#infoList .info-badge.ok').length,title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,osLinks:os.querySelectorAll('.official-sources-grid a').length};})()`);
-check("哈萨克语信息页：17 条复核、官方门户 10 条", kkInfo.n === 17 && kkInfo.checked >= 17 && kkInfo.osLinks === 10, JSON.stringify(kkInfo));
+check("哈萨克语信息页：17 条复核、官方门户 13 条", kkInfo.n === 17 && kkInfo.checked >= 17 && kkInfo.osLinks === 13, JSON.stringify(kkInfo));
 
 check("全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs));
 const passed = results.filter(r => r.ok).length;

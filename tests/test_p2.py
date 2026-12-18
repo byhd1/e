@@ -58,14 +58,14 @@ def test_review_config_and_built_info():
 def test_official_sources_config_and_built():
     items = OFFICIAL.get("items") or []
     assert OFFICIAL.get("checked") == "2026-12-18"
-    assert len(items) == 10
+    assert len(items) == 13
     urls = [i.get("url") for i in items]
     assert len(set(urls)) == len(urls)
     assert all(u.startswith("https://") for u in urls)
     for i in items:
         assert i.get("label") and i.get("domain")
-    for dom in ["belarustourism.by", "belarus.travel", "gpk.gov.by", "mvd.gov.by",
-                "mintrans.gov.by", "mchs.gov.by", "pravo.by", "belgidromet.by", "rw.by", "minsktrans.by"]:
+    for dom in ["belarustourism.by", "belarus.travel", "gpk.gov.by", "mfa.gov.by", "customs.gov.by", "mvd.gov.by",
+                "mintrans.gov.by", "mchs.gov.by", "pravo.by", "belgidromet.by", "rw.by", "minsktrans.by", "nbrb.by"]:
         assert any(i["domain"] == dom for i in items), dom
     assert "__OFFICIAL_SOURCES__" in TPL and "__OFFICIAL_COUNT__" in TPL and "__OFFICIAL_CHECKED__" in TPL
     assert "official_sources.json" in BUILD
@@ -75,7 +75,7 @@ def test_official_sources_config_and_built():
     assert 'id="officialSources"' in h
     seg = h.split('id="officialSources"', 1)[1].split("</details>", 1)[0]
     links = re.findall(r'<a href="([^"]+)"[^>]*target="_blank"[^>]*rel="noopener noreferrer"', seg)
-    assert len(links) == 10, len(links)
+    assert len(links) == 13, len(links)
     for u in urls:
         assert u in seg, u
     assert "2026-12-18" in seg
