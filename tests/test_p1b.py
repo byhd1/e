@@ -85,7 +85,7 @@ def test_price_localized_tpl_and_number():
 
 
 def test_trust_fields_honest_and_original():
-    for needle in ['"st":', '"scope": "",', '"checked": "",', 'var trusted =', 'info-src']:
+    for needle in ['"st":', 'var trusted =', 'info-src']:
         if needle == 'var trusted =':
             continue
         assert needle in BUILD or needle in TPL, needle
@@ -102,11 +102,13 @@ def test_trust_fields_honest_and_original():
     assert 't("machineRefOnly")' in TPL
     assert 'lang="ru"' in TPL and 't("originalTitle")' in TPL
     assert 'rel="noopener noreferrer"' in TPL
-    # 当前数据没有 scope/checked 事实：构建端必须写空串，不能默认全国/今天
-    assert 'if not (it.get("scope") or it.get("checked"))' not in BUILD
-    assert '"scope": "",' in BUILD and '"checked": "",' in BUILD
-    assert 'row["scope"]' not in BUILD and 'row["checked"]' not in BUILD
-    # 原有 33 条不删：不出现新的过滤/删除条件依赖 st
+    # P2：人工复核的 scope/checked 来自 config/info_review.json；未复核条目保持空串 → 占位。
+    assert "info_review.json" in BUILD and "P2 法规人工复核" in BUILD
+    assert '"scope": it.get("scope") or "",' in BUILD
+    assert '"checked": it.get("checked") or "",' in BUILD
+    assert 't("editorialChecked")' in TPL and 't("scopeBelarus")' in TPL
+    assert "official_sources.json" in BUILD and "__OFFICIAL_SOURCES__" in TPL
+    assert "officialSourcesTitle" in TPL and "officialSourcesIntro" in TPL
     assert 'if info_cat_fixed' in BUILD
 
 
@@ -213,9 +215,11 @@ def test_p1b_keys_all_hand_dicts_and_build():
         dv = ui["dv"]["strings"]
         assert not any(0x0400 <= ord(ch) <= 0x04FF for ch in "".join(dv.values())), "dv UI 仍含西里尔"
         infos = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-        assert len(infos) == 33
+        # P2 人工复核后保留 17 条；全部有编辑复核日期/适用范围
+        assert len(infos) == 17
         for i in infos:
-            assert i.get("st") == "telegram" and i.get("scope") == "" and i.get("checked") == ""
+            assert i.get("st") == "telegram"
+            assert i.get("scope") and i.get("checked") == "2026-12-18"
             assert i.get("u", "").startswith("https://t.me/")
 
 

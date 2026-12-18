@@ -156,39 +156,43 @@ class Translator:
 
     def _translate_deepseek(self, pending, lang):
         out = {}
-        fails = 0
-        for i in range(0, len(pending), self.ds_batch):
-            batch = pending[i:i + self.ds_batch]
-            arr = []
-            try:
-                arr = self._ds_translate_batch(batch, lang)
-                fails = 0
-            except Exception:  # noqa: BLE001
-                fails += 1
-                if fails >= 2:
-                    break
-                time.sleep(1)
+
+        def try_batch(batch):
+            """返回 (outcomes, ok)。ok=False 表示长度不匹配/调用失败，需要拆小重试。"""
+            for attempt in (0, 1):
                 try:
                     arr = self._ds_translate_batch(batch, lang)
-                except Exception:
-                    arr = []
-            if len(arr) != len(batch):
-                # 长度不匹配时改为逐条翻译，保证质量
-                arr = []
-                for one in batch[:10]:
-                    try:
-                        got = self._ds_translate_batch([one], lang)
-                        out[one] = got[0]
-                    except Exception:
-                        break
-                    time.sleep(0.2)
-                continue
-            for src_text, dst in zip(batch, arr):
-                dst = util.one_line(str(dst or ""), 500)
-                if dst and dst != src_text:
-                    out[src_text] = dst
-            self.ds_calls += 1
-            time.sleep(0.3)
+                    if isinstance(arr, list) and len(arr) == len(batch):
+                        got = {}
+                        for src_text, dst in zip(batch, arr):
+                            dst = util.one_line(str(dst or ""), 500)
+                            if dst:
+                                got[src_text] = dst
+                        return got, True
+                except Exception:  # noqa: BLE001
+                    if attempt == 0:
+                        time.sleep(1)
+            return {}, False
+
+        def process(batch):
+            """P2：批次长度不匹配时递归拆分（旧逻辑只重试前 10 条并丢掉其余）；
+            这是 be/kk/mn/uk 翻译缺口一直补不齐的主要原因之一。"""
+            if not batch:
+                return
+            got, ok = try_batch(batch)
+            if ok:
+                out.update(got)
+                self.ds_calls += 1
+                time.sleep(0.3)
+                return
+            if len(batch) == 1:
+                return
+            mid = max(1, len(batch) // 2)
+            process(batch[:mid])
+            process(batch[mid:])
+
+        for i in range(0, len(pending), self.ds_batch):
+            process(pending[i:i + self.ds_batch])
         return out
 
     # ------------------------------------------------------------ MyMemory

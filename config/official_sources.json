@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "checked": "2026-12-18",
+  "note": "Official Belarusian portals verified on 2026-12-18. 9/10 returned HTTP 200 on the final recheck; gpk.gov.by returned 200 on the first check but later reset TLS connections from our network, so it is kept as the authoritative border portal with that availability caveat. Labels are proper names; the list is intentionally short and official-only.",
+  "items": [
+    {
+      "label": "National Tourism Agency",
+      "url": "https://belarustourism.by/",
+      "domain": "belarustourism.by"
+    },
+    {
+      "label": "Belarus Travel — national tourism portal",
+      "url": "https://belarus.travel/",
+      "domain": "belarus.travel"
+    },
+    {
+      "label": "State Border Committee — checkpoints & queues",
+      "url": "https://gpk.gov.by/",
+      "domain": "gpk.gov.by"
+    },
+    {
+      "label": "Ministry of Internal Affairs — traffic police, fines & documents",
+      "url": "https://mvd.gov.by/ru",
+      "domain": "mvd.gov.by"
+    },
+    {
+      "label": "Ministry of Transport & Communications",
+      "url": "https://mintrans.gov.by/ru/",
+      "domain": "mintrans.gov.by"
+    },
+    {
+      "label": "Ministry for Emergency Situations",
+      "url": "https://mchs.gov.by/",
+      "domain": "mchs.gov.by"
+    },
+    {
+      "label": "National Legal Internet Portal",
+      "url": "https://pravo.by/",
+      "domain": "pravo.by"
+    },
+    {
+      "label": "Belhydromet — weather warnings",
+      "url": "https://belgidromet.by/ru",
+      "domain": "belgidromet.by"
+    },
+    {
+      "label": "Belarusian Railway — timetables & tickets",
+      "url": "https://www.rw.by/",
+      "domain": "rw.by"
+    },
+    {
+      "label": "Minsktrans — Minsk public transport",
+      "url": "https://minsktrans.by/",
+      "domain": "minsktrans.by"
+    }
+  ]
+}

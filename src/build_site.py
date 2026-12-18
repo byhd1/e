@@ -81,6 +81,14 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
         tr = Translator(settings)
         titles = [e.get("title") or "" for e in events]
         titles += [i.get("title") or "" for i in infos]
+        # P2：人工复核条目的具体适用范围也做本地化（BY/CITY 由前端用现有本地化标签/城市名）
+        try:
+            _review_cfg = util.load_json(util.CONFIG_DIR / "info_review.json", {}) or {}
+        except Exception:  # noqa: BLE001
+            _review_cfg = {}
+        _scope_srcs = sorted({str(v.get("scope") or "") for v in (_review_cfg.get("items") or {}).values()
+                              if v.get("keep") and str(v.get("scope") or "") not in ("", "BY", "CITY")})
+        titles += _scope_srcs
         titles = [t for t in titles if t]
         codes_list = list(lang_map.values())
         if tr.enabled and titles:
@@ -322,6 +330,10 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "sourceDetails": "Source & verification",
             "machineRefOnly": "Machine translation — for reference only",
             "originalTitle": "Original title",
+            "editorialChecked": "Editorially reviewed",
+            "scopeBelarus": "Belarus",
+            "officialSourcesTitle": "Official portals",
+            "officialSourcesIntro": "These cards come from city and news Telegram channels and are not official notices. For laws, border, transport and safety, check the official portals below.",
         }
         UI_CATS = {"concert": "Concert", "theater": "Theatre", "exhibition": "Exhibition",
                    "festival": "Festival", "fair": "Fair", "cinema": "Cinema",
@@ -444,7 +456,33 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     today_d = util.now_minsk().date()
     clean_infos = []
     info_cat_fixed = 0
+    # P2：人工复核清单（config/info_review.json）。未列入的新条目仍走下面自动规则，保持“未核对”。
+    try:
+        _info_review = util.load_json(util.CONFIG_DIR / "info_review.json", {}) or {}
+    except Exception:  # noqa: BLE001
+        _info_review = {}
+    _review_items = _info_review.get("items") or {}
+    _reviewed_kept = 0
+    _reviewed_dropped = 0
     for it in infos:
+        _rev = _review_items.get(it.get("url") or "")
+        if _rev:
+            if not _rev.get("keep"):
+                _reviewed_dropped += 1
+                continue
+            _vu = str(_rev.get("valid_until") or "")
+            if _vu and _vu < today_d.isoformat():
+                _reviewed_dropped += 1
+                continue
+            it = dict(it)
+            if _rev.get("category"):
+                it["category"] = _rev["category"]
+            it["scope"] = _rev.get("scope") or ""
+            it["checked"] = _rev.get("checked") or ""
+            it["_p2_reviewed"] = True
+            clean_infos.append(it)
+            _reviewed_kept += 1
+            continue
         if it.get("_trusted"):
             clean_infos.append(it)
             continue
@@ -509,6 +547,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
                 continue
         clean_infos.append(it)
     infos = clean_infos
+    if _reviewed_kept or _reviewed_dropped:
+        util.log(f"P2 法规人工复核：保留 {_reviewed_kept} 条、隐藏 {_reviewed_dropped} 条")
     if info_cat_fixed:
         util.log(f"法规分类纠正：{info_cat_fixed} 条信息分类已更新")
     info_rows = []
@@ -527,10 +567,10 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "d": (it.get("posted_at") or "")[:10],
             "u": it.get("url") or "",
             "s": it.get("source_name") or "",
-            # P1-B：可信度字段。只记录已有事实，不编造：scope/checked 当前数据未提供 → 空串（前端显示“未提供/未核对”）。
+            # P1-B/P2：可信度字段。人工复核条目的 scope/checked 来自 config/info_review.json；未复核条目为空（前端显示“未提供/未核对”）。
             "st": ("telegram" if ("t.me/" in (it.get("url") or "") or "telegram.me/" in (it.get("url") or "")) else "site"),
-            "scope": "",
-            "checked": "",
+            "scope": it.get("scope") or "",
+            "checked": it.get("checked") or "",
         }
         tl = {}
         for short in lang_map:
@@ -539,6 +579,15 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
                 tl[short] = v
         if tl:
             row["tl"] = tl
+        _sc = row.get("scope") or ""
+        if _sc and _sc not in ("BY", "CITY"):
+            stl = {}
+            for short in lang_map:
+                v = (translated.get(short) or {}).get(_sc)
+                if v:
+                    stl[short] = v
+            if stl:
+                row["scopeTl"] = stl
         info_rows.append(row)
 
     src_rows = []
@@ -553,6 +602,28 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "total": m.get("total") or 0,
             "error": (m.get("last_error") or "")[:160],
         })
+
+    # P2：官方来源清单（config/official_sources.json；仅列已核对可达的官方门户）
+    try:
+        _os_cfg = util.load_json(util.CONFIG_DIR / "official_sources.json", {}) or {}
+    except Exception:  # noqa: BLE001
+        _os_cfg = {}
+    _os_items = _os_cfg.get("items") or []
+    _os_checked = str(_os_cfg.get("checked") or "")
+    _os_html = []
+    for _o in _os_items:
+        _url = str(_o.get("url") or "").strip()
+        if not re.match(r"^https?://", _url):
+            continue
+        _label = _o.get("label") or _o.get("domain") or _url
+        _domain = _o.get("domain") or re.sub(r"^https?://(?:www\.)?", "", _url).split("/")[0]
+        _os_html.append(
+            '<li><a href="' + _esc_html(_url) + '" target="_blank" rel="noopener noreferrer">'
+            '<span class="os-name" lang="en">' + _esc_html(_label) + '</span>'
+            '<span class="os-domain">' + _esc_html(_domain) + ' <span aria-hidden="true">↗</span></span></a></li>'
+        )
+    official_sources_html = "".join(_os_html)
+    official_sources_count = str(len(_os_html))
 
     title = settings.get("site_title", "白俄罗斯活动日历")
     subtitle = settings.get("site_subtitle", "自动汇总场馆官网与 Telegram 频道")
@@ -596,6 +667,9 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             .replace("__TOTAL__", str(len(rows)))
             .replace("__UPCOMING__", str(upcoming))
             .replace("__SRC_COUNT__", str(len(src_rows)))
+            .replace("__OFFICIAL_SOURCES__", official_sources_html)
+            .replace("__OFFICIAL_CHECKED__", _esc_html(_os_checked))
+            .replace("__OFFICIAL_COUNT__", official_sources_count)
             .replace("__EVENTS_JSON__", _json_for_script(rows))
             .replace("__INFOS_JSON__", _json_for_script(info_rows))
             .replace("__CITIES_JSON__", _json_for_script(cities_i18n))

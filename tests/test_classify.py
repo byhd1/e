@@ -350,6 +350,10 @@ def main():
     test_p1.main()
     import test_p1b
     test_p1b.main()
+    import test_p2
+    test_p2.main()
+    import test_p3
+    test_p3.main()
     print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
 
 

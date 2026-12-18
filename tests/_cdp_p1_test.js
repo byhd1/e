@@ -67,9 +67,12 @@ await send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Es
 const closed = await ev("({hidden:document.getElementById('evOverlay').hidden,search:location.search,modalOpen:document.body.classList.contains('modal-open')})");
 check("ESC 关闭弹窗并保留语言参数", closed.hidden && !closed.modalOpen && /lang=en/.test(closed.search) && !/event=/.test(closed.search), JSON.stringify(closed));
 
+// P2 全量翻译后该事件已有 mn 译文；为继续回归“缺失译文”路径，仅在本次测试页面加载时移除它的 mn 译文，不改生产代码/数据。
+const strip = await send("Page.addScriptToEvaluateOnNewDocument", { source: "(function(){var _p=JSON.parse; JSON.parse=function(s,r){var v=_p(s,r); try{if(Array.isArray(v)&&v.length>100){v.forEach(function(e){if(e&&e.id==='9f940fa8bb02f4209426'&&e.tl){delete e.tl.mn;}});}}catch(e){} return v;};})();" });
 await go(390, 844, true, "?lang=mn&event=9f940fa8bb02f4209426");
 const miss = await ev("({missing:!!document.querySelector('.ev-transbar.missing'),text:(document.querySelector('.ev-transbar.missing')||{}).textContent||'',toggle:document.querySelectorAll('[data-tr-mode]').length,title:document.getElementById('evTitle').textContent})");
 check("缺失译文明确提示原文、无切换按钮", miss.missing && miss.toggle === 0 && miss.text.includes("орос эх") && miss.title === "Заколдованная принцесса", JSON.stringify(miss));
+await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: strip.result.identifier });
 
 // 4) 深链/分享携带 lang + event；event 在前
 await go(390, 844, true, "?lang=ru");

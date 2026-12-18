@@ -1216,6 +1216,37 @@ body.modal-open{overflow:hidden}
 .boot-actions button{min-height:44px;border:1px solid var(--blue);border-radius:9px;padding:0 14px;background:var(--blue);color:#fff;font:700 12.5px/1.2 inherit;font-family:inherit;cursor:pointer}
 .boot-actions button.boot-continue{background:var(--surface);color:var(--blue-strong);border-color:var(--line)}
 .boot-actions button:hover{filter:brightness(.96)}
+
+/* ===== P2: editorial review + official portals ===== */
+.info-badge.ok{background:var(--surface);border-color:var(--line-2);color:var(--ink-2)}
+.official-sources{margin:10px 0 6px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);overflow:hidden}
+.official-sources>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;user-select:none;font-size:13px;font-weight:700;color:var(--ink)}
+.official-sources>summary::-webkit-details-marker{display:none}
+.official-sources>summary:hover{background:var(--surface-2)}
+.os-ico{width:22px;height:22px;border-radius:7px;background:var(--blue-soft);color:var(--blue-strong);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.os-count{display:inline-flex;align-items:center;min-height:22px;padding:1px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--muted);font-size:10.5px;font-weight:700}
+.os-chev{margin-inline-start:auto;color:var(--muted);font-size:11px;transition:transform .15s ease}
+.official-sources[open] .os-chev{transform:rotate(180deg)}
+.official-sources-body{padding:0 12px 10px}
+.official-sources-intro{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.official-sources-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.official-sources-grid a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:6px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface-2);text-decoration:none}
+.official-sources-grid a:hover{border-color:var(--blue-line);background:var(--blue-soft);text-decoration:none}
+.os-name{font-size:12px;font-weight:700;line-height:1.35;color:var(--ink)}
+.os-domain{font-size:10.5px;line-height:1.3;color:var(--blue-strong);font-weight:600;overflow-wrap:anywhere}
+.official-sources-meta{font-size:10.5px;color:var(--muted);margin:8px 0 0}
+@media (max-width:700px){
+  .official-sources-grid{grid-template-columns:1fr}
+  .official-sources-grid a{min-height:44px}
+}
+
+/* ===== P3: CSS-mask card icons (cut ~5k SVG DOM nodes on 648 cards) ===== */
+.card-info .ico{display:inline-block;width:14px;height:14px;flex:0 0 auto;margin:2px 0 0;vertical-align:0;opacity:1;color:var(--faint);background-color:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.card-info .ico-clock{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D'12'%20cy%3D'12'%20r%3D'9'%2F%3E%3Cpath%20d%3D'M12%207v5l3%202'%2F%3E%3C%2Fsvg%3E")}
+.card-info .ico-venue{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M3%2021h18'%2F%3E%3Cpath%20d%3D'M5%2021V7l7-4%207%204v14'%2F%3E%3C%2Fsvg%3E")}
+.card-info .ico-pin{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D'M12%2021s7-6.2%207-11a7%207%200%201%200-14%200c0%204.8%207%2011%207%2011Z'%2F%3E%3Ccircle%20cx%3D'12'%20cy%3D'10'%20r%3D'2.5'%2F%3E%3C%2Fsvg%3E")}
+.card-info .ico-copy{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D'9'%20y%3D'9'%20width%3D'12'%20height%3D'12'%20rx%3D'2'%2F%3E%3Cpath%20d%3D'M5%2015H4a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h9a2%202%200%200%201%202%202v1'%2F%3E%3C%2Fsvg%3E")}
+.card-info .copy-btn .ico{width:12px;height:12px;margin:0;color:currentColor}
 </style>
 
 </head>
@@ -1492,6 +1523,19 @@ body.modal-open{overflow:hidden}
       <div class="frow"><span class="flabel" data-i18n="labelCity">Город</span><div class="chips" id="infoCityChips"></div></div>
     </div>
     <div class="meta-row"><div id="infoCountLine"></div></div>
+    <details class="official-sources" id="officialSources">
+      <summary>
+        <span class="os-ico" aria-hidden="true">✓</span>
+        <span data-i18n="officialSourcesTitle">Официальные порталы</span>
+        <span class="os-count" aria-hidden="true">__OFFICIAL_COUNT__</span>
+        <span class="os-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="official-sources-body">
+        <p class="official-sources-intro" data-i18n="officialSourcesIntro">Карточки ниже собраны из городских и новостных Telegram-каналов и не являются официальными сообщениями. По законам, границе, транспорту и безопасности сверяйтесь с официальными порталами ниже.</p>
+        <ul class="official-sources-grid">__OFFICIAL_SOURCES__</ul>
+        <p class="official-sources-meta"><span data-i18n="checkedDate">Дата проверки</span>: <span>__OFFICIAL_CHECKED__</span></p>
+      </div>
+    </details>
     <div id="infoList" class="infos"></div>
     <div id="infoEmpty" class="empty" hidden>
       <svg class="empty-ill" viewBox="0 0 120 96" fill="none" aria-hidden="true">
@@ -1843,6 +1887,10 @@ body.modal-open{overflow:hidden}
       sourceDetails: "来源与核对信息",
       machineRefOnly: "机器翻译，仅供参考",
       originalTitle: "原文标题",
+      editorialChecked: "编辑已复核",
+      scopeBelarus: "白俄罗斯",
+      officialSourcesTitle: "官方来源",
+      officialSourcesIntro: "本页卡片来自城市与新闻 Telegram 频道，不是官方公告。涉及法律、边境、交通和安全时，请以下方官方门户为准。",
       cats: {
         concert:"音乐会", theater:"戏剧", exhibition:"展览", festival:"节庆", fair:"集市",
         cinema:"电影", excursion:"导览", masterclass:"课程/讲座", kids:"亲子", sport:"体育",
@@ -2025,6 +2073,10 @@ body.modal-open{overflow:hidden}
       sourceDetails: "Источник и проверка",
       machineRefOnly: "Машинный перевод — только для справки",
       originalTitle: "Заголовок оригинала",
+      editorialChecked: "Проверено редакцией",
+      scopeBelarus: "Беларусь",
+      officialSourcesTitle: "Официальные порталы",
+      officialSourcesIntro: "Карточки ниже собраны из городских и новостных Telegram-каналов и не являются официальными сообщениями. По законам, границе, транспорту и безопасности сверяйтесь с официальными порталами ниже.",
       cats: {
         concert:"Концерт", theater:"Спектакль", exhibition:"Выставка", festival:"Фестиваль",
         fair:"Ярмарка", cinema:"Кино", excursion:"Экскурсия", masterclass:"Мастер-класс",
@@ -2208,6 +2260,10 @@ body.modal-open{overflow:hidden}
       sourceDetails: "Source & verification",
       machineRefOnly: "Machine translation — for reference only",
       originalTitle: "Original title",
+      editorialChecked: "Editorially reviewed",
+      scopeBelarus: "Belarus",
+      officialSourcesTitle: "Official portals",
+      officialSourcesIntro: "These cards come from city and news Telegram channels and are not official notices. For laws, border, transport and safety, check the official portals below.",
       cats: {
         concert:"Concert", theater:"Theatre", exhibition:"Exhibition", festival:"Festival",
         fair:"Fair", cinema:"Cinema", excursion:"Tour", masterclass:"Workshop",
@@ -2391,6 +2447,10 @@ body.modal-open{overflow:hidden}
       sourceDetails: "මූලාශ්‍රය සහ තහවුරු කිරීම",
       machineRefOnly: "යන්ත්‍ර පරිවර්තනය — යොමුව සඳහා පමණි",
       originalTitle: "මුල් මාතෘකාව",
+      editorialChecked: "කර්තෘමය සමාලෝචනය",
+      scopeBelarus: "බෙලාරුස්",
+      officialSourcesTitle: "නිල පෝර්ටල්",
+      officialSourcesIntro: "මෙම කාඩ්පත් නගර හා පුවත් Telegram නාලිකාවලින් ලැබෙන අතර නිල නිවේදන නොවේ. නීති, මායිම, ප්‍රවාහන සහ ආරක්ෂාව සඳහා පහත නිල පෝර්ටල් බලන්න.",
       cats: {
         concert:"සංගීත ප්‍රසංගය", theater:"නාට්‍ය", exhibition:"ප්‍රදර්ශනය", festival:"උත්සවය",
         fair:"ජාත්‍රාව", cinema:"සිනමාව", excursion:"චාරිකාව", masterclass:"වැඩමුළුව",
@@ -2574,6 +2634,10 @@ body.modal-open{overflow:hidden}
       sourceDetails: "स्रोत और सत्यापन",
       machineRefOnly: "मशीन अनुवाद — केवल संदर्भ के लिए",
       originalTitle: "मूल शीर्षक",
+      editorialChecked: "संपादकीय समीक्षित",
+      scopeBelarus: "बेलारूस",
+      officialSourcesTitle: "आधिकारिक पोर्टल",
+      officialSourcesIntro: "ये कार्ड शहरी और समाचार Telegram चैनलों से आते हैं, आधिकारिक सूचनाएँ नहीं हैं। कानून, सीमा, परिवहन और सुरक्षा के लिए नीचे दिए आधिकारिक पोर्टल देखें।",
       cats: {
         concert:"संगीत कार्यक्रम", theater:"नाटक", exhibition:"प्रदर्शनी", festival:"महोत्सव",
         fair:"मेला", cinema:"सिनेमा", excursion:"भ्रमण", masterclass:"कार्यशाला",
@@ -3072,10 +3136,10 @@ body.modal-open{overflow:hidden}
     }
     var place = [shortVenue(e.v, e.c), cityLabel(e.c)].filter(Boolean).join(" · ");
     var copyBtn = e.a
-      ? '<button class="copy-btn" type="button" data-addr="'+esc(e.a)+'" title="'+esc(t("copyAddress"))+'" aria-label="'+esc(t("copyAddress"))+'"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
+      ? '<button class="copy-btn" type="button" data-addr="'+esc(e.a)+'" title="'+esc(t("copyAddress"))+'" aria-label="'+esc(t("copyAddress"))+'"><span class="ico ico-copy" aria-hidden="true"></span></button>'
       : "";
-    var addr = e.a ? '<span class="clamp addr-line" title="'+esc(e.a)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="addr-text">'+esc(e.a)+"</span>"+copyBtn+"</span>" : "";
-    var venue = place ? '<span class="clamp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>'+esc(place)+"</span>" : "";
+    var addr = e.a ? '<span class="clamp addr-line" title="'+esc(e.a)+'"><span class="ico ico-pin" aria-hidden="true"></span><span class="addr-text">'+esc(e.a)+"</span>"+copyBtn+"</span>" : "";
+    var venue = place ? '<span class="clamp"><span class="ico ico-venue" aria-hidden="true"></span>'+esc(place)+"</span>" : "";
     var price = "";
     if(e.f===1) price = '<span class="price free">'+esc(t("free"))+"</span>";
     else if(e.p) price = '<span class="price">'+esc(fmtPrice(e.p))+"</span>";
@@ -3091,7 +3155,7 @@ body.modal-open{overflow:hidden}
       + '<a class="card-title" href="'+esc(evHref)+'" data-eid="'+esc(e.id)+'">'+esc(ttl)+"</a>"
       + trBadge
       + '<div class="card-info">'
-      +   '<span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+esc(timeTxt)+"</span>"
+      +   '<span><span class="ico ico-clock" aria-hidden="true"></span>'+esc(timeTxt)+"</span>"
       +   venue + addr
       + "</div>"
       + desc
@@ -3238,8 +3302,13 @@ body.modal-open{overflow:hidden}
       var translated = LANG !== "ru" && !!(i.tl && i.tl[LANG]);
       var isTg = (i.st === "telegram") || /(?:^|\/\/)(?:t\.me|telegram\.me)\//i.test(i.u || "");
       var srcType = isTg ? t("telegramChannel") : (i.st ? String(i.st) : t("notProvided"));
-      var scopeTxt = (i.scope && String(i.scope).trim()) ? String(i.scope) : t("notProvided");
-      var checkedTxt = (i.checked && String(i.checked).trim()) ? String(i.checked) : t("notChecked");
+      // P2：人工复核条目可带 scope 代码（BY=全国；CITY=本城市）或原文地点；未复核保持“未提供/未核对”。
+      var scopeTxt = t("notProvided");
+      if(i.scope === "BY") scopeTxt = t("scopeBelarus");
+      else if(i.scope === "CITY") scopeTxt = cityLabel(i.c) || t("notProvided");
+      else if(i.scope && String(i.scope).trim()) scopeTxt = (i.scopeTl && i.scopeTl[LANG]) || String(i.scope);
+      var isReviewed = !!(i.checked && String(i.checked).trim());
+      var checkedTxt = isReviewed ? String(i.checked) : t("notChecked");
       var srcLink = href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(t("openSource")) + ' <span aria-hidden="true">↗</span></a>' : esc(t("noOriginalLink"));
       var origLink = href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(t("origLabel")) + ' <span aria-hidden="true">↗</span></a>' : esc(t("noOriginalLink"));
       var meta = [];
@@ -3251,7 +3320,7 @@ body.modal-open{overflow:hidden}
         : '<div class="info-title">'+esc(ttl)+"</div>";
       var trust = '<details class="info-src"><summary class="info-trust">'
         + '<span class="info-badge">' + esc(srcType) + '</span>'
-        + '<span class="info-badge warn">' + esc(t("unverified")) + '</span>'
+        + (isReviewed ? '<span class="info-badge ok">' + esc(t("editorialChecked")) + '</span>' : '<span class="info-badge warn">' + esc(t("unverified")) + '</span>')
         + (translated ? '<span class="info-badge mt">' + esc(t("machineRefOnly")) + '</span>' : '')
         + '<span class="info-src-more">' + esc(t("sourceDetails")) + ' <span class="chev" aria-hidden="true">▾</span></span>'
         + '</summary><div class="info-src-panel">'
