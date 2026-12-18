@@ -81,6 +81,12 @@ INFO_CASES = [
     ("Польша откроет ещё один пункт пропуска на границе с Беларусью. С 1 января через переход "
      "Кузница — Брузги снова смогут ездить автобусы и грузовики.", "law"),
     ("В Пинском районе установлен временный запрет выхода на лед. За нарушение предусмотрен штраф.", "law"),
+    # 住房/个案/常规执勤类误收 → None
+    ("В ЖКХ разъяснили, можно ли украшать подъезд к Новому году", None),
+    ("Борисовчанина оштрафовали за дрифт на парковке", None),
+    ("У белоруса на границе изъяли книгу возрастом больше 380 лет — её оценили в 26 тысяч рублей", None),
+    ("В Барановичском районе сотрудники ГАИ несут службу в усиленном режиме", None),
+    ("В Беларуси грозит штраф за выбивание ковра на улице", None),
 ]
 
 EVENT_CASES = [
@@ -337,9 +343,10 @@ def main():
     for _fn in (test_dedupe.test_long_merge, test_dedupe.test_titles_similar,
                 test_dedupe.test_city_adjectives, test_dedupe.test_venue_addresses,
                 test_dedupe.test_url_merge, test_dedupe.test_url_category_and_title,
-                test_dedupe.test_pipeline_helpers, test_dedupe.test_infos_and_fallback):
+                test_dedupe.test_pipeline_helpers, test_dedupe.test_infos_and_fallback,
+                test_dedupe.test_title_and_info_cleanup):
         _fn()
-    print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则 8 组）")
+    print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则 9 组）")
 
 
 if __name__ == "__main__":

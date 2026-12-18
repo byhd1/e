@@ -671,6 +671,36 @@
           "url": "link"
         }
       }
+    },
+    {
+      "id": "ticketpro-more",
+      "name": "Ticketpro · 更多剧院与场馆",
+      "type": "site",
+      "url": "https://ticketpro.by/ru/venues",
+      "urls": [
+        "https://ticketpro.by/ru/venues/gomelskij-gosudarstvennyj-teatr-kukol",
+        "https://ticketpro.by/ru/venues/grodnenskij-oblastnoj-teatr-kukol",
+        "https://ticketpro.by/ru/venues/teatr-yunogo-zritelya",
+        "https://ticketpro.by/ru/venues/novyj-dramaticheskij-teatr",
+        "https://ticketpro.by/ru/venues/dramaticheskij-teatr-belorusskoj-armii",
+        "https://ticketpro.by/ru/venues/molodezhnyj-teatr-estrady"
+      ],
+      "enabled": true,
+      "request": {
+        "timeout": 30,
+        "retries": 2
+      },
+      "parser": {
+        "mode": "xpath",
+        "item": "//a[contains(@href,'/ru/event/') and contains(@class,'group/eventCard')]",
+        "fields": {
+          "title": ".//*[contains(@class,'line-clamp-2')]",
+          "date_text": ".//div[contains(@class,'flex-col') and contains(@class,'text-black')]",
+          "price": ".//div[contains(@class,'text-nowrap')]",
+          "venue": ".//div[contains(@class,'text-gray-1')]",
+          "url": "@href"
+        }
+      }
     }
   ]
 }

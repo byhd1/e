@@ -238,10 +238,255 @@ def _titles_similar(t1, t2):
     return False
 
 
+_CITY_PREP = {
+    "Минск": "Минске", "Брест": "Бресте", "Витебск": "Витебске", "Гродно": "Гродно",
+    "Гомель": "Гомеле", "Могилёв": "Могилёве", "Могилев": "Могилеве", "Бобруйск": "Бобруйске",
+    "Барановичи": "Барановичах", "Борисов": "Борисове", "Пинск": "Пинске", "Орша": "Орше",
+    "Мозырь": "Мозыре", "Лида": "Лиде", "Слуцк": "Слуцке", "Полоцк": "Полоцке",
+    "Новополоцк": "Новополоцке", "Жлобин": "Жлобине", "Кобрин": "Кобрине", "Молодечно": "Молодечно",
+}
+
+
+def _city_in(city):
+    city = (city or "").strip()
+    return _CITY_PREP.get(city, city)
+
+
+_EVENT_KW_RE = re.compile(
+    r"(концерт|спектакл|выставк|фестивал|ярмарк|праздник|дискотек|вечеринк|кинопоказ|"
+    r"мастер-класс|экскурси|турнир|матч|чемпионат|показ|премьер|бал\b|лекци|семинар|"
+    r"конференц|олимпиад|конкурс|квест|шоу|цирк|опера|мюзикл|поединк|кубок|игр[аы]|"
+    r"путешеств|программа|встреч|выступлен|гастрол)", re.I)
+_EMOJI_END_RE = re.compile(r"\s*[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+\s*$")
+
+
+def improve_event_title(t, desc="", city=""):
+    """清理/优化活动标题（历史库与新增都适用）。返回可能更好的标题。"""
+    t = (t or "").strip()
+    if not t:
+        return t
+    desc = desc or ""
+    city = city or ""
+    # 1) 末尾 emoji
+    _x = _EMOJI_END_RE.sub("", t).strip()
+    if _x and len(_x) >= 3:
+        t = _x
+    # 2) 末尾场次日期/时间（如 "- 18 декабря, 11:00, 14:00"）
+    _t2 = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}"
+                 r"(?:\s*,\s*\d{1,2}:\d{2})*\s*$", "", t).strip()
+    if _t2 and _t2 != t and len(_t2) >= 3:
+        t = _t2
+    # 3) "Расписание: …" 截断
+    if re.search(r"Расписани[ея]\s*:", t):
+        _cut = re.split(r"\s*Расписани[ея]\s*:", t)[0].strip()
+        if len(_cut) >= 12:
+            t = _cut
+    _clean = re.sub(r"^[^0-9A-Za-zА-Яа-яЁё]+", "", t).strip()
+    # 4) 纯日期/CTA 开头 → 从正文选更像标题的一句
+    if re.match(r"^(?:всем|жд[её]м\s+вас|приходите|не\s+пропустите|добро\s+пожаловать)",
+                _clean, re.I) or extract._title_is_date_only(t):
+        _alt = extract.best_title_from_text(desc)
+        if _alt and not extract._title_is_date_only(_alt) and len(_alt) >= 12:
+            t = extract.strip_age(extract.make_title(_alt, fallback=t))
+    # 5) 去掉开头 CTA（Приглашаем вас на… / Вы просили? — Мы услышали!）
+    if re.match(r"^(?:приглашаем|вы\s+просили)", _clean, re.I):
+        _cta = re.sub(r"^приглашаем\s+(?:вас\s+|всех\s+)?(?:на\s+)?", "", t, flags=re.I)
+        _cta = re.sub(r"^вы\s+просили\s*[?？]?\s*[-–—]?\s*мы\s+услышали\s*[!.]*\s*",
+                      "", _cta, flags=re.I).strip()
+        if _cta:
+            _cta = _cta[0].upper() + _cta[1:]
+            _cta = re.sub(r"^Премьеру\b", "Премьера", _cta)
+            if len(_cta) >= 10:
+                t = _cta
+    # 6) 结尾 "ждёт тебя/вас" 与 CTA 日期尾巴
+    _x = re.sub(r"\s*(?:жд[её]т|жд[её]м|ждут)\s+(?:тебя|вас|всех)\s*[!.]*\s*$", "", t, flags=re.I).strip()
+    if len(_x) >= 12:
+        t = _x
+    _x = re.sub(r"\s+с\s+\d{1,2}\s+[а-яё]+\s+по\s+\d{1,2}\s+[а-яё]+(?:\s+\d{4})?\s*[!.]*\s*$",
+                "", t, flags=re.I).strip()
+    if len(_x) >= 12:
+        t = _x
+
+    def _kw(s):
+        return bool(_EVENT_KW_RE.search(s or ""))
+
+    # 7) 从 "пройдёт/состоится … «Название»" 提取活动名
+    _unclosed = ("«" in t and ("»" not in t or "«" in t.split("»")[-1]))
+    if not _kw(t) or len(t) > 60 or _unclosed:
+        _src = desc if _unclosed else t
+        _m = re.search(r"(?:пройд[её]т|состоится|откро[её]тся|начн[её]тся|организуют|устроят|жд[её]т)\s+"
+                       r"([^.!?]{0,45}?(?:«[^»]{3,70}»|\"[^\"]{3,70}\"))", _src, re.I)
+        if _m:
+            _seg = _m.group(1).strip(" ,—–-")
+            if _seg:
+                _seg = _seg[0].upper() + _seg[1:]
+                if 10 <= len(_seg) <= 90:
+                    t = _seg
+
+    # 8) 预告片式/问句式标题 → 从正文提取活动
+    _teaser = bool(re.search(r"(Напоминаем|уже\s+зажгли|праздник\s+ещё\s+впереди|выходные|уезжать|"
+                             r"жаркими|просили|уезжать\s+не\s+прид[её]тся)", t, re.I))
+    if (not _kw(t) or _teaser) and desc:
+        _m = re.search(r"в\s+([A-ZА-ЯЁ][\w-]{2,24})\s*[—–-]\s*([^.!?]{0,40}?(?:дискотек|вечеринк)[^.!?]{0,10})",
+                       desc)
+        if _m and re.search(r"(выходные|жарк|дискотек|вечеринк|танц|жд[её]т)", t, re.I):
+            _seg = _m.group(2).strip(" !.,")
+            if _seg:
+                _seg = _seg[0].upper() + _seg[1:]
+                t = f"{_seg} в {_m.group(1)}"
+        else:
+            _m = re.search(r"(?:устроят|организуют|проведут|пройд[её]т|состоится)\s+([^.!?]{8,70})", desc, re.I)
+            _seg = _m.group(1).strip(" ,—–-") if _m else ""
+            if _seg:
+                _seg = _seg[0].upper() + _seg[1:]
+                _mv = re.search(r"в\s+([A-Za-z][\w-]{2,20})\s+в\s+(?:ТРК|ТРЦ|ТЦ)\b", desc)
+                if _mv and _mv.group(1) not in _seg:
+                    _seg += " в " + _mv.group(1)
+                if 8 <= len(_seg) <= 90:
+                    t = _seg
+            elif re.search(r"главн\w*\s+ёлк|засияет\s+[^.]{0,30}красавиц", desc, re.I):
+                t = "Открытие главной ёлки" + ((" в " + _city_in(city)) if city else "")
+
+    # 9) 长导语：截到第一句 / "Напоминаем"
+    if len(t) > 90:
+        _sp = re.split(r"\s+(?=Напоминаем\b|На\s+участке\b)", t)[0].strip()
+        if 25 <= len(_sp) < len(t):
+            t = _sp
+        _m = re.match(r"^(.{25,100}?(?:[.!?]|»))\s+[А-ЯЁA-Z«\"]", t)
+        if _m and len(_m.group(1).strip()) >= 25:
+            t = _m.group(1).strip()
+
+    # 10) 原有导语提取："В субботу … пройдёт …"
+    if len(t) > 60:
+        _m = re.search(r"((?:В|На|Сегодня|Завтра)\s+(?:субботу|воскресенье|пятницу|четверг|среду|"
+                       r"понедельник|выходных)[^.!?]{0,40}?(?:пройд[её]т|состоится|откро[её]тся|"
+                       r"начн[её]тся)[^.!?]{0,90})", t)
+        if _m:
+            _seg = _m.group(1).strip()
+            if len(_seg) >= 25:
+                t = _seg
+    return t.strip()
+
+
+_INFO_EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d\u2B00-\u2BFF\u2190-\u21FF]+")
+
+
+def _info_clean(s):
+    """信息标题/正文清理：keycap 数字还原、去 emoji、压缩空白。"""
+    s = re.sub(r"([0-9])\ufe0f?\u20e3", r"\1", s or "")
+    s = _INFO_EMOJI_RE.sub(" ", s)
+    s = re.sub(r"[\s\u2000-\u206F\u2B00-\u2BFF\uFE0F\u20E3\u2190-\u21FF]+", " ", s)
+    s = re.sub(r"^[\s\u2000-\u206F\u2B00-\u2BFF\uFE0F\u20E3\u2190-\u21FF]+", "", s)
+    s = re.sub(r"\s+", " ", s).strip(" ·•-—–\t")
+    return s
+
+
+def improve_info_title(title, desc="", city="", posted_at=""):
+    """把日期 emoji / 通知式 / 预告式等低质量信息标题改成可读的一句话。"""
+    orig = (title or "").strip()
+    t = _info_clean(orig)
+    d = _info_clean(desc)
+    if not t:
+        return orig
+    low = (t + " " + d).lower()
+    letters = len(re.findall(r"[А-Яа-яЁёA-Za-z]", t))
+    weak = bool(
+        letters < 12
+        or re.match(r"^(?:К\s+СВЕДЕНИЮ|Внимание\b|Торжественное\s+открытие|"
+                    r"В\s+связи\s+с\s+проведением\s+мероприятий|В\s+Лиде\s+начинаются|"
+                    r"Оранжевый\s+уровень|Сегодня\s*[-–—]|Сегодня\s+(?:большое\s+)?(?:отключен|воды|ремонтн)|"
+                    r"Минус\s+одна|Вы\s+просили|"
+                    r"Что\s+будет|А\s+вы\s+знали|Как\s+вам)", t, re.I)
+        or re.match(r"^\d{1,2}\.\d{1,2}\.\d{4}", t)
+    )
+    if not weak:
+        if len(t) > 90:
+            _sp = re.split(r"\s+(?=Напоминаем\b|На\s+участке\b)", t)[0].strip()
+            if 25 <= len(_sp) < len(t):
+                return util.one_line(_sp, 160)
+        return util.one_line(t, 160)
+    # 日期/时间
+    date_s = ""
+    m = re.search(r"(\d{1,2})[.](\d{1,2})[.](\d{4})", low)
+    if m:
+        date_s = f"{int(m.group(1)):02d}.{int(m.group(2)):02d}.{m.group(3)}"
+    else:
+        m = re.search(r"(\d{1,2})\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)", low)
+        if m:
+            date_s = f"{int(m.group(1))} {m.group(2)}"
+    if not date_s and posted_at:
+        try:
+            date_s = f"{posted_at[8:10]}.{posted_at[5:7]}.{posted_at[0:4]}"
+        except Exception:
+            date_s = ""
+    time_s = ""
+    m = re.search(r"(\d{1,2})[:.](\d{2})\s*(?:до|[-–—])\s*(\d{1,2})[:.](\d{2})", low)
+    if m and 0 <= int(m.group(1)) <= 23 and 0 <= int(m.group(3)) <= 24:
+        time_s = f"с {int(m.group(1)):02d}:{m.group(2)} до {int(m.group(3)):02d}:{m.group(4)}"
+    else:
+        m = re.search(r"(?:до|[-–—])\s*(\d{1,2})[:.](\d{2})", low)
+        if m and 0 <= int(m.group(1)) <= 24:
+            time_s = f"до {int(m.group(1)):02d}:{m.group(2)}"
+    pref = f"{city}: " if city else ""
+    seg = " ".join(x for x in (date_s, time_s) if x)
+    base = ""
+    if re.search(r"водоснабж|воды\s+не\s+будет|отключен\w*\s+вод", low):
+        base = (seg + " не будет воды") if seg else "отключение водоснабжения"
+    elif re.search(r"уровень\s+опасност|гидрометеоролог|гололед|гололедиц|сильный\s+снег|мокрый\s+снег|метел|мороз", low):
+        phen = []
+        if re.search(r"сильный\s+снег", low):
+            phen.append("сильный снег")
+        elif re.search(r"снег", low):
+            phen.append("снег")
+        if re.search(r"гололед|гололедиц", low):
+            phen.append("гололедица")
+        if not phen:
+            phen = ["сложные погодные условия"]
+        verb = "ожидаются" if len(phen) > 1 else "ожидается"
+        base = (seg + " " + verb + " " + " и ".join(phen)) if seg else ("внимание: " + " и ".join(phen))
+        if re.search(r"оранжев", low):
+            base += " (оранжевый уровень)"
+    elif re.search(r"проверк\w*\s+(?:систем\w*\s+)?оповещени|сирен", low):
+        base = (seg + " проверка системы оповещения") if seg else "проверка системы оповещения"
+    elif re.search(r"огранич\w*\s+движени|перекрыт|перекроют|пешеходн|объезд|"
+                   r"закрыт\w*\s+для\s+движени|движени\w*\s+общественн|пл\.?\s*ленина", low):
+        if re.search(r"расписани|маршрут", low) and not re.search(
+                r"перекрыт|огранич\w*\s+движени|пешеходн|объезд|закрыт", low):
+            base = (seg + " изменения в расписании транспорта") if seg else "изменения в расписании транспорта"
+        else:
+            base = (seg + " ограничат движение транспорта") if seg else "ограничение движения транспорта"
+    elif re.search(r"расписани|маршрут|остановочн|рейс|автобус", low):
+        base = (seg + " изменения в расписании транспорта") if seg else "изменения в расписании транспорта"
+    if base:
+        out = (pref + base).strip()
+        return util.one_line(out[0].upper() + out[1:] if out else out, 140)
+    # 通用兜底：取正文中不同于原标题的第一句
+    cands = [x.strip() for x in re.split(r"(?<=[.!?])\s+", d) if x.strip()]
+    pick = ""
+    for cand in cands:
+        cand = re.sub(r"^(?:К\s+СВЕДЕНИЮ\s+ПАССАЖИРОВ[!.]*|Внимание[!.]*|[-–—])\s*", "", cand, flags=re.I).strip()
+        if len(cand) >= 15 and util.norm_key(cand)[:24] != util.norm_key(t)[:24]:
+            pick = cand
+            break
+    if not pick and cands:
+        pick = cands[0]
+    if pick and len(pick) >= 12:
+        return util.one_line(pick[:130], 140)
+    return util.one_line(t, 140)
+
+
 def clean_infos(infos, ref_dt=None):
-    """法规栏清理：剔除新闻/个案/广告误收；按最新规则重判分类。"""
+    """法规栏清理：改善标题、剔除新闻/个案/广告误收、过期清理、重判分类。"""
+    from datetime import date as _date
+    ref_d = (ref_dt or util.now_minsk())
+    if hasattr(ref_d, "date"):
+        ref_d = ref_d.date()
     kept, dropped, cat_fixed = [], [], 0
     for i in infos:
+        i = dict(i)
+        old_title = i.get("title") or ""
+        i["title"] = improve_info_title(old_title, i.get("description") or "",
+                                        i.get("city") or "", i.get("posted_at") or "")
         blob = (i.get("title") or "") + " " + (i.get("description") or "")
         if extract.INFO_SPAM_RE.search(blob):
             dropped.append(i)
@@ -251,13 +496,37 @@ def clean_infos(infos, ref_dt=None):
         except Exception:
             cat = None
         low = blob.lower()
-        if (cat is None or cat in ("checks", "traffic")):
+        if cat is None or cat in ("checks", "traffic"):
             if "пункт пропуска" in low:
                 cat = "law"
             elif "запрет" in low and ("выход" in low or "ловл" in low or "лед" in low):
                 cat = "law"
+        # 过期清理：天气预警 3 天、警报测试 2 天、路况 10 天、检查/交规 12 天、法律 30 天
+        posted = (i.get("posted_at") or "")[:10]
+        expired = False
+        if posted:
+            try:
+                age = (ref_d - _date.fromisoformat(posted)).days
+            except Exception:
+                age = 0
+            eff_cat = cat or i.get("category") or ""
+            if re.search(r"уровень\s+опасност|гидрометеоролог|гололед|гололедиц|сильный\s+снег|мокрый\s+снег",
+                         low) and eff_cat in ("traffic", "checks"):
+                expired = age > 2
+            elif re.search(r"проверк\w*\s+(?:систем\w*\s+)?оповещени|сирен", low):
+                expired = age > 1
+            elif re.search(r"водоснабж|воды\s+не\s+будет|отключен\w*\s+вод", low):
+                expired = age > 2
+            elif eff_cat == "law":
+                expired = age > 30
+            elif eff_cat in ("checks", "traffic"):
+                expired = age > 12
+            else:
+                expired = age > 10
+        if expired:
+            dropped.append(i)
+            continue
         if cat and cat != i.get("category"):
-            i = dict(i)
             i["category"] = cat
             cat_fixed += 1
         kept.append(i)
@@ -297,7 +566,8 @@ def _title_rank(t):
         return -20.0
     score = 0.0
     if re.match(r"(?i)^(расписание|дата|время|адрес|вход|билет|стоимость|начало|место|"
-                r"телефон|контакты|внимание)", s):
+                r"телефон|контакты|внимание|возрастной\s+ценз|режисс|художник|композитор|"
+                r"продолжительн|язык\s+спектакл|жанр|описание|цена|стоимость)", s):
         score -= 10
     if extract._title_is_date_only(s):
         score -= 8
@@ -561,35 +831,13 @@ def build(cfg):
             _title_fixed += 1
     if _title_fixed:
         util.log(f"标题清理：{_title_fixed} 条标题已规范化")
-    # 标题优化（历史库）：CTA/纯日期标题 → 从正文选更像标题的一行；导语式标题提取活动句
+    # 标题优化（历史库 + 新增）：CTA/导语式标题提取活动名；长导语截句；清理 emoji/日期尾巴
     _title_cta = 0
     for e in events:
         _t = (e.get("title") or "").strip()
-        _clean_t = re.sub(r"^[^0-9A-Za-zА-Яа-яЁё]+", "", _t)
-        _desc = e.get("description") or ""
-        _better = None
-        _t2 = re.sub(r"\s*[-–—]\s*\d{1,2}\s+[^\d]{3,24}\s*,?\s*\d{1,2}:\d{2}"
-                     r"(?:\s*,\s*\d{1,2}:\d{2})*\s*$", "", _t).strip()
-        if _t2 and _t2 != _t and len(_t2) >= 3:
-            _better = _t2
-        if re.search(r"Расписани[ея]\s*:", _t):
-            _cut = re.split(r"\s*Расписани[ея]\s*:", _t)[0].strip()
-            if len(_cut) >= 12:
-                _better = _cut
-        if not _better and (re.match(r"^(?:всем|жд[её]м\s+вас|приходите|не\s+пропустите|добро\s+пожаловать)",
-                    _clean_t, re.I) or extract._title_is_date_only(_t)):
-            _alt = extract.best_title_from_text(_desc)
-            if _alt and not extract._title_is_date_only(_alt) and len(_alt) >= 12:
-                _better = extract.strip_age(extract.make_title(_alt, fallback=_t))
-        if not _better:
-            _m = re.search(
-                r"((?:В|На|Сегодня|Завтра)\s+(?:субботу|воскресенье|пятницу|четверг|среду|"
-                r"понедельник|выходных)[^.!?]{0,40}?(?:пройд[её]т|состоится|откро[её]тся|"
-                r"начн[её]тся)[^.!?]{0,90})", _t)
-            if _m and len(_t) > 60:
-                _better = _m.group(1).strip()
-        if _better and _better != _t:
-            e["title"] = _better
+        _new = improve_event_title(_t, e.get("description") or "", e.get("city") or "")
+        if _new and _new != _t:
+            e["title"] = _new
             _title_cta += 1
     if _title_cta:
         util.log(f"标题修正：{_title_cta} 条标题已从正文优化")
