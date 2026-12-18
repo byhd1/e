@@ -81,7 +81,8 @@
       "block_sources": []
     },
     "history_days": 90,
-    "infos_limit": 200
+    "infos_limit": 200,
+    "public_url": "https://byhd1.github.io/e/"
   },
   "sources": [
     {
@@ -673,7 +674,14 @@
       },
       "request": {
         "timeout": 45,
-        "retries": 3
+        "retries": 3,
+        "headers": {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+          "Accept": "application/json, text/plain, */*"
+        }
+      },
+      "fallback": {
+        "source": "mdrama-alt"
       }
     },
     {
@@ -709,6 +717,25 @@
           "price": ".//div[contains(@class,'text-nowrap')]",
           "venue": ".//div[contains(@class,'text-gray-1')]",
           "url": "@href"
+        }
+      }
+    },
+    {
+      "id": "mdrama-alt",
+      "name": "Могилёвский областной драматический театр (www)",
+      "type": "site",
+      "url": "https://www.mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc",
+      "city": "Могилёв",
+      "venue": "Могилёвский областной драматический театр",
+      "default_category": "theater",
+      "price_hint": "paid",
+      "enabled": false,
+      "parser": {
+        "mode": "wpjson",
+        "fields": {
+          "title": "title.rendered",
+          "content": "content.rendered",
+          "url": "link"
         }
       }
     }

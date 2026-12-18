@@ -368,6 +368,52 @@ def test_title_and_info_cleanup():
     assert len(dropped) == 7
 
 
+def test_assets_seo_modal():
+    import json
+    from src import build_site
+    cfg = json.load(open(ROOT + "/config/config.json", encoding="utf-8"))
+    assert cfg["settings"].get("public_url") == "https://byhd1.github.io/e/"
+    by = {s["id"]: s for s in cfg["sources"]}
+    md = by["mdrama-by"]
+    assert md.get("fallback", {}).get("source") == "mdrama-alt"
+    assert by["mdrama-alt"].get("enabled") is False
+    assert sum(1 for s in cfg["sources"] if s.get("enabled", True)) == 38
+
+    ad = ROOT + "/src/assets"
+    for f in ("favicon.svg", "og-image.png", "apple-touch-icon.png", "icon-192.png",
+              "icon-512.png", "manifest.webmanifest", "robots.txt", "sitemap.xml"):
+        p = os.path.join(ad, f)
+        assert os.path.isfile(p) and os.path.getsize(p) > 20, f
+
+    tpl = open(ROOT + "/src/template.html", encoding="utf-8").read()
+    for k in ('id="evOverlay"', 'id="quickChips"', 'id="nyBanner"', "__PUBLIC_URL__",
+              "__JSONLD__", "function buildICS", "function openEventModal", "renderEventModal"):
+        assert k in tpl, k
+    assert "__EVENT_DETAILS__" not in tpl
+    for k in ("openSource", "addToCalendar", "shareEvent", "eventLinkCopied", "collectionNewYear",
+              "weekendChip", "nyBannerSub", "seeCollection", "mapLabel", "close"):
+        assert (k + ":") in tpl, k
+
+    ld = build_site._build_jsonld([
+        {"id": "abc123", "t": "Тест", "d": "2026-12-20", "sd": "2026-12-20", "e": "2026-12-20",
+         "tm": "19:00", "v": "Дворец", "a": "ул. Ленина, 1", "c": "Минск",
+         "u": "https://example.com/e", "ds": "Описание", "f": 0},
+        {"id": "def456", "t": "Бесплатно", "d": "2026-12-21", "sd": "", "e": "", "tm": "",
+         "v": "", "a": "", "c": "Гомель", "u": "", "ds": "", "f": 1},
+    ], cfg["settings"], "https://byhd1.github.io/e/", "2026-12-18")
+    assert ld["@context"] == "https://schema.org"
+    assert [g["@type"] for g in ld["@graph"]] == ["WebSite", "ItemList"]
+    items = ld["@graph"][1]["itemListElement"]
+    assert len(items) == 2 and items[0]["item"]["startDate"] == "2026-12-20T19:00"
+    assert items[1]["item"]["offers"]["price"] == "0"
+    assert items[1]["item"]["url"].startswith("https://byhd1.github.io/e/?event=def456")
+
+    gs = open(ROOT + "/tools/github_setup.py", encoding="utf-8").read()
+    assert '".png"' in gs and "assets" in gs
+    # 弹窗/发现/分享的 CDP 回归脚本与资源说明
+    assert os.path.isfile(ROOT + "/tests/_cdp_r4_discovery_modal_test.js")
+
+
 if __name__ == "__main__":
     test_long_merge()
     test_titles_similar()
@@ -378,4 +424,5 @@ if __name__ == "__main__":
     test_pipeline_helpers()
     test_infos_and_fallback()
     test_title_and_info_cleanup()
-    print("去重/城市/场馆地址/分类URL/采集规则/法规清理/来源兜底/标题清理测试通过：9 组用例")
+    test_assets_seo_modal()
+    print("去重/城市/场馆地址/分类URL/采集规则/法规清理/来源兜底/标题清理/资源与SEO测试通过：10 组用例")

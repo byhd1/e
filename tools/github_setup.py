@@ -37,8 +37,9 @@ INCLUDE_FILES = [
     "tests/test_classify.py",
     "tests/test_schedule.py",
     "tests/test_dedupe.py",
+    "tests/_cdp_r4_discovery_modal_test.js",
 ]
-BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3"}
+BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3", ".png"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
                   ".github/workflows/update.yml"]
 SKIP_PARTS = {"__pycache__", "data", "site", "tests"}
@@ -69,7 +70,9 @@ def collect_files():
                 continue
             if SKIP_PARTS & set(p.parts):
                 continue
-            if p.suffix in (".pyc", ".png", ".zip", ".db"):
+            if p.suffix in (".pyc", ".zip", ".db"):
+                continue
+            if p.suffix == ".png" and "assets" not in p.parts:
                 continue
             if p.name in SKIP_NAMES:
                 continue

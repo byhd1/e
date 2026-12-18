@@ -344,9 +344,9 @@ def main():
                 test_dedupe.test_city_adjectives, test_dedupe.test_venue_addresses,
                 test_dedupe.test_url_merge, test_dedupe.test_url_category_and_title,
                 test_dedupe.test_pipeline_helpers, test_dedupe.test_infos_and_fallback,
-                test_dedupe.test_title_and_info_cleanup):
+                test_dedupe.test_title_and_info_cleanup, test_dedupe.test_assets_seo_modal):
         _fn()
-    print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则 9 组）")
+    print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
 
 
 if __name__ == "__main__":

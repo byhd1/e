@@ -1,0 +1,29 @@
+{
+  "name": "Календарь событий Беларуси — афиша и поиск событий",
+  "short_name": "События BY",
+  "description": "Афиша Беларуси: концерты, спектакли, выставки, ярмарки, фестивали и события городов. Поиск, подборки, маршрут и законы.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

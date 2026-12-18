@@ -133,6 +133,18 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "newCountFmt": "Published today: {n}",
             "clearFilters": "Clear all filters",
             "browseAll": "Browse all events",
+            "openSource": "Open source page",
+            "addToCalendar": "Add to calendar",
+            "shareEvent": "Share event",
+            "eventLinkCopied": "Event link copied",
+            "close": "Close",
+            "eventDetails": "Event details",
+            "mapLabel": "Map",
+            "collectionNewYear": "New Year & Christmas",
+            "newYearChip": "New Year",
+            "weekendChip": "Weekend",
+            "nyBannerSub": "Trees, shows, fairs & concerts",
+            "seeCollection": "See all",
             "tripToolsCollapse": "Collapse",
             "tripToolsExpand": "Expand",
             "tripRemoved": "Removed from trip",
@@ -462,6 +474,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     subtitle = settings.get("site_subtitle", "自动汇总场馆官网与 Telegram 频道")
     gen_time = util.now_minsk().strftime("%Y-%m-%d %H:%M")
     today = util.now_minsk().date().isoformat()
+    public_url = str(settings.get("public_url") or "https://byhd1.github.io/e/").rstrip("/") + "/"
+    jsonld = _jsonld_for_script(_build_jsonld(rows, settings, public_url, today))
     upcoming = sum(1 for r in rows if (r["e"] or r["d"]) >= today)
 
     tpl_path = util.ROOT / "src" / "template.html"
@@ -492,6 +506,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     html = (tpl
             .replace("__SITE_TITLE__", _esc_html(title))
             .replace("__SITE_SUBTITLE__", _esc_html(subtitle))
+            .replace("__PUBLIC_URL__", _esc_html(public_url))
+            .replace("__JSONLD__", jsonld)
             .replace("__GEN_TIME__", gen_time)
             .replace("__TOTAL__", str(len(rows)))
             .replace("__UPCOMING__", str(upcoming))
@@ -511,7 +527,64 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
 
     util.save_json(util.SITE_DIR / "data.json", rows)
     _write_csv(util.SITE_DIR / "events.csv", rows)
+    # 静态资源（favicon / OG 图 / manifest / robots / sitemap）同时写入 site 与 docs
+    assets_src = util.ROOT / "src" / "assets"
+    if assets_src.exists():
+        import shutil as _shutil
+        for _d in (util.SITE_DIR, util.ROOT / "docs"):
+            try:
+                _d.mkdir(parents=True, exist_ok=True)
+                for _p in assets_src.iterdir():
+                    if _p.is_file():
+                        _shutil.copy2(_p, _d / _p.name)
+            except Exception:
+                pass
     return index_path
+
+
+def _build_jsonld(rows, settings, public_url, today):
+    """WebSite + ItemList(Event) 结构化数据，便于搜索与分享收录。"""
+    title = settings.get("site_title") or "Календарь событий Беларуси"
+    desc = settings.get("site_subtitle") or "Афиша Беларуси: концерты, спектакли, выставки, ярмарки и фестивали"
+    future = [r for r in rows if (r.get("e") or r.get("d") or "") >= today]
+    items = []
+    for i, r in enumerate(future[:24], 1):
+        start = r.get("sd") or r.get("d") or ""
+        end = r.get("e") or r.get("d") or ""
+        sd = start + ("T" + r["tm"] if (r.get("tm") and start == end) else "")
+        loc = {"@type": "Place", "name": r.get("v") or r.get("c") or "Беларусь",
+               "address": {"@type": "PostalAddress", "addressLocality": r.get("c") or "",
+                           "streetAddress": r.get("a") or "", "addressCountry": "BY"}}
+        ev = {"@type": "Event", "name": r.get("t") or "", "startDate": sd,
+              "eventStatus": "https://schema.org/EventScheduled",
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "location": loc,
+              "url": r.get("u") or (public_url + "?event=" + r.get("id", "")),
+              "description": (r.get("ds") or "")[:220]}
+        if end and end != start:
+            ev["endDate"] = end
+        if r.get("f") == 1:
+            ev["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "BYN",
+                            "availability": "https://schema.org/InStock"}
+        items.append({"@type": "ListItem", "position": i, "item": ev})
+    graph = [
+        {"@type": "WebSite", "@id": public_url + "#website", "url": public_url,
+         "name": title, "description": desc, "inLanguage": "ru",
+         "potentialAction": {"@type": "SearchAction",
+                             "target": {"@type": "EntryPoint",
+                                        "urlTemplate": public_url + "?q={search_term_string}"},
+                             "query-input": "required name=search_term_string"},
+         "publisher": {"@type": "Organization", "name": "ByEvents", "url": public_url}},
+        {"@type": "ItemList", "@id": public_url + "#events",
+         "name": "Ближайшие события Беларуси", "numberOfItems": len(items),
+         "itemListElement": items},
+    ]
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def _jsonld_for_script(obj):
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    return s.replace("</", "<\\/").replace("<!--", "<\\!--")
 
 
 def _esc_html(s):

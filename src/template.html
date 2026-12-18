@@ -8,6 +8,21 @@
 <meta property="og:description" content="Афиша событий Беларуси: концерты, спектакли, выставки, ярмарки и фестивали. Обновляется каждый час.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="__PUBLIC_URL__">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:url" content="__PUBLIC_URL__">
+<meta property="og:site_name" content="Календарь событий Беларуси">
+<meta property="og:image" content="__PUBLIC_URL__og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__SITE_TITLE__">
+<meta name="twitter:description" content="Афиша Беларуси: концерты, спектакли, выставки, ярмарки и фестивали. Поиск по всей стране, подборки, маршрут и законы.">
+<meta name="twitter:image" content="__PUBLIC_URL__og-image.png">
+<script type="application/ld+json">__JSONLD__</script>
 <title>__SITE_TITLE__</title>
 <style>
   :root{
@@ -496,6 +511,91 @@
   .hero-bar .lang-switch select{max-width:104px !important;font-size:11px !important;padding:6px 7px !important}
   .hero-top,.hero-stats{flex-wrap:wrap !important}
 }
+
+  /* ===================== 品牌 / 发现入口 / 活动详情（2026-12 升级） ===================== */
+  .brand-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#b9cdfb}
+  .brand-mark{display:inline-flex;width:26px;height:26px;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.28);flex:0 0 auto}
+  .brand-mark svg{display:block}
+  .quick-chips{display:flex;gap:7px;margin-top:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0 3px}
+  .quick-chips::-webkit-scrollbar{display:none}
+  .qchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid #dbe3f0;background:#fff;color:#1e293b;font:600 12.5px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all .15s;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .qchip:hover{border-color:#93b4f8;background:#f5f8ff;color:#1d4ed8}
+  .qchip.on{background:linear-gradient(120deg,#1d4ed8,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px rgba(37,99,235,.7)}
+  .qchip .qi{font-size:14px;line-height:1}
+  .quick-links{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:3px}
+  .quick-links::-webkit-scrollbar{display:none}
+  .quick-links > *{flex:0 0 auto}
+  .ny-banner{margin-top:10px}
+  .ny-banner[hidden]{display:none !important}
+  .ny-banner-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border:0;border-radius:15px;cursor:pointer;text-align:left;color:#fff;font-family:inherit;background:linear-gradient(115deg,#172554 0%,#1d4ed8 48%,#6d28d9 100%);box-shadow:0 12px 28px -18px rgba(29,78,216,.9);position:relative;overflow:hidden}
+  .ny-banner-btn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 46%),radial-gradient(circle at 4% 120%,rgba(220,38,38,.35),transparent 42%);pointer-events:none}
+  .ny-banner-btn > *{position:relative;z-index:1}
+  .ny-ico{font-size:26px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+  .ny-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .ny-txt b{font-size:14.5px;font-weight:800;letter-spacing:.01em}
+  .ny-txt small{font-size:11.5px;color:#dbeafe;font-weight:500}
+  .ny-go{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:999px}
+  .made{margin:18px 0 6px;text-align:center;font-size:12px;color:#94a3b8;letter-spacing:.01em}
+  .card{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  .card:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 16px 34px -22px rgba(15,23,42,.32);border-color:#d6e2f8}
+  .card:focus-within{box-shadow:0 0 0 3px rgba(79,110,247,.22)}
+  .card-title:hover{color:#1d4ed8;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+  a.src{text-decoration:none}
+  a.src:hover{color:#1d4ed8;text-decoration:underline}
+  body.modal-open{overflow:hidden}
+  .ev-overlay{position:fixed;inset:0;z-index:80;background:rgba(7,13,28,.56);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:22px;animation:evFade .16s ease both}
+  .ev-overlay[hidden]{display:none !important}
+  .ev-modal{width:min(680px,100%);max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:22px;box-shadow:0 30px 90px -24px rgba(2,8,26,.6);padding:22px 24px 18px;outline:none;animation:evPop .2s cubic-bezier(.2,.8,.3,1) both;border:1px solid rgba(255,255,255,.6)}
+  .ev-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .ev-top .pill{margin:0}
+  .ev-price{font-size:12px;font-weight:800;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px}
+  .ev-close{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;transition:all .15s}
+  .ev-close:hover{background:#fee2e2;border-color:#fecaca;color:#b91c1c}
+  .ev-title{font-size:clamp(20px,3.2vw,27px);line-height:1.22;letter-spacing:-.015em;margin:0 0 14px;color:#0b1220;overflow-wrap:anywhere}
+  .ev-meta{display:flex;flex-direction:column;gap:10px;padding:13px 14px;border:1px solid #e9eef7;border-radius:15px;background:linear-gradient(180deg,#fbfcff,#f5f8ff);margin-bottom:14px}
+  .ev-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#1e293b}
+  .ev-row .ev-ico{flex:0 0 auto;width:20px;text-align:center;font-size:15px;line-height:1.35}
+  .ev-row b{font-weight:700;color:#0f172a}
+  .ev-row small{color:#64748b;font-size:12px;display:block;margin-top:1px}
+  .ev-addr{color:#475569;font-size:13px;margin-top:3px;display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+  .ev-addr .copy-btn{width:24px;height:24px;vertical-align:middle;margin-top:-2px}
+  .ev-maps{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+  .ev-maplink{font-size:12px;font-weight:600;color:#1d4ed8;text-decoration:none;background:#eef4ff;border:1px solid #dbe7ff;padding:4px 9px;border-radius:9px}
+  .ev-maplink:hover{background:#e0ebff}
+  .ev-desc{font-size:14px;line-height:1.65;color:#334155;white-space:pre-line;overflow-wrap:anywhere;margin:0 2px 16px;max-height:230px;overflow:auto;padding-right:4px}
+  .ev-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .ev-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid #dbe3f0;background:#fff;color:#1e293b;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:all .15s;white-space:nowrap}
+  .ev-btn:hover{border-color:#93b4f8;background:#f5f8ff;color:#1d4ed8}
+  .ev-btn.primary{background:linear-gradient(120deg,#1d4ed8,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 10px 22px -14px rgba(37,99,235,.8)}
+  .ev-btn.primary:hover{filter:brightness(1.06);color:#fff}
+  .ev-btn.added{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+  .ev-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed #e8edf6;font-size:12px;color:#64748b}
+  .ev-report{color:#64748b;text-decoration:none;font-weight:600}
+  .ev-report:hover{color:#b91c1c}
+  .ev-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#94a3b8}
+  @keyframes evFade{from{opacity:0}to{opacity:1}}
+  @keyframes evPop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  @media (max-width:720px){
+    .brand-kicker{font-size:10px;letter-spacing:.12em;margin-bottom:8px}
+    .qchip{padding:7px 11px;font-size:12px}
+    .ny-banner-btn{padding:9px 12px;gap:9px;border-radius:13px}
+    .quick-links{margin-top:8px}
+    .ny-ico{font-size:22px}
+    .ny-txt b{font-size:13px}
+    .ny-txt small{font-size:10.5px}
+    .ny-go{font-size:11px;padding:5px 8px}
+    .ev-overlay{padding:0;align-items:flex-end}
+    .ev-modal{width:100%;max-height:90vh;border-radius:22px 22px 0 0;padding:18px 17px calc(16px + env(safe-area-inset-bottom,0px));animation:evSheet .22s cubic-bezier(.2,.8,.3,1) both}
+    .ev-title{font-size:21px}
+    .ev-actions{gap:7px}
+    .ev-btn{flex:1 1 calc(50% - 7px);padding:11px 10px;font-size:12.5px}
+    .ev-btn.primary{flex-basis:100%}
+    .ev-desc{max-height:34vh}
+  }
+  @keyframes evSheet{from{opacity:.4;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .ev-overlay,.ev-modal,.card{animation:none !important;transition:none !important;transform:none !important}
+  }
 </style>
 </head>
 <body data-gen="__GEN_TIME__">
@@ -511,6 +611,10 @@
     </div>
     <div class="hero-top">
       <div>
+        <div class="brand-kicker">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="26" height="26"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#0b1220"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bm)"/><rect x="14" y="17" width="36" height="32" rx="6" fill="none" stroke="#fff" stroke-width="3.2"/><path d="M14 27h36" stroke="#fff" stroke-width="3.2"/><path d="M22 12v8M42 12v8" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M32 32v10M27.5 34.5l9 5M36.5 34.5l-9 5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="49" cy="16" r="7" fill="#dc2626"/><path d="M49 12v8M45 16h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span>BY EVENTS · АФІША БЕЛАРУСІ</span>
+        </div>
         <h1 id="siteTitle">__SITE_TITLE__</h1>
         <p class="sub" id="subLine"></p>
         <p class="hero-quote" id="heroQuote"></p>
@@ -539,6 +643,7 @@
       <button class="tab" type="button" data-tab="trip" id="tabTripBtn">🧳 Мой маршрут</button>
       <button class="tab" type="button" data-tab="info" id="tabInfoBtn">📌 Законы и правила</button>
     </div>
+    <div class="quick-chips events-only" id="quickChips" role="group" aria-label="Подборки и быстрые фильтры"></div>
     <div class="quick-links">
       <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
         🚆 <span data-i18n="trainTickets">Железнодорожные билеты</span>
@@ -615,6 +720,13 @@
     </div>
   </section>
 
+  <div class="ny-banner events-only" id="nyBanner" hidden>
+    <button type="button" class="ny-banner-btn" id="nyBannerBtn">
+      <span class="ny-ico" aria-hidden="true">🎄</span>
+      <span class="ny-txt"><b id="nyBannerTitle"></b><small id="nyBannerSub"></small></span>
+      <span class="ny-go" id="nyBannerGo"></span>
+    </button>
+  </div>
   <div class="meta-row" id="metaRow">
     <div id="countLine"></div>
     <a href="events.csv" download id="csvLink">导出 CSV ↓</a>
@@ -720,7 +832,12 @@
   </details>
   <p class="fine" id="fine1"></p>
   <p class="fine" id="fine2"></p>
+  <p class="made">Зроблена з <span aria-hidden="true">❤️</span> для Беларусі · Сделано с любовью для Беларуси</p>
 </footer>
+
+<div id="evOverlay" class="ev-overlay" hidden>
+  <div class="ev-modal" role="dialog" aria-modal="true" aria-labelledby="evTitle" aria-label="О событии" tabindex="-1"></div>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -843,6 +960,18 @@
       tabInfo: "法律法规", auditTitle: "自动审核日志", auditIntro: "以下内容被自动规则拦截，不会显示在网站上。如发现误判，请点活动卡片右下角 ⚑ 反馈。", auditEmpty: "目前没有被拦截的内容", report: "举报/反馈", tabNew: "新活动",
       newTitle: "新活动（今日发布）", newEmpty: "今天暂无新发布的活动",
       newSub: "按城市分组 · 仅显示今天发布的活动", newCountFmt: "今日发布 {n} 个活动",
+      openSource: "打开来源页面",
+      addToCalendar: "添加到日历",
+      shareEvent: "分享活动",
+      eventLinkCopied: "活动链接已复制",
+      close: "关闭",
+      eventDetails: "活动详情",
+      mapLabel: "地图",
+      collectionNewYear: "新年与圣诞",
+      newYearChip: "新年",
+      weekendChip: "周末",
+      nyBannerSub: "圣诞树、演出、集市与音乐会",
+      seeCollection: "查看全部",
       clearFilters: "清除全部筛选",
       browseAll: "浏览全部活动",
       tripToolsCollapse: "收起",
@@ -978,6 +1107,18 @@
       tabInfo: "Законы и правила", auditTitle: "Журнал автомодерации", auditIntro: "Эти записи отфильтрованы автоматическими правилами. Если это ошибка — нажмите ⚑ на карточке события.", auditEmpty: "Пока ничего не заблокировано", report: "Сообщить о проблеме", tabNew: "Новое",
       newTitle: "Новое сегодня", newEmpty: "Сегодня новых публикаций нет",
       newSub: "Сгруппировано по городам · только опубликованные сегодня", newCountFmt: "Опубликовано сегодня: {n}",
+      openSource: "Открыть источник",
+      addToCalendar: "В календарь",
+      shareEvent: "Поделиться",
+      eventLinkCopied: "Ссылка на событие скопирована",
+      close: "Закрыть",
+      eventDetails: "О событии",
+      mapLabel: "Карта",
+      collectionNewYear: "Новый год и Рождество",
+      newYearChip: "Новый год",
+      weekendChip: "Выходные",
+      nyBannerSub: "Ёлки, спектакли, ярмарки и концерты",
+      seeCollection: "Смотреть все",
       clearFilters: "Сбросить фильтры",
       browseAll: "Смотреть все события",
       tripToolsCollapse: "Свернуть",
@@ -1114,6 +1255,18 @@
       tabInfo: "Laws & rules", auditTitle: "Auto-moderation log", auditIntro: "These items were filtered out by automatic rules. If it is a mistake, tap ⚑ on the event card.", auditEmpty: "Nothing blocked yet", report: "Report a problem", tabNew: "New",
       newTitle: "New today", newEmpty: "No events published today",
       newSub: "Grouped by city · only events published today", newCountFmt: "Published today: {n}",
+      openSource: "Open source page",
+      addToCalendar: "Add to calendar",
+      shareEvent: "Share event",
+      eventLinkCopied: "Event link copied",
+      close: "Close",
+      eventDetails: "Event details",
+      mapLabel: "Map",
+      collectionNewYear: "New Year & Christmas",
+      newYearChip: "New Year",
+      weekendChip: "Weekend",
+      nyBannerSub: "Trees, shows, fairs & concerts",
+      seeCollection: "See all",
       clearFilters: "Clear all filters",
       browseAll: "Browse all events",
       tripToolsCollapse: "Collapse",
@@ -1250,6 +1403,18 @@
       tabInfo: "නීති හා රීති", auditTitle: "ස්වයංක්‍රීය පරීක්ෂාව", auditIntro: "මෙම අයිතම ස්වයංක්‍රීය නීති මගින් ඉවත් කර ඇත. වැරදීමක් නම් ⚑ ක්ලික් කරන්න.", auditEmpty: "තවම කිසිවක් අවහිර කර නැත", report: "ගැටලුවක් වාර්තා කරන්න", tabNew: "නව",
       newTitle: "අද නව සිදුවීම්", newEmpty: "අද නව ප‍්‍රකාශන නැත",
       newSub: "නගර අනුව · අද පළ කළ පමණි", newCountFmt: "අද පළ කළ: {n}",
+      openSource: "මූලාශ්‍ර පිටුව විවෘත කරන්න",
+      addToCalendar: "දින දර්ශනයට එක් කරන්න",
+      shareEvent: "සිදුවීම බෙදාගන්න",
+      eventLinkCopied: "සිදුවීමේ සබැඳිය පිටපත් කර ඇත",
+      close: "වසන්න",
+      eventDetails: "සිදුවීමේ විස්තර",
+      mapLabel: "සිතියම",
+      collectionNewYear: "නව වසර සහ නත්තල",
+      newYearChip: "නව වසර",
+      weekendChip: "සති අන්තය",
+      nyBannerSub: "නත්තල් ගස්, නාට්‍ය, වෙළඳපොළ සහ ප්‍රසංග",
+      seeCollection: "සියල්ල බලන්න",
       clearFilters: "සියලු පෙරහන් ඉවත් කරන්න",
       browseAll: "සියලු සිදුවීම් බලන්න",
       tripToolsCollapse: "හකුළන්න",
@@ -1386,6 +1551,18 @@
       tabInfo: "कानून और नियम", auditTitle: "स्वचालित समीक्षा लॉग", auditIntro: "ये आइटम स्वचालित नियमों से हटाए गए। गलती हो तो ⚑ पर क्लिक करें।", auditEmpty: "अभी कुछ भी ब्लॉक नहीं हुआ", report: "समस्या बताएं", tabNew: "नया",
       newTitle: "आज के नए कार्यक्रम", newEmpty: "आज कोई नया प्रकाशन नहीं",
       newSub: "शहर के अनुसार · केवल आज प्रकाशित", newCountFmt: "आज प्रकाशित: {n}",
+      openSource: "स्रोत पृष्ठ खोलें",
+      addToCalendar: "कैलेंडर में जोड़ें",
+      shareEvent: "इवेंट साझा करें",
+      eventLinkCopied: "इवेंट लिंक कॉपी हो गया",
+      close: "बंद करें",
+      eventDetails: "इवेंट विवरण",
+      mapLabel: "नक्शा",
+      collectionNewYear: "नया साल और क्रिसमस",
+      newYearChip: "नया साल",
+      weekendChip: "सप्ताहांत",
+      nyBannerSub: "क्रिसमस ट्री, शो, मेले और कॉन्सर्ट",
+      seeCollection: "सभी देखें",
       clearFilters: "सभी फ़िल्टर हटाएँ",
       browseAll: "सभी कार्यक्रम देखें",
       tripToolsCollapse: "समेटें",
@@ -1545,7 +1722,7 @@
     return c[cat] || c.other;
   }
 
-  var state = {q:"", date:"upcoming", cat:"all", city:"all", free:"all", src:"all",
+  var state = {q:"", date:"upcoming", cat:"all", city:"all", free:"all", src:"all", col:"all",
                tab:"events", icat:"all", icatCity:"all", from:"", to:"",
                ncity:"all", nfree:"all"};
   (function initFromURL(){
@@ -1557,7 +1734,11 @@
       if(p.get("city")) state.city = p.get("city");
       if(p.get("free")) state.free = p.get("free");
       if(p.get("src")) state.src = p.get("src");
+      if(p.get("col")) state.col = p.get("col");
       if(p.get("tab")) state.tab = p.get("tab");
+      var _ep = p.get("event") || "";
+      if(!_ep && /^#event=/.test(window.location.hash)) _ep = decodeURIComponent(window.location.hash.slice(7));
+      if(_ep) window.__pendingEvent = _ep;
       if(p.get("icat")) state.icat = p.get("icat");
       if(window.location.hash === "#info") state.tab = "info";
       if(window.location.hash === "#new") state.tab = "new";
@@ -1641,6 +1822,21 @@
     return true;
   }
   function inDateRange(e){ return inDateRangeFor(e, state.date); }
+  function colMatch(e, col){
+    col = col || state.col;
+    if(!col || col === "all") return true;
+    if(col === "ny"){
+      var hay = (e.t || "") + " " + (e.ds || "") + " " + (e.v || "");
+      return /(новогод|новый\s+год|рождеств|ёлк|елк|дед\s+мороз|снегурочк|каникул|31\s+декабря|7\s+января)/i.test(hay);
+    }
+    if(col === "weekend"){
+      var wd = TODAY.getDay();
+      var sat = wd === 0 ? addDays(TODAY, -1) : (wd === 6 ? TODAY : addDays(TODAY, 6 - wd));
+      var sun = addDays(sat, 1);
+      return e._start <= isoDate(sun) && e._end >= isoDate(sat);
+    }
+    return true;
+  }
   function queryMatch(e){
     if(!state.q) return true;
     var toks = norm(state.q).split(/\s+/).filter(Boolean);
@@ -1683,6 +1879,7 @@
     for(var i=0;i<DIMS.length;i++){
       if(!dimMatch(e, DIMS[i], state[DIMS[i]])) return false;
     }
+    if(!colMatch(e, state.col)) return false;
     return queryMatch(e);
   }
 
@@ -1799,7 +1996,7 @@
   }
   function cardHTML(e){
     var url = safeUrl(e.u);
-    var titleAttr = url ? ' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"' : "";
+    var evHref = "?event=" + encodeURIComponent(e.id);
     // 按当前语言选择已翻译的标题（没有翻译就显示俄语原文）
     var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : e.t;
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
@@ -1826,7 +2023,7 @@
     });
     var srcName = (isFeat ? "🎓 " : "") + srcLabel(e.s);
     return '<article class="card" data-id="'+esc(e.id)+'">'
-      + '<a class="card-title"'+titleAttr+'>'+esc(ttl)+"</a>"
+      + '<a class="card-title" href="'+esc(evHref)+'" data-eid="'+esc(e.id)+'">'+esc(ttl)+"</a>"
       + '<div class="card-info">'
       +   '<span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+esc(timeTxt)+"</span>"
       +   venue + addr + copyBtn
@@ -1835,7 +2032,7 @@
       + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
       + price
       + tripBtn
-      + '<span class="src" title="'+esc(srcName)+'">'+esc(srcName)+"</span>"
+      + (url ? '<a class="src" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(srcName)+'">'+esc(srcName)+'</a>' : '<span class="src" title="'+esc(srcName)+'">'+esc(srcName)+'</span>')
       + '<a class="card-report" href="'+esc(mailtoReport(e, ttl))+'" title="'+esc(t("report"))+'" aria-label="'+esc(t("report"))+'">⚑</a>'
       + "</div>"
       + "</article>";
@@ -1845,7 +2042,8 @@
     try{
       // 网址保持干净：只保留 #info 这样的锚点
       var hash = (state.tab === "info") ? "#info" : (state.tab === "new" ? "#new" : (state.tab === "trip" ? "#trip" : ""));
-      history.replaceState(null, "", window.location.pathname + hash);
+      var qs = window.__openEventId ? ("?event=" + encodeURIComponent(window.__openEventId)) : "";
+      history.replaceState(null, "", window.location.pathname + qs + hash);
     }catch(e){}
   }
 
@@ -1878,6 +2076,8 @@
       pair[0].setAttribute("role", "tab");
       pair[0].setAttribute("aria-selected", state.tab === pair[1] ? "true" : "false");
     });
+    var _qc = document.getElementById("quickChips");
+    if(_qc) _qc.style.display = isEvents ? "" : "none";
     var _ctl = document.querySelector(".controls");
     var _sbx = document.querySelector(".searchbox");
     if(_ctl) _ctl.classList.toggle("no-search", !isEvents);
@@ -2245,6 +2445,7 @@
 
   function activeFilterCount(){
     var n = 0;
+    if(state.col !== "all") n++;
     if(state.date !== "upcoming") n++;
     if(state.cat !== "all") n++;
     if(state.city !== "all") n++;
@@ -2283,6 +2484,8 @@
       fcr.hidden = !n;
       if(fsum && n){
         var parts = [];
+        if(state.col === "ny") parts.push(t("collectionNewYear"));
+        else if(state.col === "weekend") parts.push(t("weekendChip"));
         if(state.q) parts.push("«" + state.q.slice(0, 16) + "»");
         if(state.cat !== "all") parts.push(catLabel(state.cat));
         if(state.city !== "all") parts.push(cityLabel(state.city));
@@ -2294,7 +2497,7 @@
     }
   }
   function clearAllFilters(){
-    state.q = ""; state.date = "upcoming"; state.cat = "all"; state.city = "all";
+    state.q = ""; state.date = "upcoming"; state.cat = "all"; state.city = "all"; state.col = "all";
     state.free = "all"; state.src = "all"; state.from = ""; state.to = "";
     var q = document.getElementById("q"); if(q) q.value = "";
     var cb = document.getElementById("clearBtn"); if(cb) cb.classList.remove("show");
@@ -2333,7 +2536,7 @@
 
     document.getElementById("list").innerHTML = html;
     var countLine = DATA[LANG].count(rows.length);
-    var active = state.q || state.date!=="upcoming" || state.cat!=="all" || state.city!=="all" || state.free!=="all" || state.src!=="all" || state.from || state.to;
+    var active = state.q || state.col!=="all" || state.date!=="upcoming" || state.cat!=="all" || state.city!=="all" || state.free!=="all" || state.src!=="all" || state.from || state.to;
     if(active) countLine += ' <span style="color:#94a3b8">(' + tf("filtered", {n:UPCOMING_TOTAL}) + ")</span>";
     document.getElementById("countLine").innerHTML = countLine;
     document.getElementById("empty").hidden = rows.length>0;
@@ -2343,6 +2546,8 @@
     if(csvl) csvl.style.display = rows.length ? "" : "none";
     renderSources();
     renderTabs();
+    renderQuickChips();
+    renderNyBanner();
     renderFilterToggle();
     renderAudit();
     syncURL();
@@ -2514,6 +2719,7 @@
     LANG = l;
     try{ localStorage.setItem("be_lang_v2", l); }catch(e){}
     renderAll();
+    if(window.__openEventId){ var _oe = findEventById(window.__openEventId); if(_oe) renderEventModal(_oe); }
   });
 
   // ---------- 一键复制地址 ----------
@@ -3322,8 +3528,274 @@
     }
   });
 
+
+  // =============================== 发现入口（快捷 chips / 新年横幅） ===============================
+  function renderQuickChips(){
+    var box = document.getElementById("quickChips");
+    if(!box) return;
+    var items = [
+      {k:"ny", icon:"🎄", label:t("newYearChip")},
+      {k:"weekend", icon:"🗓", label:t("weekendChip")},
+      {k:"today", icon:"🔥", label:t("today")},
+      {k:"free", icon:"🆓", label:t("free")},
+      {k:"kids", icon:"👨‍👩‍👧", label:catLabel("kids")},
+      {k:"concert", icon:"🎵", label:catLabel("concert")},
+      {k:"theater", icon:"🎭", label:catLabel("theater")},
+      {k:"exhibition", icon:"🖼", label:catLabel("exhibition")},
+      {k:"festival", icon:"🎪", label:catLabel("festival")}
+    ];
+    box.innerHTML = items.map(function(it){
+      var on = false;
+      if(it.k === "ny" || it.k === "weekend") on = state.col === it.k;
+      else if(it.k === "today") on = state.date === "today";
+      else if(it.k === "free") on = state.free === "1";
+      else on = state.cat === it.k;
+      return '<button type="button" class="qchip'+(on?' on':'')+'" data-qk="'+it.k+'" aria-pressed="'+(on?'true':'false')+'"><span class="qi" aria-hidden="true">'+it.icon+'</span>'+esc(it.label)+'</button>';
+    }).join("");
+  }
+  (function bindQuickChips(){
+    var box = document.getElementById("quickChips");
+    if(!box) return;
+    box.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest("[data-qk]") : null;
+      if(!b) return;
+      var k = b.getAttribute("data-qk");
+      if(k === "ny" || k === "weekend") state.col = (state.col === k) ? "all" : k;
+      else if(k === "today") state.date = (state.date === "today") ? "upcoming" : "today";
+      else if(k === "free") state.free = (state.free === "1") ? "all" : "1";
+      else state.cat = (state.cat === k) ? "all" : k;
+      renderAll();
+      setTimeout(scrollToListTop, 70);
+    });
+  })();
+  function renderNyBanner(){
+    var b = document.getElementById("nyBanner");
+    if(!b) return;
+    var show = state.tab === "events" && state.col !== "ny";
+    var n = 0;
+    if(show){ n = EV.filter(function(e){ return e._future && colMatch(e, "ny"); }).length; }
+    b.hidden = !(show && n > 0);
+    if(show && n > 0){
+      var bt = document.getElementById("nyBannerTitle");
+      var bs = document.getElementById("nyBannerSub");
+      var bg = document.getElementById("nyBannerGo");
+      if(bt) bt.textContent = t("collectionNewYear");
+      if(bs) bs.textContent = t("nyBannerSub");
+      if(bg) bg.textContent = t("seeCollection") + " · " + n + " →";
+    }
+  }
+  (function bindNyBanner(){
+    var b = document.getElementById("nyBannerBtn");
+    if(!b) return;
+    b.addEventListener("click", function(){
+      state.col = "ny";
+      state.date = "upcoming";
+      renderAll();
+      setTimeout(scrollToListTop, 70);
+    });
+  })();
+
+  // =============================== 活动详情（弹窗 / 深链 / 日历 / 分享） ===============================
+  function findEventById(id){
+    id = String(id || "");
+    if(!id) return null;
+    for(var i=0;i<EV.length;i++){ if(EV[i].id === id || EV[i].id.slice(0,12) === id) return EV[i]; }
+    return null;
+  }
+  function eventTimeText(e){
+    var timeTxt = e.tm ? e.tm : (e.d !== e._end ? t("multiDay") : t("tbd"));
+    if(e.sd && e.sd !== e.d){
+      try{ timeTxt = DATA[LANG].fmtDate(parseDate(e.sd)) + " – " + DATA[LANG].fmtDate(parseDate(e.d)) + " · " + t("multiDay"); }
+      catch(err){ timeTxt = e.sd + " – " + e.d; }
+    }
+    return timeTxt;
+  }
+  function renderEventModal(e){
+    var modal = document.querySelector("#evOverlay .ev-modal");
+    if(!modal || !e) return;
+    modal.setAttribute("aria-label", t("eventDetails"));
+    var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : e.t;
+    var url = safeUrl(e.u);
+    var timeTxt = eventTimeText(e);
+    var place = [shortVenue(e.v, e.c), cityLabel(e.c)].filter(Boolean).join(" · ");
+    var addr = e.a || "";
+    var priceTxt = e.f === 1 ? t("free") : (e.p ? fmtPrice(e.p) : (e.f === 0 ? t("paid") : ""));
+    var q = addr ? (addr + (e.c ? ", " + e.c : "")) : [e.v, e.c].filter(Boolean).join(", ");
+    var mapY = q ? "https://yandex.by/maps/?text=" + encodeURIComponent(q) : "";
+    var mapG = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : "";
+    var inTrip = tripHasEvent(e.id);
+    var src = srcLabel(e.s || "");
+    var copySvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    var h = "";
+    h += '<div class="ev-top"><span class="pill cat-' + esc(e.cat) + '">' + esc(catLabel(e.cat)) + '</span>'
+       + (priceTxt ? '<span class="ev-price">' + esc(priceTxt) + '</span>' : '')
+       + '<button type="button" class="ev-close" id="evClose" aria-label="' + esc(t("close")) + '">✕</button></div>';
+    h += '<h2 class="ev-title" id="evTitle">' + esc(ttl) + '</h2>';
+    h += '<div class="ev-meta">';
+    h += '<div class="ev-row"><span class="ev-ico" aria-hidden="true">📅</span><div><b>' + esc(timeTxt) + '</b>'
+       + (e.sd && e.sd !== e.d ? '<small>' + esc(DATA[LANG].fmtDate(parseDate(e.sd))) + ' – ' + esc(DATA[LANG].fmtDate(parseDate(e.d))) + '</small>' : '') + '</div></div>';
+    if(place || addr){
+      h += '<div class="ev-row"><span class="ev-ico" aria-hidden="true">📍</span><div>'
+         + (place ? '<b>' + esc(place) + '</b>' : '')
+         + (addr ? '<div class="ev-addr"><span>' + esc(addr) + '</span><button type="button" class="copy-btn" data-addr="' + esc(addr) + '" title="' + esc(t("copyAddress")) + '" aria-label="' + esc(t("copyAddress")) + '">' + copySvg + '</button></div>' : '')
+         + ((mapY || mapG) ? '<div class="ev-maps">'
+              + (mapY ? '<a class="ev-maplink" href="' + esc(mapY) + '" target="_blank" rel="noopener noreferrer">🗺 ' + esc(t("mapLabel")) + ' · Яндекс</a>' : '')
+              + (mapG ? '<a class="ev-maplink" href="' + esc(mapG) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' : '')
+              + '</div>' : '')
+         + '</div></div>';
+    }
+    h += '<div class="ev-row"><span class="ev-ico" aria-hidden="true">📰</span><div><small>' + esc(t("thSource")) + '</small><span>' + esc(src) + '</span></div></div>';
+    h += '</div>';
+    if(e.ds) h += '<div class="ev-desc">' + esc(e.ds) + '</div>';
+    h += '<div class="ev-actions">';
+    if(url) h += '<a class="ev-btn primary" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("openSource")) + ' ↗</a>';
+    h += '<button type="button" class="ev-btn' + (inTrip ? ' added' : '') + '" id="evTripBtn" data-eid="' + esc(e.id) + '">' + esc(inTrip ? t("tripAdded") : t("tripAdd")) + '</button>';
+    h += '<button type="button" class="ev-btn" id="evIcsBtn">📅 ' + esc(t("addToCalendar")) + '</button>';
+    h += '<button type="button" class="ev-btn" id="evShareBtn">🔗 ' + esc(t("shareEvent")) + '</button>';
+    h += '</div>';
+    h += '<div class="ev-foot"><a class="ev-report" href="' + esc(mailtoReport(e, ttl)) + '">⚑ ' + esc(t("report")) + '</a>'
+       + '<span class="ev-id">byhd1.github.io/e</span></div>';
+    modal.innerHTML = h;
+  }
+  var _evLastFocus = null;
+  function openEventModal(id){
+    var e = findEventById(id);
+    if(!e) return false;
+    _evLastFocus = document.activeElement;
+    window.__openEventId = e.id;
+    renderEventModal(e);
+    var ov = document.getElementById("evOverlay");
+    if(!ov) return false;
+    ov.hidden = false;
+    document.body.classList.add("modal-open");
+    try{ ov.querySelector(".ev-modal").focus(); }catch(err){}
+    var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : e.t;
+    document.title = ttl + " — " + t("siteTitle");
+    syncURL();
+    return true;
+  }
+  function closeEventModal(){
+    var ov = document.getElementById("evOverlay");
+    if(!ov || ov.hidden) return;
+    ov.hidden = true;
+    document.body.classList.remove("modal-open");
+    window.__openEventId = "";
+    document.title = t("siteTitle");
+    syncURL();
+    try{ if(_evLastFocus && _evLastFocus.focus) _evLastFocus.focus(); }catch(e){}
+    _evLastFocus = null;
+  }
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function icsEsc(s){ return String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;"); }
+  function buildICS(e){
+    var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : e.t;
+    var now = new Date();
+    var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + "T" + pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + "Z";
+    var isRange = !!(e.sd && e.sd !== e.d);
+    var start = isRange ? e.sd : e.d;
+    var end = isRange ? e.d : e.d;
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ByEvents//Belarus Events//RU", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT", "UID:" + e.id + "@byhd1.github.io", "DTSTAMP:" + stamp];
+    if(e.tm && !isRange){
+      var p = start.split("-");
+      var m = String(e.tm).match(/^(\d{1,2}):(\d{2})/);
+      var hh = m ? +m[1] : 0, mm = m ? +m[2] : 0;
+      var d0 = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], hh - 3, mm, 0));
+      var d1 = new Date(d0.getTime() + 90 * 60000);
+      var f = function(d){ return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + "00Z"; };
+      lines.push("DTSTART:" + f(d0));
+      lines.push("DTEND:" + f(d1));
+    } else {
+      var s0 = start.replace(/-/g, "");
+      var ed = addDays(parseDate(end), 1);
+      var e1 = isoDate(ed).replace(/-/g, "");
+      lines.push("DTSTART;VALUE=DATE:" + s0);
+      lines.push("DTEND;VALUE=DATE:" + e1);
+    }
+    var loc = [e.v, e.a, e.c].filter(Boolean).join(", ");
+    lines.push("SUMMARY:" + icsEsc(ttl));
+    if(loc) lines.push("LOCATION:" + icsEsc(loc));
+    var desc = (e.ds || "").slice(0, 500);
+    if(e.u) desc += (desc ? "\n" : "") + e.u;
+    if(desc) lines.push("DESCRIPTION:" + icsEsc(desc));
+    if(e.u) lines.push("URL:" + e.u);
+    lines.push("END:VEVENT", "END:VCALENDAR");
+    return lines.join("\r\n") + "\r\n";
+  }
+  function downloadEventICS(id){
+    var e = findEventById(id);
+    if(!e) return;
+    try{
+      var blob = new Blob([buildICS(e)], {type: "text/calendar;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "event-" + String(e.id).slice(0, 10) + ".ics";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }, 800);
+      showToast(t("addToCalendar"));
+    }catch(err){ showToast(t("addToCalendar")); }
+  }
+  function shareEventLink(id){
+    var url = window.location.origin + window.location.pathname + "?event=" + encodeURIComponent(id);
+    copyText(url).then(function(){ showToast(t("eventLinkCopied")); }).catch(function(){
+      try{ window.prompt(t("shareEvent"), url); }catch(e){}
+    });
+  }
+  (function bindEventModal(){
+    var ov = document.getElementById("evOverlay");
+    if(!ov) return;
+    ov.addEventListener("click", function(ev){
+      if(ev.target === ov){ closeEventModal(); return; }
+      var el = ev.target.closest ? ev.target.closest("button,a") : null;
+      if(!el) return;
+      if(el.id === "evClose"){ closeEventModal(); return; }
+      if(el.id === "evTripBtn"){
+        var eid = el.getAttribute("data-eid") || "";
+        if(tripHasEvent(eid)){ if(removeEventFromTrip(eid)) showToast(t("tripRemoved")); }
+        else if(addEventToTrip(eid)){ showToast(t("tripAdded")); }
+        renderAll();
+        if(window.__openEventId){ var _e = findEventById(window.__openEventId); if(_e) renderEventModal(_e); }
+        return;
+      }
+      if(el.id === "evIcsBtn"){ downloadEventICS(window.__openEventId); return; }
+      if(el.id === "evShareBtn"){ shareEventLink(window.__openEventId); return; }
+    });
+    document.addEventListener("keydown", function(ev){
+      if(!window.__openEventId) return;
+      if(ev.key === "Escape"){ ev.preventDefault(); closeEventModal(); return; }
+      if(ev.key === "Tab"){
+        var m = ov.querySelector(".ev-modal");
+        if(!m) return;
+        var f = Array.prototype.slice.call(m.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){ return x.offsetParent !== null; });
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(ev.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))){ ev.preventDefault(); last.focus(); }
+        else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+      }
+    });
+  })();
+  // 卡片/标题点击 → 活动详情；保留 ctrl/中键新标签打开深链
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    if(ev.button !== 0) return;
+    var titleA = t.closest(".card-title");
+    if(titleA && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey){
+      var tid = titleA.getAttribute("data-eid") || (titleA.closest(".card") || {}).getAttribute("data-id");
+      if(tid){ ev.preventDefault(); openEventModal(tid); return; }
+    }
+    if(t.closest("a,button,input,select,textarea,label,summary,details")) return;
+    var card = t.closest(".card[data-id]");
+    if(card && !(window.getSelection && String(window.getSelection()).length)) openEventModal(card.getAttribute("data-id"));
+  });
+
   tripImportFromHash();
   renderAll();
+  if(window.__pendingEvent){
+    var _pend = window.__pendingEvent; window.__pendingEvent = "";
+    if(!openEventModal(_pend)){
+      try{ history.replaceState(null, "", window.location.pathname); }catch(e){}
+    }
+  }
 })();
 </script>
 </body>

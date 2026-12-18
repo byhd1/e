@@ -6,12 +6,13 @@
 - ✅ **22 种语言**界面切换（中文 / Русский / English / العربية / हिन्दी / සිංහල …），搜索、筛选、行程、法规同步翻译
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
+- ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
 - ✅ 自动识别日期/时间/场馆/地址/票价，自动去重（区间合并 + 同链接合并 + 跨来源），自动审核并公开拒收日志
 - ✅ 完全跑在你自己的电脑上，数据存在本地 SQLite
 - ✅ 生成的网页是纯静态单文件，可以直接发布到公网（见 [发布到公网.md](发布到公网.md)）
 - ✅ 内置回归测试与 GitHub Actions 自动抓取发布；**38 个来源全部可抓**，个别站点对云端 IP 不友好时自动切换 Ticketpro 场馆页兜底
 
-> 当前线上版本：https://byhd1.github.io/e/（约 640 场活动 / 32 条法规路况 / 38 个来源，地址覆盖约 94%）
+> 当前线上版本：https://byhd1.github.io/e/（约 640 场活动 / 33 条法规路况 / 38 个来源，地址覆盖约 95%）
 
 ---
 
@@ -262,11 +263,11 @@ run.bat inspect https://场馆网址/афиша
 
 ```bat
 python tests\test_price.py      :: 价格/免费标注 17 个用例
-python tests\test_classify.py   :: 活动/信息分类 81 个用例 + 去重/场馆/采集/兜底/法规清理/标题清理 9 组
+python tests\test_classify.py   :: 活动/信息分类 81 个用例 + 去重/场馆/采集/兜底/法规清理/标题清理/资源与SEO 10 组
 python tests\test_schedule.py   :: 多场次排期 7 个用例
 ```
 
-`test_classify.py` 会顺带运行 `test_dedupe.py` 的 9 组测试，因此 GitHub Actions 原有命令（`test_price && test_classify && test_schedule`）即可覆盖全部回归，**不需要修改 workflow 文件**。本地浏览器回归脚本为 `tests/_cdp_*_test.js`（需本地 8765 服务 + Chrome 9222 调试端口），用于验证移动端 390/360/320px、桌面 1280px、筛选/搜索/清除、行程、语言/RTL、来源兜底展示等。
+`test_classify.py` 会顺带运行 `test_dedupe.py` 的 10 组测试，因此 GitHub Actions 原有命令（`test_price && test_classify && test_schedule`）即可覆盖全部回归，**不需要修改 workflow 文件**。本地浏览器回归脚本为 `tests/_cdp_*_test.js`（需本地 8765 服务 + Chrome 9222 调试端口），用于验证移动端 390/360/320px、桌面 1280px、筛选/搜索/清除、行程、语言/RTL、来源兜底展示；第四轮新增 `tests/_cdp_r4_discovery_modal_test.js` 覆盖快捷发现/新年合集/详情弹窗/深链/ICS/分享/行程联动。
 
 ### 采集可靠性
 
@@ -288,6 +289,8 @@ python tests\test_schedule.py   :: 多场次排期 7 个用例
 - 可访问性：键盘焦点、ARIA、`aria-live` 提示、对比度、触控目标、输入 16px 防 iOS 放大；Dhivehi RTL。
 - 多语言一致性：来源中文副标题清理、场馆城市去重、价格补 BYN、行程默认名不落库并随语言显示。
 - 性能：长列表按日分组 `content-visibility:auto`；隐藏标签页延迟渲染（首屏不再渲染 New/Info）；切换筛选后只重绘当前列表；雪花只初始化一次；`prefers-reduced-motion` 降级。
+- 发现与详情（2026-12 第四轮）：快捷 chips（Новый год / Выходные / Сегодня / Бесплатно / 分类）、新年合集横幅、活动详情底部抽屉/弹窗（完整描述、地址复制、Яндекс/Google 地图、来源、加入行程、`.ics` 日历、分享深链 `?event=<id>`、举报）；卡片标题与整卡可点击，Ctrl/中键可新标签打开深链。
+- SEO/分享：`WebSite` + `ItemList(Event)` JSON-LD、canonical、OG/Twitter 分享图（`og-image.png`）、favicon/apple-touch/192/512 图标、`manifest.webmanifest`、`robots.txt`、`sitemap.xml`；`public_url` 在 `config.json` 的 settings 中配置。静态资源源文件在 `src/assets/`，构建时自动复制到 `site/` 与 `docs/`。
 
 ### 发布
 
@@ -303,3 +306,5 @@ powershell -ExecutionPolicy Bypass -File tools\push_update.ps1
 - 页面约 1.5 MB（内嵌 22 语言翻译）；可考虑翻译数据按需加载。
 - 极少数活动标题仍是导语式（来自单行 Telegram 正文自动提题），可在审核日志/人工反馈中继续优化。
 - 主站抓取失败时 Ticketpro 兜底通常只覆盖售票场次，且区间活动会与已有单场行合并；主站恢复后自动回到完整排期。
+- `mdrama.by` 对 GitHub 运行环境偶发断连：已加浏览器请求头、重试与 `www.mdrama.by` 备用源；若仍失败，旧活动保留不丢。
+- 活动详情目前为单页弹窗 + `?event=` 深链，尚未生成独立静态活动页（后续可评估用于 SEO 收录）。

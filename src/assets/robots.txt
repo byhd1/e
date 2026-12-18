@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://byhd1.github.io/e/sitemap.xml
