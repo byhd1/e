@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://byhd1.github.io/e/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byhd1.github.io/e/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byhd1.github.io/e/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://byhd1.github.io/e/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="be" href="https://byhd1.github.io/e/?lang=be"/>
+  </url>
+</urlset>
