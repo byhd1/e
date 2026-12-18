@@ -2,42 +2,217 @@
   "version": 1,
   "reviewed_at": "2026-12-18",
   "reviewer": "DSH P2 editorial review",
-  "note": "P2 人工复核 2026-12-18：保留与旅行者/居民相关的现行法规、交通、安全、边境与票务提醒；删除过期、重复、个案新闻、商业/建筑/劳动等不相关内容。未列入本次复核的新条目仍走自动规则并保持“未核对”。scope: BY=全国（本地化显示“白俄罗斯”）；CITY=该城市；其余为原文中的具体地点。valid_until 到期后自动隐藏，可重新复核续期。",
+  "note": "P2 人工复核 35 条；P6 数据刷新发现 1 条新入库（slutskgorodby/23123 无人机巡逻计划），复核为 drop；当前保持 17 条展示。",
   "items": {
-    "https://t.me/lida_vesti/20983": {"keep": true, "category": "checks", "scope": "BY", "checked": "2026-12-18", "valid_until": "2027-01-15", "reason": "ГАИ 对节日车饰规则的完整解释；全国适用"},
-    "https://t.me/belaglav/2116": {"keep": false, "reason": "与 lida_vesti/20983 同主题；保留解释更完整的 ГАИ 稿，避免重复"},
-    "https://t.me/belaglav/2113": {"keep": true, "category": "law", "scope": "BY", "checked": "2026-12-18", "valid_until": "2027-03-01", "reason": "12月25日起全国性捕捞禁令；旅行者/居民相关"},
-    "https://t.me/nashkraj/106729": {"keep": true, "category": "road", "scope": "Барановичский район, д. Мицкевичи", "checked": "2026-12-18", "valid_until": "2026-12-23", "reason": "12月23日村道临时封闭；未来、具体、相关"},
-    "https://t.me/nashkraj/106624": {"keep": true, "category": "law", "scope": "ст. Барановичи-Северные", "checked": "2026-12-18", "valid_until": "2027-01-15", "reason": "2027年1月1日起车站售票窗口关闭；旅行交通相关"},
-    "https://t.me/nashkraj/106589": {"keep": false, "reason": "战俘交换新闻；不属于法律法规/交通/旅行提醒"},
-    "https://t.me/gorodmozyr/43166": {"keep": false, "reason": "已过期：12月15日15:00–21:00 的交通限制已结束"},
-    "https://t.me/gorodmozyr/43150": {"keep": false, "reason": "已过期：12月15日 Мозырь 公共汽车限制是同一旧闻；43166 的重复条目"},
-    "https://t.me/gorodmozyr/43137": {"keep": false, "reason": "已过期：12月15日 Мозырь 圣诞树点灯活动及交通提示已结束；与 43166/43150 同主题"},
-    "https://t.me/nashkraj/106474": {"keep": true, "category": "checks", "scope": "Барановичский регион", "checked": "2026-12-18", "valid_until": "2026-12-24", "reason": "12月17–24日学生道路安全周；现行、与家庭出行相关"},
-    "https://t.me/nashkraj/106467": {"keep": false, "reason": "已过期：12月15日 Барановичи 圣诞树点灯公交改道已结束"},
-    "https://t.me/molodechno/8887": {"keep": false, "reason": "个案交通违法报道；不是规则/提醒"},
-    "https://t.me/nashkraj/106456": {"keep": false, "reason": "外贸/外汇法令；与旅行者无关"},
-    "https://t.me/lida_vesti/20930": {"keep": false, "reason": "劳动法夜间加班工资；不属于旅行/公共规则"},
-    "https://t.me/gorodmozyr/43154": {"keep": false, "reason": "妇产医院维修进度新闻；不属于道路信息"},
-    "https://t.me/zlobin_21/151125": {"keep": false, "reason": "已过期：12月15日 Жлобин 公交线路临时调整已结束"},
-    "https://t.me/belaglav/2072": {"keep": true, "category": "checks", "scope": "BY", "checked": "2026-12-18", "valid_until": "2027-03-01", "reason": "冰上安全/罚款责任；冬季旅行者相关"},
-    "https://t.me/belaglav/2069": {"keep": true, "category": "checks", "scope": "BY", "checked": "2026-12-18", "valid_until": "2027-01-15", "reason": "12月15日起加强非法砍圣诞树检查；节期旅行者相关"},
-    "https://t.me/gorodmozyr/43138": {"keep": false, "reason": "已过期：12月12–16日 МЧС «Тонкий лёд» 活动已结束"},
-    "https://t.me/lida_vesti/20884": {"keep": false, "reason": "已过期：12月15日 Лида 交通限制已结束"},
-    "https://t.me/lida_vesti/20883": {"keep": true, "category": "checks", "scope": "BY", "checked": "2026-12-18", "reason": "«Е-Вестка» 全国电子通知系统上线；现行且对居民/长期访客有用"},
-    "https://t.me/pinskislove/8559": {"keep": false, "reason": "已过期：12月11–12日 Пинск 限制已结束"},
-    "https://t.me/belaglav/2011": {"keep": false, "reason": "与 lida_vesti/20883 同主题（Е-Вестка）；保留更完整的一条"},
-    "https://t.me/official_orsha/35568": {"keep": true, "category": "law", "scope": "CITY", "checked": "2026-12-18", "reason": "Орша 郊区公交线路与票价变更；现行出行信息"},
-    "https://t.me/gorodmozyr/43133": {"keep": true, "category": "road", "scope": "г. Мозырь, маршрут №6", "checked": "2026-12-18", "valid_until": "2027-02-01", "reason": "Мозырь 6路公交时刻调整（12月14日起）；现行出行信息"},
-    "https://t.me/pinskislove/8517": {"keep": false, "reason": "与 lida_vesti/20883、belaglav/2011 同主题（Е-Вестка）；去重"},
-    "https://t.me/belaglav/1970": {"keep": true, "category": "checks", "scope": "BY", "checked": "2026-12-18", "valid_until": "2027-03-01", "reason": "冬季停车清雪义务与罚款；冬季旅行者/居民相关"},
-    "https://t.me/official_orsha/35533": {"keep": true, "category": "road", "scope": "г. Витебск, ул. Правды", "checked": "2026-12-18", "valid_until": "2026-12-22", "reason": "Витебск ул. Правды 路面塌陷、公交改线；现行道路提醒（暂按 12-22 复核期限）"},
-    "https://t.me/grodno/17804": {"keep": true, "category": "law", "scope": "Пункт пропуска «Брузги» (Кузница — Брузги)", "checked": "2026-12-18", "valid_until": "2027-02-01", "reason": "2027年1月1日起 Брузги 口岸恢复客货车辆通行；边境旅行相关"},
-    "https://t.me/belaglav/1934": {"keep": false, "reason": "与 grodno/17804 同一口岸消息；保留更具体的 Брузги 条目"},
-    "https://t.me/belaglav/1907": {"keep": true, "category": "law", "scope": "BY", "checked": "2026-12-18", "valid_until": "2027-02-01", "reason": "非法销售烟花的罚款规定；节期安全相关"},
-    "https://t.me/pinskislove/8474": {"keep": true, "category": "law", "scope": "Пинский район", "checked": "2026-12-18", "valid_until": "2027-03-01", "reason": "Пинский район 冰面禁行；冬季旅行安全相关"},
-    "https://t.me/lida_vesti/20678": {"keep": false, "reason": "住宅建设规范修订；与旅行者无关"},
-    "https://t.me/brest_gl/18029": {"keep": true, "category": "road", "scope": "г. Брест, ул. Ленина и Гаврилова", "checked": "2026-12-18", "valid_until": "2027-01-08", "reason": "Брест 圣诞/新年期间 Ленина、Гаврилова 交通限制；未来、具体、相关"},
-    "https://t.me/minsk_gl/21148": {"keep": true, "category": "law", "scope": "CITY", "checked": "2026-12-18", "valid_until": "2026-12-24", "reason": "Минск 旧乘车券用到12月24日；现行票务提醒"}
+    "https://t.me/lida_vesti/20983": {
+      "keep": true,
+      "category": "checks",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "valid_until": "2027-01-15",
+      "reason": "ГАИ 对节日车饰规则的完整解释；全国适用"
+    },
+    "https://t.me/belaglav/2116": {
+      "keep": false,
+      "reason": "与 lida_vesti/20983 同主题；保留解释更完整的 ГАИ 稿，避免重复"
+    },
+    "https://t.me/belaglav/2113": {
+      "keep": true,
+      "category": "law",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "valid_until": "2027-03-01",
+      "reason": "12月25日起全国性捕捞禁令；旅行者/居民相关"
+    },
+    "https://t.me/nashkraj/106729": {
+      "keep": true,
+      "category": "road",
+      "scope": "Барановичский район, д. Мицкевичи",
+      "checked": "2026-12-18",
+      "valid_until": "2026-12-23",
+      "reason": "12月23日村道临时封闭；未来、具体、相关"
+    },
+    "https://t.me/nashkraj/106624": {
+      "keep": true,
+      "category": "law",
+      "scope": "ст. Барановичи-Северные",
+      "checked": "2026-12-18",
+      "valid_until": "2027-01-15",
+      "reason": "2027年1月1日起车站售票窗口关闭；旅行交通相关"
+    },
+    "https://t.me/nashkraj/106589": {
+      "keep": false,
+      "reason": "战俘交换新闻；不属于法律法规/交通/旅行提醒"
+    },
+    "https://t.me/gorodmozyr/43166": {
+      "keep": false,
+      "reason": "已过期：12月15日15:00–21:00 的交通限制已结束"
+    },
+    "https://t.me/gorodmozyr/43150": {
+      "keep": false,
+      "reason": "已过期：12月15日 Мозырь 公共汽车限制是同一旧闻；43166 的重复条目"
+    },
+    "https://t.me/gorodmozyr/43137": {
+      "keep": false,
+      "reason": "已过期：12月15日 Мозырь 圣诞树点灯活动及交通提示已结束；与 43166/43150 同主题"
+    },
+    "https://t.me/nashkraj/106474": {
+      "keep": true,
+      "category": "checks",
+      "scope": "Барановичский регион",
+      "checked": "2026-12-18",
+      "valid_until": "2026-12-24",
+      "reason": "12月17–24日学生道路安全周；现行、与家庭出行相关"
+    },
+    "https://t.me/nashkraj/106467": {
+      "keep": false,
+      "reason": "已过期：12月15日 Барановичи 圣诞树点灯公交改道已结束"
+    },
+    "https://t.me/molodechno/8887": {
+      "keep": false,
+      "reason": "个案交通违法报道；不是规则/提醒"
+    },
+    "https://t.me/nashkraj/106456": {
+      "keep": false,
+      "reason": "外贸/外汇法令；与旅行者无关"
+    },
+    "https://t.me/lida_vesti/20930": {
+      "keep": false,
+      "reason": "劳动法夜间加班工资；不属于旅行/公共规则"
+    },
+    "https://t.me/gorodmozyr/43154": {
+      "keep": false,
+      "reason": "妇产医院维修进度新闻；不属于道路信息"
+    },
+    "https://t.me/zlobin_21/151125": {
+      "keep": false,
+      "reason": "已过期：12月15日 Жлобин 公交线路临时调整已结束"
+    },
+    "https://t.me/belaglav/2072": {
+      "keep": true,
+      "category": "checks",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "valid_until": "2027-03-01",
+      "reason": "冰上安全/罚款责任；冬季旅行者相关"
+    },
+    "https://t.me/belaglav/2069": {
+      "keep": true,
+      "category": "checks",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "valid_until": "2027-01-15",
+      "reason": "12月15日起加强非法砍圣诞树检查；节期旅行者相关"
+    },
+    "https://t.me/gorodmozyr/43138": {
+      "keep": false,
+      "reason": "已过期：12月12–16日 МЧС «Тонкий лёд» 活动已结束"
+    },
+    "https://t.me/lida_vesti/20884": {
+      "keep": false,
+      "reason": "已过期：12月15日 Лида 交通限制已结束"
+    },
+    "https://t.me/lida_vesti/20883": {
+      "keep": true,
+      "category": "checks",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "reason": "«Е-Вестка» 全国电子通知系统上线；现行且对居民/长期访客有用"
+    },
+    "https://t.me/pinskislove/8559": {
+      "keep": false,
+      "reason": "已过期：12月11–12日 Пинск 限制已结束"
+    },
+    "https://t.me/belaglav/2011": {
+      "keep": false,
+      "reason": "与 lida_vesti/20883 同主题（Е-Вестка）；保留更完整的一条"
+    },
+    "https://t.me/official_orsha/35568": {
+      "keep": true,
+      "category": "law",
+      "scope": "CITY",
+      "checked": "2026-12-18",
+      "reason": "Орша 郊区公交线路与票价变更；现行出行信息"
+    },
+    "https://t.me/gorodmozyr/43133": {
+      "keep": true,
+      "category": "road",
+      "scope": "г. Мозырь, маршрут №6",
+      "checked": "2026-12-18",
+      "valid_until": "2027-02-01",
+      "reason": "Мозырь 6路公交时刻调整（12月14日起）；现行出行信息"
+    },
+    "https://t.me/pinskislove/8517": {
+      "keep": false,
+      "reason": "与 lida_vesti/20883、belaglav/2011 同主题（Е-Вестка）；去重"
+    },
+    "https://t.me/belaglav/1970": {
+      "keep": true,
+      "category": "checks",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "valid_until": "2027-03-01",
+      "reason": "冬季停车清雪义务与罚款；冬季旅行者/居民相关"
+    },
+    "https://t.me/official_orsha/35533": {
+      "keep": true,
+      "category": "road",
+      "scope": "г. Витебск, ул. Правды",
+      "checked": "2026-12-18",
+      "valid_until": "2026-12-22",
+      "reason": "Витебск ул. Правды 路面塌陷、公交改线；现行道路提醒（暂按 12-22 复核期限）"
+    },
+    "https://t.me/grodno/17804": {
+      "keep": true,
+      "category": "law",
+      "scope": "Пункт пропуска «Брузги» (Кузница — Брузги)",
+      "checked": "2026-12-18",
+      "valid_until": "2027-02-01",
+      "reason": "2027年1月1日起 Брузги 口岸恢复客货车辆通行；边境旅行相关"
+    },
+    "https://t.me/belaglav/1934": {
+      "keep": false,
+      "reason": "与 grodno/17804 同一口岸消息；保留更具体的 Брузги 条目"
+    },
+    "https://t.me/belaglav/1907": {
+      "keep": true,
+      "category": "law",
+      "scope": "BY",
+      "checked": "2026-12-18",
+      "valid_until": "2027-02-01",
+      "reason": "非法销售烟花的罚款规定；节期安全相关"
+    },
+    "https://t.me/pinskislove/8474": {
+      "keep": true,
+      "category": "law",
+      "scope": "Пинский район",
+      "checked": "2026-12-18",
+      "valid_until": "2027-03-01",
+      "reason": "Пинский район 冰面禁行；冬季旅行安全相关"
+    },
+    "https://t.me/lida_vesti/20678": {
+      "keep": false,
+      "reason": "住宅建设规范修订；与旅行者无关"
+    },
+    "https://t.me/brest_gl/18029": {
+      "keep": true,
+      "category": "road",
+      "scope": "г. Брест, ул. Ленина и Гаврилова",
+      "checked": "2026-12-18",
+      "valid_until": "2027-01-08",
+      "reason": "Брест 圣诞/新年期间 Ленина、Гаврилова 交通限制；未来、具体、相关"
+    },
+    "https://t.me/minsk_gl/21148": {
+      "keep": true,
+      "category": "law",
+      "scope": "CITY",
+      "checked": "2026-12-18",
+      "valid_until": "2026-12-24",
+      "reason": "Минск 旧乘车券用到12月24日；现行票务提醒"
+    },
+    "https://t.me/slutskgorodby/23123": {
+      "keep": false,
+      "reason": "Минск 明年才计划启动无人机巡逻，属未来计划新闻，不是现行法规或可执行规则；不纳入旅行法规卡片"
+    }
   }
 }

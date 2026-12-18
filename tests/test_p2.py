@@ -93,7 +93,8 @@ def test_p2_ui_keys_all_languages():
     assert len(ui) == 17
     for lg, obj in ui.items():
         s = obj.get("strings", {})
-        assert len(s) == 213, f"{lg} keys={len(s)}"
+        # P2 时 213 keys；P6 行程体验新增 5 个 key（tripPick* / tripEmptyActive）→ 218
+        assert len(s) == 218, f"{lg} keys={len(s)}"
         for k in P2_KEYS:
             assert s.get(k), f"{lg} 缺 {k}"
         if lg == "dv":

@@ -1374,6 +1374,92 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
 }
 </style>
 
+<!-- P6：我的行程体验（搜索直接添加 / 更紧凑的行程页 / 空态与工具层级） -->
+<style id="p6">
+/* 行程页：收起大 hero 与首页工具条，让行程内容尽快到眼前 */
+html[data-tab="trip"] .hero{padding-bottom:14px}
+html[data-tab="trip"] .hero-inner{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:18px;padding-bottom:2px}
+html[data-tab="trip"] .hero-art{display:none}
+html[data-tab="trip"] .hero h1{font-size:clamp(25px,2.6vw,32px);margin-bottom:6px}
+html[data-tab="trip"] .hero .sub,html[data-tab="trip"] .hero-quote{display:none}
+html[data-tab="trip"] .hero-stats{padding-top:8px;margin-top:8px;max-width:520px}
+html[data-tab="trip"] .hero-stats .stat b{font-size:15px}
+html[data-tab="trip"] .controls{margin-top:10px}
+html[data-tab="trip"] .tabs{margin-top:0}
+html[data-tab="trip"] .quick-links:not(.trip-links){display:none!important}
+html[data-tab="trip"] .trip-toolbar{margin-top:10px}
+
+/* 添加活动：一行搜索直接加入当前行程 */
+.trip-picker{
+  display:grid;grid-template-columns:minmax(170px,auto) minmax(0,1fr);column-gap:14px;align-items:center;
+  margin-top:12px;padding:10px 14px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFFEFB 100%);
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 1px 2px rgba(32,41,49,.03),0 12px 28px -26px rgba(32,41,49,.35);
+}
+.trip-pick-head{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trip-pick-title{font-size:13px;font-weight:800;color:var(--ink);line-height:1.35}
+.trip-pick-hint{font-size:11px;color:var(--muted);line-height:1.45}
+.trip-picker.has-query .trip-pick-hint{display:none}
+.trip-pick-box{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 11px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:11px;transition:border-color .15s,box-shadow .15s,background .15s}
+.trip-pick-box:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(76,99,210,.13)}
+.trip-pick-box svg{color:var(--blue-strong);flex:0 0 auto}
+#tripSearch{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;color:var(--ink);font:600 14px/1.3 inherit}
+#tripSearch::placeholder{color:var(--muted);font-weight:500;opacity:.92}
+.trip-pick-results{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.trip-pick-results[hidden]{display:none!important}
+.trip-pick-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 10px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface);color:var(--ink);text-align:start;font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.trip-pick-row:hover{border-color:var(--blue-line);background:var(--blue-soft)}
+.trip-pick-row:disabled{background:var(--surface-2);border-color:var(--line-2);cursor:default;opacity:.78}
+.trip-pick-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.trip-pick-t{font-size:13.5px;font-weight:750;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.trip-pick-sub{font-size:11.5px;line-height:1.45;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trip-pick-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--blue-strong);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:8px;padding:5px 8px;white-space:nowrap}
+.trip-pick-row:disabled .trip-pick-go{color:var(--green);background:var(--green-soft);border-color:#B9DCCD}
+.trip-pick-none{font-size:12.5px;color:var(--muted);line-height:1.55;padding:4px 2px 2px}
+
+/* 空行程：友好小卡 + 引导；已有内容时隐藏入门三步，把空间还给行程 */
+.trip-empty-days{
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:22px 16px;text-align:center;line-height:1.65;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 1px 2px rgba(32,41,49,.03);font-size:13.5px;color:var(--ink-2);
+}
+.trip-empty-mini{width:66px;height:auto;flex:0 0 auto}
+.trip-empty-msg{max-width:460px}
+.trip-empty-days .trip-btn{min-height:44px}
+.trip-is-empty #tripEmpty{padding:20px 16px}
+.trip-is-empty #tripEmpty .empty-ill{width:104px;height:auto}
+.trip-is-empty .trip-empty-title{font-size:14px;line-height:1.65}
+#tripSection:not(.trip-is-empty) > .trip-guide{display:none}
+#tripSection:not(.trip-is-empty) > .trip-hint{margin-top:2px;color:var(--muted)}
+#tripSection:not(.trip-is-empty) > #tripBody .trip-day{margin-top:12px}
+
+/* 空态顺序：工具条 → 搜索 → 空态 → 三步 → 预订工具 → 提示 */
+#tripSection.trip-is-empty > .trip-toolbar{order:1}
+#tripSection.trip-is-empty > #tripPicker{order:2}
+#tripSection.trip-is-empty > #tripEmpty{order:3}
+#tripSection.trip-is-empty > #tripBody{order:3}
+#tripSection.trip-is-empty > .trip-guide{order:4}
+#tripSection.trip-is-empty > #tripLinksWrap{order:5}
+#tripSection.trip-is-empty > #tripHint{order:6}
+
+@media (max-width:720px){
+  .trip-picker{grid-template-columns:minmax(0,1fr);padding:10px 12px}
+  .trip-pick-head{gap:2px;margin-bottom:7px}
+  .trip-pick-box{min-height:48px}
+  #tripSearch{height:46px;font-size:16px}
+  .trip-pick-results{margin-top:7px}
+  .trip-pick-row{padding:9px 10px}
+  .trip-pick-go{padding:5px 7px}
+  html[data-tab="trip"] .hero-inner{padding-top:14px}
+  html[data-tab="trip"] .hero-stats{gap:4px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .trip-pick-box,.trip-pick-row{transition:none}
+}
+</style>
+
 </head>
 <body data-gen="__GEN_TIME__">
 
@@ -1617,20 +1703,17 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
         </div>
       </details>
     </div>
-    <div class="trip-guide">
-      <div class="trip-guide-step"><b>1</b><span data-i18n="tripGuide1">Нажмите «＋ В маршрут» на карточке события</span></div>
-      <div class="trip-guide-step"><b>2</b><span data-i18n="tripGuide2">Укажите адрес проживания на день</span></div>
-      <div class="trip-guide-step"><b>3</b><span data-i18n="tripGuide3">Нажмите «Общественный транспорт» для актуального маршрута</span></div>
-    </div>
-    <div class="trip-links-wrap" id="tripLinksWrap">
-      <div class="trip-links-head">
-        <div class="trip-links-title"><span data-i18n="tripTools">Транспорт и бронирование</span></div>
-        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true"><span id="tripToolsToggleLabel">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
+    <div class="trip-picker" id="tripPicker">
+      <div class="trip-pick-head">
+        <label class="trip-pick-title" for="tripSearch" data-i18n="tripPickTitle">Добавить событие в маршрут</label>
+        <span class="trip-pick-hint" data-i18n="tripPickHint">Введите слово — покажем до 6 результатов; нажмите, чтобы добавить в текущий маршрут</span>
       </div>
-      <div id="tripLinks" class="quick-links trip-links"></div>
+      <div class="trip-pick-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="tripSearch" type="search" autocomplete="off" placeholder="Поиск события, площадки или города…" aria-label="Поиск события, площадки или города…">
+      </div>
+      <div id="tripPickResults" class="trip-pick-results" role="region" aria-live="polite" hidden></div>
     </div>
-    <div class="trip-hint" id="tripHint"></div>
-    <div id="tripBody"></div>
     <div id="tripEmpty" class="empty" hidden>
       <svg class="empty-ill" viewBox="0 0 120 96" fill="none" aria-hidden="true">
         <rect x="26" y="30" width="60" height="46" rx="9" fill="#fff" stroke="#E7E2D9"/>
@@ -1639,6 +1722,20 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       </svg>
       <div id="tripEmptyTitle" class="trip-empty-title"></div>
       <div style="margin-top:14px"><button type="button" class="trip-btn primary" data-act="go-events" id="tripGoBtn"></button></div>
+    </div>
+    <div class="trip-guide">
+      <div class="trip-guide-step"><b>1</b><span data-i18n="tripGuide1">Нажмите «＋ В маршрут» на карточке события</span></div>
+      <div class="trip-guide-step"><b>2</b><span data-i18n="tripGuide2">Укажите адрес проживания на день</span></div>
+      <div class="trip-guide-step"><b>3</b><span data-i18n="tripGuide3">Нажмите «Общественный транспорт» для актуального маршрута</span></div>
+    </div>
+    <div id="tripBody"></div>
+    <div class="trip-hint" id="tripHint"></div>
+    <div class="trip-links-wrap" id="tripLinksWrap">
+      <div class="trip-links-head">
+        <div class="trip-links-title"><span data-i18n="tripTools">Транспорт и бронирование</span></div>
+        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true"><span id="tripToolsToggleLabel">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
+      </div>
+      <div id="tripLinks" class="quick-links trip-links"></div>
     </div>
   </div>
 
@@ -1895,7 +1992,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tripOngoing: "进行中 · 至 {date}",
       tripLocating: "正在定位地址…",
       tripMore: "⋯ 更多",
-      tripGuide1: "在活动页点「＋ 行程」挑选活动",
+      tripGuide1: "在上方搜索活动直接加入，或在活动页点「＋ 行程」",
       tripGuide2: "填好每天的住宿地址",
       tripGuide3: "点「公交路线」查看实时出行方案",
       tripGoEvents: "去活动页挑选活动",
@@ -1908,7 +2005,12 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tabTrip: "我的行程",
       tripAdd: "＋ 行程",
       tripAdded: "✓ 已在行程",
-      tripNoTrips: "还没有行程。先去「活动」页点「＋ 行程」挑几个活动，或点「＋ 新建行程」从空白开始规划。",
+      tripNoTrips: "还没有行程。在上方搜索活动直接加入，或去「活动」页点「＋ 行程」挑选。",
+      tripEmptyActive: "这个行程还是空的。搜索上面的活动直接加入，或去活动页慢慢挑。",
+      tripPickTitle: "添加活动到行程",
+      tripPickPh: "搜索活动名称、场馆或城市…",
+      tripPickHint: "输入关键词，最多显示 6 个结果；点一下即可加入当前行程",
+      tripPickNo: "没有找到匹配的活动，换个关键词试试",
       tripNew: "＋ 新建行程",
       tripRename: "重命名",
       tripDelete: "删除",
@@ -2081,7 +2183,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tripOngoing: "Идёт · до {date}",
       tripLocating: "Определяем адрес…",
       tripMore: "⋯ Ещё",
-      tripGuide1: "Нажмите «＋ В маршрут» на карточке события",
+      tripGuide1: "Найдите событие в поиске выше или нажмите «＋ В маршрут» на странице событий",
       tripGuide2: "Укажите адрес проживания на день",
       tripGuide3: "Нажмите «Общественный транспорт» для актуального маршрута",
       tripGoEvents: "Выбрать события",
@@ -2094,7 +2196,12 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tabTrip: "Мой маршрут",
       tripAdd: "＋ В маршрут",
       tripAdded: "✓ В маршруте",
-      tripNoTrips: "Маршрутов пока нет. Нажмите «＋ В маршрут» на карточке события или создайте новый маршрут с нуля.",
+      tripNoTrips: "Маршрутов пока нет. Найдите событие в поиске выше или нажмите «＋ В маршрут» на странице событий.",
+      tripEmptyActive: "В этом маршруте пока пусто. Найдите событие выше или выберите его на странице событий.",
+      tripPickTitle: "Добавить событие в маршрут",
+      tripPickPh: "Поиск события, площадки или города…",
+      tripPickHint: "Введите слово — покажем до 6 результатов; нажмите, чтобы добавить в текущий маршрут",
+      tripPickNo: "Ничего не найдено — попробуйте другое слово",
       tripNew: "＋ Новый маршрут",
       tripRename: "Переименовать",
       tripDelete: "Удалить",
@@ -2268,7 +2375,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tripOngoing: "Ongoing · until {date}",
       tripLocating: "Locating addresses…",
       tripMore: "⋯ More",
-      tripGuide1: "Tap “＋ Trip” on an event card",
+      tripGuide1: "Search above to add an event, or tap “＋ Trip” on the events page",
       tripGuide2: "Fill in your stay address for each day",
       tripGuide3: "Tap “Transit route” for live directions",
       tripGoEvents: "Browse events",
@@ -2281,7 +2388,12 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tabTrip: "My trip",
       tripAdd: "＋ Trip",
       tripAdded: "✓ In trip",
-      tripNoTrips: "No trips yet. Tap “＋ Trip” on event cards to pick events, or create an empty trip and plan from scratch.",
+      tripNoTrips: "No trips yet. Search above to add an event, or tap “＋ Trip” on the events page.",
+      tripEmptyActive: "This trip is empty. Search above to add an event, or browse the events page.",
+      tripPickTitle: "Add an event to this trip",
+      tripPickPh: "Search event, venue or city…",
+      tripPickHint: "Type a keyword — up to 6 results; tap one to add it to your trip",
+      tripPickNo: "No matching events — try another keyword",
       tripNew: "＋ New trip",
       tripRename: "Rename",
       tripDelete: "Delete",
@@ -2455,7 +2567,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tripOngoing: "ක්‍රියාත්මකයි · {date} දක්වා",
       tripLocating: "ලිපින සොයමින්…",
       tripMore: "⋯ තව",
-      tripGuide1: "සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබන්න",
+      tripGuide1: "ඉහතින් සොයා සිදුවීමක් එක් කරන්න, නැතහොත් සිදුවීම් පිටුවේ «＋ සංචාරයට» ඔබන්න",
       tripGuide2: "එක් එක් දිනයේ නවාතැන් ලිපිනය පුරවන්න",
       tripGuide3: "නවතම මාර්ග සඳහා «පොදු ප්‍රවාහන මාර්ගය» ඔබන්න",
       tripGoEvents: "සිදුවීම් තෝරන්න",
@@ -2468,7 +2580,12 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tabTrip: "මගේ සංචාරය",
       tripAdd: "＋ සංචාරයට",
       tripAdded: "✓ සංචාරයේ",
-      tripNoTrips: "තවම සංචාර නැත. සිදුවීම් කාඩ්පතේ «＋ සංචාරයට» ඔබා සිදුවීම් තෝරන්න, නැතහොත් නව සංචාරයක් සාදන්න.",
+      tripNoTrips: "තවම සංචාර නැත. ඉහත සෙවුමෙන් සිදුවීමක් එක් කරන්න, නැතහොත් සිදුවීම් පිටුවේ «＋ සංචාරයට» ඔබන්න.",
+      tripEmptyActive: "මෙම සංචාරය තවම හිස්. ඉහතින් සොයා එක් කරන්න, නැතහොත් සිදුවීම් පිටුව බලන්න.",
+      tripPickTitle: "මෙම සංචාරයට සිදුවීමක් එක් කරන්න",
+      tripPickPh: "සිදුවීම, ස්ථානය හෝ නගරය සොයන්න…",
+      tripPickHint: "වචනයක් ලියන්න — ප්‍රතිඵල 6ක් දක්වා; එක් කිරීමට එය මත ඔබන්න",
+      tripPickNo: "ගැළපෙන සිදුවීම් නැත — වෙනත් වචනයක් උත්සාහ කරන්න",
       tripNew: "＋ නව සංචාරය",
       tripRename: "නම වෙනස් කරන්න",
       tripDelete: "මකන්න",
@@ -2642,7 +2759,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tripOngoing: "जारी · {date} तक",
       tripLocating: "पते खोजे जा रहे हैं…",
       tripMore: "⋯ और",
-      tripGuide1: "इवेंट कार्ड पर «＋ यात्रा» दबाएँ",
+      tripGuide1: "ऊपर खोजकर इवेंट जोड़ें, या इवेंट पेज पर «＋ यात्रा» दबाएँ",
       tripGuide2: "हर दिन ठहरने का पता भरें",
       tripGuide3: "ताज़ा मार्ग के लिए «पब्लिक ट्रांसपोर्ट रूट» दबाएँ",
       tripGoEvents: "इवेंट चुनें",
@@ -2655,7 +2772,12 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       tabTrip: "मेरी यात्रा",
       tripAdd: "＋ यात्रा",
       tripAdded: "✓ यात्रा में",
-      tripNoTrips: "अभी कोई यात्रा नहीं। इवेंट कार्ड पर «＋ यात्रा» दबाकर इवेंट चुनें, या नई यात्रा बनाकर शुरू करें।",
+      tripNoTrips: "अभी कोई यात्रा नहीं। ऊपर खोजकर इवेंट जोड़ें, या इवेंट पेज पर «＋ यात्रा» दबाएँ।",
+      tripEmptyActive: "यह यात्रा अभी खाली है। ऊपर खोजकर इवेंट जोड़ें, या इवेंट पेज देखें।",
+      tripPickTitle: "इस यात्रा में इवेंट जोड़ें",
+      tripPickPh: "इवेंट, स्थान या शहर खोजें…",
+      tripPickHint: "कीवर्ड लिखें — 6 तक परिणाम; जोड़ने के लिए किसी पर टैप करें",
+      tripPickNo: "कोई मेल खाता इवेंट नहीं — दूसरा कीवर्ड आज़माएँ",
       tripNew: "＋ नई यात्रा",
       tripRename: "नाम बदलें",
       tripDelete: "हटाएँ",
@@ -3347,6 +3469,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
     return t("info" + c.charAt(0).toUpperCase() + c.slice(1));
   }
   function renderTabs(){
+    document.documentElement.setAttribute("data-tab", state.tab || "events");
     document.documentElement.classList.remove("events-prehide");
     var evBtn = document.getElementById("tabEventsBtn");
     var inBtn = document.getElementById("tabInfoBtn");
@@ -3898,6 +4021,8 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
     var _hq = document.getElementById("heroQuote");
     if(_hq) _hq.textContent = t("heroQuote" + HERO_QUOTE_N);
     var _qel = document.getElementById("q"); _qel.placeholder = t("searchPh"); _qel.setAttribute("aria-label", t("searchPh"));
+    var _tripQ = document.getElementById("tripSearch");
+    if(_tripQ){ _tripQ.placeholder = t("tripPickPh"); _tripQ.setAttribute("aria-label", t("tripPickPh")); }
     document.getElementById("csvLink").textContent = t("exportCsv");
     document.getElementById("emptyTitle").textContent = t("emptyTitle");
     document.getElementById("emptySub").innerHTML = t("emptySub");
@@ -4304,7 +4429,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
   }
   function tripTitle(tp){
     var ttl = (tp && tp.title || "").trim();
-    return isDefaultTripName(ttl) ? t("tripDefaultName") : ttl;
+    return isDefaultTripName(ttl) ? t("tabTrip") : ttl;
   }
   function ensureTrip(){
     var tp = activeTrip();
@@ -4741,10 +4866,52 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       if(ch) ch.textContent = tripToolsCollapsed ? "▾" : "▴";
     }
   }
+  var tripPickQuery = "";
+  function tripPickMatches(q){
+    q = norm(q || "").trim();
+    if(!q) return [];
+    var toks = q.split(/\s+/).filter(Boolean), out = [], seen = {};
+    for(var i = 0; i < EV.length; i++){
+      var e = EV[i]; if(!e || e._future === false || seen[e.id]) continue;
+      var hay = e._hay || "", ok = true;
+      for(var j = 0; j < toks.length; j++){ if(hay.indexOf(toks[j]) < 0){ ok = false; break; } }
+      if(!ok) continue;
+      seen[e.id] = 1; out.push(e);
+    }
+    out.sort(function(a, b){
+      var da = a._start || "9999-99-99", db = b._start || "9999-99-99";
+      if(da !== db) return da < db ? -1 : 1;
+      return String(a.tm || "").localeCompare(String(b.tm || ""));
+    });
+    return out;
+  }
+  function renderTripPicker(){
+    var box = document.getElementById("tripPickResults"), inp = document.getElementById("tripSearch"), picker = document.getElementById("tripPicker");
+    if(!box) return;
+    if(inp && inp.value !== tripPickQuery) inp.value = tripPickQuery;
+    var q = (tripPickQuery || "").trim();
+    if(picker) picker.classList.toggle("has-query", !!q);
+    if(!q){ box.hidden = true; box.innerHTML = ""; return; }
+    var all = tripPickMatches(q), shown = all.slice(0, 6);
+    if(!shown.length){ box.hidden = false; box.innerHTML = '<div class="trip-pick-none">' + esc(t("tripPickNo")) + '</div>'; return; }
+    box.innerHTML = shown.map(function(e){
+      var inTrip = tripHasEvent(e.id);
+      var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : (e.t || "");
+      var sub = esc(fmtDate(e._disp || e.d || e.sd || ""));
+      if(e.tm) sub += " · " + esc(e.tm);
+      if(e.c) sub += " · " + esc(cityLabel(e.c));
+      if(e.v) sub += " · " + esc(e.v);
+      return '<button type="button" class="trip-pick-row' + (inTrip ? ' added' : '') + '" data-act="trip-pick-add" data-eid="' + esc(e.id) + '"' + (inTrip ? ' disabled' : '') + '>'
+        + '<span class="trip-pick-main"><span class="trip-pick-t">' + esc(ttl) + '</span><span class="trip-pick-sub">' + sub + '</span></span>'
+        + '<span class="trip-pick-go">' + esc(inTrip ? t("tripAdded") : t("tripAdd")) + '</span></button>';
+    }).join("");
+    box.hidden = false;
+  }
   function renderTrip(){
     var sec = document.getElementById("tripSection");
     if(!sec) return;
     renderTripLinks();
+    renderTripPicker();
     var sel = document.getElementById("tripSel");
     var body = document.getElementById("tripBody");
     var emptyBox = document.getElementById("tripEmpty");
@@ -4794,7 +4961,10 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
     if(emptyBox) emptyBox.hidden = true;
     var days = tripDayDates(tp);
     if(!days.length){
-      body.innerHTML = '<div class="trip-empty-days"><div>' + esc(t("tripNoTrips")) + '</div><button type="button" class="trip-btn primary" data-act="go-events">' + esc(t("tripGoEvents")) + '</button></div>';
+      body.innerHTML = '<div class="trip-empty-days">'
+        + '<svg class="trip-empty-mini" viewBox="0 0 64 48" fill="none" aria-hidden="true"><rect x="10" y="10" width="44" height="32" rx="8" fill="#fff" stroke="#DCE4FB"/><path d="M20 22h24M20 29h15" stroke="#4C63D2" stroke-width="2.6" stroke-linecap="round"/><circle cx="49" cy="12" r="8" fill="#FBF1E7" stroke="#E08A4E" stroke-width="2"/><path d="M49 8v8M45 12h8" stroke="#8A4A1C" stroke-width="1.8" stroke-linecap="round"/></svg>'
+        + '<div class="trip-empty-msg">' + esc(t("tripEmptyActive")) + '</div>'
+        + '<button type="button" class="trip-btn primary" data-act="go-events">' + esc(t("tripGoEvents")) + '</button></div>';
       return;
     }
     body.innerHTML = days.map(function(day){ return tripDayHTML(tp, day); }).join("");
@@ -4869,6 +5039,11 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
     sec.addEventListener("input", function(ev){
       var el = ev.target;
       if(!el || !el.getAttribute) return;
+      if(el.id === "tripSearch"){
+        tripPickQuery = el.value || "";
+        renderTripPicker();
+        return;
+      }
       var tp = activeTrip(); if(!tp) return;
       var day = el.getAttribute("data-day");
       var iid = el.getAttribute("data-iid");
@@ -4900,7 +5075,7 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
         return;
       }
       if(el.id === "tripSel"){
-        TRIPS.active = el.value; saveTrips(); renderAll();
+        TRIPS.active = el.value; tripPickQuery = ""; saveTrips(); renderAll();
         return;
       }
       if(el.id === "tripFile"){
@@ -4941,6 +5116,16 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
       var day = btn.getAttribute("data-day");
       var iid = btn.getAttribute("data-iid");
       var tp = activeTrip();
+      if(act === "trip-pick-add"){
+        var peid = btn.getAttribute("data-eid") || "";
+        if(peid && !tripHasEvent(peid) && addEventToTrip(peid)){
+          showToast(t("tripAdded"));
+          tripPickQuery = "";
+          renderAll();
+          try{ var _tqi = document.getElementById("tripSearch"); if(_tqi) _tqi.focus(); }catch(e){}
+        }
+        return;
+      }
       if(act === "go-events"){ state.tab = "events"; renderAll(); return; }
       if(act === "toggle-plan"){
         if(!tp) return;
@@ -4950,12 +5135,12 @@ footer::before{content:"";position:absolute;top:0;inset-inline:24px;height:1px;b
         return;
       }
       if(act === "new-trip"){
-        var title = window.prompt(t("tripNamePrompt"), t("tripDefaultName"));
+        var title = window.prompt(t("tripNamePrompt"), t("tabTrip"));
         if(title === null) return;
         title = (title || "").trim();
         if(isDefaultTripName(title)) title = "";
         var nt = {id:newTripId(), title:title, created:tripToday(), days:{}};
-        TRIPS.trips.push(nt); TRIPS.active = nt.id; saveTrips();
+        TRIPS.trips.push(nt); TRIPS.active = nt.id; tripPickQuery = ""; saveTrips();
         state.tab = "trip"; renderAll();
         return;
       }
