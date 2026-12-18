@@ -159,16 +159,18 @@ check("错误后刷新恢复正常（ready/pending 清理）", await ev("!!windo
 await go(390, 844, true, "?lang=ru", 350);
 await ev("try{localStorage.setItem('be_filters_collapsed','1');}catch(e){}; var p=document.getElementById('eventFilters'); if(p.classList.contains('collapsed')) document.getElementById('filterToggle').click(); true"); await sleep(450);
 const f1 = await ev("(function(){var p=document.getElementById('eventFilters'); var m=document.querySelector('#catChips .chips-more'); return {h:Math.round(p.getBoundingClientRect().height),more:m?m.textContent:'',mh:m?Math.round(m.getBoundingClientRect().height):0,expanded:m?m.getAttribute('aria-expanded'):'',vis:Array.from(document.querySelectorAll('#catChips .chip')).filter(function(x){return x.offsetParent!==null;}).length,all:document.querySelectorAll('#catChips .chip').length,extra:document.querySelectorAll('#catChips .chip-extra').length};})()");
-check("移动筛选高度显著缩短（951→约 775px），分类先显示 8 个 + “Ещё +7” 44px", f1.all === 15 && f1.vis === 8 && f1.extra === 7 && f1.h < 850 && f1.h > 600 && f1.mh >= 44, JSON.stringify(f1));
+// 数据更新会增减有活动的分类数（2026-12-18 10:12 后为 16 类；此前 15 类），折叠断言按实际总数计算，不硬编码 15/+7。
+const extraCount = f1.all - 8;
+check("移动筛选高度显著缩短（951→约 775px），分类先显示 8 个 + “Ещё +" + extraCount + "” 44px", f1.all >= 9 && f1.vis === 8 && f1.extra === extraCount && f1.more.indexOf("+" + extraCount) >= 0 && f1.h < 850 && f1.h > 600 && f1.mh >= 44, JSON.stringify(f1));
 await ev("document.querySelector('#catChips .chips-more').click(); true"); await sleep(300);
 const f2 = await ev("(function(){var m=document.querySelector('#catChips .chips-more'); return {vis:Array.from(document.querySelectorAll('#catChips .chip')).filter(function(x){return x.offsetParent!==null;}).length,h:Math.round(document.getElementById('eventFilters').getBoundingClientRect().height),txt:m.textContent,aria:m.getAttribute('aria-expanded')};})()");
-check("点击展开显示全部 15 个分类，按钮变为“Свернуть”，aria-expanded=true", f2.vis === 15 && f2.aria === "true" && f2.txt === "Свернуть" && f2.h > 800, JSON.stringify(f2));
+check("点击展开显示全部 " + f1.all + " 个分类，按钮变为“Свернуть”，aria-expanded=true", f2.vis === f1.all && f2.aria === "true" && f2.txt === "Свернуть" && f2.h > 800, JSON.stringify(f2));
 // 隐藏分类仍可筛选：展开后点击额外分类
 const beforeCards = await ev("document.querySelectorAll('#list .card').length");
 const extraLabel = await ev("Array.from(document.querySelectorAll('#catChips .chip-extra')).map(function(x){return x.textContent.trim();})[0]");
 await ev("document.querySelectorAll('#catChips .chip-extra')[0].click(); true"); await sleep(450);
 const afterCat = await ev("({cards:document.querySelectorAll('#list .card').length,search:location.search,on:(document.querySelector('#catChips .chip.on')||{}).textContent||''})");
-check("折叠分类仍可正常筛选（全部 15 项功能保留）", afterCat.cards !== beforeCards && afterCat.cards > 0 && /cat=/.test(afterCat.search) && afterCat.on.length > 0, extraLabel + " → " + afterCat.cards + " cards");
+check("折叠分类仍可正常筛选（全部 " + f1.all + " 项功能保留）", afterCat.cards !== beforeCards && afterCat.cards > 0 && /cat=/.test(afterCat.search) && afterCat.on.length > 0, extraLabel + " → " + afterCat.cards + " cards");
 // 选中隐藏城市自动展开
 await send("Page.navigate", { url: BASE + "?lang=ru&city=" + encodeURIComponent("Полоцк") + "&_=" + Date.now() }); for (let i = 0; i < 60; i++) { await sleep(80); try { if (await ev("!!window.__p1Ready")) break; } catch (e) {} } await sleep(350);
 await ev("try{localStorage.setItem('be_filters_collapsed','1');}catch(e){}; var p=document.getElementById('eventFilters'); if(p.classList.contains('collapsed')) document.getElementById('filterToggle').click(); true"); await sleep(450);
@@ -177,7 +179,7 @@ check("URL 选中位于第 9+ 位的城市时自动展开并可见（Полоц�
 await go(1280, 900, false, "?lang=ru", 350);
 await ev("try{localStorage.setItem('be_filters_collapsed','1');}catch(e){}; var p=document.getElementById('eventFilters'); if(p.classList.contains('collapsed')) document.getElementById('filterToggle').click(); true"); await sleep(450);
 const desk = await ev("(function(){var m=document.querySelector('#catChips .chips-more'); var vis=Array.from(document.querySelectorAll('#catChips .chip')).filter(function(x){return x.offsetParent!==null;}).length; var cs=getComputedStyle(m); return {vis:vis,btnDisplay:cs.display,all:document.querySelectorAll('#catChips .chip').length};})()");
-check("桌面端不折叠：15 个分类全部显示，“Ещё”按钮隐藏", desk.vis === 15 && desk.btnDisplay === "none", JSON.stringify(desk));
+check("桌面端不折叠：" + f1.all + " 个分类全部显示，“Ещё”按钮隐藏", desk.vis === f1.all && desk.all === f1.all && desk.btnDisplay === "none", JSON.stringify(desk));
 
 // ================= 7) SEO/canonical/OG:url/历史 =================
 await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("Новый год") + "&cat=concert&date=week", 350);
