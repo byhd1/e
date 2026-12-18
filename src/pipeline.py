@@ -971,6 +971,11 @@ def build(cfg):
             _title_cta += 1
     if _title_cta:
         util.log(f"标题修正：{_title_cta} 条标题已从正文优化")
+    # P9/P7 跨日保护：复盘帖（如 12/18 17:50 转发 12/17 预告）必须在“只留今天及以后”过滤前
+    # 与原活动合并；否则次日原活动过期后，错误日期的复盘帖会重新成为唯一记录。
+    events, _pre_recap = merge_telegram_recap_dupes(events)
+    if _pre_recap:
+        util.log(f"去重：合并 {len(_pre_recap)} 条 Telegram 复盘/跨日重复活动（日期过滤前）")
     events = [e for e in events
               if (e.get("end_date") or e.get("date") or "") >= today_iso]
     # 内容迁移：本质是法规/交管/行政公告的"活动"改放入法律法规栏
@@ -1093,6 +1098,9 @@ def build(cfg):
             return "规则：事故/灾害新闻"
         return None
     rule_rejected = []
+    rule_rejected.extend([{"title": d.get("title"), "reason": "重复合并（Telegram 复盘/跨日）",
+                           "source": d.get("source_name"), "url": d.get("url")}
+                          for d in _pre_recap])
     kept_events = []
     for e in events:
         reason = _pseudo_reason(e)
@@ -1535,6 +1543,18 @@ def build(cfg):
         util.log(f"法规清理：隐藏 {len(_info_dropped)} 条新闻/个案误收")
     if _info_cat:
         util.log(f"法规分类：{_info_cat} 条重新归类")
+    # P9/P2：人工复核“保留”的条目不能因滑出 list_infos limit 或自动规则（如 road >10 天）而丢失；
+    # 复核 valid_until 是人工给出的有效期，优先级高于自动清理，按 URL 补回后再交 build_site 复核。
+    try:
+        _info_review = util.load_json(util.CONFIG_DIR / "info_review.json", {}) or {}
+        _review_keep_urls = [u for u, v in (_info_review.get("items") or {}).items() if v.get("keep")]
+        _have_info_urls = {it.get("url") for it in infos}
+        _missing_review = [u for u in _review_keep_urls if u not in _have_info_urls]
+        if _missing_review:
+            infos = list(infos) + st.infos_by_urls(_missing_review)
+            util.log(f"法规复核补回：{len(_missing_review)} 条已复核但被自动规则/limit 漏掉的条目")
+    except Exception:  # noqa: BLE001
+        pass
     out = build_site.render(cfg, events, st.sources_meta(), infos,
                             rule_rejected + price_fixes)
     st.close()

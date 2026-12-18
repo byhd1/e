@@ -215,7 +215,7 @@ def test_p1b_keys_all_hand_dicts_and_build():
         dv = ui["dv"]["strings"]
         assert not any(0x0400 <= ord(ch) <= 0x04FF for ch in "".join(dv.values())), "dv UI 仍含西里尔"
         infos = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-        # P2 人工复核后保留 17 条；全部有编辑复核日期/适用范围
+        # P2 人工复核 17 条；P9 起按 URL 补回滑出 list_infos limit 的旧复核条目（Orsha），同标题迁移重复仍去重 → 17 条
         assert len(infos) == 17
         for i in infos:
             assert i.get("st") == "telegram"

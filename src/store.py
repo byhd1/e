@@ -239,6 +239,14 @@ class Store:
             (limit,)).fetchall()
         return [dict(r) for r in rows]
 
+    def infos_by_urls(self, urls):
+        """P9/P2：人工复核保留条目即使滑出最新 limit，也必须进入构建（按 URL 精确补回）。"""
+        urls = [u for u in (urls or []) if u]
+        if not urls:
+            return []
+        q = "SELECT * FROM infos WHERE url IN (%s)" % ",".join("?" * len(urls))
+        return [dict(r) for r in self.conn.execute(q, urls).fetchall()]
+
     # -------------------------------------------------------- 来源状态
 
     def save_source_meta(self, source, ok, error=None, fetched=0, kept=0):

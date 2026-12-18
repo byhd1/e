@@ -35,7 +35,7 @@ def test_review_config_and_built_info():
     if not SITE.exists():
         return
     h, ev, infos, ui, cities = _built()
-    assert len(infos) == 17, len(infos)
+    assert len(infos) == 17, len(infos)  # P9 起补回滑出 list_infos limit 的复核条目；17 条复核全部在
     assert all(i.get("checked") == "2026-12-18" and i.get("scope") for i in infos)
     urls = {i["u"] for i in infos}
     raw_scoped = [i for i in infos if i.get("scope") not in ("", "BY", "CITY")]
@@ -93,8 +93,8 @@ def test_p2_ui_keys_all_languages():
     assert len(ui) == 17
     for lg, obj in ui.items():
         s = obj.get("strings", {})
-        # P2 时 213 keys；P6 行程体验 +5 → 218；P8 晚间状态/回顶/多日活动 +5 → 223
-        assert len(s) == 223, f"{lg} keys={len(s)}"
+        # P2 时 213 keys；P6 +5 → 218；P8 +5 → 223；P9 地图来源说明 +1 → 224
+        assert len(s) == 224, f"{lg} keys={len(s)}"
         for k in P2_KEYS:
             assert s.get(k), f"{lg} 缺 {k}"
         if lg == "dv":

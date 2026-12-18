@@ -32,6 +32,7 @@ const A = await ev(`(function(){
   var g=document.querySelector('#list .day-group'); var now=window.__p8Now;
   var cards=Array.from(document.querySelectorAll('#list .card')); var top=Array.from(g.querySelectorAll(':scope > .grid > .card'));
   var by={}; cards.forEach(function(c){var w=c.getAttribute('data-when')||'?'; by[w]=(by[w]||0)+1;});
+  ['ongoing','upcoming','allday','multiday','ended'].forEach(function(k){ if(by[k]==null) by[k]=0; });
   var ds=Array.from(g.querySelectorAll(':scope > details.day-ended'));
   var first=top[0]||cards[0];
   return {now:now, today:g.getAttribute('data-date'), total:cards.length, groups:document.querySelectorAll('#list .day-group').length, top:top.length, by:by,
@@ -46,24 +47,34 @@ const A = await ev(`(function(){
 })()`);
 const sum = Object.values(A.by).reduce((a, b) => a + b, 0);
 check("P8 全部卡片仍保留在 DOM（折叠不丢卡，默认 total 一致）", A.total === sum && A.total > 600 && A.top + (A.details[0]?.n || 0) + (A.details[1]?.n || 0) === (A.by.ongoing + (A.by.upcoming || 0) + A.by.allday + A.by.multiday + A.by.ended), JSON.stringify({total: A.total, top: A.top, details: A.details.map(d => d.n), by: A.by}));
-check("P8 今天首卡不再是已结束活动（晚 22 点自动把进行中/稍后放前面）", A.first.w !== "ended" && A.first.tm && A.topEnded === 0, JSON.stringify(A.first));
+check("P8 今天首卡不再是已结束活动（按当前时刻自动把进行中/稍后放前面）", A.first.w !== "ended" && A.first.tm && A.topEnded === 0, JSON.stringify(A.first));
 check("P8 正在进行/已结束角标与 data-when 对得上", A.endedOutside === 0 && A.endedWithPastBadge === A.by.ended && A.ongoingWithNowBadge === A.by.ongoing && A.wrongNow === 0, JSON.stringify({ended: A.by.ended, endedBadge: A.endedWithPastBadge, ongoing: A.by.ongoing, ongoingBadge: A.ongoingWithNowBadge}));
 const multiD = A.details.find(d => /day-multi/.test(d.cls));
 const endedD = A.details.find(d => !/day-multi/.test(d.cls));
-check("P8 多日活动收入「持续进行」折叠、今天已结束收入「今天已结束」折叠，默认收起", !!multiD && !!endedD && !multiD.open && !endedD.open && multiD.n === A.by.multiday && endedD.n === A.by.ended && /39|多日/.test(multiD.sum) && /结束/.test(endedD.sum), JSON.stringify(A.details));
+const multiFoldOk = A.by.multiday ? (!!multiD && !multiD.open && multiD.n === A.by.multiday && /多日/.test(multiD.sum)) : !multiD;
+const endedFoldOk = A.by.ended ? (!!endedD && !endedD.open && endedD.n === A.by.ended && /结束/.test(endedD.sum)) : !endedD;
+check("P8 多日活动收入「持续进行」折叠、已结束（若有）收入「今天已结束」折叠，默认收起", multiFoldOk && endedFoldOk, JSON.stringify({by: A.by, details: A.details}));
 check("P8 首屏可见卡=今日活跃（进行中/即将开始/无时间），折叠后下一日紧接其后", A.top === A.by.ongoing + (A.by.upcoming || 0) + A.by.allday && A.top > 0 && A.firstDayGroupData === A.today, JSON.stringify({top: A.top, today: A.today, now: A.now}));
 
-// 折叠内容初始不可见，展开后可见
-const beforeOpen = await ev("(function(){var d=document.querySelector('.day-ended:not(.day-multi)'); var c=d.querySelector('.card'); function vis(x){return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):(x.offsetParent!==null&&x.getBoundingClientRect().height>0);} return {hidden:!vis(c), h:Math.round(d.getBoundingClientRect().height)};})()");
-await ev("document.querySelector('.day-ended:not(.day-multi) summary').click(); true"); await sleep(400);
-const afterOpen = await ev("(function(){var d=document.querySelector('.day-ended:not(.day-multi)'); var c=d.querySelector('.card'); function vis(x){return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):(x.offsetParent!==null&&x.getBoundingClientRect().height>0);} return {open:d.open, hidden:!vis(c), h:Math.round(c.getBoundingClientRect().height), w:c.querySelector('.when-badge.past')?c.querySelector('.when-badge.past').textContent:''};})()");
-check("P8 「今天已结束」默认收起；点击摘要展开后卡片可见且带“已结束”", beforeOpen.hidden && afterOpen.open && !afterOpen.hidden && afterOpen.h > 80 && /结束/.test(afterOpen.w), JSON.stringify({beforeOpen, afterOpen}));
-await shot("p8_ended_open_390_zh.png");
-await ev("document.querySelector('.day-ended:not(.day-multi) summary').click(); true"); await sleep(300);
-await ev("document.querySelector('.day-multi summary').click(); true"); await sleep(400);
-const multiOpen = await ev("(function(){var d=document.querySelector('.day-multi'); var c=d.querySelector('.card'); function vis(x){return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):(x.offsetParent!==null&&x.getBoundingClientRect().height>0);} return {open:d.open, hidden:!vis(c), when:c.getAttribute('data-when'), badge:!!c.querySelector('.when-badge'), h:Math.round(c.getBoundingClientRect().height)};})()");
-check("P8 「持续进行的多日活动」点击展开：多日卡可见且不误标已结束/正在进行", multiOpen.open && !multiOpen.hidden && multiOpen.when === "multiday" && multiOpen.badge === false && multiOpen.h > 80, JSON.stringify(multiOpen));
-await shot("p8_multi_open_390_zh.png");
+// 折叠内容初始不可见，展开后可见（“今天已结束”只在当前时刻存在已结束活动时出现；凌晨时段会没有）
+if (endedD) {
+  const beforeOpen = await ev("(function(){var d=document.querySelector('.day-ended:not(.day-multi)'); var c=d.querySelector('.card'); function vis(x){return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):(x.offsetParent!==null&&x.getBoundingClientRect().height>0);} return {hidden:!vis(c), h:Math.round(d.getBoundingClientRect().height)};})()");
+  await ev("document.querySelector('.day-ended:not(.day-multi) summary').click(); true"); await sleep(400);
+  const afterOpen = await ev("(function(){var d=document.querySelector('.day-ended:not(.day-multi)'); var c=d.querySelector('.card'); function vis(x){return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):(x.offsetParent!==null&&x.getBoundingClientRect().height>0);} return {open:d.open, hidden:!vis(c), h:Math.round(c.getBoundingClientRect().height), w:c.querySelector('.when-badge.past')?c.querySelector('.when-badge.past').textContent:''};})()");
+  check("P8 「今天已结束」默认收起；点击摘要展开后卡片可见且带“已结束”", beforeOpen.hidden && afterOpen.open && !afterOpen.hidden && afterOpen.h > 80 && /结束/.test(afterOpen.w), JSON.stringify({beforeOpen, afterOpen}));
+  await shot("p8_ended_open_390_zh.png");
+  await ev("document.querySelector('.day-ended:not(.day-multi) summary').click(); true"); await sleep(300);
+} else {
+  check("P8 当前时段没有已结束活动 → 不生成「今天已结束」折叠（正确）", A.by.ended === 0, JSON.stringify(A.by));
+}
+if (multiD) {
+  await ev("document.querySelector('.day-multi summary').click(); true"); await sleep(400);
+  const multiOpen = await ev("(function(){var d=document.querySelector('.day-multi'); var c=d.querySelector('.card'); function vis(x){return x.checkVisibility?x.checkVisibility({checkVisibilityCSS:true,checkOpacity:true}):(x.offsetParent!==null&&x.getBoundingClientRect().height>0);} return {open:d.open, hidden:!vis(c), when:c.getAttribute('data-when'), badge:!!c.querySelector('.when-badge'), h:Math.round(c.getBoundingClientRect().height)};})()");
+  check("P8 「持续进行的多日活动」点击展开：多日卡可见且不误标已结束/正在进行", multiOpen.open && !multiOpen.hidden && multiOpen.when === "multiday" && multiOpen.badge === false && multiOpen.h > 80, JSON.stringify(multiOpen));
+  await shot("p8_multi_open_390_zh.png");
+} else {
+  check("P8 当前时段没有可折叠的多日活动（跳过展开断言）", A.by.multiday === 0, JSON.stringify(A.by));
+}
 // close both again
 await ev("document.querySelectorAll('.day-ended summary').forEach(function(s){ if(s.parentElement.open) s.click(); }); true"); await sleep(300);
 await shot("p8_today_collapsed_390_zh.png");
@@ -99,7 +110,7 @@ await ev("document.getElementById('evClose').click(); true"); await sleep(300);
 // ---------- E. 1280 桌面 ----------
 await go(1280, 900, false, "?lang=zh");
 const D = await ev("(function(){var g=document.querySelector('#list .day-group');var c=document.querySelector('#list .grid > .card');return {docW:document.documentElement.scrollWidth,innerW:innerWidth,today:g.getAttribute('data-date'),firstWhen:c.getAttribute('data-when'),firstTm:c.querySelector('.card-info span').textContent.trim(),topCards:g.querySelectorAll(':scope > .grid > .card').length,details:g.querySelectorAll(':scope > details.day-ended').length,cards:document.querySelectorAll('#list .card').length};})()");
-check("P8 1280 桌面无横向溢出、今日折叠与首卡一致", D.docW <= D.innerW + 1 && D.today === A.today && D.firstWhen !== "ended" && D.details === 2 && D.cards === A.total, JSON.stringify(D));
+check("P8 1280 桌面无横向溢出、今日折叠与首卡一致", D.docW <= D.innerW + 1 && D.today === A.today && D.firstWhen !== "ended" && D.details === A.details.length && D.cards === A.total, JSON.stringify(D));
 await ev("window.scrollTo(0, 3200); true"); await sleep(500);
 const T = await ev("({hidden:document.getElementById('toTop').hidden})");
 check("P8 桌面回顶按钮同样出现", T.hidden === false, JSON.stringify(T));

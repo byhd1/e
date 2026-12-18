@@ -186,6 +186,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "endedToday": "Ended today",
             "multiDayGroup": "Multi-day events",
             "backToTop": "Back to top",
+            "mapCreditPrefix": "Schematic map — not official and not for navigation. Outline:",
             "tripNew": "＋ New trip",
             "tripRename": "Rename",
             "tripDelete": "Delete",

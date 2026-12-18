@@ -360,9 +360,11 @@ def main():
     test_p6.main()
     import test_p7
     test_p7.main()
-    import test_p8
-    test_p8.main()
-    print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
+import test_p8
+test_p8.main()
+import test_p9
+test_p9.main()
+print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
 
 
 if __name__ == "__main__":
