@@ -30,7 +30,7 @@ const home = await ev(`(function(){
     quickH:Math.round(qr.height), quickSW:q.scrollWidth, quickCW:q.clientWidth};
 })()`);
 check("手机端无横向溢出且首屏仍有活动", home.docW <= home.innerW && home.cardTop < 844 && home.cardW > 300 && home.cardW <= 370, JSON.stringify({cardTop: home.cardTop, cardW: home.cardW, docW: home.docW}));
-check("快捷发现 chips 齐全（9 个）", home.chips === 9 && home.chipLabels.some(x => /Новый год/.test(x)) && home.chipLabels.some(x => /Выходные/.test(x)), home.chipLabels.join(" / "));
+    check("快捷发现 chips 齐全（10 个，含明日）", home.chips === 10 && home.chipLabels.some(x => /Новый год/.test(x)) && home.chipLabels.some(x => /Выходные/.test(x)) && home.chipLabels.some(x => /Завтра/.test(x)), home.chipLabels.join(" / "));
 check("新年横幅默认展示且含数量", home.bannerHidden === false && /\d+/.test(home.bannerText), home.bannerText);
 check("手机端快捷链接收成一行横滑", home.quickH <= 60 && home.quickSW > home.quickCW, `h=${home.quickH} sw=${home.quickSW} cw=${home.quickCW}`);
 
@@ -167,7 +167,7 @@ const d = await ev(`(function(){
     ld:!!document.querySelector('script[type="application/ld+json"]'), canonical:(document.querySelector('link[rel=canonical]')||{}).href||''};
 })()`);
 check("桌面端无横向溢出且首屏可见活动", d.docW <= d.innerW && d.cardTop < 800, JSON.stringify({cardTop: d.cardTop, docW: d.docW}));
-check("桌面快捷链接完整展示（P1 换行、chips 与横幅正常）", d.quickH <= 110 && d.quickSW <= d.quickCW + 2 && d.chips === 9 && d.bannerHidden === false, JSON.stringify({quickH: d.quickH, quickSW: d.quickSW, quickCW: d.quickCW, chips: d.chips, banner: d.bannerHidden}));
+    check("桌面快捷链接完整展示（P1 换行、chips 与横幅正常）", d.quickH <= 110 && d.quickSW <= d.quickCW + 2 && d.chips === 10 && d.bannerHidden === false, JSON.stringify({quickH: d.quickH, quickSW: d.quickSW, quickCW: d.quickCW, chips: d.chips, banner: d.bannerHidden}));
 check("SEO 结构化数据与 canonical 存在", d.ld && d.canonical === "https://byhd1.github.io/e/", d.canonical);
 // 桌面弹窗居中（先点击卡片）
 await ev("document.querySelector('#list .card .card-info').click(); true"); await sleep(600);

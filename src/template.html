@@ -821,8 +821,8 @@ a.src:hover{color:var(--blue-strong);text-decoration:underline}
 .tr-badge:hover{border-color:var(--blue-line);color:var(--blue-strong);background:var(--blue-soft)}
 .tr-badge.orig{background:var(--orange-soft);border-color:var(--orange-line);color:var(--orange-ink)}
 .tr-badge.orig:hover{background:#F9EBDD;color:var(--orange-ink)}
-.tr-badge .tr-dot{width:5px;height:5px;border-radius:99px;background:var(--orange);flex:0 0 auto}
-.tr-badge.orig .tr-dot{background:var(--orange-ink)}
+.tr-badge::before{content:"";width:5px;height:5px;border-radius:99px;background:var(--orange);flex:0 0 auto}
+.tr-badge.orig::before{background:var(--orange-ink)}
 
 /* ---------------- empty ---------------- */
 .empty{text-align:center;padding:34px 22px 30px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-top:16px}
@@ -1460,6 +1460,59 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
 }
 </style>
 
+<style id="p8">
+/* P8：晚间时间感知（正在进行/已结束）、今天已结束折叠、回顶 */
+.card-flags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.card-flags .when-badge,.card-flags .tr-badge{margin:0}
+.when-badge{
+  display:inline-flex;align-self:flex-start;align-items:center;gap:5px;margin-top:6px;margin-inline-end:6px;
+  padding:3px 8px;border:1px solid var(--line);border-radius:999px;
+  font-size:10.5px;font-weight:700;line-height:1.35;vertical-align:middle;
+}
+.when-badge.now{color:var(--green);background:var(--green-soft);border-color:#B9DCCD}
+.when-badge.now::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.when-badge.past{color:var(--muted);background:var(--surface-2);border-color:var(--line)}
+.card.is-past{background:linear-gradient(180deg,#FCFBF8 0%,#F9F7F2 100%);border-color:var(--line);box-shadow:none}
+.card.is-past .card-title{color:#58616B}
+.card.is-past .card-info{color:var(--muted)}
+.day-ended{margin-top:12px;border-top:1px dashed var(--line);padding-top:2px}
+.day-ended>summary{
+  display:flex;align-items:center;gap:7px;min-height:44px;padding:7px 3px;cursor:pointer;
+  list-style:none;font-size:12px;font-weight:750;color:var(--muted);-webkit-tap-highlight-color:transparent;
+}
+.day-ended>summary::-webkit-details-marker{display:none}
+.day-ended>summary::before{content:"▸";font-size:11px;color:var(--muted);transition:transform .15s}
+.day-ended[open]>summary::before{transform:rotate(90deg)}
+.day-ended>summary:hover{color:var(--ink-2)}
+.day-ended>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.day-ended .de-count{
+  display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:19px;padding:0 6px;
+  border-radius:999px;background:var(--surface-2);border:1px solid var(--line);
+  font-size:10.5px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.day-ended>.grid{margin-top:2px}
+.ev-status{margin:-2px 0 8px}
+.ev-status .when-badge{margin:0}
+.to-top{
+  position:fixed;inset-inline-end:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));
+  z-index:58;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;
+  background:var(--ink);color:#fff;font:750 12px/1 inherit;cursor:pointer;
+  box-shadow:0 14px 34px -14px rgba(32,41,49,.6),0 2px 6px rgba(32,41,49,.18);
+  transition:background .15s,transform .15s;
+}
+.to-top:hover{background:var(--blue-strong)}
+.to-top:active{transform:translateY(1px)}
+.to-top:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.to-top[hidden]{display:none!important}
+.to-top .to-arrow{font-size:15px;line-height:1;font-weight:800}
+@media (max-width:720px){
+  .when-badge{margin-top:5px}
+  .day-ended>summary{font-size:12.5px;min-height:46px}
+  .to-top{inset-inline-end:14px;bottom:max(16px,env(safe-area-inset-bottom));padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}.day-ended>summary::before{transition:none}}
+</style>
+
 </head>
 <body data-gen="__GEN_TIME__">
 
@@ -1818,6 +1871,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
   </div>
 </div>
 
+<button type="button" class="to-top" id="toTop" hidden><span class="to-arrow" aria-hidden="true">↑</span><span data-i18n="backToTop">Наверх</span></button>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script id="events-data" type="application/json">__EVENTS_JSON__</script>
@@ -2011,6 +2065,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       tripPickPh: "搜索活动名称、场馆或城市…",
       tripPickHint: "输入关键词，最多显示 6 个结果；点一下即可加入当前行程",
       tripPickNo: "没有找到匹配的活动，换个关键词试试",
+      nowOngoing: "正在进行",
+      endedLabel: "已结束",
+      endedToday: "今天已结束",
+      multiDayGroup: "持续进行的多日活动",
+      backToTop: "回到顶部",
       tripNew: "＋ 新建行程",
       tripRename: "重命名",
       tripDelete: "删除",
@@ -2202,6 +2261,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       tripPickPh: "Поиск события, площадки или города…",
       tripPickHint: "Введите слово — покажем до 6 результатов; нажмите, чтобы добавить в текущий маршрут",
       tripPickNo: "Ничего не найдено — попробуйте другое слово",
+      nowOngoing: "Сейчас идёт",
+      endedLabel: "Завершилось",
+      endedToday: "Завершились сегодня",
+      multiDayGroup: "Длительные события",
+      backToTop: "Наверх",
       tripNew: "＋ Новый маршрут",
       tripRename: "Переименовать",
       tripDelete: "Удалить",
@@ -2394,6 +2458,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       tripPickPh: "Search event, venue or city…",
       tripPickHint: "Type a keyword — up to 6 results; tap one to add it to your trip",
       tripPickNo: "No matching events — try another keyword",
+      nowOngoing: "Happening now",
+      endedLabel: "Ended",
+      endedToday: "Ended today",
+      multiDayGroup: "Multi-day events",
+      backToTop: "Back to top",
       tripNew: "＋ New trip",
       tripRename: "Rename",
       tripDelete: "Delete",
@@ -2586,6 +2655,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       tripPickPh: "සිදුවීම, ස්ථානය හෝ නගරය සොයන්න…",
       tripPickHint: "වචනයක් ලියන්න — ප්‍රතිඵල 6ක් දක්වා; එක් කිරීමට එය මත ඔබන්න",
       tripPickNo: "ගැළපෙන සිදුවීම් නැත — වෙනත් වචනයක් උත්සාහ කරන්න",
+      nowOngoing: "දැන් සිදුවෙමින්",
+      endedLabel: "අවසන් විය",
+      endedToday: "අද අවසන් වූ",
+      multiDayGroup: "බහුදින සිදුවීම්",
+      backToTop: "ඉහළට",
       tripNew: "＋ නව සංචාරය",
       tripRename: "නම වෙනස් කරන්න",
       tripDelete: "මකන්න",
@@ -2778,6 +2852,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       tripPickPh: "इवेंट, स्थान या शहर खोजें…",
       tripPickHint: "कीवर्ड लिखें — 6 तक परिणाम; जोड़ने के लिए किसी पर टैप करें",
       tripPickNo: "कोई मेल खाता इवेंट नहीं — दूसरा कीवर्ड आज़माएँ",
+      nowOngoing: "अभी चल रहा है",
+      endedLabel: "समाप्त",
+      endedToday: "आज समाप्त हुए",
+      multiDayGroup: "बहुदिनीय आयोजन",
+      backToTop: "ऊपर जाएँ",
       tripNew: "＋ नई यात्रा",
       tripRename: "नाम बदलें",
       tripDelete: "हटाएँ",
@@ -3118,6 +3197,44 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
   });
   UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
 
+  // P8：按明斯克当前时间给“今天”的活动加实时状态。只对单日、带明确开始时间的活动估算
+  // 2 小时时长（若有 “10:00–12:00” 这类区间则用区间）；多日/无时间活动不判“已结束”。
+  // 页面加载时取一次时间（State as of load），排序/折叠/角标都用它。
+  var MINSK_NOW = new Date(Date.now() + 3 * 3600 * 1000);
+  var MINSK_TODAY_ISO = MINSK_NOW.toISOString().slice(0, 10);
+  var NOW_MIN = MINSK_NOW.getUTCHours() * 60 + MINSK_NOW.getUTCMinutes();
+  window.__p8Now = {today: MINSK_TODAY_ISO, nowMin: NOW_MIN};
+  function _eventTimeRange(tm){
+    var s = String(tm || "").trim();
+    var m = s.match(/(\d{1,2})[:.](\d{2})/);
+    if(!m) return null;
+    var st = (+m[1]) * 60 + (+m[2]);
+    var rest = s.slice(m.index + m[0].length);
+    var m2 = rest.match(/(\d{1,2})[:.](\d{2})/);
+    var en = m2 ? ((+m2[1]) * 60 + (+m2[2])) : st + 120;
+    if(en <= st) en = st + 120;
+    return {s: st, e: en};
+  }
+  function _eventWhen(e){
+    var disp = e._disp || e.d || "";
+    var multi = (e._start || e.d) !== (e._end || e.d);
+    if(disp === TODAY_ISO && TODAY_ISO === MINSK_TODAY_ISO){
+      if(multi) return "multiday"; // 多日进行中：不按当日开始时刻判结束
+      var r = _eventTimeRange(e.tm);
+      if(!r) return "allday";
+      if(NOW_MIN >= r.e) return "ended";
+      if(NOW_MIN >= r.s) return "ongoing";
+      return "upcoming";
+    }
+    if(disp < MINSK_TODAY_ISO) return "past";
+    if(disp === TODAY_ISO) return "allday"; // 访客所在时区的“今天”与明斯克不同：不猜状态
+    return "future";
+  }
+  function _whenRank(e){
+    var w = _eventWhen(e);
+    return w === "ongoing" ? 0 : (w === "upcoming" ? 1 : (w === "allday" ? 2 : (w === "multiday" ? 3 : 4)));
+  }
+
   // =============================== 筛选（分面计数） ===============================
   function dateOptions(){
     return [
@@ -3370,9 +3487,9 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     var trBadge = "";
     if(LANG !== "ru"){
       if(hasTr){
-        trBadge = '<button type="button" class="tr-badge mt" data-tr-open="1" data-eid="'+esc(e.id)+'" title="'+esc(t("mtLabel") + " — " + t("transNote"))+'" aria-label="'+esc(t("mtLabel"))+'"><span class="tr-dot" aria-hidden="true"></span>'+esc(t("mtLabel"))+'</button>';
+        trBadge = '<button type="button" class="tr-badge mt" data-tr-open="1" data-eid="'+esc(e.id)+'" title="'+esc(t("mtLabel") + " — " + t("transNote"))+'" aria-label="'+esc(t("mtLabel"))+'">'+esc(t("mtLabel"))+'</button>';
       } else {
-        trBadge = '<button type="button" class="tr-badge orig" data-tr-open="1" data-eid="'+esc(e.id)+'" title="'+esc(t("noTrans"))+'" aria-label="'+esc(t("noTrans"))+'"><span class="tr-dot" aria-hidden="true"></span>'+esc(t("origLabel"))+'</button>';
+        trBadge = '<button type="button" class="tr-badge orig" data-tr-open="1" data-eid="'+esc(e.id)+'" title="'+esc(t("noTrans"))+'" aria-label="'+esc(t("noTrans"))+'">'+esc(t("origLabel"))+'</button>';
       }
     }
     var timeTxt = e.tm ? e.tm : (e.d!==e._end ? t("multiDay") : t("tbd"));
@@ -3398,9 +3515,17 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       return String(e.sid||"").split(",").indexOf(f.id)>=0;
     });
     var srcName = srcLabel(e.s);
-    return '<article class="card" data-id="'+esc(e.id)+'">'
+    var whenState = _eventWhen(e);
+    var whenBadge = "";
+    if(whenState === "ongoing") whenBadge = '<span class="when-badge now">' + esc(t("nowOngoing")) + '</span>';
+    else if(whenState === "ended") whenBadge = '<span class="when-badge past">' + esc(t("endedLabel")) + '</span>';
+    // 只为真正有状态角标的卡片加一行 flex 包装，避免给所有卡片多套一层 DOM（P3 DOM 预算）
+    var flagsHTML = (whenBadge && trBadge)
+      ? '<div class="card-flags">' + whenBadge + trBadge + '</div>'
+      : (whenBadge + trBadge);
+    return '<article class="card' + (whenState === "ended" ? " is-past" : "") + '" data-id="'+esc(e.id)+'" data-when="'+whenState+'">'
       + '<a class="card-title" href="'+esc(evHref)+'" data-eid="'+esc(e.id)+'">'+esc(ttl)+"</a>"
-      + trBadge
+      + flagsHTML
       + '<div class="card-info">'
       +   '<span><span class="ico ico-clock" aria-hidden="true"></span>'+esc(timeTxt)+"</span>"
       +   venue + addr
@@ -3965,6 +4090,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       }
       if(a._disp!==b._disp) return a._disp<b._disp?-1:1;
       var ta=a.tm||"99:99", tb=b.tm||"99:99";
+      if(a._disp===TODAY_ISO && TODAY_ISO===MINSK_TODAY_ISO){
+        var wa=_whenRank(a), wb=_whenRank(b);
+        if(wa!==wb) return wa-wb;
+        if(wa===4) return ta===tb?0:(ta<tb?1:-1); // 已结束：最近结束的在前
+      }
       return ta<tb?-1:(ta>tb?1:0);
     });
     var groups=[], idx={};
@@ -3973,12 +4103,39 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       groups[idx[e._disp]].items.push(e);
     });
     var html = groups.map(function(g){
-      return '<section class="day-group"><h2 class="day-head">'
+      var timeToday = (g.d === TODAY_ISO && TODAY_ISO === MINSK_TODAY_ISO);
+      var liveItems = g.items, multiItems = [], endedItems = [];
+      if(timeToday){
+        liveItems = []; multiItems = []; endedItems = [];
+        g.items.forEach(function(e){
+          var w = _eventWhen(e);
+          if(w === "ended") endedItems.push(e);
+          else if(w === "multiday") multiItems.push(e);
+          else liveItems.push(e);
+        });
+      }
+      // 多日进行中的剧院/展览常占当日 2/3，先收成一行；已结束的当天活动也收成一行
+      var collapseMulti = timeToday && multiItems.length > 0 && liveItems.length > 0;
+      var collapseEnded = timeToday && endedItems.length > 0 && (liveItems.length > 0 || (!collapseMulti && multiItems.length > 0));
+      var gridItems = g.items;
+      if(timeToday){
+        gridItems = liveItems.slice();
+        if(!collapseMulti) gridItems = gridItems.concat(multiItems);
+        if(!collapseEnded) gridItems = gridItems.concat(endedItems);
+      }
+      var gridHTML = gridItems.length ? '<div class="grid">' + gridItems.map(cardHTML).join("") + "</div>" : "";
+      var multiHTML = collapseMulti
+        ? '<details class="day-ended day-multi"><summary><span>' + esc(t("multiDayGroup")) + '</span><span class="de-dot" aria-hidden="true">·</span><span class="de-count">' + multiItems.length + '</span></summary><div class="grid">' + multiItems.map(cardHTML).join("") + "</div></details>"
+        : "";
+      var endedHTML = collapseEnded
+        ? '<details class="day-ended"><summary><span>' + esc(t("endedToday")) + '</span><span class="de-dot" aria-hidden="true">·</span><span class="de-count">' + endedItems.length + '</span></summary><div class="grid">' + endedItems.map(cardHTML).join("") + "</div></details>"
+        : "";
+      return '<section class="day-group" data-date="' + esc(g.d) + '"><h2 class="day-head">'
         + (g.d === TODAY_ISO ? '<span class="dh-today" aria-hidden="true"></span>' : '')
         + '<span class="dh-date">'+fmtDate(g.d)+"</span>"
         + '<span class="dh-wd">'+fmtWeekday(g.d)+"</span>"
         + '<span class="dh-count">'+DATA[LANG].unitDay(g.items.length)+"</span></h2>"
-        + '<div class="grid">'+g.items.map(cardHTML).join("")+"</div></section>";
+        + gridHTML + multiHTML + endedHTML + "</section>";
     }).join("");
 
     document.getElementById("list").innerHTML = html;
@@ -4066,6 +4223,8 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     if(_lc) _lc.setAttribute("aria-label", t("close"));
     var _cb = document.getElementById("clearBtn");
     if(_cb){ _cb.title = t("clearRange"); _cb.setAttribute("aria-label", t("clearRange")); }
+    var _tt = document.getElementById("toTop");
+    if(_tt){ _tt.title = t("backToTop"); }
     var _df = document.getElementById("dateFrom"), _dt = document.getElementById("dateTo");
     if(_df) _df.setAttribute("aria-label", t("dateFrom"));
     if(_dt) _dt.setAttribute("aria-label", t("dateTo"));
@@ -5319,9 +5478,10 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     box.setAttribute("aria-label", t("quickChipsLabel"));
     var items = [
       {k:"ny", label:t("newYearChip")},
-      {k:"weekend", label:t("weekendChip")},
-      {k:"today", label:t("today")},
-      {k:"free", label:t("free")},
+    {k:"weekend", label:t("weekendChip")},
+    {k:"today", label:t("today")},
+    {k:"tomorrow", label:t("tomorrow")},
+    {k:"free", label:t("free")},
       {k:"kids", label:catLabel("kids")},
       {k:"concert", label:catLabel("concert")},
       {k:"theater", label:catLabel("theater")},
@@ -5331,7 +5491,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     box.innerHTML = items.map(function(it){
       var on = false;
       if(it.k === "ny" || it.k === "weekend") on = state.col === it.k;
-      else if(it.k === "today") on = state.date === "today";
+      else if(it.k === "today" || it.k === "tomorrow") on = state.date === it.k;
       else if(it.k === "free") on = state.free === "1";
       else on = state.cat === it.k;
       return '<button type="button" class="qchip'+(on?' on':'')+'" data-qk="'+it.k+'" aria-pressed="'+(on?'true':'false')+'">'+esc(it.label)+'</button>';
@@ -5345,11 +5505,22 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       if(!b) return;
       var k = b.getAttribute("data-qk");
       if(k === "ny" || k === "weekend") state.col = (state.col === k) ? "all" : k;
-      else if(k === "today") state.date = (state.date === "today") ? "upcoming" : "today";
+      else if(k === "today" || k === "tomorrow") state.date = (state.date === k) ? "upcoming" : k;
       else if(k === "free") state.free = (state.free === "1") ? "all" : "1";
       else state.cat = (state.cat === k) ? "all" : k;
       renderAll();
-      setTimeout(scrollToListTop, 70);
+      setTimeout(function(){
+        // P8：“明天”筛选仍包含进行中的多日活动（显示在今天组）；直接滚到明天组，别让用户先扫完今天
+        if(k === "tomorrow" && state.date === "tomorrow"){
+          var g = document.querySelector('#list .day-group[data-date="' + TOMORROW_ISO + '"]');
+          if(g){
+            var y = g.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 12;
+            window.scrollTo(0, Math.max(0, y));
+            return;
+          }
+        }
+        scrollToListTop();
+      }, 70);
     });
   })();
   function renderNyBanner(){
@@ -5388,12 +5559,17 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     return null;
   }
   function eventTimeText(e){
-    var timeTxt = e.tm ? e.tm : (e.d !== e._end ? t("multiDay") : t("tbd"));
     if(e.sd && e.sd !== e.d){
-      try{ timeTxt = DATA[LANG].fmtDate(parseDate(e.sd)) + " – " + DATA[LANG].fmtDate(parseDate(e.d)) + " · " + t("multiDay"); }
-      catch(err){ timeTxt = e.sd + " – " + e.d; }
+      try{
+        return DATA[LANG].fmtDate(parseDate(e.sd)) + " – " + DATA[LANG].fmtDate(parseDate(e.d))
+          + " · " + (e.tm ? e.tm + " · " : "") + t("multiDay");
+      }catch(err){ return e.sd + " – " + e.d + (e.tm ? " · " + e.tm : ""); }
     }
-    return timeTxt;
+    var dateTxt = "";
+    try{ dateTxt = fmtDate(e.d) + " · " + fmtWeekday(e.d); }catch(err){ dateTxt = e.d || ""; }
+    var timeTxt = e.tm ? e.tm : t("tbd");
+    // P8：详情页补全完整日期+星期，不再只显示“11:00”
+    return dateTxt ? dateTxt + " · " + timeTxt : timeTxt;
   }
   var modalShowOriginal = false;
   function eventTitles(e){
@@ -5434,6 +5610,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
        + (priceTxt ? '<span class="ev-price">' + esc(priceTxt) + '</span>' : '')
        + '<button type="button" class="ev-close" id="evClose" aria-label="' + esc(t("close")) + '">✕</button></div>';
     h += '<h2 class="ev-title" id="evTitle">' + esc(ttl) + '</h2>';
+    var modalWhen = _eventWhen(e);
+    if(modalWhen === "ongoing" || modalWhen === "ended"){
+      h += '<div class="ev-status"><span class="when-badge ' + (modalWhen === "ongoing" ? "now" : "past") + '">'
+         + esc(modalWhen === "ongoing" ? t("nowOngoing") : t("endedLabel")) + '</span></div>';
+    }
     if(LANG !== "ru"){
       if(titles.hasTr){
         h += '<div class="ev-transbar">'
@@ -5661,6 +5842,25 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     price: function(p){ return fmtPrice(p); },
     city: function(c){ return cityLabel(c); }
   };
+  // P8：回顶（长列表 80+ 天时快速返回顶部/切换标签）
+  (function bindToTop(){
+    var b = document.getElementById("toTop");
+    if(!b) return;
+    var reduce = false;
+    try{ reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
+    function sync(){
+      var show = (window.scrollY || window.pageYOffset || 0) > 760;
+      if(show){ if(b.hidden) b.hidden = false; }
+      else if(!b.hidden){ b.hidden = true; }
+    }
+    b.addEventListener("click", function(){
+      try{ window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"}); }
+      catch(e){ window.scrollTo(0, 0); }
+    });
+    window.addEventListener("scroll", sync, {passive: true});
+    window.addEventListener("resize", sync);
+    sync();
+  })();
   tripImportFromHash();
   try{ var _t0 = activeTrip(); if(_t0 && tripReconcile(_t0)) saveTrips(); }catch(e){}
   renderAll();

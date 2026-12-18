@@ -54,7 +54,7 @@ def test_p5_built_markers_and_budget():
     assert h.index('<style id="p5">') > h.index('<style id="p1b">')
     assert 'class="hero-art"' in h and '<span class="title-hl">' in h
     assert len(raw) < 2_000_000, f"index {len(raw)} B 超过 2MB"
-    assert len(gzip.compress(raw, 9)) < 560_000
+    assert len(gzip.compress(raw, 9)) < 600_000  # P7/P8 数据与体验层增长后统一 600KB 预算
     assert not re.search(r'<img\b', h, re.I)
     assert not re.search(r'<script[^>]+\bsrc\s*=', h, re.I)
     assert not re.search(r'<link[^>]+rel=["\']stylesheet', h, re.I)
