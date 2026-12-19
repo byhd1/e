@@ -9,6 +9,9 @@ build_site 输出 oh / ohi 字段，前端在卡片与详情弹窗优先显示�
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 OVERRIDES = {
     "62ca52b139063891c48a": {
         "start_date": "2026-12-17",
@@ -22,15 +25,36 @@ OVERRIDES = {
     },
 }
 
+_AUDIT_PATH = Path(__file__).with_name("audit_overrides.json")
+
+
+def _load_audit_overrides() -> dict:
+    """P22：全量审核后人工筛选的高置信字段修正（build 时应用）。"""
+    try:
+        a = json.loads(_AUDIT_PATH.read_text(encoding="utf-8"))
+        return a.get("overrides") if isinstance(a, dict) and isinstance(a.get("overrides"), dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+AUDIT_OVERRIDES = _load_audit_overrides()
+
 
 def apply_overrides(events) -> int:
     """就地应用展示覆盖；返回命中条数。"""
     n = 0
     for e in events or []:
-        ov = OVERRIDES.get(e.get("id"))
-        if not ov:
+        eid = e.get("id")
+        ov = OVERRIDES.get(eid)
+        aov = AUDIT_OVERRIDES.get(eid)
+        if not ov and not aov:
             continue
-        for k, v in ov.items():
+        merged = {}
+        if ov:
+            merged.update(ov)
+        if aov:
+            merged.update(aov)
+        for k, v in merged.items():
             if k == "opening_hours_i18n":
                 e[k] = dict(v)
             else:

@@ -955,14 +955,6 @@ def build(cfg):
         from_date=(today - timedelta(days=7)).isoformat(),
         to_date=(today + timedelta(days=days_ahead)).isoformat(),
     )
-    # P21：人工核实过的字段覆盖（展期/开放时间等；不改 event_id/time 排序键）
-    try:
-        from .event_overrides import apply_overrides
-        _ov = apply_overrides(events)
-        if _ov:
-            util.log(f"人工核实字段覆盖：{_ov} 条活动（P21）")
-    except Exception as _e:  # noqa: BLE001
-        util.log(f"人工覆盖跳过：{_e}")
     # 只保留未结束的活动（多日活动按结束日期判断）
     today_iso = today.isoformat()
     # 进行中的休闲活动：历史数据没有结束日期时，按开始日期+30天补齐，避免被当成已结束
@@ -1586,8 +1578,16 @@ def build(cfg):
             util.log(f"法规复核补回：{len(_missing_review)} 条已复核但被自动规则/limit 漏掉的条目")
     except Exception:  # noqa: BLE001
         pass
+    # P22：全量审核/人工核实覆盖在最终展示前再应用一次（不受日期复核、标题优化等中间步骤影响）
+    try:
+        from .event_overrides import apply_overrides as _apply_final
+        _n_ov = _apply_final(events)
+        if _n_ov:
+            util.log(f"展示覆盖（P21/P22 核实字段）：{_n_ov} 条活动")
+    except Exception as _e:  # noqa: BLE001
+        util.log(f"展示覆盖跳过：{_e}")
     out = build_site.render(cfg, events, st.sources_meta(), infos,
-                            rule_rejected + price_fixes)
+                         rule_rejected + price_fixes)
     st.close()
     util.log(f"网站已生成：{out}")
     return out

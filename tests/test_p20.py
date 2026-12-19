@@ -35,10 +35,10 @@ def test_p20_built_title_time_category_and_translations():
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     assert len(ev) == 630
     x = next(e for e in ev if e["id"] == "52f853e465ebf2883a1d")
-    # 标题换成官方新闻标题；时间/分类/免费未动
+    # 标题换成官方新闻标题；时间/分类未动；免费标记按 P22 全量审核修正（仅开幕日条件免费→不全局免费）
     assert x["t"] == OFFICIAL, x["t"]
     assert x["d"] == "2026-12-27" and x["sd"] == "2026-11-26" and x["tm"] == "", (x["d"], x["sd"], x["tm"])
-    assert x["cat"] == "exhibition" and x["f"] == 1 and x["p"] == "", (x["cat"], x["f"], x["p"])
+    assert x["cat"] == "exhibition" and x["f"] == 0 and x["p"] == "", (x["cat"], x["f"], x["p"])
     # 21 种语言全集、无空缺；中文/英文用官方标题的译文，不再是“明天17:00”
     tl = x.get("tl") or {}
     assert len(tl) == 21 and all(tl.values()), (len(tl), [k for k, v in tl.items() if not v])
