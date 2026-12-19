@@ -1538,7 +1538,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
 </style>
 
 </head>
-<body data-gen="2026-12-19 21:29">
+<body data-gen="2026-12-19 22:39">
 
 <a class="skip-link" id="skipLink" href="#main" data-i18n="skipTo">Перейти к поиску и событиям</a>
 <noscript>
@@ -1589,7 +1589,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 id="siteTitle">Календарь событий Беларуси</h1>
-      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-19 21:29 (время Минска)</p>
+      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-19 22:39 (время Минска)</p>
       <p class="hero-quote" id="heroQuote">Внести радость в расписание — тоже важное дело.</p>
       <p class="quality-note" id="qualityNote" hidden></p>
       <div class="hero-stats">
@@ -2004,6 +2004,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
 <p class="fine" id="fine1"></p>
 <p class="fine" id="fine2"></p>
 <p class="fine map-credit" id="mapCredit"><span data-i18n="mapCreditPrefix">Схематичная карта — не официальная и не для навигации. Контур:</span> <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a> (CC BY 4.0).</p>
+<p class="fine" id="viewNote">匿名浏览计数（无 Cookie，仅站长可见）· Анонимный счётчик без cookie (виден только владельцу) · Anonymous, cookie-free page count (owner-only).</p>
 <p class="made">Зроблена з любоўю для Беларусі · Сделано с любовью для Беларуси</p>
 </footer>
 
@@ -6046,6 +6047,45 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       syncURL();
     }
   }
+})();
+</script>
+<script>
+/* P12 站长私密浏览统计：匿名计数（无 Cookie，只用本地存储做会话/当日去重）。
+   只在线上正式站 https://byhd1.github.io/e/ 运行；本地预览/自动化/Do Not Track/ ?nostats=1 不计。
+   页面不显示任何浏览数字；仅站长看板可读（unlisted namespace，无账号公开计数服务 Abacus）。 */
+(function(){
+  "use strict";
+  try{
+    if(location.hostname !== "byhd1.github.io" || location.pathname.indexOf("/e/") !== 0) return;
+    if(navigator.webdriver) return;
+    if(navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    if(/[?&]nostats=1(?:&|$)/.test(location.search)) return;
+    var NS = "byhd1-e-calendar", API = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
+    var md = new Date(Date.now() + 3*3600*1000).toISOString().slice(0,10); // 明斯克 UTC+3 日期
+    function hit(k){ try{ fetch(API + k, {mode:"cors", cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }
+    var ss = null, ls = null;
+    try{ ss = window.sessionStorage; }catch(e){}
+    try{ ls = window.localStorage; }catch(e){}
+    try{
+      var sk = "p12s_" + md;
+      if(!ss || ss.getItem(sk) !== "1"){
+        try{ if(ss) ss.setItem(sk, "1"); }catch(e){}
+        hit("pv-total"); hit("pv-" + md);          // 会话浏览：同一标签页当日刷新不重复
+      }
+    }catch(e){}
+    try{
+      var lk = "p12v_" + md;
+      if(!ls || ls.getItem(lk) !== "1"){
+        try{ if(ls) ls.setItem(lk, "1"); }catch(e){}
+        hit("uv-" + md);                            // 当日访客（同浏览器近似去重）
+        var seen = null; try{ seen = ls ? ls.getItem("p12v_seen") : null; }catch(e){}
+        if(seen !== "1"){
+          try{ if(ls) ls.setItem("p12v_seen", "1"); }catch(e){}
+          hit("uv-total");                          // 累计访客（同浏览器近似去重）
+        }
+      }
+    }catch(e){}
+  }catch(e){}
 })();
 </script>
 </body>
