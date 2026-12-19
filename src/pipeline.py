@@ -1605,6 +1605,14 @@ def main(argv=None):
         return
     if args.command in ("update", "all"):
         update(cfg, only=args.source)
+    if args.command == "all" and not args.source:
+        # P15（标准档 P0）：场馆详情补票价/时间（只补空值；Ticketpro 场馆页 + tska 详情页；失败不影响构建）
+        try:
+            from .venue_enrich import enrich_events
+            _st = enrich_events()
+            util.log(f"详情补全（P0）：补票价 {_st.get('price_filled', 0)} 条 · 补时间 {_st.get('time_filled', 0)} 条")
+        except Exception as _e:  # noqa: BLE001
+            util.log(f"详情补全跳过：{_e}")
     if args.command in ("build", "all"):
         build(cfg)
     if args.command == "stats":
