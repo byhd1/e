@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="referrer" content="no-referrer">
+<script>
+(function(){var p=new URLSearchParams(location.search);var q=p.get("lang");var s="";try{s=localStorage.getItem("p12lang")||""}catch(e){}var l=q||s||"ru";if(["ru","en","zh"].indexOf(l)<0)l="ru";if(q){try{localStorage.setItem("p12lang",l)}catch(e){}}window.__P12LANG=l;document.documentElement.lang=l==="zh"?"zh-CN":l;if(l!=="zh")document.documentElement.classList.add("i18n-wait");})();
+</script>
 <title>浏览统计 · 站长看板</title>
 <style>
 :root{--bg:#f5f1e8;--card:#fffdf8;--ink:#22304d;--sub:#687387;--line:#e7e1d6;--orange:#dd8a4e;--blue:#3f5ea8;--navy:#253352;--shadow:0 22px 46px -34px rgba(38,52,88,.42)}
@@ -36,6 +39,7 @@
 .budgetbox{background:#f7f9f6;border:1px solid #dbe8df;border-radius:13px;padding:11px 13px;margin:8px 0 10px}.budgetbox.warn{background:#fff8ee;border-color:#efd8c3}.budgetbox.full{background:#fff3ef;border-color:#eec7b8}.budgetbox .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#41536a;margin-bottom:6px}.budgetbox .top span:last-child{color:#7a8492;font-weight:500}.budgettrack{height:7px;border-radius:999px;background:#e7eee9;overflow:hidden}.budgettrack i{display:block;height:100%;background:linear-gradient(90deg,#9dd3b5,#4d9c78);border-radius:999px}.budgetbox.warn .budgettrack i{background:linear-gradient(90deg,#f0c287,#dd8a4e)}.budgetbox.full .budgettrack i{background:linear-gradient(90deg,#e9a08a,#c85d3f)}.budgetbox .sub{font-size:10.6px;color:#7d8998;line-height:1.6;margin-top:6px}
 .qbars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 12px}.qbar{background:#faf8f2;border:1px solid #eee7da;border-radius:13px;padding:10px 12px}.qbar .qt{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11px;font-weight:700;color:#4a566a}.qbar .qt b{font-size:20px;letter-spacing:-.02em}.qbar .qt b small{font-size:10px;color:#929ba8;font-weight:600;margin-left:2px}.qbar .qs{font-size:10px;color:#8b94a2;margin:3px 0 6px}.qtrack{height:6px;border-radius:999px;background:#e9ece7;overflow:hidden}.qtrack i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f0c287,#dd8a4e)}.qtrack i.hit{background:linear-gradient(90deg,#9dd3b5,#4d9c78)}.qmini{font-size:11px;line-height:1.65;color:#5f6b7a}.qmini b{color:#2f3c4f}.qlists{max-height:205px;overflow:auto;margin-top:4px}.qlist{font-size:11px;line-height:1.6;padding:6px 0;border-bottom:1px solid #f0ece4}.qlist:last-child{border-bottom:0}.qlist b{font-weight:700;color:#39485b}.qlist small{color:#8b94a2;font-size:10px;display:block}.qwatch{color:#ad5b3a}.qwatch b{color:#ad5b3a}
 #costDays td,#costDays th{padding-inline:5px;white-space:nowrap}.breaktable th:nth-child(3),.breaktable td:nth-child(3){width:auto!important;min-width:210px;text-align:left!important;font-size:10.5px;line-height:1.6;color:#7a8492}.breaktable th,.breaktable td{padding-inline:5px}.breaktable td:nth-child(2),.breaktable th:nth-child(2){white-space:nowrap}
+#costDays th{white-space:normal;line-height:1.3;padding-inline:6px}#costDays th:nth-child(3),#costDays td:nth-child(3){padding-left:10px}#costDays th:nth-child(4),#costDays td:nth-child(4){padding-left:10px}#costDays th:nth-child(5),#costDays td:nth-child(5){padding-left:10px}.breaktable th{white-space:normal;line-height:1.35}.breaktable th:nth-child(2),.breaktable td:nth-child(2){min-width:64px;padding-right:12px}.breaktable th:nth-child(3),.breaktable td:nth-child(3){padding-left:10px}
 table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-align:left;color:#8b94a2;font-size:10.5px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}td{padding:7px 0;border-bottom:1px solid #f0ece4;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}th:not(:first-child),td:not(:first-child){text-align:right}.dname{color:#44526a}.dname em{font-style:normal;color:#98a1af;margin-inline-start:5px;font-size:10.5px}.today-row td{font-weight:700}.today-row .dname{color:#b5652f}.scroll{max-height:280px;overflow:auto}
 .notes{margin:8px 0 0;padding:0;list-style:none;font-size:11.5px;line-height:1.7;color:#637086}.notes li{position:relative;padding-inline-start:13px;margin-bottom:3px}.notes li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:#d6b08e}
 .archbox{background:#f8f5ed;border:1px dashed #e5dac6;border-radius:13px;padding:11px 13px;margin-top:9px;font-size:11.5px;line-height:1.7;color:#586376}.archbox b{color:#2f3e58}.archrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}.archrow span:first-child{color:#8a94a3}.archacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
@@ -46,6 +50,15 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
 @media(max-width:820px){.qbars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.wrap{padding:14px 12px 30px}.topbar{padding-bottom:14px}.hello{padding:4px 2px 13px}.hello h1{font-size:24px}.hello p{font-size:12.3px}.top-actions .ghost{padding:6px 8px;font-size:11px}.pill{padding:5px 8px;font-size:10.5px}.brand{font-size:13px}.logo{width:28px;height:28px;border-radius:8px}.stats{gap:8px}.stat{padding:12px 11px 11px;border-radius:14px}.stat .lab{font-size:10.8px;margin-bottom:6px}.stat .num{font-size:26px}.stat .sub{font-size:9.8px;margin-top:5px}.panel{padding:14px 12px 12px;border-radius:15px}.ptop{margin-bottom:10px}.bars{height:150px;gap:3px}.xlabels{gap:3px;font-size:8px}.bval{font-size:8px}.bar{max-width:100%;border-radius:4px 4px 2px 2px}.gate{padding:25px 19px 21px;border-radius:18px}.gate .row{flex-direction:column}.gate .go{padding:13px 14px}.ptop .acts{width:100%;justify-content:space-between}.stamp{white-space:normal}.ranges .range{padding:6px 9px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}}
+html.i18n-wait body{visibility:hidden}
+.lang-sw{display:inline-flex;border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:2px;gap:2px}
+.lang-sw button{border:0;background:transparent;color:var(--sub);font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;line-height:1;cursor:pointer}
+.lang-sw button.on{background:var(--navy);color:#fff}
+.lang-sw button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
+.topbar{flex-wrap:wrap}.geo-grid>div{min-width:0}.scroll{overflow-x:auto}
+@media(max-width:820px){.breaktable th:nth-child(3),.breaktable td:nth-child(3){min-width:130px}}
+@media(max-width:480px){.top-actions{width:100%;justify-content:flex-start}.breaktable{font-size:10.5px}.breaktable th:nth-child(3),.breaktable td:nth-child(3){min-width:118px;padding-left:7px}}
 </style>
 </head>
 <body>
@@ -56,6 +69,7 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
       <span>BY EVENTS<small>OWNER VIEWS · 站长看板</small></span>
     </a>
     <div class="top-actions">
+      <div class="lang-sw" id="langSw" role="group" aria-label="语言"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
       <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>仅站长可见 · 未公开入口</span>
       <button class="ghost" id="lockBtn" type="button" hidden>锁定</button>
       <a class="ghost" href="./">← 返回网站</a>
@@ -221,6 +235,510 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
   </main>
 </div>
 
+<script>
+/* P18: owner stats dashboard i18n (ru default / en / zh). Source DOM stays Chinese; this layer translates text/attrs for ru & en. */
+(function(){
+  "use strict";
+  var L = window.__P12LANG || "ru";
+  var RU_M = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+  var EN_M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var RU_S = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+  var EN_S = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function cap(x){ return x.charAt(0).toUpperCase() + x.slice(1); }
+  var EN_CITY = {"Минск":"Minsk","Борисов":"Borisov","Брест":"Brest","Барановичи":"Baranovichi","Бобруйск":"Bobruisk","Гомель":"Gomel","Гродно":"Grodno","Ивацевичи":"Ivatsevichi","Кобрин":"Kobrin","Лида":"Lida","Могилёв":"Mogilev","Молодечно":"Molodechno","Мозырь":"Mozyr","Орша":"Orsha","Пинск":"Pinsk","Полоцк":"Polotsk","Витебск":"Vitebsk","Жлобин":"Zhlobin","Другое":"Other","Минская область":"Minsk Region","Брестская область":"Brest Region","Витебская область":"Vitebsk Region","Гомельская область":"Gomel Region","Гродненская область":"Grodno Region","Могилёвская область":"Mogilev Region"};
+  var P18 = {ru:{}, en:{}};
+  P18.ru = {
+    "OWNER VIEWS · 站长看板": "OWNER VIEWS · Панель владельца",
+    "仅站长可见 · 未公开入口": "Только для владельца · Нетабличная ссылка",
+    "锁定": "Заблокировать",
+    "← 返回网站": "← На сайт",
+    "站长私密看板": "Закрытая панель владельца",
+    "这里只给站长看网页浏览统计。": "Здесь только статистика просмотров для владельца.",
+    "请输入口令解锁；普通访客看不到此页。": "Введите ключ, чтобы открыть страницу — обычным посетителям она не видна.",
+    "站长口令": "Ключ владельца",
+    "解锁浏览统计": "Открыть статистику",
+    "口令只保存在你这台设备的浏览器里（localStorage），不会发给任何服务器。看板页面本身只保存口令的 SHA-256 哈希。": "Ключ хранится только в вашем браузере (localStorage) и не отправляется на сервер. В самой странице панели хранится лишь SHA-256-хэш ключа.",
+    "网页浏览量": "Просмотры страниц",
+    "从": "С",
+    "起累计 · 明斯克时间 UTC+3 · 匿名、无 Cookie · 历史归档保留": "накоплено · время Минска UTC+3 · анонимно, без Cookie · архив хранит",
+    "全部记录（≥1 年，不自动删除）": "всю историю (≥1 года, без автоудаления)",
+    "· 只统计线上正式站的真实访问。": "· учитываются только реальные визиты на основной сайт.",
+    "今日浏览": "Просмотры сегодня",
+    "按会话计 · 刷新不重复": "По сессиям · обновление не удваивает",
+    "今日访客": "Посетители сегодня",
+    "同一浏览器同日去重（估算）": "Один браузер в день (оценка)",
+    "累计浏览": "Всего просмотров",
+    "P12 上线以来的会话数": "Сессии с запуска P12",
+    "累计访客": "Всего посетителей",
+    "同一浏览器去重（估算）": "Уникальные браузеры (оценка)",
+    "浏览趋势": "Динамика просмотров",
+    "加载中…": "Загрузка…",
+    "刷新": "Обновить",
+    "近 7 天": "7 дней",
+    "近 30 天": "30 дней",
+    "近 90 天": "90 дней",
+    "近 365 天": "365 дней",
+    "全部": "Всё",
+    "每日浏览（会话数）": "Просмотры по дням (сессии)",
+    "地区浏览（州 → 城市）": "География (область → город)",
+    "用户打开活动详情时，按「活动所在城市」和「所属州」各计 1 次；同一标签页同一活动只计 1 次。州为大体、城市为具体。": "При открытии карточки события начисляется по 1 просмотру на город события и на его область; одно событие в одной вкладке — 1 раз. Область — общий уровень, город — детальный.",
+    "州 / 直辖市": "Область / Минск",
+    "浏览": "Просмотры",
+    "占比": "Доля",
+    "点一个州，右侧城市明细随之切换。明斯克市为独立直辖市，明斯克州是周边城市（鲍里索夫、莫洛杰奇诺、斯卢茨克…）；点击「其他/未归类」可看未匹配城市。": "Нажмите на область — справа переключится список городов. Минск — отдельный город республиканского значения; Минская область — окрестные города (Борисов, Молодечно, Слуцк…). «Другое / не классифицировано» — города без привязки.",
+    "城市明细": "Города",
+    "城市": "Город",
+    "州内占比": "Доля в области",
+    "口径：仅统计": "Методика: учитываются только",
+    "活动详情打开": "открытия карточек событий",
+    "（卡片/深链打开），不统计筛选点击或列表曝光；地区数据来自每小时归档（": " (клик по карточке / прямая ссылка); клики по фильтрам и показы в списке не считаются; геоданные — из почасового архива (",
+    "的": "—",
+    "块），从 2026-12-19 起保留全部历史（≥1 年）。同一活动在同一标签页只计 1 次；换标签/换活动再计。": "блок), с 2026-12-19 хранится вся история (≥1 года). Одно событие в одной вкладке — 1 раз; другая вкладка или другое событие — снова.",
+    "数据质量 · 采集器精准度": "Качество данных · точность сбора",
+    "覆盖率对照目标（时间≥90% · 票价≥85% · 场馆≥97% · 地址≥98%）；来源健康；DeepSeek 二次抽取（今日用量/花费）；取消/改期 7 天回查；30 条黄金样本待人工复核。活动卡片 ⚑ 反馈入口沿用邮件（无需新服务）。": "Покрытие против целей (время ≥90% · цена ≥85% · площадка ≥97% · адрес ≥98%); здоровье источников; повторный разбор DeepSeek (расход за сегодня); проверка отмен/переносов на 7 дней; 30 эталонных записей ждут ручной проверки. Кнопка ⚑ на карточке по-прежнему ведёт на почту (новый сервис не нужен).",
+    "缺价 / 缺时来源 Top": "Источники без цены / времени (топ)",
+    "仅统计当前展示活动": "Только текущие события",
+    "LLM 二次抽取 & 取消/改期提醒": "LLM-разбор и оповещения об отмене/переносе",
+    "运营成本（活动网站 · 每日维护成本）": "Расходы на работу сайта (ежедневные)",
+    "GitHub Pages / Actions / Abacus 计数 = ¥0（公开仓库免费）；唯一变动项是 DeepSeek 翻译 token 费（2026-12-20 起按真实 usage；12-19 为估算）。不含 AI 改版/对话等一次性开发费与人工时间。": "GitHub Pages / Actions / счётчики Abacus = ¥0 (публичный репозиторий бесплатен); единственная переменная статья — токены DeepSeek на перевод (с 2026-12-20 по реальному usage; 12-19 — оценка). Не включены разовая AI-разработка/диалоги и время человека.",
+    "下载成本 CSV": "Скачать CSV расходов",
+    "预算加载中…": "Загрузка бюджета…",
+    "每日成本明细": "Расходы по дням",
+    "日期": "Дата",
+    "合计": "Итого",
+    "托管/计数": "Хостинг/счётчики",
+    "成本构成（近 30 天）": "Структура расходов (30 дней)",
+    "按日汇总 · 不自动删除": "Сводка по дням · без автоудаления",
+    "项目": "Статья",
+    "计费口径": "Расчёт",
+    "口径：": "Методика: ",
+    "DeepSeek 按官方 Flash 现价（cache hit / miss / output）+ 峰谷时段 + 汇率 $1=¥7.2 估算，实际以 DeepSeek 平台账单为准；GitHub Actions 为公开仓库免费额度（分钟数仅记录资源用量，¥0）；GitHub Pages、Abacus、github.io 域名/HTTPS 均 ¥0。账本保存在": "DeepSeek рассчитан по официальным ценам Flash (cache hit / miss / output) + пик/непик + курс $1=¥7.2; фактическая сумма — по счёту DeepSeek; GitHub Actions в публичном репозитории бесплатен (минуты — только учёт ресурса, ¥0); GitHub Pages, Abacus, домен github.io/HTTPS — ¥0. Реестр хранится в",
+    "，随每小时自动更新写入并提交，保留全部历史（≥1 年、不裁剪）。": ", обновляется и коммитится каждый час; вся история сохраняется (≥1 года, без обрезки).",
+    "若仓库改私有 / 买自定义域名 / 流量超 GitHub Pages 免费额度，成本会变化": "При переводе репозитория в приватный / покупке своего домена / превышении бесплатного лимита GitHub Pages расходы изменятся",
+    "（当前不适用）。": " (сейчас не применимо).",
+    "月度归档（全部历史）": "Архив по месяцам (вся история)",
+    "按明斯克月份汇总 · 浏览=会话数 · 访客=每日访客之和（约数）": "По месяцам Минска · просмотры=сессии · посетители=сумма дневных посетителей (≈)",
+    "月份": "Месяц",
+    "访客·日合计": "Посетители (сумма по дням)",
+    "有浏览天数": "Дней с просмотрами",
+    "数据留存与追溯": "Хранение и история данных",
+    "覆盖范围": "Период",
+    "已归档天数": "Дней в архиве",
+    "最新归档": "Последний архив",
+    "归档快照": "Снимки архива",
+    "留存策略": "Политика хранения",
+    "不自动删除 · 全部历史 · ≥1 年": "Без автоудаления · вся история · ≥1 года",
+    "下载全部 CSV": "Скачать весь CSV",
+    "JSON 归档 ↗": "JSON-архив ↗",
+    "Git 历史 ↔": "История Git ↔",
+    "每小时自动更新 workflow 把 Abacus 计数写入": "Ежечасный workflow записывает счётчики Abacus в",
+    "并提交；": "и коммитит;",
+    "每次归档生成 Git commit": "Каждый запуск архива создаёт Git commit",
+    "，文件包含逐日数据 + 带 UTC 时间戳的快照。旧日期永不裁剪；即使超 1 年也继续保留。缺失日期下次运行自动补齐（最多 60 天/次）。": ", файл содержит данные по дням + снимки с UTC-метками. Старые даты никогда не удаляются; хранятся и после года. Пропущенные даты добираются при следующем запуске (до 60 дней за раз).",
+    "怎么计数：": "Как считаем: ",
+    "浏览=打开/进入网站一次算 1 次会话（同标签当日刷新不重复；关掉重开/新标签再计）；访客=同一浏览器同日只算 1 位（换设备/清数据重计，属近似值）。不统计本地预览、机器人、": "Просмотр=открытие/вход на сайт = 1 сессия (обновление в той же вкладке в тот же день не считается; закрыть/открыть заново или новая вкладка — снова); посетитель=один браузер в день (смена устройства/очистка данных — заново, приблизительно). Не учитываются локальный просмотр, боты, ",
+    "环境、DNT 浏览器、": "среда, DNT-браузеры, ",
+    "。只统计页面浏览，不含活动点击/来源/设备/停留时长。": ". Только просмотры страниц; клики по событиям/источники/устройства/время на сайте не считаются.",
+    "归档与实时：": "Архив и онлайн: ",
+    "历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（4 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：": "Тренд и таблица по месяцам — из архивного JSON (обновление каждый час); «сегодня/всего» сначала берутся из Abacus (4 счётчика только на чтение), при ошибке — из архива с предупреждением. Архив и исходники — в публичном репозитории: ",
+    "未公开入口 + 口令 + noindex": "нетабличная ссылка + ключ + noindex",
+    "属于“不对外展示”，不是账户级加密；需要独立访客/来源/设备/登录后台请升级 GoatCounter/GA。": " означает «не для публичного показа», а не шифрование аккаунта; для полноценной аналитики (уникальные посетители/источники/устройства/логин) нужен GoatCounter/GA.",
+    "隐私：": "Приватность: ",
+    "无 Cookie、无个人标识；仅用浏览器本地存储做去重。": "Без Cookie и персональных идентификаторов; для дедупликации используется только локальное хранилище браузера.",
+    "换算说明：": "Примечание: ",
+    "明斯克时间 UTC+3；「访客·日合计」是每日访客数相加，不等于跨月独立访客。": "время Минска UTC+3; «посетители·сумма по дням» — сумма дневных значений, а не уникальные посетители за месяц.",
+    "BY EVENTS · 站长看板 · 非公开页面 · 数据：Abacus 匿名计数 + 每小时归档": "BY EVENTS · панель владельца · непубличная страница · данные: анонимные счётчики Abacus + почасовой архив",
+    "返回活动日历 →": "К календарю событий →",
+    "BY EVENTS 首页": "BY EVENTS — главная",
+    "粘贴或输入口令": "Вставьте или введите ключ",
+    "浏览统计摘要": "Сводка просмотров",
+    "统计区间": "Период",
+    "浏览趋势柱状图": "График просмотров",
+    "各州活动浏览量": "Просмотры событий по областям",
+    "城市活动浏览量": "Просмотры событий по городам",
+    "每日维护成本": "Ежедневные расходы",
+    "成本构成": "Структура расходов",
+    "语言": "Язык",
+    "仅统计线上正式站的真实访问。": "Учитываются только реальные визиты на основной сайт.",
+    "这里只给站长看网页浏览统计。": "Здесь только статистика просмотров для владельца.",
+    "P12 上线以来": "С запуска P12",
+    "发布时间": "Время публикации"
+  };
+  P18.en = {
+    "OWNER VIEWS · 站长看板": "OWNER VIEWS · Owner dashboard",
+    "仅站长可见 · 未公开入口": "Owner only · Unlisted",
+    "锁定": "Lock",
+    "← 返回网站": "← Back to site",
+    "站长私密看板": "Private owner dashboard",
+    "这里只给站长看网页浏览统计。": "Owner-only page-view statistics.",
+    "请输入口令解锁；普通访客看不到此页。": "Enter the access key to unlock — regular visitors cannot see this page.",
+    "站长口令": "Owner access key",
+    "解锁浏览统计": "Unlock stats",
+    "口令只保存在你这台设备的浏览器里（localStorage），不会发给任何服务器。看板页面本身只保存口令的 SHA-256 哈希。": "The key stays only in your browser's localStorage and is never sent to a server. The dashboard itself stores just the SHA-256 hash of the key.",
+    "网页浏览量": "Page views",
+    "从": "Since",
+    "起累计 · 明斯克时间 UTC+3 · 匿名、无 Cookie · 历史归档保留": "accumulated · Minsk time UTC+3 · anonymous, no cookies · archive keeps",
+    "全部记录（≥1 年，不自动删除）": "all history (≥1 year, never auto-deleted)",
+    "· 只统计线上正式站的真实访问。": "· counts real visits to the live site only.",
+    "今日浏览": "Views today",
+    "按会话计 · 刷新不重复": "By session · refresh not recounted",
+    "今日访客": "Visitors today",
+    "同一浏览器同日去重（估算）": "Unique browsers/day (approx.)",
+    "累计浏览": "Total views",
+    "P12 上线以来的会话数": "Sessions since P12 launch",
+    "累计访客": "Total visitors",
+    "同一浏览器去重（估算）": "Unique browsers (approx.)",
+    "浏览趋势": "Views trend",
+    "加载中…": "Loading…",
+    "刷新": "Refresh",
+    "近 7 天": "7 days",
+    "近 30 天": "30 days",
+    "近 90 天": "90 days",
+    "近 365 天": "365 days",
+    "全部": "All",
+    "每日浏览（会话数）": "Daily views (sessions)",
+    "地区浏览（州 → 城市）": "By region (oblast → city)",
+    "用户打开活动详情时，按「活动所在城市」和「所属州」各计 1 次；同一标签页同一活动只计 1 次。州为大体、城市为具体。": "Opening an event counts 1 view for its city and 1 for its region; the same event in one tab counts once. Region = broad, city = specific.",
+    "州 / 直辖市": "Region / Minsk City",
+    "浏览": "Views",
+    "占比": "Share",
+    "点一个州，右侧城市明细随之切换。明斯克市为独立直辖市，明斯克州是周边城市（鲍里索夫、莫洛杰奇诺、斯卢茨克…）；点击「其他/未归类」可看未匹配城市。": "Click a region to switch the city list on the right. Minsk City is separate; Minsk Region covers nearby cities (Borisov, Molodechno, Slutsk…). \"Other / unclassified\" shows unmatched cities.",
+    "城市明细": "City details",
+    "城市": "City",
+    "州内占比": "Share in region",
+    "口径：仅统计": "Method: counts only",
+    "活动详情打开": "event-detail opens",
+    "（卡片/深链打开），不统计筛选点击或列表曝光；地区数据来自每小时归档（": " (card/deep-link opens); filter clicks and list impressions are not counted; geo data comes from the hourly archive (",
+    "的": "—",
+    "块），从 2026-12-19 起保留全部历史（≥1 年）。同一活动在同一标签页只计 1 次；换标签/换活动再计。": "block), full history kept since 2026-12-19 (≥1 year). The same event in one tab counts once; another tab or event counts again.",
+    "数据质量 · 采集器精准度": "Data quality · collector accuracy",
+    "覆盖率对照目标（时间≥90% · 票价≥85% · 场馆≥97% · 地址≥98%）；来源健康；DeepSeek 二次抽取（今日用量/花费）；取消/改期 7 天回查；30 条黄金样本待人工复核。活动卡片 ⚑ 反馈入口沿用邮件（无需新服务）。": "Coverage vs targets (time ≥90% · price ≥85% · venue ≥97% · address ≥98%); source health; DeepSeek second-pass extraction (today's usage/cost); 7-day cancellation/reschedule recheck; 30 golden-sample items await manual review. The ⚑ feedback link on cards still uses email (no new service).",
+    "缺价 / 缺时来源 Top": "Sources missing price / time (top)",
+    "仅统计当前展示活动": "Currently shown events only",
+    "LLM 二次抽取 & 取消/改期提醒": "LLM extraction & cancellation/reschedule alerts",
+    "运营成本（活动网站 · 每日维护成本）": "Operating costs (event site · daily)",
+    "GitHub Pages / Actions / Abacus 计数 = ¥0（公开仓库免费）；唯一变动项是 DeepSeek 翻译 token 费（2026-12-20 起按真实 usage；12-19 为估算）。不含 AI 改版/对话等一次性开发费与人工时间。": "GitHub Pages / Actions / Abacus counters = ¥0 (public repo free); the only variable cost is DeepSeek translation tokens (actual usage since 2026-12-20; 12-19 is an estimate). Excludes one-off AI development/chat and human time.",
+    "下载成本 CSV": "Download cost CSV",
+    "预算加载中…": "Loading budget…",
+    "每日成本明细": "Daily cost details",
+    "日期": "Date",
+    "合计": "Total",
+    "托管/计数": "Hosting/counters",
+    "成本构成（近 30 天）": "Cost breakdown (last 30 days)",
+    "按日汇总 · 不自动删除": "Daily totals · no auto-deletion",
+    "项目": "Item",
+    "计费口径": "Basis",
+    "口径：": "Basis: ",
+    "DeepSeek 按官方 Flash 现价（cache hit / miss / output）+ 峰谷时段 + 汇率 $1=¥7.2 估算，实际以 DeepSeek 平台账单为准；GitHub Actions 为公开仓库免费额度（分钟数仅记录资源用量，¥0）；GitHub Pages、Abacus、github.io 域名/HTTPS 均 ¥0。账本保存在": "DeepSeek is estimated at official Flash prices (cache hit / miss / output) + peak/off-peak + FX $1=¥7.2; actuals follow the DeepSeek bill. GitHub Actions is free for public repos (minutes are resource tracking only, ¥0); GitHub Pages, Abacus, the github.io domain/HTTPS are ¥0. The ledger is stored in",
+    "，随每小时自动更新写入并提交，保留全部历史（≥1 年、不裁剪）。": ", updated and committed hourly; full history is retained (≥1 year, never pruned).",
+    "若仓库改私有 / 买自定义域名 / 流量超 GitHub Pages 免费额度，成本会变化": "Costs change if the repo goes private / a custom domain is bought / traffic exceeds GitHub Pages' free tier",
+    "（当前不适用）。": " (not applicable now).",
+    "月度归档（全部历史）": "Monthly archive (full history)",
+    "按明斯克月份汇总 · 浏览=会话数 · 访客=每日访客之和（约数）": "By Minsk month · views=sessions · visitors=sum of daily visitors (approx.)",
+    "月份": "Month",
+    "访客·日合计": "Visitors (sum of days)",
+    "有浏览天数": "Days with views",
+    "数据留存与追溯": "Retention & traceability",
+    "覆盖范围": "Date range",
+    "已归档天数": "Days archived",
+    "最新归档": "Latest archive",
+    "归档快照": "Archive snapshots",
+    "留存策略": "Retention",
+    "不自动删除 · 全部历史 · ≥1 年": "Never auto-deleted · full history · ≥1 year",
+    "下载全部 CSV": "Download full CSV",
+    "JSON 归档 ↗": "JSON archive ↗",
+    "Git 历史 ↔": "Git history ↔",
+    "每小时自动更新 workflow 把 Abacus 计数写入": "The hourly workflow writes Abacus counters to",
+    "并提交；": "and commits;",
+    "每次归档生成 Git commit": "Each archive run creates a Git commit",
+    "，文件包含逐日数据 + 带 UTC 时间戳的快照。旧日期永不裁剪；即使超 1 年也继续保留。缺失日期下次运行自动补齐（最多 60 天/次）。": ", containing daily data + snapshots with UTC timestamps. Old dates are never pruned; kept beyond 1 year. Missing dates are backfilled on the next run (up to 60 days at a time).",
+    "怎么计数：": "How we count: ",
+    "浏览=打开/进入网站一次算 1 次会话（同标签当日刷新不重复；关掉重开/新标签再计）；访客=同一浏览器同日只算 1 位（换设备/清数据重计，属近似值）。不统计本地预览、机器人、": "View=opening/entering the site counts as 1 session (refresh in the same tab that day is not recounted; close/reopen or new tab counts again); visitor=one browser per day (new device/cleared data counts again; approximate). Local previews, bots, ",
+    "环境、DNT 浏览器、": "webdriver environments, DNT browsers, ",
+    "。只统计页面浏览，不含活动点击/来源/设备/停留时长。": ". Page views only; event clicks/referrers/devices/time on site are not counted.",
+    "归档与实时：": "Archive & live: ",
+    "历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（4 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：": "Trend and monthly table come from the archive JSON (updated hourly); \"today/total\" prefers live Abacus reads (4 read-only counters), falling back to the archive with a notice. Archive and source are in the public repo: ",
+    "未公开入口 + 口令 + noindex": "unlisted URL + key + noindex",
+    "属于“不对外展示”，不是账户级加密；需要独立访客/来源/设备/登录后台请升级 GoatCounter/GA。": " means \"not publicly listed\", not account-level encryption; for full analytics (unique visitors/referrers/devices/login) upgrade to GoatCounter/GA.",
+    "隐私：": "Privacy: ",
+    "无 Cookie、无个人标识；仅用浏览器本地存储做去重。": "No cookies, no personal identifiers; only browser localStorage is used for dedup.",
+    "换算说明：": "Notes: ",
+    "明斯克时间 UTC+3；「访客·日合计」是每日访客数相加，不等于跨月独立访客。": "Minsk time UTC+3; \"visitors·sum of days\" adds daily visitor counts and is not monthly unique visitors.",
+    "BY EVENTS · 站长看板 · 非公开页面 · 数据：Abacus 匿名计数 + 每小时归档": "BY EVENTS · owner dashboard · unlisted page · data: anonymous Abacus counters + hourly archive",
+    "返回活动日历 →": "Back to event calendar →",
+    "BY EVENTS 首页": "BY EVENTS home",
+    "粘贴或输入口令": "Paste or enter the access key",
+    "浏览统计摘要": "Views summary",
+    "统计区间": "Date range",
+    "浏览趋势柱状图": "Views chart",
+    "各州活动浏览量": "Event views by region",
+    "城市活动浏览量": "Event views by city",
+    "每日维护成本": "Daily operating costs",
+    "成本构成": "Cost breakdown",
+    "语言": "Language"
+  };
+  // Exact translations for strings that need both languages (incl. gate errors / statuses)
+  var EX2 = {
+    "浏览统计 · 站长看板": ["Статистика просмотров · Панель владельца", "Page views · Owner dashboard"],
+    "Ticketpro · 更多剧院与场馆": ["Ticketpro · другие театры и площадки", "Ticketpro · more theatres & venues"],
+    "Ticketpro · 12 个主要场馆": ["Ticketpro · 12 основных площадок", "Ticketpro · 12 main venues"],
+    "ГЦК «Витебск» 维捷布斯克国家文化中心": ["ГЦК «Витебск»", "Vitebsk State Cultural Centre (ГЦК «Витебск»)"],
+    "请输入口令。": ["Введите ключ.", "Please enter the access key."],
+    "当前环境无法校验口令，请用 HTTPS 在浏览器中打开本页。": ["Не удаётся проверить ключ в этой среде — откройте страницу по HTTPS в браузере.", "Cannot verify the key in this environment — open this page over HTTPS in a browser."],
+    "口令不对，请再试一次。": ["Неверный ключ. Попробуйте ещё раз.", "Wrong access key. Please try again."],
+    "口令不对或已更换，请再试一次。": ["Неверный или изменённый ключ. Попробуйте ещё раз.", "Wrong or changed access key. Please try again."],
+    "归档不可用": ["Архив недоступен", "Archive unavailable"],
+    "归档与实时计数都暂时不可用，请稍后点“刷新”。": ["Архив и онлайн-счётчики временно недоступны. Нажмите «Обновить» позже.", "Archive and live counters are temporarily unavailable. Press Refresh later."],
+    "历史归档暂不可用（只显示今日/累计实时值；请稍后刷新）。": ["Архив временно недоступен (показаны только сегодняшние/общие онлайн-значения; обновите позже).", "Archive is temporarily unavailable (showing today/total live values only; refresh later)."],
+    "实时计数暂时不可用，以下为最近一次归档值（": ["Онлайн-счётчики временно недоступны; ниже — последние значения из архива (", "Live counters are temporarily unavailable; showing the latest archived values ("],
+    "刚更新过 · 稍后再刷新": ["Только что обновлено · попробуйте позже", "Just updated · try again shortly"],
+    "质量报告尚未生成（下次自动更新后出现）。": ["Отчёт о качестве ещё не создан (появится после следующего обновления).", "Quality report not generated yet (appears after the next update)."],
+    "成本账本尚未生成（下次自动更新后出现）。": ["Реестр расходов ещё не создан (появится после следующего обновления).", "Cost ledger not generated yet (appears after the next update)."],
+    "该州暂无活动浏览。等有用户打开这里的活动详情后，会按活动所在城市出现在这里。": ["В этой области пока нет просмотров событий. Когда пользователи откроют карточки событий, города появятся здесь.", "No event views in this region yet. Once users open event details, cities will appear here."],
+    "取消/改期提醒：": ["Оповещения об отмене/переносе: ", "Cancellation/reschedule alerts: "],
+    "当前未发现明确信号（描述关键词 + LLM watch + 未来 7 天官网详情页回查均为 0）。": ["Явных сигналов пока нет (ключевые слова в описаниях + LLM watch + проверка страниц сайтов на 7 дней — 0).", "No clear signals found (description keywords + LLM watch + 7-day venue-page recheck all 0)."],
+    "可能取消": ["возможна отмена", "possibly cancelled"],
+    "可能改期": ["возможен перенос", "possibly rescheduled"],
+    "来源健康：": ["Здоровье источников: ", "Source health: "],
+    "黄金样本：": ["Эталонная выборка: ", "Golden sample: "],
+    "反馈：": ["Обратная связь: ", "Feedback: "],
+    "7 天回查：": ["Проверка за 7 дней: ", "7-day recheck: "],
+    "来源": ["Источник", "Source"],
+    "缺票价": ["Нет цены", "Missing price"],
+    "缺时间": ["Нет времени", "Missing time"],
+    "时间覆盖": ["Покрытие времени", "Time coverage"],
+    "票价覆盖": ["Покрытие цены", "Price coverage"],
+    "场馆覆盖": ["Покрытие площадок", "Venue coverage"],
+    "地址覆盖": ["Покрытие адресов", "Address coverage"],
+    "估": ["оценка", "est."],
+    "实": ["факт", "actual"],
+    "估算": ["оценка", "estimate"],
+    "今天": ["сегодня", "today"],
+    "本月": ["этот месяц", "this month"],
+    "今日成本": ["Сегодня", "Today"],
+    "近 7 天": ["7 дней", "7 days"],
+    "近 30 天": ["30 дней", "30 days"],
+    "实际 usage · 2026-12-20 起": ["Фактический usage · с 2026-12-20", "Actual usage · since 2026-12-20"],
+    "含今日 · 托管/计数 ¥0": ["С сегодняшним днём · хостинг/счётчики ¥0", "Includes today · hosting/counters ¥0"],
+    "日均 ¥": ["В среднем ¥", "Avg ¥"],
+    "今日预算 ¥": ["Бюджет на сегодня ¥", "Today's budget ¥"],
+    "本月 ¥": ["В этом месяце ¥", "This month ¥"],
+    "DeepSeek 翻译": ["DeepSeek перевод", "DeepSeek translation"],
+    "真实 token usage（12-20 起）+ 12-19 估算；官方 Flash 峰谷价 × 汇率 7.2": ["Реальный usage токенов (с 12-20) + оценка за 12-19; цены Flash пик/непик × курс 7.2", "Actual token usage (since 12-20) + 12-19 estimate; official Flash peak/off-peak prices × FX 7.2"],
+    "公开仓库免费托管（100GB/月软上限，当前远未用满）": ["Бесплатный хостинг публичного репозитория (мягкий лимит 100GB/мес, далеко не исчерпан)", "Free public-repo hosting (100GB/month soft limit, far from reached)"],
+    "Abacus 计数": ["Счётчики Abacus", "Abacus counters"],
+    "免费 unlisted 计数服务，无账号/无 SLA": ["Бесплатный unlisted-счётчик, без аккаунта/без SLA", "Free unlisted counter, no account/no SLA"],
+    "域名 / HTTPS": ["Домен / HTTPS", "Domain / HTTPS"],
+    "github.io 子路径 + 免费 HTTPS（未购自定义域名）": ["Подпуть github.io + бесплатный HTTPS (свой домен не куплен)", "github.io subpath + free HTTPS (no custom domain bought)"],
+    "合计（近 30 天）": ["Итого (30 дней)", "Total (last 30 days)"],
+    "不含一次性 AI 改版/开发费用与人工维护时间": ["Без разовой AI-разработки/переделки и ручного обслуживания", "Excludes one-off AI development and human maintenance time"],
+    "80% 提醒、100% 自动停可选 LLM/OCR；核心抓取/翻译/归档不停。未用完额度作为波动/维护储备，不结转现金。": ["Напоминание при 80%, при 100% отключаются опциональные LLM/OCR; основной сбор/перевод/архив продолжают работать. Неиспользованное — резерв на колебания/обслуживание, деньгами не переносится.", "Warn at 80%; at 100% optional LLM/OCR stop, while core collection/translation/archive continue. Unused budget is a fluctuation/maintenance reserve, not cash carry-over."],
+    "今日/本月预算已到上限：可选 LLM/OCR 自动跳过；核心抓取、翻译、归档正常。如确需继续，可在 ops-costs.json 调整预算或等次日。": ["Дневной/месячный бюджет исчерпан: опциональные LLM/OCR пропускаются; основной сбор, перевод и архив работают. При необходимости измените бюджет в ops-costs.json или дождитесь следующего дня.", "Daily/monthly budget reached: optional LLM/OCR are skipped; core collection, translation and archive keep running. Adjust the budget in ops-costs.json or wait until tomorrow if needed."],
+    "已到 80% 提醒线：今天接近上限，可选 LLM/OCR 会逐项检查余额；核心抓取/翻译/归档不停。": ["Достигнута отметка 80%: сегодня близко к лимиту; опциональные LLM/OCR проверяют остаток; основной сбор/перевод/архив не останавливаются.", "80% warning reached: close to today's limit; optional LLM/OCR check the remaining budget per call; core collection/translation/archive continue."],
+    "按日汇总 · 不自动删除": ["Сводка по дням · без автоудаления", "Daily totals · no auto-deletion"]
+  };
+  Object.keys(EX2).forEach(function(k){
+    if (P18.ru[k] == null) P18.ru[k] = EX2[k][0];
+    if (P18.en[k] == null) P18.en[k] = EX2[k][1];
+  });
+  var EX = P18[L] || P18.ru;
+  var isRu = L === "ru";
+  var MONTH_R = isRu ? RU_M : EN_M, MONTH_S = isRu ? RU_S : EN_S;
+  function mFull(n){ var x = MONTH_R[n - 1] || (n + ""); return isRu ? x : cap(x); }
+  function mShort(n){ var x = MONTH_S[n - 1] || (n + ""); return isRu ? x : cap(x); }
+  function num(n){ return n; }
+  function repNum(m){ return m; }
+  function trSpecial(k){
+    var m;
+    if ((m = k.match(/^(\d{4})年(\d{1,2})月（本月）$/))) return mFull(+m[2]) + " " + m[1] + (isRu ? " (текущий)" : " (current)");
+    if ((m = k.match(/^(\d{4})年(\d{1,2})月$/))) return mFull(+m[2]) + " " + m[1];
+    if ((m = k.match(/^(\d{1,2})月$/))) return mShort(+m[1]);
+    if ((m = k.match(/^(.+) · 城市明细$/))) {
+      var reg = {"明斯克市":["Минск","Minsk City"],"明斯克州":["Минская область","Minsk Region"],"布列斯特州":["Брестская область","Brest Region"],"维捷布斯克州":["Витебская область","Vitebsk Region"],"戈梅利州":["Гомельская область","Gomel Region"],"格罗德诺州":["Гродненская область","Grodno Region"],"莫吉廖夫州":["Могилёвская область","Mogilev Region"],"其他/未归类":["Другое","Other"],"城市":["Город","City"]};
+      var rn = reg[m[1]] ? reg[m[1]][isRu ? 0 : 1] : m[1];
+      return rn + (isRu ? " · города" : " · city details");
+    }
+    if ((m = k.match(/^(\d{1,2}):(\d{2})（明斯克时间）$/))) return "";
+    if ((m = k.match(/^更新于 ([\d:]+)（明斯克时间）$/))) return (isRu ? "Обновлено в " : "Updated ") + m[1] + (isRu ? " (Минск)" : " (Minsk time)");
+    if ((m = k.match(/^刚更新过 · (\d+) 秒后可再刷新$/))) return (isRu ? "Только что обновлено · можно обновить через " : "Just updated · refresh again in ") + m[1] + (isRu ? " с" : " s");
+    if ((m = k.match(/^(\d+) 天区间合计 (\d+) 次 · 日均 ([\d.]+) 次 · 今日 (\d+) 次$/)))
+      return isRu ? ("За " + m[1] + " дн.: " + m[2] + " просм. · в среднем " + m[3] + "/день · сегодня " + m[4]) : ("Last " + m[1] + " days: " + m[2] + " views · avg " + m[3] + "/day · today " + m[4]);
+    if ((m = k.match(/^单日最高 (\d+) 次$/))) return (isRu ? "Максимум за день: " : "Daily peak: ") + m[1] + (isRu ? " просм." : " views");
+    if ((m = k.match(/^单月最高 (\d+) 次$/))) return (isRu ? "Максимум за месяц: " : "Monthly peak: ") + m[1] + (isRu ? " просм." : " views");
+    if ((m = k.match(/^实时计数暂时不可用，以下为最近一次归档值（(.+)）。$/))) return isRu ? ("Онлайн-счётчики временно недоступны; ниже — последние значения из архива (" + m[1] + ").") : ("Live counters are temporarily unavailable; showing the latest archived values (" + m[1] + ").");
+    if (k === "还没有归档数据") return isRu ? "Данных архива пока нет" : "No archive data yet";
+    if (k === "每月浏览（近 12 个月）") return isRu ? "Просмотры по месяцам (последние 12 мес.)" : "Monthly views (last 12 months)";
+    if (k === "每月浏览（全部历史）") return isRu ? "Просмотры по месяцам (вся история)" : "Monthly views (full history)";
+    if ((m = k.match(/^(近 12 个月|全部)合计 (\d+) 次 · 覆盖 (\d+) 个月 · 起始 (.+)$/)))
+      return isRu ? ((m[1] === "近 12 个月" ? "За 12 мес." : "Всего") + ": " + m[2] + " просм. · месяцев: " + m[3] + " · с " + m[4]) : ((m[1] === "近 12 个月" ? "Last 12 months" : "All") + ": " + m[2] + " views · " + m[3] + " months · since " + m[4]);
+    if ((m = k.match(/^(\d{4})-(\d{2})-(\d{2}) · (\d+) 次浏览 · (\d+) 访客\(近似\)$/)))
+      return m[1] + "-" + m[2] + "-" + m[3] + (isRu ? " · " + m[4] + " просм. · " + m[5] + " посет. (прибл.)" : " · " + m[4] + " views · " + m[5] + " visitors (approx.)");
+    if ((m = k.match(/^(.+) · (\d+) 次浏览$/))) return m[1] + (isRu ? " · " + m[2] + " просм." : " · " + m[2] + " views");
+    if ((m = k.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return k;
+    if ((m = k.match(/^(\d{1,2})-(\d{1,2}) (\d+) 次$/))) return m[1] + "-" + m[2] + (isRu ? ": " + m[3] + " просм." : ": " + m[3] + " views");
+    if ((m = k.match(/^地区归档 (.+)$/))) return (isRu ? "Геоархив " : "Geo archive ") + m[1];
+    if ((m = k.match(/^活动详情浏览（按活动所在地）· 有浏览的州\/直辖市 (\d+) 个$/))) return isRu ? ("Просмотры карточек (по месту события) · областей/Минска с просмотрами: " + m[1]) : ("Event-detail views by location · regions/Minsk City with views: " + m[1]);
+    if ((m = k.match(/^州内 (\d+) 次活动浏览$/))) return isRu ? ("Просмотров событий в области: " + m[1]) : ("Event views in region: " + m[1]);
+    if ((m = k.match(/^(\d+) 天$/))) return m[1] + (isRu ? " дн." : " days");
+    if ((m = k.match(/^(\d+) 条$/))) return m[1] + (isRu ? " шт." : " items");
+    if ((m = k.match(/^(\d+) 分 · (\d+) 次$/))) return m[1] + (isRu ? " мин · " + m[2] + " раз" : " min · " + m[2] + " runs");
+    if ((m = k.match(/^12\/20 今天$/))) return "12/20 " + (isRu ? "сегодня" : "today");
+    if ((m = k.match(/^(\d{2}\/\d{2}) 今天$/))) return m[1] + (isRu ? " сегодня" : " today");
+    if ((m = k.match(/^真实 token usage/))) return k; // handled by exact/rules
+    if ((m = k.match(/^目标 ≥(\d+)% · 已达标$/))) return isRu ? ("Цель ≥" + m[1] + "% · достигнуто") : ("Target ≥" + m[1] + "% · met");
+    if ((m = k.match(/^目标 ≥(\d+)% · 差 ([\d.]+) 个百分点$/))) return isRu ? ("Цель ≥" + m[1] + "% · не хватает " + m[2] + " п.п.") : ("Target ≥" + m[1] + "% · " + m[2] + " pts short");
+    if ((m = k.match(/^今日 (\d+) 次 · ([\d,]+) tok · ¥([\d.]+) \/ 子额度 ¥([\d.]+)\/天$/))) return isRu ? ("Сегодня: " + m[1] + " запр. · " + m[2] + " ток. · ¥" + m[3] + " / лимит ¥" + m[4] + "/день") : ("Today: " + m[1] + " calls · " + m[2] + " tok · ¥" + m[3] + " / cap ¥" + m[4] + "/day");
+    if ((m = k.match(/^累计应用 (\d+) 项$/))) return isRu ? ("Применено: " + m[1]) : ("Applied: " + m[1]);
+    if ((m = k.match(/^（(.+)）· 缓存 (\d+) 条（相同文本不重复调用）。$/))) return isRu ? ("(" + m[1] + ") · кэш " + m[2] + " (одинаковый текст не вызывает LLM повторно).") : ("(" + m[1] + ") · cache " + m[2] + " (same text is not sent to the LLM again).");
+    if ((m = k.match(/^置信 ([\d.]+) · ([\s\S]+)$/))) return (isRu ? "Уверенность " : "Confidence ") + m[1] + " · " + m[2];
+    if ((m = k.match(/^取消\/改期提醒（(\d+)）：$/))) return isRu ? ("Оповещения об отмене/переносе (" + m[1] + "):") : ("Cancellation/reschedule alerts (" + m[1] + "):");
+    if ((m = k.match(/^质量更新 (.+)$/))) return (isRu ? "Качество обновлено " : "Quality updated ") + m[1];
+    if ((m = k.match(/^账本更新 (.+)$/))) return (isRu ? "Реестр обновлён " : "Ledger updated ") + m[1];
+    if ((m = k.match(/^已记录 (\d+) 天（(.+) → (.+)）· 明细显示最近 14 天 · 历史全部保留$/))) return isRu ? ("Записей: " + m[1] + " дн. (" + m[2] + " → " + m[3] + ") · показаны последние 14 дней · вся история сохранена") : ("Recorded " + m[1] + " days (" + m[2] + " → " + m[3] + ") · showing last 14 days · full history retained");
+    if ((m = k.match(/^累计（(\d+) 天）$/))) return m[1] + (isRu ? " дн. (всего)" : " days (total)");
+    if ((m = k.match(/^日均 ¥([\d.]+)$/))) return (isRu ? "В среднем ¥" : "Avg ¥") + m[1];
+    if ((m = k.match(/^DeepSeek ¥([\d.]+) · 其余免费$/))) return "DeepSeek ¥" + m[1] + (isRu ? " · остальное бесплатно" : " · rest free");
+    if ((m = k.match(/^今日预算 ¥([\d.]+) · 已用 ¥([\d.]+) · 剩余 ¥([\d.]+)（([\d.]+)%）$/))) return isRu ? ("Бюджет на сегодня ¥" + m[1] + " · потрачено ¥" + m[2] + " · осталось ¥" + m[3] + " (" + m[4] + "%)") : ("Today's budget ¥" + m[1] + " · spent ¥" + m[2] + " · left ¥" + m[3] + " (" + m[4] + "%)");
+    if ((m = k.match(/^本月 ¥([\d.]+) \/ ¥([\d.]+) · 标准档$/))) return isRu ? ("В этом месяце ¥" + m[1] + " / ¥" + m[2] + " · Стандарт") : ("This month ¥" + m[1] + " / ¥" + m[2] + " · Standard");
+    if ((m = k.match(/^公开仓库免费 · 近 30 天 (\d+) 分钟 \/ (\d+) 次$/))) return isRu ? ("Публичный репозиторий бесплатен · за 30 дней " + m[1] + " мин / " + m[2] + " зап.") : ("Public repo free · last 30 days " + m[1] + " min / " + m[2] + " runs");
+    if ((m = k.match(/^(\d+)\/(\d+)（异常：([^）]+)） ·$/))) return (isRu ? m[1] + "/" + m[2] + " (ошибка: " + m[3] + ") · " : m[1] + "/" + m[2] + " (failed: " + m[3] + ") · ");
+    if ((m = k.match(/^(\d+)\/(\d+) · 全部正常 ·$/))) return (isRu ? m[1] + "/" + m[2] + " · все в норме · " : m[1] + "/" + m[2] + " · all healthy · ");
+    if ((m = k.match(/^(\d+) 条（待人工核对）$/))) return isRu ? (m[1] + " шт. (проверить вручную)") : (m[1] + " items (manual check needed)");
+    if ((m = k.match(/^卡片\/详情 ⚑ → 邮件 (.+) ·$/))) return isRu ? ("Карточка/детали ⚑ → почта " + m[1] + " · ") : ("Card/details ⚑ → email " + m[1] + " · ");
+    if ((m = k.match(/^(\d+) 个官网详情页 \+ 描述关键词 \+ LLM$/))) return isRu ? (m[1] + " страниц сайтов + ключевые слова + LLM") : (m[1] + " venue pages + description keywords + LLM");
+    if ((m = k.match(/^(\d+) 个官网详情页 \+ 描述关键词 \+ LLM/))) return k;
+    if ((m = k.match(/^(\d+) 条（待人工核对）/))) return k;
+    if ((m = k.match(/^卡片\/详情 ⚑ → 邮件 /))) return k;
+    if ((m = k.match(/^(\d+)\/(\d+)（异常：/))) return k;
+    if ((m = k.match(/^(\d+) 个官网详情页 \+ 描述关键词 \+ LLM$/))) return k;
+    if ((m = k.match(/^(\d+) 条（待人工核对）$/))) return k;
+    return null;
+  }
+  function hasCJK(s){ return /[\u3400-\u9fff]/.test(s || ""); }
+  function translateRaw(s){
+    if (L === "zh" || !s || !hasCJK(s)) return s;
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
+    var k = s.trim().replace(/\s+/g, " ");
+    if (Object.prototype.hasOwnProperty.call(EX, k)) return lead + EX[k] + trail;
+    var t = trSpecial(k);
+    if (t !== null) return lead + t + trail;
+    for (var i = 0; i < RULES.length; i++) {
+      var r = RULES[i]; var m = k.match(r.re);
+      if (m) {
+        var out = r[L];
+        if (typeof out === "function") out = out.apply(null, m);
+        else out = k.replace(r.re, out);
+        return lead + out + trail;
+      }
+    }
+    return s;
+  }
+  var RULES = [
+    {re: /^(\d{4})年(\d{1,2})月（本月）$/, ru: function(m){ return mFull(+m[2]) + " " + m[1] + " (текущий)"; }, en: function(m){ return mFull(+m[2]) + " " + m[1] + " (current)"; }},
+  ];
+  // Note: most dynamic patterns are handled by trSpecial above; RULES kept for extension.
+  function trAttr(a, v){
+    if (L === "zh" || !v || !hasCJK(v)) return v;
+    if (a === "aria-label" && v.indexOf("浏览趋势柱状图：") === 0) {
+      var body = v.slice("浏览趋势柱状图：".length);
+      body = body.replace(/(\d{1,2})-(\d{1,2}) (\d+) 次/g, isRu ? "$1-$2: $3 просм." : "$1-$2: $3 views");
+      body = body.replace(/(\d{4})年(\d{1,2})月 (\d+) 次/g, function(_, y, mo, n){ return mFull(+mo) + " " + y + (isRu ? ": " + n + " просм." : ": " + n + " views"); });
+      body = body.replace(/；/g, "; ");
+      return (isRu ? "График просмотров: " : "Views chart: ") + body;
+    }
+    if (a === "title" && /^\d{4}-\d{2}-\d{2} · \d+ 次浏览/.test(v)) {
+      return v.replace(/^(\d{4}-\d{2}-\d{2}) · (\d+) 次浏览 · (\d+) 访客\(近似\)$/, isRu ? "$1 · $2 просм. · $3 посет. (прибл.)" : "$1 · $2 views · $3 visitors (approx.)")
+              .replace(/^(\d{4})年(\d{1,2})月 · (\d+) 次浏览$/, function(_, y, mo, n){ return mFull(+mo) + " " + y + (isRu ? " · " + n + " просм." : " · " + n + " views"); });
+    }
+    return translateRaw(v);
+  }
+  function translateGeo(){
+    var nodes = document.querySelectorAll(".rname b, .cityname b");
+    for (var i = 0; i < nodes.length; i++) {
+      var b = nodes[i], sm = b.parentElement ? b.parentElement.querySelector("small") : null;
+      if (!sm) continue;
+      var ru = (sm.textContent || "").trim();
+      if (!ru) continue;
+      if (isRu) b.textContent = ru;
+      else if (!isRu) b.textContent = EN_CITY[ru] || ru;
+    }
+  }
+  var scheduled = false, applying = false;
+  function walk(root){
+    if (!root) return;
+    if (root.nodeType === 3) {
+      var nv = translateRaw(root.nodeValue);
+      if (nv !== root.nodeValue) root.nodeValue = nv;
+      return;
+    }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1 && (root.classList && root.classList.contains("lang-sw"))) return;
+    if (root.nodeType === 1) {
+      var attrs = ["aria-label", "title", "placeholder"];
+      for (var a = 0; a < attrs.length; a++) {
+        var v = root.getAttribute && root.getAttribute(attrs[a]);
+        if (v && hasCJK(v)) { var nv = trAttr(attrs[a], v); if (nv !== v) root.setAttribute(attrs[a], nv); }
+      }
+    }
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){ var p = n.parentElement; if (p && (p.closest && p.closest(".lang-sw,script,style,noscript"))) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }
+    });
+    var n; while ((n = w.nextNode())) { var nv2 = translateRaw(n.nodeValue); if (nv2 !== n.nodeValue) n.nodeValue = nv2; }
+    if (root.querySelectorAll) {
+      var els = root.querySelectorAll("[aria-label],[title],[placeholder]");
+      for (var e = 0; e < els.length; e++) {
+        var el = els[e]; if (el.closest && el.closest(".lang-sw")) continue;
+        for (var ai = 0; ai < attrs.length; ai++) {
+          var av = el.getAttribute(attrs[ai]); if (av && hasCJK(av)) { var nav = trAttr(attrs[ai], av); if (nav !== av) el.setAttribute(attrs[ai], nav); }
+        }
+      }
+    }
+  }
+  function apply(){
+    if (L === "zh") return;
+    if (applying) return; applying = true;
+    try { if (document.title && document.title !== "浏览统计 · 站长看板") { /* keep translated below */ } if (document.title) document.title = translateRaw(document.title); translateGeo(); walk(document.body); } catch (e) {}
+    applying = false; scheduled = false;
+    document.documentElement.classList.remove("i18n-wait");
+  }
+  function schedule(){ if (scheduled || L === "zh") return; scheduled = true; setTimeout(apply, 20); }
+  // language selector
+  function initLangSw(){
+    var sw = document.getElementById("langSw"); if (!sw) return;
+    var btns = sw.querySelectorAll("button[data-lang]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], on = b.getAttribute("data-lang") === L;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (!b._p18) {
+        b._p18 = 1;
+        b.addEventListener("click", function(){
+          var nl = this.getAttribute("data-lang");
+          try { localStorage.setItem("p12lang", nl); } catch (e) {}
+          var u = new URL(location.href); u.searchParams.set("lang", nl); location.href = u.toString();
+        });
+      }
+    }
+    sw.setAttribute("aria-label", isRu ? "Язык страницы" : "Page language");
+  }
+  function init(){
+    initLangSw();
+    apply();
+    try {
+      var mo = new MutationObserver(function(muts){
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === "childList" && (m.addedNodes.length || m.removedNodes.length)) { schedule(); break; }
+          if (m.type === "characterData" && hasCJK(m.target.nodeValue)) { schedule(); break; }
+          if (m.type === "attributes" && hasCJK(m.target.getAttribute(m.attributeName))) { schedule(); break; }
+        }
+      });
+      mo.observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["aria-label", "title", "placeholder"]});
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+</script>
 <script>
 (function(){
   "use strict";

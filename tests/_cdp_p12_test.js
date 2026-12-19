@@ -36,8 +36,8 @@ check("P12 本地预览不计数（hostname 守卫）：无任何 abacus /hit �
 await ev("document.getElementById('viewNote').scrollIntoView(); true"); await sleep(350); await shot("p12_index_viewnote_1280.png");
 
 // ---------- 2) 看板门禁（无口令 / 错口令） ----------
-await nav(BASE + OWNER + "?z=" + Date.now(), 800); await ev("localStorage.clear(); sessionStorage.clear(); true");
-await nav(BASE + OWNER + "?z=" + Date.now() + "2", 1200);
+await nav(BASE + OWNER + "?z=" + Date.now() + "&lang=zh", 800); await ev("localStorage.clear(); sessionStorage.clear(); true");
+await nav(BASE + OWNER + "?z=" + Date.now() + "2&lang=zh", 1200);
 let G = await ev("({gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,title:document.title,rob:document.querySelector('meta[name=robots]').content,imgs:document.images.length,ext:[...document.querySelectorAll('script[src],link[rel=stylesheet],img[src]')].length,err:document.getElementById('gateErr').textContent})");
 check("P12 看板未公开入口：无口令只显示门禁，不拉计数、无图片/外链资源、noindex", G.gate && !G.dash && G.rob.includes("noindex") && G.rob.includes("nofollow") && G.imgs === 0 && G.ext === 0 && abacusAll() === 0, JSON.stringify(G));
 await shot("p12_gate_1280.png");
@@ -46,7 +46,7 @@ const W = await ev("({gate:!document.getElementById('gate').hidden,err:document.
 check("P12 看板错口令：提示“口令不对”，仍停在门禁、不拉计数", W.gate && /口令不对/.test(W.err) && abacusAll() === 0, JSON.stringify(W));
 
 // ---------- 3) 正确口令通过链接解锁（fresh full navigation） ----------
-await nav(BASE + OWNER + "?z=" + Date.now() + "3#k=" + encodeURIComponent(KEY), 2400);
+await nav(BASE + OWNER + "?z=" + Date.now() + "3&lang=zh#k=" + encodeURIComponent(KEY), 2400);
 await waitDash();
 const D = await ev(`(function(){var bars=document.querySelectorAll('#bars .bcol');var rows=document.querySelectorAll('#tbody tr');var err=document.getElementById('errbar');var lk=document.getElementById('lockBtn');var nums=['sToday','sTodayUv','sTotal','sTotalUv'].map(function(id){return document.getElementById(id).textContent.trim();});return {gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,bars:bars.length,rows:rows.length,nums:nums,errHidden:err.hidden,err:err.textContent,lockVis:!!lk&&!lk.hidden,hash:location.hash,stored:!!localStorage.getItem('p12owner'),docW:document.documentElement.scrollWidth,innerW:innerWidth,sub:document.getElementById('chartSub').textContent,peak:document.getElementById('chartPeak').textContent,meta:document.querySelector('meta[name=robots]').content,ranges:document.querySelectorAll('#ranges .range').length,unit:document.getElementById('chartUnit').textContent,arch:document.getElementById('archBox').textContent.replace(/\\s+/g,' ').trim(),aRange:document.getElementById('aRange').textContent,csv:!!document.getElementById('csvBtn'),json:(document.getElementById('jsonLink')||{}).getAttribute('href'),git:(document.getElementById('gitLink')||{}).getAttribute('href')};})()`);
 check("P12.1 正确口令（链接 #k=）解锁：看板显示归档趋势（≥1 根柱）+ 月度归档 + 四项数字 + 5 个区间 + 留存信息/CSV/JSON/Git 链接", !D.gate && D.dash && D.bars >= 1 && D.rows >= 1 && D.nums.every(x => /^[\d,]+$/.test(x)) && D.errHidden && D.lockVis && D.hash === "" && D.stored && D.docW <= D.innerW + 1 && D.ranges === 5 && /≥1 年/.test(D.arch) && /2026-12-19/.test(D.aRange) && D.csv && D.json === "./pageviews-history.json" && /commits\/main\/docs\/pageviews-history\.json/.test(D.git), JSON.stringify(D));
@@ -69,7 +69,7 @@ check("P12 门禁输入口令 + 回车也能解锁", !E.gate && E.dash && E.bars
 // ---------- 5) 手机 390 响应式 ----------
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
-await nav(BASE + OWNER + "?z=" + Date.now() + "m", 2200);
+await nav(BASE + OWNER + "?z=" + Date.now() + "m&lang=zh", 2200);
 await waitDash();
 const M = await ev("({gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,bars:document.querySelectorAll('#bars .bcol').length,rows:document.querySelectorAll('#tbody tr').length,docW:document.documentElement.scrollWidth,innerW:innerWidth,top:Math.round(document.getElementById('stats').getBoundingClientRect().top)})");
 check("P12.1 看板 390 手机：已登录直接显示；归档趋势 + 月度表；无横向溢出", M.dash && !M.gate && M.bars >= 1 && M.rows >= 1 && M.docW <= M.innerW + 1, JSON.stringify(M));
