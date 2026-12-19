@@ -57,6 +57,9 @@ def apply_overrides(events) -> int:
         for k, v in merged.items():
             if k == "opening_hours_i18n":
                 e[k] = dict(v)
+            elif k == "is_free" and isinstance(v, bool):
+                # 前端筛选把 f 当 0/1/null：bool 会 String(false)="false"，导致活动从免费/收费筛选里消失
+                e[k] = 1 if v else 0
             else:
                 e[k] = v
         n += 1

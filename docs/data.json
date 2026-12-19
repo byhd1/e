@@ -3520,7 +3520,7 @@
     "c": "Минск",
     "cat": "exhibition",
     "p": "",
-    "f": false,
+    "f": 0,
     "u": "https://t.me/minsk_gl/21107",
     "s": "Минск · городские новости (Telegram)",
     "sid": "tg-minsk-gl",

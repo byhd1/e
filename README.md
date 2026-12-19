@@ -160,6 +160,13 @@
 - 测试：`test_p22.py` 2/2、`_cdp_p22_test.js` 5/5；`test_p20.py` 2/2、`_cdp_p20_test.js` 4/4（条件免费更新）、`_cdp_p17_test.js` 6/6（覆盖率/预算更新）、`_cdp_p19` 10/10、`_cdp_p21` 6/6、`_cdp_p18` 13/13、`_cdp_p14` 5/5、unit 全过。
 - 报告：`p22_audit/审核报告.md`；截图 `p12_audit/shots/p22_f613_zh_1280.png`、`p22_52f8_zh_1280.png`。回退：上一版 `0a197d9678`；删/回退 `src/audit_overrides.json` 重建即可撤销本轮字段修正。
 
+### P23 修复：52f8「这个活动不见了」（is_free 布尔类型导致筛选漏项）
+
+- 现象：P22 将 52f8（艺术博物馆新年玩具展）从「免费」改为非免费（仅开幕日 16:30–17:30 条件免费）后，用户反馈活动不见了。活动数据一直在（630 条、默认列表有卡片），但 `is_free` 被写成 JSON 布尔 `false`，前端筛选按 `String(e.f)` 比对 `0/1/null` → `"false"` 既不等于 `"0"` 也不等于 `"u"`，所以**免费/收费两个筛选都漏掉它**（收费计数 590，合计只有 629）。
+- 修复：`src/event_overrides.py` 应用 `is_free` 时把 bool 归一化为 `1/0`（0 为收费）。重建后 f 类型全是 int/null：**免费 21 + 收费 591 + 未标注 18 = 630**；52f8 在「全部」和「收费」筛选可见，不在「免费」筛选（仅开幕日条件免费，P22 审核结论不变）。
+- 测试：`test_p23.py` 1/1；`_cdp_p23_test.js` 6/6（筛选计数、收费/免费/全部切换、深链弹窗、0 JS 错）；P20/P22 回归仍过。截图 `p12_audit/shots/p23_event_in_paid_filter_zh_1280.png`、线上 `p12_audit/shots_live/p23_live_event_in_paid_filter_zh_1280.png`。
+- 回退：上一版 `b5adc10d44`。直接链接：<https://byhd1.github.io/e/?lang=zh&event=52f853e465ebf2883a1d>。
+
 ---
 
 ## 一、怎么用
