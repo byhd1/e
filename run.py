@@ -22,7 +22,18 @@ if __name__ == "__main__":
     if _cmd == "archive":
         # P12.1：手动归档浏览量（读 Abacus → docs/pageviews-history.json + site 副本；不写入计数）
         from src.pageviews_archive import update_archive
-        raise SystemExit(0 if update_archive() else 1)
+        ok = update_archive()
+        try:
+            from src.ops_cost import update_costs
+            update_costs()
+        except Exception as _e:  # noqa: BLE001
+            print(f"[costs] WARN: {_e}")
+        raise SystemExit(0 if ok else 1)
+    if _cmd == "costs":
+        # P14：手动刷新运营成本账本（Actions 公开统计 + 账本；不含本进程外 usage）
+        from src.ops_cost import update_costs
+        update_costs()
+        raise SystemExit(0)
     pipeline.main()
     # P12.1：每次 all（含 GitHub Actions 每小时自动更新）结束后归档全部历史（≥1 年，不裁剪）
     # build/update/stats 等本地命令默认不访问计数服务，避免测试/构建产生额外请求。
@@ -32,3 +43,11 @@ if __name__ == "__main__":
             update_archive()
         except Exception as _e:  # noqa: BLE001
             print(f"[archive] WARN: {_e}（不影响活动站点构建）")
+        # P14：写入运营成本账本（DeepSeek 真实 token usage + Actions 分钟 + 免费项；保留全部历史）
+        try:
+            from src import translate as _tr
+            _usage = _tr.get_usage_totals()
+            from src.ops_cost import update_costs
+            update_costs(usage=_usage)
+        except Exception as _e:  # noqa: BLE001
+            print(f"[costs] WARN: {_e}（不影响活动站点构建）")

@@ -50,6 +50,20 @@
 - 预算：首页 raw **2,049,680 B**（<2.10MB，余 50KB）、gzip **595,756 B**（<620KB）、`geo-data` 仅内联 JSON（+~11KB raw，无新 DOM 节点）；看板 42.3KB。测试：`test_p13.py` **3/3**（映射/归档/跨日差值保留单测）、`_cdp_p13_test.js` **8/8**（本地不计数、8 州、明斯克市/州分开、下钻、4 只读、390）；unit 全过；`_cdp_p12_test.js` 12/12、`_cdp_p11_test.js` 12/12 回归通过；E2E 6/6。
 - 部署：`e3c160f8a6`（P13 源码+看板+geo-data）；`c4cdd2c38f`（地区归档快照）；`docs/pageviews-history.json` lastmod；回退仍 `p12_audit/rollback/rollback_p12.py`（P11）。
 
+### P14 运营成本：活动网站每日维护成本（2026-12-20 凌晨追加）
+
+- 用户要求把“活动网站每天维护成本”纳入统计看板：新增 **运营成本（活动网站 · 每日维护成本）** 面板（在地区浏览下方）：
+  - 4 卡：今日成本 / 近 7 天 / 近 30 天 / 累计（N 天）+ 日均；
+  - **每日成本明细**：日期、合计、DeepSeek、Actions 分钟/次数、托管/计数；`估`/`实` 标注（12-19 估算、12-20 起真实 usage）；最近 14 天可滚动、历史全部保留；
+  - **成本构成（近 30 天）**：DeepSeek 翻译、GitHub Actions、GitHub Pages、Abacus 计数、域名/HTTPS、合计；公开仓库免费项均 ¥0；
+  - **下载成本 CSV**；账本 `docs/ops-costs.json` 随每小时自动更新写入并提交（保留全部历史、不裁剪）；看板只多读一个同源 JSON，仍 4 个 Abacus 只读计数。
+- 账本 `src/ops_cost.py`：
+  - DeepSeek：`src/translate.py` 记录 API 返回的 `usage`（calls/prompt/completion/cache hit/miss tokens）→ run.py 在 `all` 末尾传 `get_usage_totals()`；按官方 Flash 现价（cache hit $0.003、miss $0.15、output $0.60 / 百万 token，USD；峰时 UTC 周一–周五 01–04、06–10 翻倍；$1=¥7.2）估算；**12-20 起 actual，12-19 为缓存增量估算（1,949 条 × 46.8 字 ≈ ¥0.25，标注估）**；
+  - Actions：从公开 GitHub API 统计 hourly workflow 运行次数/分钟（按明斯克日；当前 12-19 共 17 次 201.3 分钟；public 仓库免费 → ¥0，仅作资源用量）；
+  - Pages/Abacus/域名/HTTPS：¥0；`assumptions` 与 `excluded`（不含 AI 改版/对话一次性费用、人工时间）写入账本与看板脚注。
+- 当前账本：2 天（12-19 → 12-20），累计 ¥0.25（全部为 12-19 估算 DeepSeek；12-20 当前 ¥0），日均 ¥0.125；Actions 201.3 分钟 = ¥0。下一次 09:00 自动更新起按真实 usage 记账。
+- 测试：`test_p14.py` **3/3**（峰谷定价/账本结构与估算标注/同日累加+跨日保留+不裁剪）；`_cdp_p14_test.js` **5/5**（4 卡/每日明细/6 行构成/估算标注/CSV/4 只读/390）；unit 全过。
+
 ---
 
 ## 一、怎么用
