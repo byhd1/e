@@ -34,6 +34,11 @@ if __name__ == "__main__":
         from src.ops_cost import update_costs
         update_costs()
         raise SystemExit(0)
+    if _cmd == "quality":
+        # P17：手动刷新数据质量指标（覆盖率/来源健康/LLM/取消改期 7 天回查/黄金样本）
+        from src.quality_report import update_quality
+        update_quality()
+        raise SystemExit(0)
     pipeline.main()
     # P12.1：每次 all（含 GitHub Actions 每小时自动更新）结束后归档全部历史（≥1 年，不裁剪）
     # build/update/stats 等本地命令默认不访问计数服务，避免测试/构建产生额外请求。
@@ -46,8 +51,16 @@ if __name__ == "__main__":
         # P14：写入运营成本账本（DeepSeek 真实 token usage + Actions 分钟 + 免费项；保留全部历史）
         try:
             from src import translate as _tr
-            _usage = _tr.get_usage_totals()
+            from src import llm_extract as _llm
+            _t = _tr.get_usage_totals(); _l = _llm.usage_totals()
+            _usage = {k: int(_t.get(k, 0)) + int(_l.get(k, 0)) for k in ("calls", "prompt_tokens", "completion_tokens", "prompt_cache_hit_tokens", "prompt_cache_miss_tokens", "total_tokens")}
             from src.ops_cost import update_costs
             update_costs(usage=_usage)
         except Exception as _e:  # noqa: BLE001
             print(f"[costs] WARN: {_e}（不影响活动站点构建）")
+        # P17：质量指标（覆盖率/来源健康/LLM 审计/取消改期回查/黄金样本）写 docs/quality.json
+        try:
+            from src.quality_report import update_quality
+            update_quality()
+        except Exception as _e:  # noqa: BLE001
+            print(f"[quality] WARN: {_e}（不影响活动站点构建）")

@@ -1613,6 +1613,13 @@ def main(argv=None):
             util.log(f"详情补全（P0）：补票价 {_st.get('price_filled', 0)} 条 · 补时间 {_st.get('time_filled', 0)} 条")
         except Exception as _e:  # noqa: BLE001
             util.log(f"详情补全跳过：{_e}")
+        # P17（标准档 P1）：Telegram 类缺字段条目 → DeepSeek Flash 二次抽取/校验（严格证据 + 预算闸门）
+        try:
+            from .llm_extract import run_extraction
+            _ls = run_extraction()
+            util.log(f"LLM 抽取（P1）：候选 {_ls.get('candidates', 0)} · 调用 {_ls.get('calls', 0)} · 补时 {_ls.get('applied_time', 0)} · 补价 {_ls.get('applied_price', 0)} · 免费标 {_ls.get('applied_free', 0)} · 场馆 {_ls.get('applied_venue', 0)} · 地址 {_ls.get('applied_address', 0)} · 取消/改期 {_ls.get('watch', 0)}")
+        except Exception as _e:  # noqa: BLE001
+            util.log(f"LLM 抽取跳过：{_e}")
     if args.command in ("build", "all"):
         build(cfg)
     if args.command == "stats":

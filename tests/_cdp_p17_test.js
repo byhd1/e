@@ -1,0 +1,30 @@
+// P17 质量看板本地回归：覆盖率条 / 缺价缺时来源 / LLM 今日用量 / watch / 黄金样本 / 预算 / 4 只读
+import fs from "node:fs";
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const ACC = JSON.parse(fs.readFileSync("p12_audit/owner_access.json", "utf-8"));
+const targets = await (await fetch("http://127.0.0.1:9222/json")).json(); const page = targets.find(t => t.type === "page");
+const ws = new WebSocket(page.webSocketDebuggerUrl); let seq = 0; const pending = new Map(); const errs = []; let reqs = [];
+ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } if (m.method === "Network.requestWillBeSent") reqs.push(m.params.request.url); if (m.method === "Runtime.exceptionThrown") errs.push(String(m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text || "").slice(0, 150)); };
+await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+const send = (method, params = {}) => new Promise(res => { const id = ++seq; pending.set(id, res); ws.send(JSON.stringify({ id, method, params })); });
+const ev = async (expr) => { const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails.exception)); return r.result?.result?.value; };
+await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable"); await send("Network.setCacheDisabled", { cacheDisabled: true });
+const results = []; function check(name, ok, info) { results.push({ name, ok: !!ok }); console.log((ok ? "PASS " : "FAIL ") + name + (info !== undefined ? " | " + info : "")); }
+async function shot(n) { const r = await send("Page.captureScreenshot", { format: "png" }); fs.writeFileSync("p12_audit/shots/" + n, Buffer.from(r.result.data, "base64")); }
+const abGet = () => reqs.filter(u => u.includes("abacus.jasoncameron.dev/get/")).length;
+const abHit = () => reqs.filter(u => u.includes("abacus.jasoncameron.dev/hit/")).length;
+await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1050, deviceScaleFactor: 1, mobile: false }); await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+await send("Page.navigate", { url: "http://127.0.0.1:8765/" + ACC.filename + "?p17=" + Date.now() + "#k=" + encodeURIComponent(ACC.key) }); await sleep(1900);
+for (let i = 0; i < 90; i++) { const ok = await ev("(function(){var d=document.getElementById('dash');return !!d&&!d.hidden&&!d.classList.contains('loading')&&document.querySelectorAll('#qualityBars .qbar').length===4&&document.querySelectorAll('#costStats .cstat').length===4;})()").catch(() => false); if (ok) break; await sleep(150); }
+const C = await ev("(function(){return {bars:Array.from(document.querySelectorAll('#qualityBars .qbar')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim();}),llm:document.getElementById('qualityLlmSum').textContent,applied:document.getElementById('qualityApplied').textContent.replace(/\\s+/g,' ').trim(),watch:document.getElementById('qualityWatch').textContent.replace(/\\s+/g,' ').trim(),foot:document.getElementById('qualityFoot').textContent.replace(/\\s+/g,' ').trim(),missing:document.querySelectorAll('#qualityMissing tbody tr').length,golden:!!document.querySelector('#qualityFoot a[href=\"./golden-sample.json\"]'),budget:document.getElementById('budgetTop').textContent,right:document.getElementById('budgetRight').textContent,docW:document.documentElement.scrollWidth,innerW:innerWidth};})()");
+check("P17 质量面板：4 条覆盖率（时间 71.4% / 票价 65.9% / 场馆 94.6% / 地址 95.6%）+ 目标差值", C.bars.length === 4 && C.bars[0].includes("71.4%") && C.bars[0].includes("450/630") && C.bars[1].includes("65.9%") && C.bars[1].includes("415/630") && C.bars[2].includes("94.6%") && C.bars[3].includes("95.6%") && C.bars.every(x => x.includes("目标 ≥")), JSON.stringify(C.bars));
+check("P17 LLM 用量/应用/缓存 + 缺价缺时来源 Top 8 + 黄金样本下载 + 7 天回查", C.llm.includes("22 次") && C.llm.includes("55,501") && C.llm.includes("¥0.094") && C.applied.includes("累计应用") && C.applied.includes("venue +14") && C.applied.includes("缓存") && C.missing === 8 && C.golden && C.foot.includes("37/38") && C.foot.includes("mdrama-by") && C.foot.includes("25 个官网详情页") && C.foot.includes("30 条"), C.llm);
+check("P17 取消/改期提醒空态 + 预算已计入今日 ¥0.09 / 剩余 ¥9.91", C.watch.includes("未发现明确信号") && C.budget.includes("¥0.09") && C.budget.includes("¥9.91") && C.right.includes("¥0.34"), C.budget + " | " + C.right);
+check("P17 只读：4 个 Abacus /get、0 个 /hit；新增同源 quality.json 与 golden-sample 链接", abGet() === 4 && abHit() === 0 && reqs.some(u => u.includes("quality.json")) && C.golden, `get=${abGet()} hit=${abHit()}`);
+await ev("document.getElementById('qualityTitle').scrollIntoView({block:'start'}); true"); await sleep(400); await shot("p17_quality_1280.png");
+await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 }); await sleep(650);
+const M = await ev("({bars:document.querySelectorAll('#qualityBars .qbar').length,docW:document.documentElement.scrollWidth,innerW:innerWidth,missing:document.querySelectorAll('#qualityMissing tr').length})");
+check("P17 质量面板 390 手机：4 条覆盖、来源表、无横向溢出", M.bars === 4 && M.missing >= 2 && M.docW <= M.innerW + 1, JSON.stringify(M));
+await shot("p17_quality_390.png");
+check("P17 全程无 JS 异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));
+const passed = results.filter(r => r.ok).length; console.log(`\n==== ${passed}/${results.length} 通过 ====`); if (passed !== results.length) process.exit(1); ws.close(); process.exit(0);
