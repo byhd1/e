@@ -32,6 +32,8 @@ DETAIL_PRICE_SOURCES = [
     ("киноактёра", re.compile(r"Стоимость\s*:\s*от\s*([\d]+(?:[.,]\d+)?)\s*руб\.?\s*до\s*([\d]+(?:[.,]\d+)?)\s*руб", re.I)),
     ("киноактёра", re.compile(r"Стоимость\s*:\s*от\s*([\d]+(?:[.,]\d+)?)\s*руб", re.I)),
 ]
+# 布列斯特戏剧院：购票页 megavenue.by/widget/event.php 内含 «XX.XX BYN» 价格（可能多个档位）
+MEGAVENUE_SOURCES = ["Брестский академический театр драмы"]
 
 
 def _now_minsk() -> str:
@@ -151,6 +153,36 @@ def enrich_events(db_path: str | Path | None = None, verbose: bool = True) -> di
                     stats["errors"].append(f"detail {u[:60]}: {str(e)[:80]}")
                 time.sleep(0.15)
             stats["sources"][key + " detail"] = {"urls": len(urls), "matched_updates": n}
+        # 3) megavenue 购票页：Брестский академический театр драмы（页面里 «20.00 BYN» / «50.00 BYN» 等档位）
+        for key in MEGAVENUE_SOURCES:
+            cand = [r for r in rows if key.lower() in (r.get("source_name") or "").lower()
+                    and not (r.get("price") or "").strip() and "megavenue.by" in (r.get("url") or "")]
+            urls = {}
+            for r in cand:
+                urls.setdefault(r["url"].split("#")[0], []).append(r)
+            n = 0
+            for u, rs in urls.items():
+                try:
+                    h = _get(u)
+                    txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))
+                    vals = []
+                    for m in re.finditer(r"(\d{1,4}(?:[.,]\d{1,2})?)\s*BYN", txt):
+                        try:
+                            vals.append(float(m.group(1).replace(",", ".")))
+                        except Exception:  # noqa: BLE001
+                            pass
+                    vals = sorted(set(v for v in vals if 0 < v < 100000))
+                    if not vals:
+                        continue
+                    price = (f"{vals[0]:.2f} BYN" if len(vals) == 1 else f"{vals[0]:.2f}–{vals[-1]:.2f} BYN")
+                    for r in rs:
+                        cur = con.execute("update events set price=? where id=? and (price is null or price='')", (price, r["id"]))
+                        if cur.rowcount > 0:
+                            n += 1
+                except Exception as e:  # noqa: BLE001
+                    stats["errors"].append(f"megavenue {u[:60]}: {str(e)[:80]}")
+                time.sleep(0.15)
+            stats["sources"][key + " megavenue"] = {"urls": len(urls), "matched_updates": n}
         con.commit()
         after = _counts()
         stats["price_filled"] = sum(after[s]["p"] - before.get(s, {}).get("p", 0) for s in after)
