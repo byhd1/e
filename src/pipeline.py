@@ -262,6 +262,18 @@ _EVENT_KW_RE = re.compile(
     r"конференц|олимпиад|конкурс|квест|шоу|цирк|опера|мюзикл|поединк|кубок|игр[аы]|"
     r"путешеств|программа|встреч|выступлен|гастрол)", re.I)
 _EMOJI_END_RE = re.compile(r"\s*[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]+\s*$")
+# P20：防止标题优化把已完整的新闻标题改成「Завтра в 17:00」这类纯时间短语
+_TIME_ONLY_PHRASE_RE = re.compile(
+    r"^(?:завтра|сегодня|вчера|послезавтра|уже\s+(?:завтра|сегодня)|"
+    r"в\s+(?:этот|эти)\s+(?:день|выходные)|"
+    r"в\s+(?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)\b|"
+    r"(?:в|с|до|после)\s+\d{1,2}[:.]\d{2}\b|"
+    r"в\s+\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\b|"
+    r"утром|дн[её]м|вечером|ночью|тогда|там|здесь)", re.I)
+_HEADLINE_VERB_RE = re.compile(
+    r"(?:покажут|расскажут|приглашает|приглашают|показывает|представит|пройд[её]т|состоится|откро[её]тся|начн[её]тся)", re.I)
+_RELATIVE_TIME_START_RE = re.compile(
+    r"^(?:завтра|сегодня|вчера|послезавтра|с\s+завтрашнего|на\s+этой\s+неделе|в\s+эти\s+выходные)\b", re.I)
 
 
 def improve_event_title(t, desc="", city=""):
@@ -330,7 +342,11 @@ def improve_event_title(t, desc="", city=""):
     # 8) 预告片式/问句式标题 → 从正文提取活动
     _teaser = bool(re.search(r"(Напоминаем|уже\s+зажгли|праздник\s+ещё\s+впереди|выходные|уезжать|"
                              r"жаркими|просили|уезжать\s+не\s+прид[её]тся)", t, re.I))
-    if (not _kw(t) or _teaser) and desc:
+    # P20：已是完整新闻式标题（如 «В Художественном музее покажут …»）时，不再用正文里的
+    # «состоится завтра в 17:00» 这类时间状语覆盖标题
+    _keep_headline = bool(25 <= len(t) <= 90 and _HEADLINE_VERB_RE.search(t)
+                          and not _RELATIVE_TIME_START_RE.search(t) and not _teaser)
+    if (not _kw(t) or _teaser) and desc and not _keep_headline:
         _m = re.search(r"в\s+([A-ZА-ЯЁ][\w-]{2,24})\s*[—–-]\s*([^.!?]{0,40}?(?:дискотек|вечеринк)[^.!?]{0,10})",
                        desc)
         if _m and re.search(r"(выходные|жарк|дискотек|вечеринк|танц|жд[её]т)", t, re.I):
@@ -343,11 +359,14 @@ def improve_event_title(t, desc="", city=""):
             _seg = _m.group(1).strip(" ,—–-") if _m else ""
             if _seg:
                 _seg = _seg[0].upper() + _seg[1:]
-                _mv = re.search(r"в\s+([A-Za-z][\w-]{2,20})\s+в\s+(?:ТРК|ТРЦ|ТЦ)\b", desc)
-                if _mv and _mv.group(1) not in _seg:
-                    _seg += " в " + _mv.group(1)
-                if 8 <= len(_seg) <= 90:
-                    t = _seg
+                if _TIME_ONLY_PHRASE_RE.match(_seg):
+                    _seg = ""  # 纯时间/日期短语不能当活动标题
+                if _seg:
+                    _mv = re.search(r"в\s+([A-Za-z][\w-]{2,20})\s+в\s+(?:ТРК|ТРЦ|ТЦ)\b", desc)
+                    if _mv and _mv.group(1) not in _seg:
+                        _seg += " в " + _mv.group(1)
+                    if 8 <= len(_seg) <= 90:
+                        t = _seg
             elif re.search(r"главн\w*\s+ёлк|засияет\s+[^.]{0,30}красавиц", desc, re.I):
                 t = "Открытие главной ёлки" + ((" в " + _city_in(city)) if city else "")
 
