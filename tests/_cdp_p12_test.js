@@ -17,7 +17,7 @@ async function shot(n) { const r = await send("Page.captureScreenshot", { format
 async function nav(url, waitMs = 900) { reqs = []; await send("Page.navigate", { url }); await sleep(waitMs); }
 async function waitDash(ms = 8000) {
   for (let i = 0; i < ms / 150; i++) {
-    const ok = await ev("(function(){var d=document.getElementById('dash');return !!d&&!d.hidden&&!d.classList.contains('loading')&&document.querySelectorAll('#bars .bcol').length===14&&document.getElementById('sTotal').textContent.trim()!=='—';})()").catch(() => false);
+    const ok = await ev("(function(){var d=document.getElementById('dash');return !!d&&!d.hidden&&!d.classList.contains('loading')&&document.querySelectorAll('#bars .bcol').length>=1&&document.getElementById('sTotal').textContent.trim()!=='—';})()").catch(() => false);
     if (ok) return true; await sleep(150);
   }
   return false;
@@ -48,23 +48,23 @@ check("P12 看板错口令：提示“口令不对”，仍停在门禁、不拉
 // ---------- 3) 正确口令通过链接解锁（fresh full navigation） ----------
 await nav(BASE + OWNER + "?z=" + Date.now() + "3#k=" + encodeURIComponent(KEY), 2400);
 await waitDash();
-const D = await ev(`(function(){var bars=document.querySelectorAll('#bars .bcol');var rows=document.querySelectorAll('#tbody tr');var err=document.getElementById('errbar');var lk=document.getElementById('lockBtn');var nums=['sToday','sTodayUv','sTotal','sTotalUv'].map(function(id){return document.getElementById(id).textContent.trim();});return {gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,bars:bars.length,rows:rows.length,nums:nums,errHidden:err.hidden,err:err.textContent,lockVis:!!lk&&!lk.hidden,hash:location.hash,stored:!!localStorage.getItem('p12owner'),docW:document.documentElement.scrollWidth,innerW:innerWidth,sub:document.getElementById('chartSub').textContent,peak:document.getElementById('chartPeak').textContent,meta:document.querySelector('meta[name=robots]').content};})()`);
-check("P12 正确口令（链接 #k=）解锁：进入看板、14 天柱状图 + 近 7 天明细 + 四项数字；地址栏哈希被清、口令存本地、锁定按钮出现", !D.gate && D.dash && D.bars === 14 && D.rows === 7 && D.nums.every(x => /^[\d,]+$/.test(x)) && D.errHidden && D.lockVis && D.hash === "" && D.stored && D.docW <= D.innerW + 1, JSON.stringify(D));
-check("P12 看板只向 Abacus 发只读 /get（17 项：累计/今日 + 14 天浏览，留足限流余量），无 /hit、无其他外链", abacusHits() === 0 && abacusAll() === 17 && reqs.filter(u => u.startsWith("http") && !u.includes("127.0.0.1:8765") && !u.includes("abacus.jasoncameron.dev/get/")).length === 0, `all=${abacusAll()} hits=${abacusHits()}`);
+const D = await ev(`(function(){var bars=document.querySelectorAll('#bars .bcol');var rows=document.querySelectorAll('#tbody tr');var err=document.getElementById('errbar');var lk=document.getElementById('lockBtn');var nums=['sToday','sTodayUv','sTotal','sTotalUv'].map(function(id){return document.getElementById(id).textContent.trim();});return {gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,bars:bars.length,rows:rows.length,nums:nums,errHidden:err.hidden,err:err.textContent,lockVis:!!lk&&!lk.hidden,hash:location.hash,stored:!!localStorage.getItem('p12owner'),docW:document.documentElement.scrollWidth,innerW:innerWidth,sub:document.getElementById('chartSub').textContent,peak:document.getElementById('chartPeak').textContent,meta:document.querySelector('meta[name=robots]').content,ranges:document.querySelectorAll('#ranges .range').length,unit:document.getElementById('chartUnit').textContent,arch:document.getElementById('archBox').textContent.replace(/\\s+/g,' ').trim(),aRange:document.getElementById('aRange').textContent,csv:!!document.getElementById('csvBtn'),json:(document.getElementById('jsonLink')||{}).getAttribute('href'),git:(document.getElementById('gitLink')||{}).getAttribute('href')};})()`);
+check("P12.1 正确口令（链接 #k=）解锁：看板显示归档趋势（≥1 根柱）+ 月度归档 + 四项数字 + 5 个区间 + 留存信息/CSV/JSON/Git 链接", !D.gate && D.dash && D.bars >= 1 && D.rows >= 1 && D.nums.every(x => /^[\d,]+$/.test(x)) && D.errHidden && D.lockVis && D.hash === "" && D.stored && D.docW <= D.innerW + 1 && D.ranges === 5 && /≥1 年/.test(D.arch) && /2026-12-19/.test(D.aRange) && D.csv && D.json === "./pageviews-history.json" && /commits\/main\/docs\/pageviews-history\.json/.test(D.git), JSON.stringify(D));
+check("P12.1 看板只读：仅 4 个 Abacus /get（累计/今日）+ 同源归档 JSON；无 /hit、无其他外链", abacusHits() === 0 && abacusAll() === 4 && reqs.some(u => u.includes("127.0.0.1:8765/pageviews-history.json")) && reqs.filter(u => u.startsWith("http") && !u.includes("127.0.0.1:8765") && !u.includes("abacus.jasoncameron.dev/get/")).length === 0, `all=${abacusAll()} hits=${abacusHits()}`);
 await shot("p12_dash_1280.png");
 await sleep(600);
 
 // ---------- 4) 刷新按钮 / 口令输入框解锁 / 锁定 ----------
 await ev("document.getElementById('reload').click(); true"); await sleep(1500);
 const R = await ev("({bars:document.querySelectorAll('#bars .bcol').length,txt:document.getElementById('sTotal').textContent})");
-check("P12 刷新按钮：重新取数后仍 14 根柱、数字正常", R.bars === 14 && /^[\d,]+$/.test(R.txt), JSON.stringify(R));
+check("P12.1 刷新按钮：点击后归档趋势/数字仍正常（5 秒节流内复用当前数据）", R.bars >= 1 && /^[\d,]+$/.test(R.txt), JSON.stringify(R));
 await ev("document.getElementById('lockBtn').click(); true"); await sleep(1300);
 const L = await ev("({gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,ls:localStorage.getItem('p12owner')})");
 check("P12 锁定：清除本地口令并回到门禁", L.gate && !L.dash && L.ls === null, JSON.stringify(L));
 await ev("document.getElementById('gateKey').value=" + JSON.stringify(KEY) + "; document.getElementById('gateKey').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); true"); await sleep(2000);
 await waitDash();
 const E = await ev("({gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,bars:document.querySelectorAll('#bars .bcol').length})");
-check("P12 门禁输入口令 + 回车也能解锁", !E.gate && E.dash && E.bars === 14, JSON.stringify(E));
+check("P12 门禁输入口令 + 回车也能解锁", !E.gate && E.dash && E.bars >= 1, JSON.stringify(E));
 
 // ---------- 5) 手机 390 响应式 ----------
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -72,7 +72,7 @@ await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints
 await nav(BASE + OWNER + "?z=" + Date.now() + "m", 2200);
 await waitDash();
 const M = await ev("({gate:!document.getElementById('gate').hidden,dash:!document.getElementById('dash').hidden,bars:document.querySelectorAll('#bars .bcol').length,rows:document.querySelectorAll('#tbody tr').length,docW:document.documentElement.scrollWidth,innerW:innerWidth,top:Math.round(document.getElementById('stats').getBoundingClientRect().top)})");
-check("P12 看板 390 手机：已登录直接显示；14 柱 + 7 行；无横向溢出", M.dash && !M.gate && M.bars === 14 && M.rows === 7 && M.docW <= M.innerW + 1, JSON.stringify(M));
+check("P12.1 看板 390 手机：已登录直接显示；归档趋势 + 月度表；无横向溢出", M.dash && !M.gate && M.bars >= 1 && M.rows >= 1 && M.docW <= M.innerW + 1, JSON.stringify(M));
 await shot("p12_dash_390.png");
 await ev("document.getElementById('lockBtn').click(); true"); await sleep(1200); await shot("p12_gate_390.png");
 const MG = await ev("({gate:!document.getElementById('gate').hidden,docW:document.documentElement.scrollWidth,innerW:innerWidth})");

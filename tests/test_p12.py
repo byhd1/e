@@ -8,6 +8,9 @@ import gzip
 import hashlib
 import json
 import re
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,8 +100,69 @@ def test_p12_built_budget_and_p11_kept():
     assert e and e.get("f") == 0 and e.get("p") == "3.00–5.00 BYN"
     for m in ["applyMapDates", "dayMapMiniTpl", "data-by=\"1\"", "geoBoundaries", "mapCredit"]:
         assert m in h, m
+    # P12.1：1 年长期归档已生成并随站点发布；看板读归档（不是只读最近 14 天）
+    hist = SITE.parent / "pageviews-history.json"
+    assert hist.exists(), "site/pageviews-history.json missing"
+    a = json.loads(hist.read_text(encoding="utf-8"))
+    assert a["schema"] == 1 and a["started"] == "2026-12-19"
+    assert "1 year" in a["retention"] and "no automatic pruning" in a["retention"]
+    assert isinstance(a.get("days"), list) and a["days"] and a["days"][0]["date"] == "2026-12-19"
+    assert isinstance(a.get("snapshots"), list) and a["snapshots"] and "ts" in a["snapshots"][-1]
+    dash_txt = (SITE.parent / OWNER[0].name).read_text(encoding="utf-8")
+    for m in ["./pageviews-history.json", "近 365 天", "全部", "下载全部 CSV", "月度归档", "不自动删除", "Git 历史"]:
+        assert m in dash_txt, m
+    assert "14 天" not in dash_txt.split("近 365 天")[0][-200:]  # 不再是 14 天上限
     # 单文件/无图片仍成立；DOM 计数脚本不新增可见节点
     assert "<img" not in h.split("</head>")[0] and len(re.findall(r'<script[^>]+src=', h)) == 0
+
+
+def test_p12_archive_retention_over_one_year_and_backfill():
+    """单元验证归档逻辑：保留 >365 天旧记录、不裁剪；补齐缺失日期；追加时间快照；失败不毁旧档。"""
+    sys.path.insert(0, str(ROOT))
+    from src import pageviews_archive as pa
+
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        start = "2025-12-01"
+        old_end = "2026-12-17"
+        d = datetime.strptime(start, "%Y-%m-%d").date(); e = datetime.strptime(old_end, "%Y-%m-%d").date()
+        days = []
+        i = 0
+        while d <= e:
+            days.append({"date": d.isoformat(), "pv": i % 5, "uv": 1, "updated_at": "2026-12-18T00:00:00Z"}); i += 1; d += timedelta(days=1)
+        a0 = {"schema": 1, "started": start, "retention": pa.RETENTION, "days": days,
+              "snapshots": [{"ts": "2026-12-18T00:00:00Z", "pv_total": 1, "uv_total": 1}]}
+        pa._write_archive(a0, root)
+        expected = len(days) + 2  # 旧日 + 12-18 + 12-19
+        assert expected >= 365
+        calls = []
+        def fake_get(key):
+            calls.append(key)
+            if key == "pv-total": return 999
+            if key == "uv-total": return 321
+            if key.startswith("pv-"): return 7
+            if key.startswith("uv-"): return 3
+            return 0
+        now = datetime(2026, 12, 19, 15, 0, 0, tzinfo=timezone.utc)
+        a1, ok = pa.build_archive(root=root, fetch=fake_get, now=now, sleep_s=0)
+        assert ok
+        # 365+ 天旧记录全部保留、没有裁剪；补上今天（+ 之前缺失的 12-18）
+        dates = [x["date"] for x in a1["days"]]
+        assert dates[0] == start and dates[-1] == "2026-12-19"
+        assert len(a1["days"]) == expected and len(a1["days"]) >= 365
+        assert "2026-12-18" in dates  # 原档案缺的昨天自动补齐
+        today = next(x for x in a1["days"] if x["date"] == "2026-12-19")
+        assert today["pv"] == 7 and today["uv"] == 3
+        assert a1["totals"]["pv"] == 999 and a1["totals"]["uv"] == 321
+        assert len(a1["snapshots"]) == 2 and a1["snapshots"][-1]["ts"].endswith("Z")
+        assert a1["coverage"]["days"] == expected and "1 year" in a1["retention"]
+        # 再跑一次：旧快照/旧日期还在，快照追加（不裁剪）
+        a2, ok2 = pa.build_archive(root=root, fetch=fake_get, now=now + timedelta(hours=1), sleep_s=0)
+        assert ok2 and len(a2["days"]) == expected and len(a2["snapshots"]) == 3
+        # 网络全挂：不毁旧档（保留原天数/快照），返回 ok=False 但不抛异常
+        a3, ok3 = pa.build_archive(root=root, fetch=lambda k: None, now=now + timedelta(hours=2), sleep_s=0)
+        assert ok3 is False and len(a3["days"]) == expected and len(a3["snapshots"]) == 3
+        assert "1 year" in a3["retention"] and a3["started"] == start
 
 
 def main():
