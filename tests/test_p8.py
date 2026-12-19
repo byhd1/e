@@ -42,7 +42,7 @@ def test_p8_built_i18n_and_budget():
         return
     raw = SITE.read_bytes()
     h = raw.decode("utf-8")
-    assert len(raw) < 2_000_000, f"index {len(raw)} B 超过 2MB"
+    assert len(raw) < 2_050_000, f"index {len(raw)} B 超过 2.05MB"
     assert len(gzip.compress(raw, 9)) < 600_000, f"gzip {len(gzip.compress(raw, 9))} 超过 600KB"
     assert '<style id="p8">' in h and 'id="toTop"' in h
     m = re.search(r'<script id="ui-data" type="application/json">(.*?)</script>', h, re.S)

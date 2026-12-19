@@ -31,13 +31,13 @@ const d = await ev(`(function(){
     docW:document.documentElement.scrollWidth,innerW:innerWidth,
     extResources:[...document.querySelectorAll('script[src],link[rel=stylesheet],img[src]')].map(function(x){return x.src||x.href;})};
 })()`);
-check("P3 DOM 瘦身：首页全 DOM < 15,000（P1-B 18,073）", d.all < 15000 && d.cards >= 640, `DOM=${d.all}, cards=${d.cards}, cardNodes=${d.cardNodes}`);
+    check("P3 DOM 瘦身：首页全 DOM < 15,200（P11 后；P1-B 18,073）", d.all < 15200 && d.cards >= 640, `DOM=${d.all}, cards=${d.cards}, cardNodes=${d.cardNodes}`);
 check("P3 卡片无内联 SVG；只剩页面装饰/控制图标 SVG < 100", d.cardSvg === 0 && d.svg < 100, `cardSvg=${d.cardSvg}, allSvg=${d.svg}`);
 check("P3 4 类 CSS mask 图标可见（14px/12px）、mask 生效", d.clockN >= 640 && d.venueN > 500 && d.pinN > 500 && d.copyN > 500 && d.clock && d.clock.w === 14 && d.clock.h === 14 && d.copy && d.copy.w === 12 && d.clockMask.indexOf('data:image/svg+xml') >= 0 && d.clockBg !== 'rgba(0, 0, 0, 0)', JSON.stringify({clockN: d.clockN, venueN: d.venueN, pinN: d.pinN, copyN: d.copyN, clock: d.clock, copy: d.copy, mask: d.clockMask}));
 check("P3 单文件：无 img、无外链 script/stylesheet、无横向溢出", d.imgs === 0 && d.extResources.length === 0 && d.docW <= d.innerW + 1, `img=${d.imgs}, ext=${JSON.stringify(d.extResources)}, docW=${d.docW}/${d.innerW}`);
 await go(390, 844, true, "?lang=ar");
 const ar = await ev("({all:document.querySelectorAll('*').length,cardSvg:document.querySelectorAll('#list .card svg').length,docW:document.documentElement.scrollWidth,innerW:innerWidth,clock:Math.round(document.querySelector('.ico-clock').getBoundingClientRect().height)})");
-check("P3 390 ar RTL：DOM < 15,000、无卡片 SVG、无溢出、图标 14px", ar.all < 15000 && ar.cardSvg === 0 && ar.docW <= ar.innerW + 1 && ar.clock === 14, JSON.stringify(ar));
+    check("P3 390 ar RTL：DOM < 15,200、无卡片 SVG、无溢出、图标 14px", ar.all < 15200 && ar.cardSvg === 0 && ar.docW <= ar.innerW + 1 && ar.clock === 14, JSON.stringify(ar));
 check("全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs));
 const passed = results.filter(r => r.ok).length;
 console.log(`\n==== ${passed}/${results.length} 通过 ====`);

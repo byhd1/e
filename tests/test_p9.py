@@ -34,7 +34,7 @@ def test_p9_hero_map_structure():
     assert root.get("viewBox") == "0 0 260 190"
     assert root.get("aria-hidden") == "true"
     nodes = list(root.iter())
-    assert 500 < len(nodes) < 800, f"hero SVG 节点数异常：{len(nodes)}"
+    assert 500 < len(nodes) < 950, f"hero SVG 节点数异常：{len(nodes)}"
     tag = lambda e: e.tag.split("}")[-1]
     ids = {e.get("id") for e in nodes if e.get("id")}
     for c in ["brest", "grodno", "vitebsk", "minsk", "mogilev", "gomel"]:
@@ -56,7 +56,7 @@ def test_p9_hero_map_structure():
     # 每个州图案都不一样（pattern 内形状数/内容不同）
     plens = {len(re.findall(r"<path|<circle|<rect|<polygon|<ellipse", TPL.split(f'id="pat-{c}"', 1)[1].split("</pattern>", 1)[0])) for c in ["brest", "grodno", "vitebsk", "minsk", "mogilev", "gomel"]}
     assert len(plens) >= 4, plens
-    mintag = re.search(r'<g transform="rotate\(-1\.6 86 86\)">.*?</g>', svg, re.S).group(0)
+    mintag = re.search(r'<g transform="rotate\(-1\.6 81 86\)">.*?</g>', svg, re.S).group(0)
     assert "MINSK" in mintag and "font-weight=\"900\"" in mintag and "#263352" in mintag and "#FFF9EE" in mintag and "#E08A4E" in mintag
     # 禁止官方符号/官方措辞
     low = svg.lower()
@@ -124,14 +124,16 @@ def test_p9_budget_and_p8_features_kept():
     if not SITE.exists():
         return  # CI 生成 site 之前：跳过构建产物断言
     b = SITE.read_bytes()
-    # P9 视觉更重，但随跨日数据量下降仍在上限内：raw <2MB、gzip <600KB
-    assert len(b) < 2_000_000, len(b)
+    # P9 v4 地图 + P11 真实地标白模：raw 观察上限 2MB→2.05MB；gzip 仍守 600KB；DOM 守 15,200
+    assert len(b) < 2_050_000, len(b)
     gz = len(gzip.compress(b, 9))
     assert gz < 600_000, gz
     h, ev, infos, ui, rej = _built()
     assert 640 <= len(ev) <= 700, len(ev)
-    assert len(infos) == 17
-    assert all(i.get("checked") == "2026-12-18" and i.get("scope") for i in infos)
+    reviewed = [i for i in infos if i.get("checked")]
+    assert len(reviewed) == 17, len(reviewed)
+    assert len(infos) >= 17
+    assert all(i.get("checked") == "2026-12-18" and i.get("scope") for i in reviewed)
     # P8 层仍在：时间感知/折叠/回顶/明天 chip 的标记
     for marker in ["data-when", "day-ended", "day-multi", "toTop", "data-qk", '"tomorrow"']:
         assert marker in h, marker

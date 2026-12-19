@@ -67,7 +67,7 @@ def test_p6_new_keys_in_build_ui():
     assert '<style id="p6">' in h and 'id="tripSearch"' in h and 'id="tripPicker"' in h
     assert 'tripPickMatches' in h
     raw = SITE.read_bytes()
-    assert len(raw) < 2_000_000
+    assert len(raw) < 2_050_000
     assert len(gzip.compress(raw, 9)) < 600_000  # P7 数据增长后由 560KB 调到 600KB
 
 

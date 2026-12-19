@@ -35,8 +35,11 @@ def test_review_config_and_built_info():
     if not SITE.exists():
         return
     h, ev, infos, ui, cities = _built()
-    assert len(infos) == 17, len(infos)  # P9 起补回滑出 list_infos limit 的复核条目；17 条复核全部在
-    assert all(i.get("checked") == "2026-12-18" and i.get("scope") for i in infos)
+    # P9 起补回滑出 list_infos limit 的复核条目；P11 时 17 条复核全在 + 1 条 trusted 自动法规（未复核）
+    reviewed = [i for i in infos if i.get("checked")]
+    assert len(reviewed) == 17, len(reviewed)
+    assert len(infos) >= 17
+    assert all(i.get("checked") == "2026-12-18" and i.get("scope") for i in reviewed)
     urls = {i["u"] for i in infos}
     raw_scoped = [i for i in infos if i.get("scope") not in ("", "BY", "CITY")]
     assert len(raw_scoped) == 8, len(raw_scoped)
