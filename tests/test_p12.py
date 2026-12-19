@@ -22,7 +22,7 @@ def test_p12_tracker_markup_and_privacy_guards():
     # 计数脚本内联在首页，无外链 script / img
     for marker in ["P12 站长私密浏览统计", "byhd1-e-calendar", "abacus.jasoncameron.dev/hit/",
                    'location.hostname !== "byhd1.github.io"', 'location.pathname.indexOf("/e/") !== 0',
-                   "navigator.webdriver", "navigator.doNotTrack", "nostats=1",
+                   "navigator.webdriver", "navigator.doNotTrack", "nostats=1", "__p12NoStats",
                    'hit("pv-total")', 'hit("pv-" + md)', 'hit("uv-" + md)', 'hit("uv-total")',
                    "sessionStorage", "localStorage"]:
         assert marker in h, marker

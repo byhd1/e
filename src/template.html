@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>window.__p12NoStats = /[?&]nostats=1(?:&|$)/.test(location.search);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Афиша событий Беларуси: концерты, спектакли, выставки, ярмарки и фестивали. Автоматическое обновление с сайтов площадок и Telegram-каналов.">
 <meta property="og:title" content="__SITE_TITLE__">
@@ -6059,7 +6060,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     if(location.hostname !== "byhd1.github.io" || location.pathname.indexOf("/e/") !== 0) return;
     if(navigator.webdriver) return;
     if(navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
-    if(/[?&]nostats=1(?:&|$)/.test(location.search)) return;
+    if(window.__p12NoStats) return;
     var NS = "byhd1-e-calendar", API = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
     var md = new Date(Date.now() + 3*3600*1000).toISOString().slice(0,10); // 明斯克 UTC+3 日期
     function hit(k){ try{ fetch(API + k, {mode:"cors", cache:"no-store", keepalive:true}).catch(function(){}); }catch(e){} }

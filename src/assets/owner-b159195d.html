@@ -126,9 +126,9 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
     <div class="twocol">
       <section class="panel" aria-labelledby="tblTitle">
         <h3 id="tblTitle">近 7 天明细</h3>
-        <p class="small">明斯克日期 · 浏览=会话，访客=同浏览器/日去重近似值</p>
+        <p class="small">明斯克日期 · 浏览=会话；访客见上方今日/累计（近似）</p>
         <table>
-          <thead><tr><th scope="col">日期</th><th scope="col">浏览</th><th scope="col">访客</th></tr></thead>
+          <thead><tr><th scope="col">日期</th><th scope="col">浏览</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </section>
@@ -237,13 +237,11 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
     bars.setAttribute("aria-label", "近 14 天每日浏览柱状图：" + data.days.map(function(d, ix){ return d.slice(5) + " " + (pv[ix] || 0) + " 次"; }).join("；"));
     // table last 7
     var tb = $("tbody"); tb.innerHTML = "";
-    var uv7 = data.uv7 || [];
     for (var r = pv.length - 1; r >= pv.length - 7; r--) {
       var tr = document.createElement("tr"); var isT = r === pv.length - 1; if (isT) tr.className = "today-row";
       var dn = document.createElement("td"); dn.className = "dname"; dn.innerHTML = (isT ? "今天" : data.days[r].slice(5).replace("-", "/")) + "<em>" + (isT ? data.days[r].slice(5).replace("-", "/") : "周" + weekday(data.days[r])) + "</em>";
       var vp = document.createElement("td"); vp.textContent = fmtNum(pv[r]);
-      var vu = document.createElement("td"); var idx = 6 - (pv.length - 1 - r); vu.textContent = fmtNum(uv7[idx]);
-      tr.appendChild(dn); tr.appendChild(vp); tr.appendChild(vu); tb.appendChild(tr);
+      tr.appendChild(dn); tr.appendChild(vp); tb.appendChild(tr);
     }
     var now = new Date(Date.now() + TZ).toISOString().slice(11, 16);
     $("stamp").textContent = "更新于 " + now + "（明斯克时间）";
@@ -263,10 +261,8 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
     state.loading = true;
     $("dash").classList.add("loading"); $("reload").disabled = true;
     var days = []; for (var i = 13; i >= 0; i--) days.push(daysAgo(i));
-    var uvDays = []; for (var j = 6; j >= 0; j--) uvDays.push(daysAgo(j));
     var keys = ["pv-total", "uv-total", "uv-" + todayStr()];
     days.forEach(function(d){ keys.push("pv-" + d); });
-    uvDays.forEach(function(d){ keys.push("uv-" + d); });
     var vals = await Promise.all(keys.map(function(k, ix){ return getVal(k, ix >= 3); }));
     var criticalFailed = vals[0] === null || vals[1] === null || vals[2] === null;
     var err = $("errbar");
@@ -276,7 +272,6 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
     var payload = {
       pvTotal: vals[0] || 0, uvTotal: vals[1] || 0, uvToday: vals[2] || 0,
       pv: vals.slice(3, 17).map(function(v){ return v || 0; }),
-      uv7: vals.slice(17, 24).map(function(v){ return v === null ? null : v; }),
       days: days
     };
     render(payload);
