@@ -167,6 +167,19 @@
 - 测试：`test_p23.py` 1/1；`_cdp_p23_test.js` 6/6（筛选计数、收费/免费/全部切换、深链弹窗、0 JS 错）；P20/P22 回归仍过。截图 `p12_audit/shots/p23_event_in_paid_filter_zh_1280.png`、线上 `p12_audit/shots_live/p23_live_event_in_paid_filter_zh_1280.png`。
 - 回退：上一版 `b5adc10d44`。直接链接：<https://byhd1.github.io/e/?lang=zh&event=52f853e465ebf2883a1d>。
 
+### P24 人工审核区上线：私密看板「人工审核 · 活动」
+
+- 用户问“人工审核活动的区域在哪？”——原有网站只有公开「法律法规 → 自动审核日志」（自动拒收日志，不是人工审核）和私密看板的数据质量/黄金样本；P22 的 39 条待复核原先只在报告/JSON。本轮补上真正的**人工审核区**：私密看板（`owner-b159195d.html`）→ 数据质量下方新增 **「人工审核 · 活动」** 面板。
+- 数据：`docs/audit-review.json`（由 `tools/build_audit_review.py` 生成）：
+  - 汇总：630 已审核 / 36 已应用活动（59 字段）/ 39 待复核 / 14 低置信；
+  - 39 条分类：疑似非活动/新闻 7、重复条目 2、多次场次/需合并 10、分类冲突 2、多地点汇总帖 2、建议与现状相同 2、低置信建议 14；
+  - 每条含：活动标题（站内链接）、原文链接、日期/城市、问题分类与提示、字段当前值→建议值、原文证据、置信度、LLM 说明；36 条已应用修正折叠表。
+  - 交互：分类筛选；逐条「采纳建议 / 保持原样 / 待定」（localStorage，本机）；「导出复核结果 JSON」「导出待复核 CSV」「清除本机决定」；导出后交回即可应用（页面本身不直接改线上）。三语（RU 默认 / EN / 中文）直接输出，不依赖 i18n 层；RU/EN 无中文残留。
+  - 同步发布：`docs/audit-overrides.json`、`docs/audit-report.md`、`docs/llm-audit.json`，面板内有下载链接。
+- 入口：<https://byhd1.github.io/e/owner-b159195d.html?lang=zh#k=byv_KjVHdKGeaahQy3Jba5AD> → 「人工审核 · 活动」。
+- 测试：`test_p24.py` 2/2；`_cdp_p24_test.js` 8/8（加载/计数、分类筛选、决定/导出/清除、RU/EN 无中文、390）；P18 13/13、P19 10/10、P17 6/6 回归通过。截图 `p12_audit/shots/p24_review_zh_1280.png`、`p24_review_zh_390.png`、线上 `p12_audit/shots_live/p24_live_review_zh_1280.png`。
+- 回退：上一版 `fa8113d3b3`。
+
 ---
 
 ## 一、怎么用
