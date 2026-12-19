@@ -263,19 +263,19 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
     var days = []; for (var i = 13; i >= 0; i--) days.push(daysAgo(i));
     var keys = ["pv-total", "uv-total", "uv-" + todayStr()];
     days.forEach(function(d){ keys.push("pv-" + d); });
-    var vals = await Promise.all(keys.map(function(k, ix){ return getVal(k, ix >= 3); }));
-    var criticalFailed = vals[0] === null || vals[1] === null || vals[2] === null;
-    // 偶发 429/限流：对 3 个关键累计值做两次退避重试（不放大请求量）
+    var vals = await Promise.all(keys.map(function(k){ return getVal(k, false); }));
+    var criticalFailed = vals.some(function(v){ return v === null; });
+    // 偶发 429/限流：对所有失败项做两次退避重试（不放大请求量）
     for (var attempt = 0; criticalFailed && attempt < 2; attempt++) {
       await new Promise(function(r){ setTimeout(r, attempt === 0 ? 1600 : 3600); });
-      var idxs = [0, 1, 2].filter(function(i){ return vals[i] === null; });
+      var idxs = vals.map(function(v, i){ return v === null ? i : -1; }).filter(function(i){ return i >= 0; });
       var rv = await Promise.all(idxs.map(function(i){ return getVal(keys[i], false); }));
       idxs.forEach(function(i, j){ if (rv[j] !== null) vals[i] = rv[j]; });
-      criticalFailed = vals[0] === null || vals[1] === null || vals[2] === null;
+      criticalFailed = vals.some(function(v){ return v === null; });
     }
     var err = $("errbar");
     if (criticalFailed) {
-      err.hidden = false; err.textContent = "计数服务暂时连不上（或累计计数尚未建立），稍后点“刷新”再试。";
+      err.hidden = false; err.textContent = "计数服务暂时连不上（或当日计数尚未建立），稍后点“刷新”再试。";
     } else { err.hidden = true; }
     var payload = {
       pvTotal: vals[0] || 0, uvTotal: vals[1] || 0, uvToday: vals[2] || 0,
