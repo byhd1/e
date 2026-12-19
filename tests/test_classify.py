@@ -386,6 +386,8 @@ import test_p19
 test_p19.main()
 import test_p20
 test_p20.main()
+import test_p21
+test_p21.main()
 print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
 
 

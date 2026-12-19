@@ -451,6 +451,8 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "sid": e.get("sources") or "",
             "ds": (e.get("description") or "")[:700],
             "wd": _weekday_cn(e.get("date", "")),
+            "oh": e.get("opening_hours") or "",
+            "ohi": e.get("opening_hours_i18n") or {},
         }
         tl = {}
         for short in lang_map:
@@ -689,6 +691,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             .replace("__EVENTS_JSON__", _json_for_script(rows))
             .replace("__INFOS_JSON__", _json_for_script(info_rows))
             .replace("__CITIES_JSON__", _json_for_script(cities_i18n))
+            .replace("__GEO_JSON__", _json_for_script(__import__("src.geo_catalog", fromlist=["geo_payload"]).geo_payload()))
             .replace("__UI_JSON__", _json_for_script(ui_i18n))
             .replace("__REJECTED_JSON__", _json_for_script(
                 [{"t": r.get("title"), "r": r.get("reason"), "s": r.get("source"),

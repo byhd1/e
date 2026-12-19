@@ -3688,6 +3688,11 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
         timeTxt = DATA[LANG].fmtDate(parseDate(e.sd)) + " – " + DATA[LANG].fmtDate(parseDate(e.d)) + " · " + t("multiDay");
       }catch(err){ timeTxt = e.sd + " – " + e.d; }
     }
+    var ohTxt = (typeof eventHours === "function") ? eventHours(e) : "";
+    if(ohTxt){
+      if(e.sd && e.sd!==e.d) timeTxt += " · " + ohTxt;
+      else timeTxt = ohTxt;
+    }
     var place = [shortVenue(e.v, e.c), cityLabel(e.c)].filter(Boolean).join(" · ");
     var copyBtn = e.a
       ? '<button class="copy-btn" type="button" data-addr="'+esc(e.a)+'" title="'+esc(t("copyAddress"))+'" aria-label="'+esc(t("copyAddress"))+'"><span class="ico ico-copy" aria-hidden="true"></span></button>'
@@ -5356,7 +5361,9 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       var inTrip = tripHasEvent(e.id);
       var ttl = (e.tl && e.tl[LANG]) ? e.tl[LANG] : (e.t || "");
       var sub = esc(fmtDate(e._disp || e.d || e.sd || ""));
-      if(e.tm) sub += " · " + esc(e.tm);
+      var ohP = (typeof eventHours === "function") ? eventHours(e) : "";
+      if(ohP) sub += " · " + esc(ohP);
+      else if(e.tm) sub += " · " + esc(e.tm);
       if(e.c) sub += " · " + esc(cityLabel(e.c));
       if(e.v) sub += " · " + esc(e.v);
       return '<button type="button" class="trip-pick-row' + (inTrip ? ' added' : '') + '" data-act="trip-pick-add" data-eid="' + esc(e.id) + '"' + (inTrip ? ' disabled' : '') + '>'
@@ -5765,17 +5772,24 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     return null;
   }
   function eventTimeText(e){
+    var oh = (typeof eventHours === "function") ? eventHours(e) : "";
     if(e.sd && e.sd !== e.d){
       try{
         return DATA[LANG].fmtDate(parseDate(e.sd)) + " – " + DATA[LANG].fmtDate(parseDate(e.d))
-          + " · " + (e.tm ? e.tm + " · " : "") + t("multiDay");
-      }catch(err){ return e.sd + " – " + e.d + (e.tm ? " · " + e.tm : ""); }
+          + " · " + (oh ? oh + " · " : (e.tm ? e.tm + " · " : "")) + t("multiDay");
+      }catch(err){ return e.sd + " – " + e.d + (oh ? " · " + oh : (e.tm ? " · " + e.tm : "")); }
     }
     var dateTxt = "";
     try{ dateTxt = fmtDate(e.d) + " · " + fmtWeekday(e.d); }catch(err){ dateTxt = e.d || ""; }
-    var timeTxt = e.tm ? e.tm : t("tbd");
+    var timeTxt = oh || (e.tm ? e.tm : t("tbd"));
     // P8：详情页补全完整日期+星期，不再只显示“11:00”
     return dateTxt ? dateTxt + " · " + timeTxt : timeTxt;
+  }
+  function eventHours(e){
+    if(!e) return "";
+    var l = (typeof LANG !== "undefined" && LANG) ? LANG : "ru";
+    if(e.ohi && e.ohi[l]) return e.ohi[l];
+    return e.oh || "";
   }
   var modalShowOriginal = false;
   function eventTitles(e){

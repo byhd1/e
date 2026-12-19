@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""P21：人工核实过的活动字段覆盖（只在 build 时覆盖展示字段，不改 event_id/时间排序键）。
+
+来源：用户 2026-12-20 反馈 — 活动 62ca52b139063891c48a（«Как вырезанный из бумаги узор…» / «剪纸图案如何讲述一个民族的故事»）
+- 展期：发布日 2026-12-17 至 2027-01-31（来源：t.me/nashkraj/106722，posted_at 2026-12-17）；
+- 免费入场（is_free=1，保持）；
+- 开放时间：周二–周五 12:00–19:00，周六–周日 11:00–21:00，周一闭馆。
+build_site 输出 oh / ohi 字段，前端在卡片与详情弹窗优先显示（中文/英文/俄文；其它语言回退俄文原文，符合“场馆/地址/简介保留原文”）。
+"""
+from __future__ import annotations
+
+OVERRIDES = {
+    "62ca52b139063891c48a": {
+        "start_date": "2026-12-17",
+        "end_date": "2027-01-31",
+        "opening_hours": "Вт–Пт 12:00–19:00 · Сб–Вс 11:00–21:00 · Пн — выходной",
+        "opening_hours_i18n": {
+            "zh": "周二至周五 12:00–19:00 · 周六至周日 11:00–21:00 · 周一闭馆",
+            "en": "Tue–Fri 12:00–19:00 · Sat–Sun 11:00–21:00 · Mon closed",
+            "ru": "Вт–Пт 12:00–19:00 · Сб–Вс 11:00–21:00 · Пн — выходной",
+        },
+    },
+}
+
+
+def apply_overrides(events) -> int:
+    """就地应用展示覆盖；返回命中条数。"""
+    n = 0
+    for e in events or []:
+        ov = OVERRIDES.get(e.get("id"))
+        if not ov:
+            continue
+        for k, v in ov.items():
+            if k == "opening_hours_i18n":
+                e[k] = dict(v)
+            else:
+                e[k] = v
+        n += 1
+    return n
