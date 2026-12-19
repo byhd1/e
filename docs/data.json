@@ -1874,7 +1874,10 @@
       "uk": "Снігуронька",
       "be": "Снягурачка",
       "ta": "ஸ்னேகுரோச்ச்கா"
-    }
+    },
+    "al": [
+      "4610b06c0be31abd6741"
+    ]
   },
   {
     "id": "013e0a30a41d227f863a",
@@ -7082,7 +7085,7 @@
     "a": "ул. Энгельса, 20",
     "c": "Минск",
     "cat": "theater",
-    "p": "",
+    "p": "от 31,50",
     "f": 0,
     "u": "https://puppet-minsk.by/spektakli/spektakli-dlya-detej/item/303-volshebnoe-puteshestvie#tickets",
     "s": "Белорусский государственный театр кукол",
