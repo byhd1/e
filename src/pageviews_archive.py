@@ -128,14 +128,24 @@ def _candidate_cities(root: Path) -> list[str]:
     return sorted(ids)
 
 
-def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, int | None], day: str, now_iso: str) -> bool:
-    """Add a geo snapshot (cumulative city/region totals), rebuild daily geo increments; never prune old days/snapshots."""
+def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, int | None], day: str, now_iso: str,
+               city_free: dict[str, int | None] | None = None, city_paid: dict[str, int | None] | None = None,
+               region_free: dict[str, int | None] | None = None, region_paid: dict[str, int | None] | None = None) -> bool:
+    """Add a geo snapshot (cumulative city/region totals + P19 free/paid split), rebuild daily increments; never prune old days/snapshots.
+
+    P19: free/paid counters start 2026-12-20; historical days have no split fields (dashboard counts them as unsplit).
+    Old callers passing only totals keep working (no split fields -> unsplit)."""
     old = a.get("geo") if isinstance(a.get("geo"), dict) else {}
     snaps = old.get("snapshots") if isinstance(old.get("snapshots"), list) else []
     got = {k: v for k, v in city_tot.items() if v is not None}
     got_r = {k: v for k, v in region_tot.items() if v is not None}
     if not got and not got_r:
         return False
+    got_cf = {k: int(v) for k, v in (city_free or {}).items() if v is not None}
+    got_cp = {k: int(v) for k, v in (city_paid or {}).items() if v is not None}
+    got_rf = {k: int(v) for k, v in (region_free or {}).items() if v is not None}
+    got_rp = {k: int(v) for k, v in (region_paid or {}).items() if v is not None}
+    split_keys = ("cities_free", "cities_paid", "regions_free", "regions_paid")
     # merge: latest fetched overrides only keys fetched; keep previous known values for missed keys
     prev_last = snaps[-1] if snaps else {"cities": {}, "regions": {}}
     cur_c = dict(prev_last.get("cities") or {})
@@ -143,6 +153,15 @@ def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, i
     cur_c.update({k: int(v) for k, v in got.items()})
     cur_r.update({k: int(v) for k, v in got_r.items()})
     snap = {"ts": now_iso, "day": day, "cities": cur_c, "regions": cur_r}
+    # P19：免费/收费累计（从 2026-12-20 开始；只对 total>0 的 geo 抓取，未抓到则沿用上次）
+    prev_has_split = any(k in prev_last for k in split_keys) or bool(snaps and any(any(k in s for k in split_keys) for s in snaps))
+    cur_cf = dict(prev_last.get("cities_free") or {}); cur_cp = dict(prev_last.get("cities_paid") or {})
+    cur_rf = dict(prev_last.get("regions_free") or {}); cur_rp = dict(prev_last.get("regions_paid") or {})
+    cur_cf.update(got_cf); cur_cp.update(got_cp); cur_rf.update(got_rf); cur_rp.update(got_rp)
+    has_split_now = prev_has_split or bool(got_cf or got_cp or got_rf or got_rp)
+    if has_split_now:
+        snap["cities_free"] = cur_cf; snap["cities_paid"] = cur_cp
+        snap["regions_free"] = cur_rf; snap["regions_paid"] = cur_rp
     # avoid duplicate same-timestamp snapshots
     if not snaps or snaps[-1].get("ts") != now_iso:
         snaps.append(snap)
@@ -157,6 +176,9 @@ def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, i
     days = []
     prev_c: dict[str, int] = {}
     prev_r: dict[str, int] = {}
+    prev_cf: dict[str, int] = {}; prev_cp: dict[str, int] = {}
+    prev_rf: dict[str, int] = {}; prev_rp: dict[str, int] = {}
+    split_from = None
     for d in all_dates:
         s = by_day.get(d)
         if not s:
@@ -166,7 +188,20 @@ def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, i
         r_tot = s.get("regions") or {}
         dc = {k: max(0, int(v) - int(prev_c.get(k, 0))) for k, v in c_tot.items() if int(v) > int(prev_c.get(k, 0))}
         dr = {k: max(0, int(v) - int(prev_r.get(k, 0))) for k, v in r_tot.items() if int(v) > int(prev_r.get(k, 0))}
-        days.append({"date": d, "cities": dc, "regions": dr})
+        day_rec = {"date": d, "cities": dc, "regions": dr}
+        if any(k in s for k in split_keys):
+            scf = s.get("cities_free") or {}; scp = s.get("cities_paid") or {}
+            srf = s.get("regions_free") or {}; srp = s.get("regions_paid") or {}
+            dcf = {k: max(0, int(v) - int(prev_cf.get(k, 0))) for k, v in scf.items() if int(v) > int(prev_cf.get(k, 0))}
+            dcp = {k: max(0, int(v) - int(prev_cp.get(k, 0))) for k, v in scp.items() if int(v) > int(prev_cp.get(k, 0))}
+            drf = {k: max(0, int(v) - int(prev_rf.get(k, 0))) for k, v in srf.items() if int(v) > int(prev_rf.get(k, 0))}
+            drp = {k: max(0, int(v) - int(prev_rp.get(k, 0))) for k, v in srp.items() if int(v) > int(prev_rp.get(k, 0))}
+            day_rec.update({"split": True, "cities_free": dcf, "cities_paid": dcp, "regions_free": drf, "regions_paid": drp})
+            prev_cf = {k: int(v) for k, v in scf.items()}; prev_cp = {k: int(v) for k, v in scp.items()}
+            prev_rf = {k: int(v) for k, v in srf.items()}; prev_rp = {k: int(v) for k, v in srp.items()}
+            if split_from is None:
+                split_from = d
+        days.append(day_rec)
         prev_c = {k: int(v) for k, v in c_tot.items()}
         prev_r = {k: int(v) for k, v in r_tot.items()}
     # metadata for known/active cities (keep all ever-active so historical lookup resolves)
@@ -182,16 +217,26 @@ def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, i
     cities_meta = []
     for cid, tot in sorted(cur_c.items(), key=lambda kv: (-kv[1], kv[0])):
         mm = meta_map.get(cid, {"id": cid, "zh": cid, "ru": cid, "region": "other"})
-        cities_meta.append({**mm, "pv": int(tot)})
+        cm = {**mm, "pv": int(tot)}
+        if has_split_now:
+            f = int(cur_cf.get(cid, 0)); p = int(cur_cp.get(cid, 0))
+            cm.update({"free": f, "paid": p, "unsplit": max(0, int(tot) - f - p)})
+        cities_meta.append(cm)
     regions_meta = []
     for r in REGIONS:
         if r["id"] in cur_r or r["id"] in ("minsk-city", "minsk", "other"):
-            regions_meta.append({"id": r["id"], "zh": r["zh"], "ru": r["ru"], "en": r["en"], "pv": int(cur_r.get(r["id"], 0))})
+            rm = {"id": r["id"], "zh": r["zh"], "ru": r["ru"], "en": r["en"], "pv": int(cur_r.get(r["id"], 0))}
+            if has_split_now:
+                f = int(cur_rf.get(r["id"], 0)); p = int(cur_rp.get(r["id"], 0))
+                rm.update({"free": f, "paid": p, "unsplit": max(0, int(cur_r.get(r["id"], 0)) - f - p)})
+            regions_meta.append(rm)
     # any extra region ids not in catalog
     for rid, tot in cur_r.items():
         if not any(x["id"] == rid for x in regions_meta):
             regions_meta.append({"id": rid, "zh": rid, "ru": rid, "en": rid, "pv": int(tot)})
-    a["geo"] = {"updated_at": now_iso, "snapshots": snaps, "days": days, "cities": cities_meta, "regions": regions_meta}
+    a["geo"] = {"updated_at": now_iso, "snapshots": snaps, "days": days, "cities": cities_meta, "regions": regions_meta,
+                "split_from": split_from if has_split_now else (old.get("split_from") if old.get("split_from") else None),
+                "split_note": "free/paid counters start 2026-12-20; earlier views are unsplit; unknown is_free also counts only total"}
     return True
 
 
@@ -246,22 +291,50 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     # P13 地理：读取各州/城市累计浏览计数（仅候选城市 + 全部州 + other；不读不存在的键→0）
     geo_city: dict[str, int | None] = {}
     geo_region: dict[str, int | None] = {}
+    geo_city_free: dict[str, int | None] = {}; geo_city_paid: dict[str, int | None] = {}
+    geo_region_free: dict[str, int | None] = {}; geo_region_paid: dict[str, int | None] = {}
     if fetch_geo:
         try:
             cands = _candidate_cities(Path(root or ROOT))
         except Exception:  # noqa: BLE001
             cands = ["other"]
         for cid in cands:
-            geo_city[cid] = get("g-c-" + cid)
+            _cv = get("g-c-" + cid)
+            geo_city[cid] = _cv
             if sleep_s:
                 time.sleep(sleep_s)
+            # P19：只对累计>0 的城市读免费/收费；0 则天然为 0（不发多余请求）
+            if _cv is not None and _cv > 0:
+                geo_city_free[cid] = get("g-cf-" + cid)
+                if sleep_s:
+                    time.sleep(sleep_s)
+                geo_city_paid[cid] = get("g-cp-" + cid)
+                if sleep_s:
+                    time.sleep(sleep_s)
         for r in REGIONS:
-            geo_region[r["id"]] = get("g-r-" + r["id"])
+            _rv = get("g-r-" + r["id"])
+            geo_region[r["id"]] = _rv
             if sleep_s:
                 time.sleep(sleep_s)
+            if _rv is not None and _rv > 0:
+                geo_region_free[r["id"]] = get("g-rf-" + r["id"])
+                if sleep_s:
+                    time.sleep(sleep_s)
+                geo_region_paid[r["id"]] = get("g-rp-" + r["id"])
+                if sleep_s:
+                    time.sleep(sleep_s)
         # other region may be included already; ensure key
         if "other" not in geo_region:
             geo_region["other"] = get("g-r-other")
+            if sleep_s:
+                time.sleep(sleep_s)
+            if geo_region["other"] is not None and geo_region["other"] > 0:
+                geo_region_free["other"] = get("g-rf-other")
+                if sleep_s:
+                    time.sleep(sleep_s)
+                geo_region_paid["other"] = get("g-rp-other")
+                if sleep_s:
+                    time.sleep(sleep_s)
     # merge: 旧日期全部保留；新取到的覆盖同日期（仅 today/yesterday 刷新）
     for d, rec in vals.items():
         old_days[d] = rec
@@ -290,7 +363,9 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     a["snapshots"] = snaps
     if fetch_geo:
         try:
-            _merge_geo(a, geo_city, geo_region, today, _iso(now))
+            _merge_geo(a, geo_city, geo_region, today, _iso(now),
+                       city_free=geo_city_free, city_paid=geo_city_paid,
+                       region_free=geo_region_free, region_paid=geo_region_paid)
         except Exception as e:  # noqa: BLE001
             if os.environ.get("P12_ARCHIVE_DEBUG"):
                 print(f"[archive] geo merge failed: {e}", file=sys.stderr)

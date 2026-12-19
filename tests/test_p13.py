@@ -49,7 +49,8 @@ def test_p13_geo_archive_and_dashboard():
     assert g, "archive 缺 geo 块"
     assert {r["id"] for r in g["regions"]} >= {"minsk-city", "minsk", "brest", "vitebsk", "gomel", "grodno", "mogilev", "other"}
     assert isinstance(g["snapshots"], list) and g["snapshots"]
-    assert isinstance(g["days"], list) and g["days"] and g["days"][-1]["date"] == "2026-12-19"
+    assert isinstance(g["days"], list) and g["days"] and g["days"][-1]["date"] >= "2026-12-19"
+    assert any(d["date"] == "2026-12-19" for d in g["days"])
     # 当前真实归因（E2E）：明斯克市 1 / 明斯克州 1（鲍里索夫）/ 布列斯特州 1（布列斯特）
     rp = {r["id"]: r["pv"] for r in g["regions"]}
     cp = {c["id"]: c for c in g["cities"] if c.get("pv")}
@@ -58,7 +59,8 @@ def test_p13_geo_archive_and_dashboard():
     assert cp.get("borisov", {}).get("region") == "minsk" and cp.get("borisov", {}).get("pv", 0) >= 1
     assert cp.get("brest", {}).get("region") == "brest" and cp.get("brest", {}).get("pv", 0) >= 1
     # 日增量（snapshot 差值）与累计一致；旧日期永不裁剪
-    assert g["days"][-1]["cities"].get("minsk", 0) >= 1 and g["days"][-1]["regions"].get("minsk-city", 0) >= 1
+    d19 = next(d for d in g["days"] if d["date"] == "2026-12-19")
+    assert d19["cities"].get("minsk", 0) >= 1 and d19["regions"].get("minsk-city", 0) >= 1
     dash = (ROOT / "src" / "assets" / OWNER[0].name).read_text(encoding="utf-8") if OWNER else ""
     for m in ["地区浏览（州 → 城市）", "regionList", "cityList", "明斯克市", "明斯克州", "州内占比", "geotable"]:
         assert m in dash, m

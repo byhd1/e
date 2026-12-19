@@ -2034,10 +2034,38 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
 <script id="events-data" type="application/json">__EVENTS_JSON__</script>
 <script id="infos-data" type="application/json">__INFOS_JSON__</script>
 <script id="cities-data" type="application/json">__CITIES_JSON__</script>
+<script id="geo-data" type="application/json">__GEO_JSON__</script>
 <script id="ui-data" type="application/json">__UI_JSON__</script>
 <script id="rejected-data" type="application/json">__REJECTED_JSON__</script>
 <script id="sources-data" type="application/json">__SOURCES_JSON__</script>
 <script id="featured-data" type="application/json">__FEATURED_JSON__</script>
+<script>
+/* P13 地理浏览量：用户打开活动详情时，按「活动所在城市」与「所属州」各计 1 次。
+   同一标签页同一活动只计 1 次；只上报城市/州 id，不含任何个人信息；仅正式站生效，遵循 __p12NoStats/DNT。
+   unknown city → other（其他/未归类）。明斯克市为独立州级单位，明斯克州为周边城市。 */
+(function(){
+  "use strict";
+  var GD = {}; try { GD = JSON.parse(document.getElementById("geo-data").textContent || "{}"); } catch (e) {}
+  var CMAP = GD.cities || {};
+  var API = "https://abacus.jasoncameron.dev/hit/byhd1-e-calendar/";
+  function on(){ return location.hostname === "byhd1.github.io" && location.pathname.indexOf("/e/") === 0 && !window.__p12NoStats && !navigator.webdriver && navigator.doNotTrack !== "1" && window.doNotTrack !== "1"; }
+  window.__p12GeoView = function(ev){
+    try {
+      if (!on() || !ev || !ev.id) return;
+      var sk = "p12g_" + ev.id;
+      try { if (sessionStorage.getItem(sk) === "1") return; sessionStorage.setItem(sk, "1"); } catch (e) {}
+      var name = (ev.c || ev.city || "").trim();
+      var info = CMAP[name] || {id: "other", region: "other"};
+      function hit(k){ try { fetch(API + k, {mode: "cors", cache: "no-store", keepalive: true}).catch(function(){}); } catch (e) {} }
+      hit("g-r-" + info.region);
+      hit("g-c-" + info.id);
+      // P19：免费/收费活动浏览细分（ev.f: 1=免费, 0=收费, null/缺失=未标注→只计总数）
+      if (ev.f === 1) { hit("g-rf-" + info.region); hit("g-cf-" + info.id); }
+      else if (ev.f === 0) { hit("g-rp-" + info.region); hit("g-cp-" + info.id); }
+    } catch (e) {}
+  };
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -5853,6 +5881,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     if(!ov) return false;
     ov.hidden = false;
     document.body.classList.add("modal-open");
+    try{ if(window.__p12GeoView) window.__p12GeoView(e); }catch(err){}
     try{ ov.querySelector(".ev-modal").focus(); }catch(err){}
     var ttl = eventDisplayTitle(e, false);
     document.title = ttl + " — " + t("siteTitle");

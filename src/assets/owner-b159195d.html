@@ -59,6 +59,8 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
 .topbar{flex-wrap:wrap}.geo-grid>div{min-width:0}.scroll{overflow-x:auto}
 @media(max-width:820px){.breaktable th:nth-child(3),.breaktable td:nth-child(3){min-width:130px}}
 @media(max-width:480px){.top-actions{width:100%;justify-content:flex-start}.breaktable{font-size:10.5px}.breaktable th:nth-child(3),.breaktable td:nth-child(3){min-width:118px;padding-left:7px}}
+.geobreak{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.gbrk{flex:1 1 140px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:#faf8f2;border:1px solid #eee7da;border-radius:11px;padding:8px 11px}.gbrk span{font-size:10.5px;color:#7d8797;font-weight:700}.gbrk b{font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.gbrk.free b{color:#2f7d5c}.gbrk.paid b{color:#a1602e}.gbrk.unsplit b{color:#7c8795}.geotable td.free{color:#2f7d5c;font-weight:700}.geotable td.paid{color:#a1602e;font-weight:700}.geotable td.unsplit{color:#8b94a2}
+.tscroll{overflow-x:auto}.geotable.geosplit{min-width:390px}.geotable.geosplit th:nth-child(3),.geotable.geosplit td:nth-child(3){width:auto!important;text-align:right}.geotable.geosplit th:nth-child(6),.geotable.geosplit td:nth-child(6){width:86px}.geotable.geosplit th{white-space:nowrap;padding-inline:5px;font-size:9.8px}.geotable.geosplit td{padding-inline:5px}.geotable.geosplit td:first-child{white-space:normal;min-width:90px}
 </style>
 </head>
 <body>
@@ -130,23 +132,29 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
         <div class="acts"><span class="stamp" id="geoUpdated"></span></div>
       </div>
       <div class="geo-sum" id="geoSum"></div>
+      <div class="geobreak" id="geoBreak"><div class="gbrk free"><span>免费活动浏览</span><b id="geoFree">—</b></div><div class="gbrk paid"><span>收费活动浏览</span><b id="geoPaid">—</b></div><div class="gbrk unsplit"><span>未细分（历史/未标注）</span><b id="geoUnsplit">—</b></div></div>
       <div class="geo-grid">
         <div>
-          <table class="geotable" aria-label="各州活动浏览量">
-            <thead><tr><th scope="col">州 / 直辖市</th><th scope="col">浏览</th><th scope="col">占比</th></tr></thead>
-            <tbody id="regionList"></tbody>
-          </table>
+          <div class="tscroll">
+            <table class="geotable geosplit" aria-label="各州活动浏览量">
+              <thead><tr><th scope="col">州 / 直辖市</th><th scope="col">浏览</th><th scope="col">免费</th><th scope="col">收费</th><th scope="col">未细分</th><th scope="col">占比</th></tr></thead>
+              <tbody id="regionList"></tbody>
+            </table>
+          </div>
           <p class="small">点一个州，右侧城市明细随之切换。明斯克市为独立直辖市，明斯克州是周边城市（鲍里索夫、莫洛杰奇诺、斯卢茨克…）；点击「其他/未归类」可看未匹配城市。</p>
         </div>
         <div>
           <div class="geo-sum" style="margin-top:0"><b id="geoCityTitle" style="font-size:15px">城市明细</b><span id="geoCityHint"></span></div>
-          <table class="geotable" aria-label="城市活动浏览量">
-            <thead><tr><th scope="col">城市</th><th scope="col">浏览</th><th scope="col">州内占比</th></tr></thead>
-            <tbody id="cityList"></tbody>
-          </table>
+          <div class="tscroll">
+            <table class="geotable geosplit" aria-label="城市活动浏览量">
+              <thead><tr><th scope="col">城市</th><th scope="col">浏览</th><th scope="col">免费</th><th scope="col">收费</th><th scope="col">未细分</th><th scope="col">州内占比</th></tr></thead>
+              <tbody id="cityList"></tbody>
+            </table>
+          </div>
         </div>
       </div>
       <p class="small">口径：仅统计<b>活动详情打开</b>（卡片/深链打开），不统计筛选点击或列表曝光；地区数据来自每小时归档（<code>pageviews-history.json</code> 的 <code>geo</code> 块），从 2026-12-19 起保留全部历史（≥1 年）。同一活动在同一标签页只计 1 次；换标签/换活动再计。</p>
+      <p class="small" id="geoSplitNote">免费/收费按活动是否免费分类：免费=标为免费的活动，收费=标为收费的活动；未细分=2026-12-20 之前的历史浏览 + 未标注免费/收费的活动浏览。自 2026-12-20 起，活动详情打开时分别累计免费/收费计数；此前历史无法回溯拆分。</p>
     </section>
 
     <section class="panel" aria-labelledby="qualityTitle">
@@ -480,6 +488,13 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
   // Exact translations for strings that need both languages (incl. gate errors / statuses)
   var EX2 = {
     "浏览统计 · 站长看板": ["Статистика просмотров · Панель владельца", "Page views · Owner dashboard"],
+    "免费": ["Беспл.", "Free"],
+    "收费": ["Платно", "Paid"],
+    "未细分": ["Неразд.", "Unsplit"],
+    "免费活动浏览": ["Просмотры бесплатных событий", "Free event views"],
+    "收费活动浏览": ["Просмотры платных событий", "Paid event views"],
+    "未细分（历史/未标注）": ["Не разделено (история/не отмечено)", "Unsplit (history/unmarked)"],
+    "免费/收费按活动是否免费分类：免费=标为免费的活动，收费=标为收费的活动；未细分=2026-12-20 之前的历史浏览 + 未标注免费/收费的活动浏览。自 2026-12-20 起，活动详情打开时分别累计免费/收费计数；此前历史无法回溯拆分。": ["Бесплатно/платно — по признаку бесплатности события: бесплатно = события с отметкой «бесплатно», платно = с отметкой «платно»; не разделено = исторические просмотры до 2026-12-20 + просмотры событий без отметки. С 2026-12-20 при открытии карточки отдельно считаются бесплатные и платные просмотры; прежнюю историю разделить нельзя.", "Free/paid follows the event's free flag: free = events marked free, paid = events marked paid; unsplit = historical views before 2026-12-20 + views of unmarked events. From 2026-12-20, event-detail opens accumulate free and paid counters separately; earlier history cannot be split retroactively."],
     "Ticketpro · 更多剧院与场馆": ["Ticketpro · другие театры и площадки", "Ticketpro · more theatres & venues"],
     "Ticketpro · 12 个主要场馆": ["Ticketpro · 12 основных площадок", "Ticketpro · 12 main venues"],
     "ГЦК «Витебск» 维捷布斯克国家文化中心": ["ГЦК «Витебск»", "Vitebsk State Cultural Centre (ГЦК «Витебск»)"],
@@ -888,7 +903,12 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     $("geoUpdated").textContent = g && g.updated_at ? "地区归档 " + g.updated_at.replace("T", " ").replace("Z", " UTC") : "";
     var order = ["minsk-city", "minsk", "brest", "vitebsk", "gomel", "grodno", "mogilev", "other"];
     regions.sort(function(a, b){ return order.indexOf(a.id) - order.indexOf(b.id); });
+    function splitOf(x){ var f=(x.free==null?null:Number(x.free)), p=(x.paid==null?null:Number(x.paid)); var u=(x.unsplit==null?null:Number(x.unsplit)); if(f==null||p==null) return {f:null,p:null,u:Number(x.pv)||0}; if(u==null) u=Math.max(0,(Number(x.pv)||0)-f-p); return {f:f,p:p,u:Math.max(0,u)}; }
+    function splitCell(v, cls){ var td=document.createElement("td"); if(v==null){td.textContent="—";}else{td.textContent=fmtNum(v); td.className=cls;} return td; }
     var total = 0; regions.forEach(function(r){ total += Number(r.pv) || 0; });
+    var tf=0,tp=0,tu=0,tHasSplit=false;
+    regions.forEach(function(r){ var sp=splitOf(r); if(sp.f!=null){ tHasSplit=true; tf+=(sp.f||0); tp+=(sp.p||0); tu+=(sp.u||0); } else { tu+=(Number(r.pv)||0); } });
+    $("geoFree").textContent = tHasSplit ? fmtNum(tf) : "—"; $("geoPaid").textContent = tHasSplit ? fmtNum(tp) : "—"; $("geoUnsplit").textContent = fmtNum(tu);
     if (!state.geoRegion || !regions.some(function(r){ return r.id === state.geoRegion; })) {
       var top = regions.slice().sort(function(a, b){ return (b.pv || 0) - (a.pv || 0); })[0];
       state.geoRegion = (top && top.pv > 0) ? top.id : (regions[0] ? regions[0].id : "minsk-city");
@@ -899,8 +919,10 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       var tr = document.createElement("tr"); tr.className = "reg" + (r.id === state.geoRegion ? " on" : ""); tr.setAttribute("data-rid", r.id);
       var td1 = document.createElement("td"); td1.className = "rname"; td1.innerHTML = "<b>" + r.zh + "</b><small>" + (r.ru || "") + "</small>";
       var td2 = document.createElement("td"); td2.textContent = fmtNum(r.pv || 0);
-      var td3 = document.createElement("td"); var pct = total ? Math.round((r.pv || 0) / total * 100) : 0; td3.innerHTML = "<span>" + pct + "%</span><span class=\"bar\"><i style=\"width:" + pct + "%\"></i></span>";
-      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); rl.appendChild(tr);
+      var sp = splitOf(r);
+      var td3 = splitCell(sp.f, "free"), td4 = splitCell(sp.p, "paid"), td5 = splitCell(sp.u, "unsplit");
+      var td6 = document.createElement("td"); var pct = total ? Math.round((r.pv || 0) / total * 100) : 0; td6.innerHTML = "<span>" + pct + "%</span><span class=\"bar\"><i style=\"width:" + pct + "%\"></i></span>";
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5); tr.appendChild(td6); rl.appendChild(tr);
     });
     var reg = regions.filter(function(r){ return r.id === state.geoRegion; })[0] || {id: state.geoRegion, zh: "城市", pv: 0};
     var cs = cities.filter(function(c){ return c.region === state.geoRegion && (c.pv > 0 || (reg.pv || 0) === 0); }).sort(function(a, b){ return (b.pv || 0) - (a.pv || 0); });
@@ -908,13 +930,15 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     $("geoCityHint").textContent = "州内 " + fmtNum(reg.pv || 0) + " 次活动浏览";
     cl.innerHTML = "";
     if (!cs.length) {
-      var tr0 = document.createElement("tr"); var td0 = document.createElement("td"); td0.colSpan = 3; td0.innerHTML = '<div class="geo-empty">该州暂无活动浏览。等有用户打开这里的活动详情后，会按活动所在城市出现在这里。</div>'; tr0.appendChild(td0); cl.appendChild(tr0); return;
+      var tr0 = document.createElement("tr"); var td0 = document.createElement("td"); td0.colSpan = 6; td0.innerHTML = '<div class="geo-empty">该州暂无活动浏览。等有用户打开这里的活动详情后，会按活动所在城市出现在这里。</div>'; tr0.appendChild(td0); cl.appendChild(tr0); return;
     }
     cs.forEach(function(c){
       var tr = document.createElement("tr"); var td1 = document.createElement("td"); td1.className = "cityname"; td1.innerHTML = "<b>" + (c.zh || c.ru || c.id) + "</b><small>" + (c.ru || "") + "</small>";
       var td2 = document.createElement("td"); td2.textContent = fmtNum(c.pv || 0);
-      var td3 = document.createElement("td"); var pct = reg.pv ? Math.round((c.pv || 0) / reg.pv * 100) : 0; td3.innerHTML = "<span>" + pct + "%</span><span class=\"bar\"><i style=\"width:" + pct + "%\"></i></span>";
-      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); cl.appendChild(tr);
+      var sc = splitOf(c);
+      var td3 = splitCell(sc.f, "free"), td4 = splitCell(sc.p, "paid"), td5 = splitCell(sc.u, "unsplit");
+      var td6 = document.createElement("td"); var pct = reg.pv ? Math.round((c.pv || 0) / reg.pv * 100) : 0; td6.innerHTML = "<span>" + pct + "%</span><span class=\"bar\"><i style=\"width:" + pct + "%\"></i></span>";
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5); tr.appendChild(td6); cl.appendChild(tr);
     });
   }
   function costSum(arr, fromEnd, n, field){

@@ -109,6 +109,22 @@
 - 截图：`p12_audit/shots/p18_ru_1280.png`、`p18_en_1280.png`、`p18_ru_390.png`、`p18_en_390.png`；线上 `p12_audit/shots_live/p18_live_ru_*.png` / `p18_live_en_*.png`。
 - 回退：上一版 `b96c118597`（P17 后全部）；本批仅看板/测试/README，不改数据与预算逻辑。
 
+### P19 地区浏览细分：各州 / 各城市的免费 vs 收费活动浏览
+
+- 上报（`src/template.html` `__p12GeoView`）：打开活动详情时，除原有 `g-r-{region}`、`g-c-{city}` 总数外：
+  - 免费（`ev.f === 1`）→ `g-rf-{region}`、`g-cf-{city}`；
+  - 收费（`ev.f === 0`）→ `g-rp-{region}`、`g-cp-{city}`；
+  - 未标注（`f=null`，当前 18 条）只计总数；同一标签页同一活动仍去重。
+- 归档（`src/pageviews_archive.py`）：只对累计>0 的州/城市追加读取免费/收费键（当前 5 州 5 城 → +20 请求；archive 约 90s）；`geo.snapshots[]` 新增 `cities_free/cities_paid/regions_free/regions_paid`（累计）；`geo.days[]` 从 **2026-12-20** 起含 `split:true` 与逐日免费/收费增量；`geo.split_from="2026-12-20"`；`regions[]/cities[]` 新增 `free/paid/unsplit`（`pv=free+paid+unsplit`）；历史日期（12-19）无 split 字段，全部计入 `unsplit`。旧调用/旧档兼容（无 split → unsplit）。历史不裁剪。
+- 看板（三语）：
+  - 地区浏览新增三格汇总：**免费活动浏览 / 收费活动浏览 / 未细分（历史/未标注）**；
+  - **州表**：州/直辖市 | 浏览 | 免费 | 收费 | 未细分 | 占比；**城市表**：城市 | 浏览 | 免费 | 收费 | 未细分 | 州内占比；保留总浏览在第 2 列；免费绿、收费橙、未细分灰；
+  - 口径说明：免费/收费按活动是否免费（`is_free`）分类；未细分 = 2026-12-20 前历史浏览 + 未标注活动；自 2026-12-20 起分别累计，历史无法回溯拆分；表格在 390 手机可横向滚动（`.tscroll`），页面无横溢出；
+  - 三语翻译（免费/收费/未细分/汇总/口径说明）；RU `Беспл./Платно/Неразд.`、EN `Free/Paid/Unsplit`；**CJK 残留 0**。
+- 测试：`test_p19.py` **3/3**（追踪键与 null 安全；`_merge_geo` split 单元：旧日无 split、12-20 起增量、同日更新、未标注→unsplit、不裁剪、pv=free+paid+unsplit；构建后归档与看板）；`_cdp_p19_test.js` **10/10**（中/俄/英表头、州/城市行数值与归档一致、下钻、三格汇总、口径说明、4 只读、390、0 JS 错）；`test_p13.py` 3/3、`_cdp_p13_test.js` 8/8（动态计数/新列）、P18 13/13、unit 全过。
+- 线上 E2E：真实打开 4 个活动详情（明斯克免费/收费、戈梅利免费、布列斯特收费）→ 对应 `g-rf/g-cf`、`g-rp/g-cp` 与总数各 +1；归档后看板 `免费 2 / 收费 2 / 未细分 7`（历史 7 次）；详见 `p19_audit/P19报告.md`。
+- 回退：上一版 `90a2fbcd8a`（P18）；本批提交见 `p19_audit/publish.log`。新增键为 `g-rf-* / g-cf-* / g-rp-* / g-cp-*`（只增不改旧键）。
+
 ---
 
 ## 一、怎么用

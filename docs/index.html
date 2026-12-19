@@ -1539,7 +1539,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
 </style>
 
 </head>
-<body data-gen="2026-12-20 00:42">
+<body data-gen="2026-12-20 01:10">
 
 <a class="skip-link" id="skipLink" href="#main" data-i18n="skipTo">Перейти к поиску и событиям</a>
 <noscript>
@@ -1590,7 +1590,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 id="siteTitle">Календарь событий Беларуси</h1>
-      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-20 00:42 (время Минска)</p>
+      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-20 01:10 (время Минска)</p>
       <p class="hero-quote" id="heroQuote">Внести радость в расписание — тоже важное дело.</p>
       <p class="quality-note" id="qualityNote" hidden></p>
       <div class="hero-stats">
@@ -2059,6 +2059,9 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       function hit(k){ try { fetch(API + k, {mode: "cors", cache: "no-store", keepalive: true}).catch(function(){}); } catch (e) {} }
       hit("g-r-" + info.region);
       hit("g-c-" + info.id);
+      // P19：免费/收费活动浏览细分（ev.f: 1=免费, 0=收费, null/缺失=未标注→只计总数）
+      if (ev.f === 1) { hit("g-rf-" + info.region); hit("g-cf-" + info.id); }
+      else if (ev.f === 0) { hit("g-rp-" + info.region); hit("g-cp-" + info.id); }
     } catch (e) {}
   };
 })();
