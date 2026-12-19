@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -21,6 +22,11 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+try:
+    from .geo_catalog import REGIONS, CITIES, city_info, OTHER_CITY, REGION_BY_ID
+except Exception:  # pragma: no cover - direct script execution fallback
+    from geo_catalog import REGIONS, CITIES, city_info, OTHER_CITY, REGION_BY_ID
 
 ROOT = Path(__file__).resolve().parent.parent
 NS = "byhd1-e-calendar"
@@ -103,8 +109,94 @@ def _write_archive(a: dict, root: Path | None = None) -> None:
         tmp.replace(p)
 
 
+def _candidate_cities(root: Path) -> list[str]:
+    """Cities worth polling for geo counters: current built events' cities + previous archive's cities + other."""
+    ids: set[str] = {"other"}
+    for p in (root / "site" / "index.html", root / "docs" / "index.html"):
+        try:
+            h = p.read_text(encoding="utf-8")
+            m = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
+            if m:
+                for e in json.loads(m.group(1)):
+                    ids.add(city_info((e.get("c") or "").strip())["id"])
+        except Exception:  # noqa: BLE001
+            pass
+    a = load_archive(root)
+    for c in (a.get("geo") or {}).get("cities", []):
+        if c.get("id"):
+            ids.add(c["id"])
+    return sorted(ids)
+
+
+def _merge_geo(a: dict, city_tot: dict[str, int | None], region_tot: dict[str, int | None], day: str, now_iso: str) -> bool:
+    """Add a geo snapshot (cumulative city/region totals), rebuild daily geo increments; never prune old days/snapshots."""
+    old = a.get("geo") if isinstance(a.get("geo"), dict) else {}
+    snaps = old.get("snapshots") if isinstance(old.get("snapshots"), list) else []
+    got = {k: v for k, v in city_tot.items() if v is not None}
+    got_r = {k: v for k, v in region_tot.items() if v is not None}
+    if not got and not got_r:
+        return False
+    # merge: latest fetched overrides only keys fetched; keep previous known values for missed keys
+    prev_last = snaps[-1] if snaps else {"cities": {}, "regions": {}}
+    cur_c = dict(prev_last.get("cities") or {})
+    cur_r = dict(prev_last.get("regions") or {})
+    cur_c.update({k: int(v) for k, v in got.items()})
+    cur_r.update({k: int(v) for k, v in got_r.items()})
+    snap = {"ts": now_iso, "day": day, "cities": cur_c, "regions": cur_r}
+    # avoid duplicate same-timestamp snapshots
+    if not snaps or snaps[-1].get("ts") != now_iso:
+        snaps.append(snap)
+    # rebuild daily increments from snapshots (last snapshot of each day vs previous day's last)
+    first_day = a.get("started") or START
+    all_dates = _date_range(first_day, day)
+    by_day = {}
+    for s in snaps:
+        d = s.get("day") or (s.get("ts") or "")[:10]
+        if d:
+            by_day[d] = s
+    days = []
+    prev_c: dict[str, int] = {}
+    prev_r: dict[str, int] = {}
+    for d in all_dates:
+        s = by_day.get(d)
+        if not s:
+            days.append({"date": d, "cities": {}, "regions": {}})
+            continue
+        c_tot = s.get("cities") or {}
+        r_tot = s.get("regions") or {}
+        dc = {k: max(0, int(v) - int(prev_c.get(k, 0))) for k, v in c_tot.items() if int(v) > int(prev_c.get(k, 0))}
+        dr = {k: max(0, int(v) - int(prev_r.get(k, 0))) for k, v in r_tot.items() if int(v) > int(prev_r.get(k, 0))}
+        days.append({"date": d, "cities": dc, "regions": dr})
+        prev_c = {k: int(v) for k, v in c_tot.items()}
+        prev_r = {k: int(v) for k, v in r_tot.items()}
+    # metadata for known/active cities (keep all ever-active so historical lookup resolves)
+    meta_map = {}
+    for c in (old.get("cities") or []):
+        if c.get("id"):
+            meta_map[c["id"]] = dict(c)
+    for name, rec in CITIES.items():
+        if rec["id"] not in meta_map:
+            meta_map[rec["id"]] = {"id": rec["id"], "zh": rec["zh"], "ru": rec["ru"], "region": rec["region"]}
+    if "other" not in meta_map:
+        meta_map["other"] = {"id": "other", "zh": OTHER_CITY["zh"], "ru": OTHER_CITY["ru"], "region": "other"}
+    cities_meta = []
+    for cid, tot in sorted(cur_c.items(), key=lambda kv: (-kv[1], kv[0])):
+        mm = meta_map.get(cid, {"id": cid, "zh": cid, "ru": cid, "region": "other"})
+        cities_meta.append({**mm, "pv": int(tot)})
+    regions_meta = []
+    for r in REGIONS:
+        if r["id"] in cur_r or r["id"] in ("minsk-city", "minsk", "other"):
+            regions_meta.append({"id": r["id"], "zh": r["zh"], "ru": r["ru"], "en": r["en"], "pv": int(cur_r.get(r["id"], 0))})
+    # any extra region ids not in catalog
+    for rid, tot in cur_r.items():
+        if not any(x["id"] == rid for x in regions_meta):
+            regions_meta.append({"id": rid, "zh": rid, "ru": rid, "en": rid, "pv": int(tot)})
+    a["geo"] = {"updated_at": now_iso, "snapshots": snaps, "days": days, "cities": cities_meta, "regions": regions_meta}
+    return True
+
+
 def build_archive(root: Path | None = None, fetch=None, now: datetime | None = None,
-                  max_fetch_days: int = 60, sleep_s: float = 0.12) -> tuple[dict, bool]:
+                  max_fetch_days: int = 60, sleep_s: float = 0.34, fetch_geo: bool = True) -> tuple[dict, bool]:
     """Fetch counters & update archive. Returns (archive, ok). Never raises for network failures.
 
     - 保留所有旧 days / snapshots（无裁剪）。
@@ -151,6 +243,25 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     # 全部读取失败（网络/服务不可用）→ 保持旧档案原样，不追加快照、不动 updated_at
     if not ok_any and pv_total is None and uv_total is None and pv_today is None and uv_today is None:
         return a, False
+    # P13 地理：读取各州/城市累计浏览计数（仅候选城市 + 全部州 + other；不读不存在的键→0）
+    geo_city: dict[str, int | None] = {}
+    geo_region: dict[str, int | None] = {}
+    if fetch_geo:
+        try:
+            cands = _candidate_cities(Path(root or ROOT))
+        except Exception:  # noqa: BLE001
+            cands = ["other"]
+        for cid in cands:
+            geo_city[cid] = get("g-c-" + cid)
+            if sleep_s:
+                time.sleep(sleep_s)
+        for r in REGIONS:
+            geo_region[r["id"]] = get("g-r-" + r["id"])
+            if sleep_s:
+                time.sleep(sleep_s)
+        # other region may be included already; ensure key
+        if "other" not in geo_region:
+            geo_region["other"] = get("g-r-other")
     # merge: 旧日期全部保留；新取到的覆盖同日期（仅 today/yesterday 刷新）
     for d, rec in vals.items():
         old_days[d] = rec
@@ -177,6 +288,12 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     snaps.append({"ts": _iso(now), "pv_total": int(pv_total), "uv_total": int(uv_total),
                   "pv_today": int(pv_today), "uv_today": int(uv_today)})
     a["snapshots"] = snaps
+    if fetch_geo:
+        try:
+            _merge_geo(a, geo_city, geo_region, today, _iso(now))
+        except Exception as e:  # noqa: BLE001
+            if os.environ.get("P12_ARCHIVE_DEBUG"):
+                print(f"[archive] geo merge failed: {e}", file=sys.stderr)
     _write_archive(a, root)
     return a, True
 
