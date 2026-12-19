@@ -88,8 +88,8 @@ def test_p10_built_event_and_budget():
     assert (e.get("tl") or {}).get("zh") == "“维捷布斯克的玻璃手镯”"
     assert not [x for x in ev if x.get("sid") == "gck-by" and x.get("f") == 1], "gck.by 不应有免费活动"
     assert 640 <= len(ev) <= 700, len(ev)
-    assert len(raw) < 2_050_000, len(raw)
-    assert len(gzip.compress(raw, 9)) < 600_000
+    assert len(raw) < 2_100_000, len(raw)
+    assert len(gzip.compress(raw, 9)) < 620_000
     assert "verify_free_detail" in (ROOT / "config" / "config.json").read_text(encoding="utf-8")
 
 

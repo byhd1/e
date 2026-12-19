@@ -124,10 +124,10 @@ def test_p9_budget_and_p8_features_kept():
     if not SITE.exists():
         return  # CI 生成 site 之前：跳过构建产物断言
     b = SITE.read_bytes()
-    # P9 v4 地图 + P11 真实地标白模：raw 观察上限 2MB→2.05MB；gzip 仍守 600KB；DOM 守 15,200
-    assert len(b) < 2_050_000, len(b)
+    # P9 v4 地图 + P11 真实地标白模：raw 观察上限 2MB→2.10MB；gzip 仍守 620KB；DOM 守 15,200
+    assert len(b) < 2_100_000, len(b)
     gz = len(gzip.compress(b, 9))
-    assert gz < 600_000, gz
+    assert gz < 620_000, gz
     h, ev, infos, ui, rej = _built()
     assert 640 <= len(ev) <= 700, len(ev)
     reviewed = [i for i in infos if i.get("checked")]

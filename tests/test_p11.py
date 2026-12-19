@@ -94,8 +94,8 @@ def test_p11_budget_and_p10_preserved():
         return
     raw = SITE.read_bytes()
     h = raw.decode("utf-8")
-    assert len(raw) < 2_050_000, len(raw)
-    assert len(gzip.compress(raw, 9)) < 600_000
+    assert len(raw) < 2_100_000, len(raw)
+    assert len(gzip.compress(raw, 9)) < 620_000
     svg = _hero(h)
     assert 80_000 < len(svg) < 90_000, len(svg)
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))

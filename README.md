@@ -12,7 +12,16 @@
 - ✅ 生成的网页是纯静态单文件，可以直接发布到公网（见 [发布到公网.md](发布到公网.md)）
 - ✅ 内置回归测试与 GitHub Actions 自动抓取发布；**38 个来源全部可抓**，个别站点对云端 IP 不友好时自动切换 Ticketpro 场馆页兜底
 
-> 当前线上版本：https://byhd1.github.io/e/（约 640 场活动 / 33 条法规路况 / 38 个来源，地址覆盖约 95%）
+> 当前线上版本：https://byhd1.github.io/e/（约 658 场活动 / 17 条人工复核法规路况 + 1 条 trusted 自动路况 / 38 个来源，地址覆盖约 95%）
+
+### 最新：P11 六州首府「真实最著名建筑」白模（2026-12-19）
+
+- Hero 地图里的六座立体白模由 v4 泛化地标**全部换成各州首府真实最著名建筑**，白模仍是象牙白 3D 打印/石膏质感 + 圆台座 + 六州刺绣：
+  **MINSK 明斯克之门（Ворота Минска，双塔/左钟右圆饰/沿街低翼）**、**BREST 霍尔姆门（Холмские ворота，中央大拱+阶梯山墙+垛口塔）**、**GRODNO 法尔内教堂（双巴洛克钟楼+钟+穹顶）**、**VITEBSK 乌斯宾斯基大教堂（三金顶）**、**MOGILEV 市政厅（长厅+钟楼+细尖塔）**、**GOMEL 鲁缅采夫—帕斯克维奇宫（六柱门廊+山花+低穹顶+屋顶栏杆）**。
+- 概念板（对照 Wikimedia Commons 照片）：`design_audit/hero_concepts/map_concept_v5.png`；照片只作对照，**线上 Hero 仍是纯内联 SVG，无位图/外链**。不画国徽/国旗/机关名；明斯克另一塔改中性圆花饰。
+- 白模 SVG：63.3KB/599 节点 → 83.5KB/803 节点；页面 raw 约 **2,015,267 B**（观察上限 2MB→**2.05MB**）、gzip 约 **583,670 B**（仍 <600KB）、DOM 最大 **14,950**（观察上限 15,000→**15,200**）；动态日期、手机 88px/56px 徽章、来源署名、纹样与全部交互不变。
+- 验收：本地 24 套 CDP **354/354**（新 `_cdp_p11_test.js` 12/12）、unit 全过（新 `test_p11.py` 3/3）、i18n 44/44、徽章 26/26、axe 8 态 0、CLS 13 次（12×0+1×0.0018）、线上 live verify **9/9**。详见 [`p11_audit/P11报告.md`](p11_audit/P11报告.md)；回退脚本 `p11_audit/rollback/rollback_p11.py`（目标 pre-P11 `6f56d53b`）。
+- 上线记录：代码 `530682c2d2`；因 workflow_dispatch #273 在“抓取活动并生成网站”卡住，直接发布同一构建产物到 docs → `c715a0d00c`，Pages #393 构建成功（15:33Z）。如后续自动 workflow 恢复会用 P11 代码重建，不会退回 v4。
 
 ---
 
@@ -262,10 +271,12 @@ run.bat inspect https://场馆网址/афиша
 ### 回归测试
 
 ```bat
-python tests\test_price.py      :: 价格/免费标注 17 个用例
+python tests\test_price.py      :: 价格/免费标注 20 个用例
 python tests\test_classify.py   :: 活动/信息分类 81 个用例 + 去重/场馆/采集/兜底/法规清理/标题清理/资源与SEO 10 组
 python tests\test_schedule.py   :: 多场次排期 7 个用例
 ```
+
+P11 起 `test_classify.py` 末尾还会运行 `test_p11.py`（真实地标元数据/几何特征/预算与 P10 回归 3 组）；`tests/_cdp_p11_test.js` 覆盖 1280/768/390/320、标签不重叠、手机徽章、动态日期与 P10 搜索回归。**P11 数据现状**：658 活动 / 18 条 infos（17 条编辑复核 + 1 条 trusted 自动路况 t.me/t_borisov/12934 未核对）/ 13 官方门户 / 38 来源；法规测试选择“已复核卡片”验证徽标，并允许 trusted 自动条目保持“未核对”。
 
 `test_classify.py` 会顺带运行 `test_dedupe.py` 的 10 组测试，因此 GitHub Actions 原有命令（`test_price && test_classify && test_schedule`）即可覆盖全部回归，**不需要修改 workflow 文件**。本地浏览器回归脚本为 `tests/_cdp_*_test.js`（需本地 8765 服务 + Chrome 9222 调试端口），用于验证移动端 390/360/320px、桌面 1280px、筛选/搜索/清除、行程、语言/RTL、来源兜底展示；第四轮新增 `tests/_cdp_r4_discovery_modal_test.js` 覆盖快捷发现/新年合集/详情弹窗/深链/ICS/分享/行程联动。
 

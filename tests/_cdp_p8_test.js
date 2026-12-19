@@ -101,8 +101,9 @@ const top2 = await ev("({y:Math.round(scrollY), hidden:document.getElementById('
 check("P8 回顶按钮：顶部隐藏，下滚后出现（44px 可点），点击回到顶部并再次隐藏", top0.hidden === true && top1.hidden === false && top1.h >= 44 && top1.w >= 44 && /回到顶部/.test(top1.txt) && top2.y < 80 && top2.hidden === true, JSON.stringify({top0, top1, top2}));
 
 // ---------- D. 详情弹窗完整日期（不再只有“20:45”） ----------
-await ev("document.querySelector('#list .grid > .card .card-title').click(); true"); await sleep(600);
-const md = await ev("(function(){var b=document.querySelector('#evOverlay .ev-row b'); var t=window.__p1Test; var c=document.querySelector('#list .grid > .card'); var s=document.querySelector('#evOverlay .ev-status .when-badge'); return {open:!document.getElementById('evOverlay').hidden, text:b?b.textContent:'', today:window.__p8Now.today, date:t.date(window.__p8Now.today), wd:t.weekday(window.__p8Now.today), when:c?c.getAttribute('data-when'):'', status:s?s.textContent:''};})()");
+// 数据随时间变化：优先挑“带具体时间”的卡片（若当天只剩全天活动，则退回第一张并单独校验无时间也可接受）
+await ev("(function(){var cs=Array.from(document.querySelectorAll('#list .grid > .card'));var timed=cs.filter(function(x){return /\\d{1,2}:\\d{2}/.test((x.querySelector('.card-info')||{}).textContent||'');});var c=timed[0]||cs[0];c.querySelector('.card-title').click();return true;})()"); await sleep(600);
+const md = await ev("(function(){var b=document.querySelector('#evOverlay .ev-row b'); var t=window.__p1Test; var cs=Array.from(document.querySelectorAll('#list .grid > .card'));var timed=cs.filter(function(x){return /\\d{1,2}:\\d{2}/.test((x.querySelector('.card-info')||{}).textContent||'');}); var c=timed[0]||cs[0]; var s=document.querySelector('#evOverlay .ev-status .when-badge'); return {open:!document.getElementById('evOverlay').hidden, text:b?b.textContent:'', today:window.__p8Now.today, date:t.date(window.__p8Now.today), wd:t.weekday(window.__p8Now.today), when:c?c.getAttribute('data-when'):'', status:s?s.textContent:'', timed:timed.length>0};})()");
 check("P8 详情弹窗时间行显示完整日期+星期+时间；进行中的活动带状态角标", md.open && md.text.includes(md.date) && md.text.includes(md.wd) && /\d{1,2}:\d{2}/.test(md.text) && (md.when !== "ongoing" || md.status === "正在进行"), JSON.stringify(md));
 await shot("p8_modal_date_390_zh.png");
 await ev("document.getElementById('evClose').click(); true"); await sleep(300);
