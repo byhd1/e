@@ -5,6 +5,8 @@
 **线上对照板**：<https://byhd1.github.io/e/p29/>（独立路径，不影响现网首页）  
 **本地预览**：`http://127.0.0.1:8766/p29_design/index.html`
 
+> **工作副本与线上副本**：本文件同时发布为线上副本 `docs/p29/README.md`；线上预览的全部文件在 `docs/p29/`，本地工作副本在 `p29_design/`（含 `publish_preview.py` 与仅本地使用的 `tools/verify_publish.py`、`tools/live_check.mjs`、`tools/live_report.json`）。下文“复现与发布”的命令按本地工作副本路径编写。
+
 ---
 
 ## 1. 这轮要做什么
@@ -110,7 +112,7 @@
 - `fontsNotLoaded` 计数（A/B=6、C=3、对照板=4）是 `fonts.css` 中声明但该页面未使用到的字体/字重，不是加载失败；页面实际用到的字体均以 woff2 加载并用于截图。
 - 选择按钮 smoke test：本地 HTTP + headless 环境下 Clipboard API 被拒绝，页面按预期回退为提示「请直接在对话里回复 C（周末副刊 · 周末杂志）」；HTTPS 正式预览下浏览器允许剪贴板时会直接复制。
 
-**资产大小**：12 个 woff2 共 **805,220 B**（`Noto Serif SC` 248,000 B、`Noto Sans SC` 188,692 B，其余 10 个英文/西里尔/等宽字体共 368,528 B）；`fonts.css` 58,951 B；3 个概念页共 119,757 B；对照板 42,071 B；截图 28 张。页面仅引用相对路径的本地字体与截图，无外链图片/字体。
+**资产大小**：12 个 woff2 共 **805,220 B**（`Noto Serif SC` 248,000 B、`Noto Sans SC` 188,692 B，其余 10 个英文/西里尔/等宽字体共 368,528 B）；`fonts.css` 59,047 B；3 个概念页共 119,757 B；对照板 42,071 B；截图 28 张。页面仅引用相对路径的本地字体与截图，无外链图片/字体。
 
 ---
 

@@ -237,10 +237,11 @@
   - **A · 晨刊 / УТРЕННИЙ ЛИСТ（报纸头版）** — 新闻纸白、油墨黑、报红；超粗宋体刊头、`83 今日` 头条、四格数据、红色专题条、三栏海报卡。`docs/p29/directions/a-utrennii-list.html`
   - **B · 城市索引 / КУЛЬТУРНЫЙ ИНДЕКС（数据封面）** — 白、墨蓝、电光蓝、荧光黄绿；巨型无衬线标题 + 蓝色 83 数据面板 + 深蓝数据带 + 索引表格式活动行。`docs/p29/directions/b-index.html`
   - **C · 周末副刊 / THE WEEKEND ISSUE（周末杂志）** — 奶油纸、森林绿、番茄橙、蜂蜜黄；原创 inline SVG 剪纸冬景封面（拱形相框、橙日、三栋小屋、松树、邮票、缎带）、8 瓣花符号、三色精选卡。`docs/p29/directions/c-weekend.html`
+- **发布位置**：线上副本位于 `docs/p29/`（说明报告 `docs/p29/README.md`，工具 `docs/p29/tools/`）；本地工作副本位于 `p29_design/`（含 `P29-首屏方向说明.md`、`publish_preview.py` 及仅本地使用的 `tools/verify_publish.py`、`tools/live_check.mjs`、`tools/live_report.json`）。线上已实测（2026-12-20）：主对照板 3/3 主图加载、0 JS 错误、0 字体失败，三案 1440 与本地截图一致。
 - 三案使用同一批 2026-12-20 真实数据（**623 活动 / 今日 83 / 38 来源 / 37·38 在线 / 104 场新年专题 / 3 场真实活动**），为方便比较统一用中文展示；**仅视觉概念，不接搜索/筛选/行程/76 语种切换**。正式实施保留俄语默认、76 语种、RTL 与全部功能/信息结构。
-- 自包含资产：`p29_design/fonts/` 12 个 woff2 子集共 805,220 B（Noto Serif SC、Noto Sans SC、Playfair Display、Unbounded、Golos Text、Fraunces、IBM Plex Mono），生成脚本 `p29_design/tools/build_fonts.py`；`p29_design/assets/grain.png` 纸张颗粒；插画与符号均为 inline SVG，无外链图片/字体。
-- 验收（`p29_design/tools/capture.mjs` / `capture_hub.mjs`）：A 1440 `1425×1194`、768 `753×1985`、390 `390×2333`；B `1425×1486` / `753×2073` / `390×2268`；C `1425×1396` / `753×2097` / `390×2365`；对照板 `1425×3276` / `753×6055` / `390×6750`；全部 **overflow 0、JS errors 0**。首轮 favicon 404 已用 data URI 修复；`fontsNotLoaded` 仅为 CSS 中声明但当前页未用的字重/字体，不影响显示。选择按钮在 HTTPS 下复制选择文案；无剪贴板权限时回退为提示直接回复 A/B/C。
-- 文件：`p29_design/index.html`（对照板）、`p29_design/directions/`、`p29_design/shots/`、`p29_design/tools/`、`p29_design/fonts/`、`p29_design/assets/grain.png`；说明报告 [`p29_design/P29-首屏方向说明.md`](p29_design/P29-首屏方向说明.md)；发布脚本 `p29_design/publish_preview.py`。
+- 自包含资产：`docs/p29/fonts/` 12 个 woff2 子集共 805,220 B（Noto Serif SC、Noto Sans SC、Playfair Display、Unbounded、Golos Text、Fraunces、IBM Plex Mono），生成脚本 `docs/p29/tools/build_fonts.py`；`docs/p29/assets/grain.png` 纸张颗粒；插画与符号均为 inline SVG，无外链图片/字体。
+- 验收（`docs/p29/tools/capture.mjs` / `capture_hub.mjs`）：A 1440 `1425×1194`、768 `753×1985`、390 `390×2333`；B `1425×1486` / `753×2073` / `390×2268`；C `1425×1396` / `753×2097` / `390×2365`；对照板 `1425×3276` / `753×6055` / `390×6750`；全部 **overflow 0、JS errors 0**。首轮 favicon 404 已用 data URI 修复；`fontsNotLoaded` 仅为 CSS 中声明但当前页未用的字重/字体，不影响显示。选择按钮在允许剪贴板的浏览器中复制选择文案；无剪贴板权限时回退为提示直接回复 A/B/C。
+- 文件：`docs/p29/index.html`（对照板）、`docs/p29/directions/`、`docs/p29/shots/`、`docs/p29/tools/`、`docs/p29/fonts/`、`docs/p29/assets/grain.png`；说明报告 [`docs/p29/README.md`](docs/p29/README.md)；发布脚本 `docs/p29/publish_preview.py`（本地工作副本 `p29_design/publish_preview.py`）。本地工作副本的完整说明见 `p29_design/P29-首屏方向说明.md`。
 - 下一步：等用户选 A / B / C → 按所选方向出完整首页 1440 / 768 / 390 深化稿 → 确认后接入真实站点（保留 76 语种与全部功能）；付费模型如启用需先指导配置。**未改动生产 `src/`、`site/`、`config/` 或首页。**
 
 ---
