@@ -62,6 +62,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
 .geobreak{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 8px}.gbrk{flex:1 1 140px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:#faf8f2;border:1px solid #eee7da;border-radius:11px;padding:8px 11px}.gbrk span{font-size:10.5px;color:#7d8797;font-weight:700}.gbrk b{font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.gbrk.free b{color:#2f7d5c}.gbrk.paid b{color:#a1602e}.gbrk.unsplit b{color:#7c8795}.geotable td.free{color:#2f7d5c;font-weight:700}.geotable td.paid{color:#a1602e;font-weight:700}.geotable td.unsplit{color:#8b94a2}
 .tscroll{overflow-x:auto}.geotable.geosplit{min-width:390px}.geotable.geosplit th:nth-child(3),.geotable.geosplit td:nth-child(3){width:auto!important;text-align:right}.geotable.geosplit th:nth-child(6),.geotable.geosplit td:nth-child(6){width:86px}.geotable.geosplit th{white-space:nowrap;padding-inline:5px;font-size:9.8px}.geotable.geosplit td{padding-inline:5px}.geotable.geosplit td:first-child{white-space:normal;min-width:90px}
 .audit-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 10px}.audit-stat{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fffdf8}.audit-stat b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}.audit-stat span{font-size:10.5px;color:#7a8492;font-weight:700}.audit-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.audit-chip{border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:5px 10px;font:700 10.8px/1.2 inherit;color:var(--ink-2);cursor:pointer}.audit-chip.on{background:#2f4aa8;border-color:#2f4aa8;color:#fff}.audit-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fffdf8}.audit-item[data-cat="non_event"]{border-left:3px solid #c2410c}.audit-item[data-cat="duplicate"],.audit-item[data-cat="episodes"]{border-left:3px solid #b7791f}.audit-item[data-cat="conflict"],.audit-item[data-cat="roundup"]{border-left:3px solid #6d5aa8}.audit-top{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:10.5px;color:#7a8492}.audit-cat{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fff1da;color:#7b4b16}.audit-cat.c-lowconf{background:#eef2ff;color:#3245a0}.audit-cat.c-non_event{background:#ffeadf;color:#9a3412}.audit-conf{margin-left:auto;font-weight:800}.audit-title{font-size:13px;font-weight:800;margin:4px 0 2px;line-height:1.45}.audit-title a{color:inherit;text-decoration:none;border-bottom:1px dotted #aaa}.audit-meta{font-size:10.7px;color:#7a8492;line-height:1.6}.audit-hint{font-size:11px;line-height:1.6;color:#455266;margin:3px 0}.audit-changes{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}.audit-change{font-size:10.5px;line-height:1.55;background:#f7f4ec;border:1px solid #eee7da;border-radius:7px;padding:3px 6px;max-width:100%;overflow-wrap:anywhere}.audit-change em{font-style:normal;font-weight:800;color:#6b5a3a;margin-right:2px}.audit-change s{color:#9b4a4a;text-decoration:line-through}.audit-change b{color:#1f6b4c}.audit-ev{font-size:10.8px;color:#566171;line-height:1.65;border-left:3px solid #e5dfd0;padding:2px 8px;margin:5px 0;overflow-wrap:anywhere}.audit-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.audit-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font:700 10.5px/1.2 inherit;color:var(--ink-2);cursor:pointer}.audit-btn.on[data-dec="approve"]{background:#e9f7ef;border-color:#85c9a4;color:#14623e}.audit-btn.on[data-dec="reject"]{background:#fdecea;border-color:#e6a29c;color:#7f1d1d}.audit-btn.on[data-dec="hold"]{background:#eef2ff;border-color:#aab8ef;color:#3245a0}.audit-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}.audit-actions .btn{cursor:pointer;font-family:inherit}.audit-empty{font-size:12px;color:#7a8492;padding:8px 0}.audit-applied{margin-top:8px}.audit-applied summary{cursor:pointer;font-weight:800;font-size:12px;margin:6px 0}.audit-applied .geotable td{vertical-align:top;overflow-wrap:anywhere}.audit-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.audit-links a{font-size:11px;color:#3245a0;font-weight:700}@media(max-width:640px){.audit-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-change{max-width:100%}}
+.audit-orig{margin:2px 0 4px}.audit-orig summary{cursor:pointer;font-size:10.5px;color:#7a8492;font-weight:700}.audit-orig .audit-ev{margin-top:3px;opacity:.9}
 </style>
 </head>
 <body>
@@ -776,9 +777,9 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   // P24：人工审核区（本区文案按当前语言直接输出，不依赖 i18n 翻译层；活动标题/证据保留俄文原文）
   var AL = {
-    zh: {title:"人工审核 · 活动", sub:"P22 用 DeepSeek 审核了全部 630 个活动；59 项高置信修正已应用，以下 39 条留人工确认（疑似非活动/重复/多次场次/分类冲突/汇总帖/低置信）。逐条选择决定；决定只保存在本机浏览器，导出后交回即可应用到线上。", updated:"审核数据", audited:"已审核", applied:"已应用活动", pending:"待人工复核", lowconf:"低置信建议", all:"全部", approve:"采纳建议", reject:"保持原样", hold:"待定", decided:"已决定 {n}/39", clear:"清除本机决定", exportJson:"导出复核结果 JSON", exportCsv:"导出待复核 CSV", exportNote:"导出包含每条决定与建议；当前页面不会直接改动线上活动。", evidence:"原文依据", confidence:"置信度", source:"原文 ↗", nodata:"当前分类没有待复核项。", unavailable:"审核数据暂不可用，请稍后刷新。", appliedTitle:"已应用修正（{n} 个活动 / {m} 个字段）", appliedColTitle:"活动", appliedColDate:"日期", appliedColFields:"改动字段", appliedColChanges:"新值", report:"审核报告 ↗", audit:"审核原始 findings（JSON）↗", overrides:"已应用 overrides（JSON）↗", free:"免费", paid:"收费", unspec:"未标注", fieldTitle:"标题", appliedValues:"新值", noDec:"未决定"},
-    en: {title:"Manual review · events", sub:"P22 audited all 630 events with DeepSeek. 59 high-confidence corrections are applied; 39 items need human review (suspected non-events / duplicates / multi-session / category conflicts / roundups / low confidence). Record decisions below; they stay in this browser only. Export and send them back to apply online.", updated:"Audit data", audited:"Audited", applied:"Corrections applied", pending:"Pending review", lowconf:"Low-confidence suggestions", all:"All", approve:"Accept suggestion", reject:"Keep as is", hold:"Undecided", decided:"Decided {n}/39", clear:"Clear local decisions", exportJson:"Export decisions JSON", exportCsv:"Export pending CSV", exportNote:"The export contains each decision and suggestion; this page does not change the live site by itself.", evidence:"Evidence", confidence:"Confidence", source:"Source ↗", nodata:"No pending items in this category.", unavailable:"Audit data is unavailable; please refresh later.", appliedTitle:"Applied corrections ({n} events / {m} fields)", appliedColTitle:"Event", appliedColDate:"Date", appliedColFields:"Changed fields", appliedColChanges:"New value", report:"Audit report ↗", audit:"Raw audit findings (JSON) ↗", overrides:"Applied overrides (JSON) ↗", free:"Free", paid:"Paid", unspec:"Unspecified", fieldTitle:"Title", appliedValues:"New value", noDec:"undecided"},
-    ru: {title:"Ручная проверка · события", sub:"P22: DeepSeek проверил все 630 событий. 59 уверенных исправлений применены; 39 пунктов требуют ручной проверки (возможные не-события / дубли / несколько сеансов / конфликт категорий / сводные посты / низкая уверенность). Отметьте решения ниже — они хранятся только в этом браузере; экспортируйте и пришлите, чтобы применить на сайте.", updated:"Данные аудита", audited:"Проверено", applied:"Применено исправлений", pending:"Ждут проверки", lowconf:"Низкая уверенность", all:"Все", approve:"Принять совет", reject:"Оставить как есть", hold:"Отложить", decided:"Решено {n}/39", clear:"Сбросить локальные решения", exportJson:"Экспорт решений JSON", exportCsv:"Экспорт списка CSV", exportNote:"Экспорт содержит решения и рекомендации; сама страница не меняет сайт.", evidence:"Цитата из источника", confidence:"Уверенность", source:"Источник ↗", nodata:"В этой категории нет пунктов.", unavailable:"Данные аудита недоступны; обновите позже.", appliedTitle:"Применённые исправления ({n} событий / {m} полей)", appliedColTitle:"Событие", appliedColDate:"Дата", appliedColFields:"Изменённые поля", appliedColChanges:"Новое значение", report:"Отчёт аудита ↗", audit:"Исходные findings (JSON) ↗", overrides:"Применённые overrides (JSON) ↗", free:"Бесплатно", paid:"Платно", unspec:"Не указано", fieldTitle:"Заголовок", appliedValues:"Новое значение", noDec:"не решено"}
+    zh: {title:"人工审核 · 活动", sub:"P22 用 DeepSeek 审核了全部 630 个活动；59 项高置信修正已应用，以下 39 条留人工确认（疑似非活动/重复/多次场次/分类冲突/汇总帖/低置信）。逐条选择决定；决定只保存在本机浏览器，导出后交回即可应用到线上。", updated:"审核数据", audited:"已审核", applied:"已应用活动", appliedFields:"已应用活动 · {m} 字段", pending:"待人工复核", lowconf:"低置信建议", all:"全部", approve:"采纳建议", reject:"保持原样", hold:"待定", decided:"已决定 {n}/39", clear:"清除本机决定", exportJson:"导出复核结果 JSON", exportCsv:"导出待复核 CSV", exportNote:"导出包含每条决定与建议；当前页面不会直接改动线上活动。", evidence:"原文依据（已译）", origin:"俄语原文", confidence:"置信度", source:"原文 ↗", nodata:"当前分类没有待复核项。", unavailable:"审核数据暂不可用，请稍后刷新。", appliedTitle:"已应用修正（{n} 个活动 / {m} 个字段）", appliedColTitle:"活动", appliedColDate:"日期", appliedColFields:"改动字段", appliedColChanges:"新值", report:"审核报告 ↗", audit:"审核原始 findings（JSON）↗", overrides:"已应用 overrides（JSON）↗", free:"免费", paid:"收费", unspec:"未标注", fieldTitle:"标题", appliedValues:"新值", noDec:"未决定"},
+    en: {title:"Manual review · events", sub:"P22 audited all 630 events with DeepSeek. 59 high-confidence corrections are applied; 39 items need human review (suspected non-events / duplicates / multi-session / category conflicts / roundups / low confidence). Record decisions below; they stay in this browser only. Export and send them back to apply online.", updated:"Audit data", audited:"Audited", applied:"Corrections applied", appliedFields:"Applied events · {m} fields", pending:"Pending review", lowconf:"Low-confidence suggestions", all:"All", approve:"Accept suggestion", reject:"Keep as is", hold:"Undecided", decided:"Decided {n}/39", clear:"Clear local decisions", exportJson:"Export decisions JSON", exportCsv:"Export pending CSV", exportNote:"The export contains each decision and suggestion; this page does not change the live site by itself.", evidence:"Evidence (translated)", origin:"Russian original", confidence:"Confidence", source:"Source ↗", nodata:"No pending items in this category.", unavailable:"Audit data is unavailable; please refresh later.", appliedTitle:"Applied corrections ({n} events / {m} fields)", appliedColTitle:"Event", appliedColDate:"Date", appliedColFields:"Changed fields", appliedColChanges:"New value", report:"Audit report ↗", audit:"Raw audit findings (JSON) ↗", overrides:"Applied overrides (JSON) ↗", free:"Free", paid:"Paid", unspec:"Unspecified", fieldTitle:"Title", appliedValues:"New value", noDec:"undecided"},
+    ru: {title:"Ручная проверка · события", sub:"P22: DeepSeek проверил все 630 событий. 59 уверенных исправлений применены; 39 пунктов требуют ручной проверки (возможные не-события / дубли / несколько сеансов / конфликт категорий / сводные посты / низкая уверенность). Отметьте решения ниже — они хранятся только в этом браузере; экспортируйте и пришлите, чтобы применить на сайте.", updated:"Данные аудита", audited:"Проверено", applied:"Применено исправлений", appliedFields:"Применено событий · {m} полей", pending:"Ждут проверки", lowconf:"Низкая уверенность", all:"Все", approve:"Принять совет", reject:"Оставить как есть", hold:"Отложить", decided:"Решено {n}/39", clear:"Сбросить локальные решения", exportJson:"Экспорт решений JSON", exportCsv:"Экспорт списка CSV", exportNote:"Экспорт содержит решения и рекомендации; сама страница не меняет сайт.", evidence:"Цитата из источника", origin:"Оригинал (рус.)", confidence:"Уверенность", source:"Источник ↗", nodata:"В этой категории нет пунктов.", unavailable:"Данные аудита недоступны; обновите позже.", appliedTitle:"Применённые исправления ({n} событий / {m} полей)", appliedColTitle:"Событие", appliedColDate:"Дата", appliedColFields:"Изменённые поля", appliedColChanges:"Новое значение", report:"Отчёт аудита ↗", audit:"Исходные findings (JSON) ↗", overrides:"Применённые overrides (JSON) ↗", free:"Бесплатно", paid:"Платно", unspec:"Не указано", fieldTitle:"Заголовок", appliedValues:"Новое значение", noDec:"не решено"}
   };
   var al = AL[window.__P12LANG] || AL.ru;
   var AF = {
@@ -795,6 +796,11 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     zh:{non_event:"疑似新闻/通知而非活动：建议移出活动（转资讯或隐藏），请人工确认。",duplicate:"同一来源/同日期的重复：建议合并、仅保留 1 条，请人工确认。",episodes:"同一帖被展开为多条场次：建议合并为正确展期/场次，请人工确认。",conflict:"同类活动分类冲突（quiz / other）：请人工定夺。",roundup:"汇总帖含多地多时段：建议拆条或转资讯，请人工确认。",noop:"建议与当前显示一致（无实际修改），无需处理。",lowconf:"置信度低于 85%：请对照原文确认后再决定。"},
     en:{non_event:"Looks like news/notice rather than an event: consider removing from events (move to info or hide); confirm manually.",duplicate:"Duplicate of the same source/date: merge and keep one entry; confirm manually.",episodes:"One post expanded into several sessions: merge into the correct dates/sessions; confirm manually.",conflict:"Category conflict across similar entries (quiz / other): decide manually.",roundup:"Roundup post with multiple places/times: split or move to info; confirm manually.",noop:"Suggestion equals the current display (no actual change); no action needed.",lowconf:"Confidence below 85%: check against the source text before deciding."},
     ru:{non_event:"Похоже на новость/уведомление, а не событие: рекомендуется убрать из афиши (в инфо или скрыть) — подтвердите вручную.",duplicate:"Дубликат того же источника/даты: объедините и оставьте одну запись — подтвердите вручную.",episodes:"Один пост развёрнут в несколько сеансов: объедините в правильный период/сеансы — подтвердите вручную.",conflict:"Конфликт категорий у однотипных записей (quiz / other): выберите вручную.",roundup:"Сводный пост с несколькими местами/временем: разделите или перенесите в инфо — подтвердите вручную.",noop:"Совет совпадает с текущим значением — действий не требуется.",lowconf:"Уверенность ниже 85%: сверьтесь с исходным текстом перед применением."}
+  }[window.__P12LANG] || {};
+  var CATVAL = {
+    zh:{concert:"音乐会",theater:"戏剧",exhibition:"展览",festival:"节庆",fair:"集市",cinema:"电影",excursion:"导览",masterclass:"课程/讲座",kids:"亲子",sport:"体育",party:"派对",standup:"脱口秀",quiz:"问答",show:"演出/秀",meeting:"见面会",other:"其他"},
+    en:{concert:"Concert",theater:"Theatre",exhibition:"Exhibition",festival:"Festival",fair:"Fair",cinema:"Cinema",excursion:"Tour",masterclass:"Workshop",kids:"Kids",sport:"Sports",party:"Party",standup:"Stand-up",quiz:"Quiz",show:"Show",meeting:"Meetup",other:"Other"},
+    ru:{concert:"Концерт",theater:"Спектакль",exhibition:"Выставка",festival:"Фестиваль",fair:"Ярмарка",cinema:"Кино",excursion:"Экскурсия",masterclass:"Мастер-класс",kids:"Детям",sport:"Спорт",party:"Вечеринка",standup:"Стендап",quiz:"Квиз",show:"Шоу",meeting:"Встреча",other:"Другое"}
   }[window.__P12LANG] || {};
   var AUDIT_CATS = ["non_event","duplicate","episodes","conflict","roundup","noop","lowconf"];
   var auditFilter = "all";
@@ -1109,7 +1115,21 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     }
   }
   // ---------------- P24 人工审核 · 活动 ----------------
+  function auditFmtDate(v){
+    if(!v) return "—";
+    try{
+      var d = new Date(String(v).slice(0, 10) + "T12:00:00Z");
+      if(isNaN(d.getTime())) return String(v);
+      var l = window.__P12LANG || "ru";
+      var loc = l === "zh" ? "zh-CN" : (l === "en" ? "en-US" : "ru-RU");
+      return new Intl.DateTimeFormat(loc, {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"}).format(d);
+    }catch(e){ return String(v); }
+  }
   function auditFmtVal(field, v){
+    if(field === "category"){
+      return (v === null || v === undefined || v === "") ? "—" : (CATVAL[v] || String(v));
+    }
+    if((field === "date" || field === "start_date" || field === "end_date") && v) return auditFmtDate(v);
     if(field === "is_free"){
       if(v === 1 || v === true) return al.free;
       if(v === 0 || v === false) return al.paid;
@@ -1118,6 +1138,26 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if(v === null || v === undefined || v === "") return "—";
     if(typeof v === "object") return JSON.stringify(v);
     return String(v);
+  }
+  // P26：zh/en 内容来自 docs/audit-review.json 的 i18n（标题=站点既有译文；what/evidence/文本值=DeepSeek 翻译）；ru 用原文
+  function auditI18nOf(x){
+    var l = window.__P12LANG || "ru";
+    if(l !== "zh" && l !== "en") return null;
+    return (x && x.i18n && x.i18n[l]) || null;
+  }
+  function auditText(x, key, fallback){
+    var m = auditI18nOf(x);
+    return (m && typeof m[key] === "string" && m[key]) ? m[key] : (fallback || "");
+  }
+  function auditVal(x, field, which, v){
+    var m = auditI18nOf(x);
+    if(m && m[which] && m[which][field] !== undefined) return m[which][field];
+    return auditFmtVal(field, v);
+  }
+  function auditAppliedVal(x, field, v){
+    var m = auditI18nOf(x);
+    if(m && m.changes && m.changes[field] !== undefined) return m.changes[field];
+    return auditFmtVal(field, v);
   }
   function auditSaveDec(){ try{ localStorage.setItem("p12audit_decisions_v1", JSON.stringify(auditDecisions)); }catch(e){} }
   function auditDownload(name, text, type){
@@ -1176,7 +1216,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     var decided = pend.filter(function(x){ return !!auditDecisions[x.id]; }).length;
     var h = '<div class="audit-stats">';
     h += '<div class="audit-stat"><b>' + esc(S.audited) + '</b><span>' + esc(al.audited) + '</span></div>';
-    h += '<div class="audit-stat"><b>' + esc(S.applied_events) + '</b><span>' + esc(al.applied) + ' · ' + esc(S.applied_fields) + '</span></div>';
+    h += '<div class="audit-stat"><b>' + esc(S.applied_events) + '</b><span>' + esc(al.appliedFields.replace("{m}", S.applied_fields)) + '</span></div>';
     h += '<div class="audit-stat"><b>' + esc(S.pending) + '</b><span>' + esc(al.pending) + '</span></div>';
     h += '<div class="audit-stat"><b>' + esc(bc.lowconf || 0) + '</b><span>' + esc(al.lowconf) + '</span></div></div>';
     h += '<div class="audit-chips"><button type="button" class="audit-chip' + (auditFilter === "all" ? " on" : "") + '" data-audit-filter="all">' + esc(al.all) + ' ' + pend.length + '</button>';
@@ -1194,11 +1234,12 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if(!items.length) h += '<div class="audit-empty">' + esc(al.nodata) + '</div>';
     items.forEach(function(x){
       var dec = auditDecisions[x.id] || "";
+      var ttl = auditText(x, "title", x.title);
       h += '<div class="audit-item" data-cat="' + esc(x.category) + '" data-audit-id="' + esc(x.id) + '">';
       h += '<div class="audit-top"><span class="audit-cat c-' + esc(x.category) + '">' + esc(ACAT[x.category] || x.category) + '</span>'
-         + '<span>' + esc(x.date || "") + (x.city ? " · " + esc(x.city) : "") + '</span>'
+         + '<span>' + esc(auditFmtDate(x.date || "")) + (x.city ? " · " + esc(auditText(x, "city", x.city)) : "") + '</span>'
          + '<span class="audit-conf">' + esc(al.confidence) + ' ' + Math.round((x.confidence || 0) * 100) + '%</span></div>';
-      h += '<div class="audit-title"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>'
+      h += '<div class="audit-title"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(ttl) + '</a>'
          + ' · <a href="' + esc(x.source_url) + '" target="_blank" rel="noopener" style="font-size:10.5px;font-weight:700;color:#3245a0">' + esc(al.source) + '</a></div>';
       h += '<div class="audit-hint">' + esc(AHINT[x.category] || "") + '</div>';
       h += '<div class="audit-changes">';
@@ -1206,11 +1247,16 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
         var sv = (x.suggested || {})[f];
         if(sv === undefined) return;
         var cv = (x.current || {})[f];
-        h += '<span class="audit-change"><em>' + esc(AF[f] || f) + ':</em> <s>' + esc(auditFmtVal(f, cv)) + '</s> → <b>' + esc(auditFmtVal(f, sv)) + '</b></span>';
+        h += '<span class="audit-change"><em>' + esc(AF[f] || f) + ':</em> <s>' + esc(auditVal(x, f, "current", cv)) + '</s> → <b>' + esc(auditVal(x, f, "suggested", sv)) + '</b></span>';
       });
       h += '</div>';
-      if(x.evidence) h += '<div class="audit-ev">“' + esc(x.evidence) + '”</div>';
-      if(x.what) h += '<div class="audit-meta">' + esc(x.what) + '</div>';
+      var evTxt = auditText(x, "evidence", x.evidence);
+      if(evTxt) h += '<div class="audit-ev">“' + esc(evTxt) + '”</div>';
+      if(evTxt && evTxt !== x.evidence && x.evidence){
+        h += '<details class="audit-orig"><summary>' + esc(al.origin) + '</summary><div class="audit-ev">“' + esc(x.evidence) + '”</div></details>';
+      }
+      var wTxt = auditText(x, "what", x.what);
+      if(wTxt) h += '<div class="audit-meta">' + esc(wTxt) + '</div>';
       h += '<div class="audit-btns">'
          + '<button type="button" class="audit-btn' + (dec === "approve" ? " on" : "") + '" data-audit-id="' + esc(x.id) + '" data-dec="approve">' + esc(al.approve) + '</button>'
          + '<button type="button" class="audit-btn' + (dec === "reject" ? " on" : "") + '" data-audit-id="' + esc(x.id) + '" data-dec="reject">' + esc(al.reject) + '</button>'
@@ -1221,8 +1267,8 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
        + '<div class="tscroll"><table class="geotable"><thead><tr><th>' + esc(al.appliedColTitle) + '</th><th>' + esc(al.appliedColDate) + '</th><th>' + esc(al.appliedColFields) + '</th><th>' + esc(al.appliedColChanges) + '</th></tr></thead><tbody>';
     (A.applied || []).forEach(function(x){
       var ch = [];
-      (x.fields || []).forEach(function(f){ ch.push((AF[f] || f) + ': ' + auditFmtVal(f, (x.changes || {})[f])); });
-      h += '<tr><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a></td><td>' + esc(x.date || "") + '</td><td>'
+      (x.fields || []).forEach(function(f){ ch.push((AF[f] || f) + ': ' + auditAppliedVal(x, f, (x.changes || {})[f])); });
+      h += '<tr><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(auditText(x, "title", x.title)) + '</a></td><td>' + esc(auditFmtDate(x.date || "")) + '</td><td>'
          + esc((x.fields || []).map(function(f){ return AF[f] || f; }).join(", ")) + '</td><td>' + esc(ch.join(" · ")) + '</td></tr>';
     });
     h += '</tbody></table></div></details>';

@@ -39,6 +39,11 @@ def load_site_events():
 def main():
     audit = json.loads((DOCS / "llm-audit.json").read_text(encoding="utf-8"))
     applied = json.loads((ROOT / "src" / "audit_overrides.json").read_text(encoding="utf-8"))["overrides"]
+    # P26：人工审核区三语化（zh/en 的标题、what、evidence、当前值/建议值/已应用新值）；缺失时回退原文
+    try:
+        i18n = json.loads((ROOT / "src" / "audit_review_i18n.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        i18n = {"pending": {}, "applied": {}}
     ev = {e["id"]: e for e in load_site_events()}
     cat_of = {}
     for cat, ids in CATS.items():
@@ -59,6 +64,7 @@ def main():
             "fields": f["fields"], "current": cur, "suggested": f["suggested"], "what": f.get("what") or "",
             "evidence": f.get("evidence") or "", "confidence": f.get("confidence"), "category": cat_of[i],
             "url": "./?event=" + i, "source_url": e.get("u") or "",
+            **({"i18n": i18n["pending"][i]} if i in (i18n.get("pending") or {}) else {}),
         })
     order = ["non_event", "duplicate", "episodes", "conflict", "roundup", "noop", "lowconf"]
     pending.sort(key=lambda x: (order.index(x["category"]), -(x["confidence"] or 0), x["date"]))
@@ -67,7 +73,8 @@ def main():
         e = ev.get(i, {})
         applied_list.append({"id": i, "title": e.get("t") or "", "date": e.get("d") or "", "city": e.get("c") or "",
                              "fields": list(changes.keys()), "changes": changes,
-                             "url": "./?event=" + i, "source_url": e.get("u") or ""})
+                             "url": "./?event=" + i, "source_url": e.get("u") or "",
+                             **({"i18n": i18n["applied"][i]} if i in (i18n.get("applied") or {}) else {})})
     applied_list.sort(key=lambda x: (x["date"], x["title"]))
     bycat = Counter(x["category"] for x in pending)
     d = audit.get("days", [])[-1] if audit.get("days") else {}
@@ -79,6 +86,7 @@ def main():
                     "audit_calls": d.get("calls", 0), "audit_tokens": d.get("total_tokens", 0),
                     "audit_cost_cny": d.get("cost_cny", 0)},
         "links": {"audit": "./llm-audit.json", "overrides": "./audit-overrides.json", "report": "./audit-report.md"},
+        "i18n_langs": i18n.get("langs", ["zh", "en"]),
         "pending": pending, "applied": applied_list,
     }
     (DOCS / "audit-review.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

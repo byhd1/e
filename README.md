@@ -187,6 +187,20 @@
 - 测试：`test_p25.py` 1/1（section 顺序 + docs/src/site 同步）；`_cdp_p25_test.js` 3/3（DOM Y 坐标顺序：质量 1330 < 成本 1917 < 人工审核 2572 < 月度归档；成本数据正常渲染；0 JS 错）；P24 8/8、P18 13/13、P19 10/10、P17 6/6 回归通过；截图 `p12_audit/shots/p25_cost_before_review_zh_1280.png`、线上 `p12_audit/shots_live/p25_live_cost_before_review_zh_1280.png`。
 - 回退：上一版 `093180ec58`；仅改 `src/assets/owner-b159195d.html` 的 section 顺序（+测试/README）。
 
+### P26 人工审核区三语化（按统计页面所选语言 RU / EN / 中文）
+
+- 用户要求：人工审核区内容翻译为统计网页所选语言。原来看板只翻译了按钮/标签，活动标题、证据、what、字段值仍是俄文。
+- 三语数据（`docs/audit-review.json` + `src/audit_review_i18n.json`，由 `tools/translate_audit_review.py` 生成）：
+  - **标题**：直接复用站点已有的 zh/en 译文（39 待复核 + 36 已应用，全部命中；不额外编造）；
+  - **what / evidence / 当前值→建议值 / 已应用新值 / 城市**：DeepSeek Flash 将 118 条唯一俄文字符串译为中文与英文（105 + 13 城名 = 118；11 次调用、16,716 tokens、¥0.0465；今日总成本 ¥0.3844，月累计 ¥0.6344，预算仍充足）；
+  - 中文/英文下证据显示**译文**，并提供折叠的「俄语原文 / Russian original」对照（证据核验用）；俄语界面直接用原文，不重复折叠；
+  - 日期按语言格式化（`2026年12月24日` / `December 24, 2026` / `24 декабря 2026 г.`）；分类值用站点分类名（`节庆 → 其他` / `Festival → Other` / `Фестиваль → Другое`）；`is_free` 也本地化；
+  - 已应用 36 条表格的标题/日期/新值同步本地化；统计卡文案优化（「已应用活动 · 59 字段」）。
+- 语言切换：使用看板顶部 RU/EN/中文 按钮即可，整块审核区（含证据、字段值、日期、已应用表）随页面语言切换；决定(localStorage)/筛选/导出保持不变。
+- 测试：`test_p26.py` 2/2（39+36 i18n 完整性、zh/en 文本、抽查语义、成本账本）；`_cdp_p26_test.js` 8/8（中文/English/Русский 真实切换、日期/城市/分类/证据/原文对照、已应用表、390、0 JS 错）；回归 P24 8/8、P25 3/3、P18 13/13、P19 10/10、P17 6/6；unit 全过。
+- 截图 `p12_audit/shots/p26_review_zh_1280.png`、`p26_review_en_1280.png`、`p26_review_zh_390.png`；线上 `p12_audit/shots_live/p26_live_review_zh_1280.png`。
+- 回退：上一版 `d847d1ff60`。
+
 ---
 
 ## 一、怎么用
