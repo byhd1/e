@@ -90,7 +90,7 @@ def test_p15_built_budget_ui_and_enrichment_applied():
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     price_n = sum(1 for e in ev if e.get("p")); time_n = sum(1 for e in ev if e.get("tm"))
     assert price_n >= 345, price_n      # P0 首批：309→354（BGM/Puppet Ticketpro 场馆页 + TSKA 详情页）
-    assert time_n >= 450, time_n
+    assert time_n >= 443, time_n
     # 抽样校验：tska 详情价；BGM/Puppet 场馆页价
     assert any(e.get("p") == "40.00–45.00 BYN" for e in ev)
     assert any("молодежный театр" in (e.get("s") or "").lower() and (e.get("p") or "").startswith("от ") for e in ev)

@@ -81,11 +81,11 @@ def test_p17_built_quality_dashboard_and_llm_state():
     if not qp.exists():
         return
     q = json.loads(qp.read_text(encoding="utf-8"))
-    assert q["events"] == 630
+    assert q["events"] == 623
     cov = q["coverage"]
-    assert cov["time"]["n"] == 450 and cov["time"]["target"] == 90.0
-    assert cov["price"]["n"] == 415 and cov["price"]["target"] == 85.0
-    assert cov["venue"]["n"] >= 596 and cov["address"]["n"] >= 602
+    assert cov["time"]["n"] == 443 and cov["time"]["target"] == 90.0
+    assert cov["price"]["n"] == 413 and cov["price"]["target"] == 85.0
+    assert cov["venue"]["n"] == 601 and cov["address"]["n"] == 605
     assert cov["venue"]["target"] == 97.0 and cov["address"]["target"] == 98.0
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37 and any(x["source_id"] == "mdrama-by" for x in q["sources"]["failed"])
     assert q["llm"]["calls_today"] >= 22 and q["llm"]["cost_cny_today"] > 0

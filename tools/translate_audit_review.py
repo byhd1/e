@@ -67,13 +67,19 @@ def main():
     m = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
     ev = {e["id"]: e for e in json.loads(m.group(1))}
     cache = _load(CACHE, {})
+    # P27：pending 仅剩未决项；已复核/隐藏项仍保留 i18n，便于重跑翻译时不丢内容
+    _seen_ids = set()
+    all_pending = []
+    for _x in (review.get("pending") or []) + (review.get("resolved") or []) + (review.get("hidden") or []):
+        if _x.get("id") not in _seen_ids:
+            _seen_ids.add(_x.get("id")); all_pending.append(_x)
 
     # 1) 收集需要 LLM 翻译的字符串（不含站点已有标题翻译；分类/日期/布尔由前端本地化）
     need = set()
     def add(s):
         if isinstance(s, str) and s and CYR.search(s):
             need.add(s)
-    for x in review.get("pending", []):
+    for x in all_pending:
         add(x.get("what")); add(x.get("evidence"))
         add(x.get("city"))
         for f, v in (x.get("suggested") or {}).items():
@@ -88,7 +94,7 @@ def main():
             if f in TEXT_FIELDS and f != "title":
                 add(v)
     # 标题缺失站点翻译时也加入 LLM
-    for coll in (review.get("pending", []), review.get("applied", [])):
+    for coll in (all_pending, review.get("applied", [])):
         for x in coll:
             tl = (ev.get(x["id"], {}).get("tl") or {})
             if not tl.get("zh") or not tl.get("en"):
@@ -150,7 +156,7 @@ def main():
         return out
 
     pending_i18n = {}
-    for x in review.get("pending", []):
+    for x in all_pending:
         tt = title_for(x["id"], x.get("title"))
         ct_src = x.get("city") or ""; ctv = tr(ct_src)
         ct = {"zh": ctv["zh"], "en": ctv["en"]} if ctv else {"zh": ct_src, "en": ct_src}

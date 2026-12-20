@@ -1584,6 +1584,10 @@ def build(cfg):
         _n_ov = _apply_final(events)
         if _n_ov:
             util.log(f"展示覆盖（P21/P22 核实字段）：{_n_ov} 条活动")
+        _hidden = [e for e in events if e.get("_hidden")]
+        if _hidden:
+            events = [e for e in events if not e.get("_hidden")]
+            util.log(f"人工审核移出活动：{len(_hidden)} 条（P27；保留原始记录，可恢复）")
     except Exception as _e:  # noqa: BLE001
         util.log(f"展示覆盖跳过：{_e}")
     out = build_site.render(cfg, events, st.sources_meta(), infos,

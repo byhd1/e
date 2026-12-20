@@ -18,7 +18,7 @@ for (let i = 0; i < 330; i++) { const ok = await ev("(function(){var d=document.
 await sleep(500);
 const R = await ev("(function(){var p=function(id){var e=document.getElementById(id);if(!e)return null;var r=e.getBoundingClientRect();return {y:Math.round(r.top+scrollY),h:Math.round(r.height)};};var q=p('qualityTitle'),c=p('costTitle'),a=p('auditReviewTitle'),t=p('tblTitle');return {q:q,c:c,a:a,t:t,auditItems:document.querySelectorAll('.audit-item').length,costStats:(document.getElementById('costStats')||{}).textContent.replace(/\\s+/g,' ').trim().slice(0,220),budgetTop:(document.getElementById('budgetTop')||{}).textContent||'',costRows:document.querySelectorAll('#costDays tr').length};})()");
 const okOrder = !!(R.q && R.c && R.a && R.t && R.q.y < R.c.y && R.c.y < R.a.y && R.a.y < R.t.y);
-check("P25 版块顺序：数据质量 → 运营成本 → 人工审核 → 月度归档（成本不再在 39 条审核下面）", okOrder && R.auditItems === 39, JSON.stringify({ q: R.q && R.q.y, cost: R.c && R.c.y, audit: R.a && R.a.y, monthly: R.t && R.t.y, auditItems: R.auditItems }));
+check("P25 版块顺序：数据质量 → 运营成本 → 人工审核 → 月度归档（成本在人工审核之前）", okOrder && R.auditItems === 3, JSON.stringify({ q: R.q && R.q.y, cost: R.c && R.c.y, audit: R.a && R.a.y, monthly: R.t && R.t.y, auditItems: R.auditItems }));
 check("P25 运营成本数据正常渲染：预算条 + 成本卡 + 每日明细", (R.budgetTop || "").includes("今日预算") && (R.costStats || "").length > 20 && R.costRows >= 2, JSON.stringify({ budgetTop: R.budgetTop, costStats: R.costStats, costRows: R.costRows }).slice(0, 420));
 await ev("(function(){var e=document.getElementById('costTitle');if(e)e.scrollIntoView({block:'start'});window.scrollBy(0,-12);return true;})()"); await sleep(450); await shot("p25_cost_before_review_zh_1280.png");
 check("P25 全程无 JS 异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));

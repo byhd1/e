@@ -16,12 +16,12 @@ def test_p23_f_type_and_buckets():
     assert rows[0]["is_free"] == 0 and isinstance(rows[0]["is_free"], int) and not isinstance(rows[0]["is_free"], bool)
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 630
+    assert len(ev) == 623
     bad = [e["id"] for e in ev if isinstance(e.get("f"), bool) or e.get("f") not in (0, 1, None)]
     assert not bad, bad[:5]
     from collections import Counter
     c = Counter(str(e.get("f")) for e in ev)
-    assert c["0"] == 591 and c["1"] == 21 and c["None"] == 18 and sum(c.values()) == 630, c
+    assert c["0"] == 589 and c["1"] == 21 and c["None"] == 13 and sum(c.values()) == 623, c
     x = next(e for e in ev if e["id"] == "52f853e465ebf2883a1d")
     assert x["f"] == 0 and isinstance(x["f"], int) and x["p"] == ""
     # 事件仍然存在（标题/展期未变）

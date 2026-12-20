@@ -58,7 +58,7 @@ def test_p16_built_brest_and_overall_price_coverage():
     assert any(e["p"] == "20.00 BYN" for e in brest) and any("–" in e["p"] and e["p"].endswith("BYN") for e in brest)
     price_n = sum(1 for e in ev if e.get("p")); time_n = sum(1 for e in ev if e.get("tm"))
     assert price_n >= 410, price_n       # 309 → 354 (P15) → 415 (P16)
-    assert time_n >= 450, time_n
+    assert time_n >= 443, time_n
     # 其余来源仍保留、无回归
     assert any(e.get("p") == "40.00–45.00 BYN" for e in ev)   # tska
     assert any(e.get("p") == "от 39,50" for e in ev)          # BGM/Puppet ticketpro

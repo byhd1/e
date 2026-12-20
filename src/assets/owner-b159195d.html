@@ -777,9 +777,9 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   // P24：人工审核区（本区文案按当前语言直接输出，不依赖 i18n 翻译层；活动标题/证据保留俄文原文）
   var AL = {
-    zh: {title:"人工审核 · 活动", sub:"P22 用 DeepSeek 审核了全部 630 个活动；59 项高置信修正已应用，以下 39 条留人工确认（疑似非活动/重复/多次场次/分类冲突/汇总帖/低置信）。逐条选择决定；决定只保存在本机浏览器，导出后交回即可应用到线上。", updated:"审核数据", audited:"已审核", applied:"已应用活动", appliedFields:"已应用活动 · {m} 字段", pending:"待人工复核", lowconf:"低置信建议", all:"全部", approve:"采纳建议", reject:"保持原样", hold:"待定", decided:"已决定 {n}/39", clear:"清除本机决定", exportJson:"导出复核结果 JSON", exportCsv:"导出待复核 CSV", exportNote:"导出包含每条决定与建议；当前页面不会直接改动线上活动。", evidence:"原文依据（已译）", origin:"俄语原文", confidence:"置信度", source:"原文 ↗", nodata:"当前分类没有待复核项。", unavailable:"审核数据暂不可用，请稍后刷新。", appliedTitle:"已应用修正（{n} 个活动 / {m} 个字段）", appliedColTitle:"活动", appliedColDate:"日期", appliedColFields:"改动字段", appliedColChanges:"新值", report:"审核报告 ↗", audit:"审核原始 findings（JSON）↗", overrides:"已应用 overrides（JSON）↗", free:"免费", paid:"收费", unspec:"未标注", fieldTitle:"标题", appliedValues:"新值", noDec:"未决定"},
-    en: {title:"Manual review · events", sub:"P22 audited all 630 events with DeepSeek. 59 high-confidence corrections are applied; 39 items need human review (suspected non-events / duplicates / multi-session / category conflicts / roundups / low confidence). Record decisions below; they stay in this browser only. Export and send them back to apply online.", updated:"Audit data", audited:"Audited", applied:"Corrections applied", appliedFields:"Applied events · {m} fields", pending:"Pending review", lowconf:"Low-confidence suggestions", all:"All", approve:"Accept suggestion", reject:"Keep as is", hold:"Undecided", decided:"Decided {n}/39", clear:"Clear local decisions", exportJson:"Export decisions JSON", exportCsv:"Export pending CSV", exportNote:"The export contains each decision and suggestion; this page does not change the live site by itself.", evidence:"Evidence (translated)", origin:"Russian original", confidence:"Confidence", source:"Source ↗", nodata:"No pending items in this category.", unavailable:"Audit data is unavailable; please refresh later.", appliedTitle:"Applied corrections ({n} events / {m} fields)", appliedColTitle:"Event", appliedColDate:"Date", appliedColFields:"Changed fields", appliedColChanges:"New value", report:"Audit report ↗", audit:"Raw audit findings (JSON) ↗", overrides:"Applied overrides (JSON) ↗", free:"Free", paid:"Paid", unspec:"Unspecified", fieldTitle:"Title", appliedValues:"New value", noDec:"undecided"},
-    ru: {title:"Ручная проверка · события", sub:"P22: DeepSeek проверил все 630 событий. 59 уверенных исправлений применены; 39 пунктов требуют ручной проверки (возможные не-события / дубли / несколько сеансов / конфликт категорий / сводные посты / низкая уверенность). Отметьте решения ниже — они хранятся только в этом браузере; экспортируйте и пришлите, чтобы применить на сайте.", updated:"Данные аудита", audited:"Проверено", applied:"Применено исправлений", appliedFields:"Применено событий · {m} полей", pending:"Ждут проверки", lowconf:"Низкая уверенность", all:"Все", approve:"Принять совет", reject:"Оставить как есть", hold:"Отложить", decided:"Решено {n}/39", clear:"Сбросить локальные решения", exportJson:"Экспорт решений JSON", exportCsv:"Экспорт списка CSV", exportNote:"Экспорт содержит решения и рекомендации; сама страница не меняет сайт.", evidence:"Цитата из источника", origin:"Оригинал (рус.)", confidence:"Уверенность", source:"Источник ↗", nodata:"В этой категории нет пунктов.", unavailable:"Данные аудита недоступны; обновите позже.", appliedTitle:"Применённые исправления ({n} событий / {m} полей)", appliedColTitle:"Событие", appliedColDate:"Дата", appliedColFields:"Изменённые поля", appliedColChanges:"Новое значение", report:"Отчёт аудита ↗", audit:"Исходные findings (JSON) ↗", overrides:"Применённые overrides (JSON) ↗", free:"Бесплатно", paid:"Платно", unspec:"Не указано", fieldTitle:"Заголовок", appliedValues:"Новое значение", noDec:"не решено"}
+    zh: {title:"人工审核 · 活动", sub:"P22 用 DeepSeek 审核了全部 630 个活动。", updated:"审核数据", audited:"已审核", applied:"已应用活动", appliedFields:"已应用活动 · {m} 字段", resolved:"已复核", resolvedSub:"{a} 采纳 · {r} 保持", hidden:"已移出活动", pending:"待人工复核", lowconf:"低置信建议", all:"全部", approve:"采纳建议", reject:"保持原样", hold:"待定", decided:"已决定 {n}/{t}", clear:"清除本机决定", exportJson:"导出复核结果 JSON", exportCsv:"导出待复核 CSV", exportNote:"导出包含每条决定与建议；当前页面不会直接改动线上活动。", evidence:"原文依据（已译）", origin:"俄语原文", confidence:"置信度", source:"原文 ↗", nodata:"当前分类没有待复核项。", unavailable:"审核数据暂不可用，请稍后刷新。", appliedTitle:"自动应用修正（P22：{n} 个活动 / {m} 个字段）", appliedColTitle:"活动", appliedColDate:"日期", appliedColFields:"改动字段", appliedColChanges:"新值", resolvedTitle:"已复核记录（{n} 条：采纳 {a} · 保持原样 {r}）", colDecision:"决定", colResult:"处理结果", decisionApprove:"采纳", decisionReject:"保持原样", effectHidden:"已移出活动", effectApplied:"已应用字段", effectNoop:"无需改动", effectKept:"保持原样", report:"审核报告 ↗", audit:"审核原始 findings（JSON）↗", overrides:"已应用 overrides（JSON）↗", free:"免费", paid:"收费", unspec:"未标注", fieldTitle:"标题", appliedValues:"新值", noDec:"未决定"},
+    en: {title:"Manual review · events", sub:"P22 audited all 630 events with DeepSeek.", updated:"Audit data", audited:"Audited", applied:"Corrections applied", appliedFields:"Applied events · {m} fields", resolved:"Reviewed", resolvedSub:"{a} accepted · {r} kept", hidden:"Removed from events", pending:"Pending review", lowconf:"Low-confidence suggestions", all:"All", approve:"Accept suggestion", reject:"Keep as is", hold:"Undecided", decided:"Decided {n}/{t}", clear:"Clear local decisions", exportJson:"Export decisions JSON", exportCsv:"Export pending CSV", exportNote:"The export contains each decision and suggestion; this page does not change the live site by itself.", evidence:"Evidence (translated)", origin:"Russian original", confidence:"Confidence", source:"Source ↗", nodata:"No pending items in this category.", unavailable:"Audit data is unavailable; please refresh later.", appliedTitle:"Auto-applied corrections (P22: {n} events / {m} fields)", appliedColTitle:"Event", appliedColDate:"Date", appliedColFields:"Changed fields", appliedColChanges:"New value", resolvedTitle:"Reviewed record ({n} items: {a} accepted · {r} kept)", colDecision:"Decision", colResult:"Result", decisionApprove:"Accepted", decisionReject:"Kept as is", effectHidden:"Removed from events", effectApplied:"Fields applied", effectNoop:"No change needed", effectKept:"Kept as is", report:"Audit report ↗", audit:"Raw audit findings (JSON) ↗", overrides:"Applied overrides (JSON) ↗", free:"Free", paid:"Paid", unspec:"Unspecified", fieldTitle:"Title", appliedValues:"New value", noDec:"undecided"},
+    ru: {title:"Ручная проверка · события", sub:"P22: DeepSeek проверил все 630 событий.", updated:"Данные аудита", audited:"Проверено", applied:"Применено исправлений", appliedFields:"Применено событий · {m} полей", resolved:"Проверено вручную", resolvedSub:"{a} принято · {r} оставлено", hidden:"Убрано из событий", pending:"Ждут проверки", lowconf:"Низкая уверенность", all:"Все", approve:"Принять совет", reject:"Оставить как есть", hold:"Отложить", decided:"Решено {n}/{t}", clear:"Сбросить локальные решения", exportJson:"Экспорт решений JSON", exportCsv:"Экспорт списка CSV", exportNote:"Экспорт содержит решения и рекомендации; сама страница не меняет сайт.", evidence:"Цитата из источника", origin:"Оригинал (рус.)", confidence:"Уверенность", source:"Источник ↗", nodata:"В этой категории нет пунктов.", unavailable:"Данные аудита недоступны; обновите позже.", appliedTitle:"Применённые автоматически (P22: {n} событий / {m} полей)", appliedColTitle:"Событие", appliedColDate:"Дата", appliedColFields:"Изменённые поля", appliedColChanges:"Новое значение", resolvedTitle:"Проверенные записи ({n}: {a} принято · {r} оставлено)", colDecision:"Решение", colResult:"Результат", decisionApprove:"Принято", decisionReject:"Оставлено как есть", effectHidden:"Убрано из событий", effectApplied:"Поля применены", effectNoop:"Без изменений", effectKept:"Оставлено как есть", report:"Отчёт аудита ↗", audit:"Исходные findings (JSON) ↗", overrides:"Применённые overrides (JSON) ↗", free:"Бесплатно", paid:"Платно", unspec:"Не указано", fieldTitle:"Заголовок", appliedValues:"Новое значение", noDec:"не решено"}
   };
   var al = AL[window.__P12LANG] || AL.ru;
   var AF = {
@@ -1159,6 +1159,12 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if(m && m.changes && m.changes[field] !== undefined) return m.changes[field];
     return auditFmtVal(field, v);
   }
+  function auditSubText(S){
+    var l = window.__P12LANG || "ru", dc = S.decisions || {};
+    if(l === "zh") return "P22 用 DeepSeek 审核了全部 " + S.audited + " 个活动；已自动应用 " + S.applied_events + " 个活动 / " + S.applied_fields + " 字段，已复核 " + S.resolved + " 条（采纳 " + (dc.approve || 0) + " / 保持 " + (dc.reject || 0) + "），" + S.pending + " 条仍待定；" + S.hidden_events + " 条疑似非活动已移出活动列表，当前 " + S.events_now + " 个活动。";
+    if(l === "en") return "P22 audited all " + S.audited + " events with DeepSeek. Auto-applied " + S.applied_events + " events / " + S.applied_fields + " fields; " + S.resolved + " reviewed (" + (dc.approve || 0) + " accepted / " + (dc.reject || 0) + " kept); " + S.pending + " still pending; " + S.hidden_events + " suspected non-events removed, " + S.events_now + " events now live.";
+    return "P22: DeepSeek проверил все " + S.audited + " событий. Автоматически применено " + S.applied_events + " событий / " + S.applied_fields + " полей; проверено вручную " + S.resolved + " (" + (dc.approve || 0) + " принято / " + (dc.reject || 0) + " оставлено); ждут решения " + S.pending + "; убрано из событий " + S.hidden_events + "; сейчас " + S.events_now + " событий.";
+  }
   function auditSaveDec(){ try{ localStorage.setItem("p12audit_decisions_v1", JSON.stringify(auditDecisions)); }catch(e){} }
   function auditDownload(name, text, type){
     var blob = new Blob([text], {type: type || "application/json;charset=utf-8"});
@@ -1213,19 +1219,21 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     }
     if(stampEl) stampEl.textContent = al.updated + " · " + (A.updated_at || "").replace("T", " ").replace("Z", " UTC");
     var S = A.summary, pend = A.pending, bc = S.by_category || {};
+    if(subEl) subEl.textContent = auditSubText(S);
     var decided = pend.filter(function(x){ return !!auditDecisions[x.id]; }).length;
+    var dc = S.decisions || {};
     var h = '<div class="audit-stats">';
     h += '<div class="audit-stat"><b>' + esc(S.audited) + '</b><span>' + esc(al.audited) + '</span></div>';
-    h += '<div class="audit-stat"><b>' + esc(S.applied_events) + '</b><span>' + esc(al.appliedFields.replace("{m}", S.applied_fields)) + '</span></div>';
+    h += '<div class="audit-stat"><b>' + esc(S.resolved) + '</b><span>' + esc(al.resolved) + ' · ' + esc(al.resolvedSub.replace("{a}", dc.approve || 0).replace("{r}", dc.reject || 0)) + '</span></div>';
     h += '<div class="audit-stat"><b>' + esc(S.pending) + '</b><span>' + esc(al.pending) + '</span></div>';
-    h += '<div class="audit-stat"><b>' + esc(bc.lowconf || 0) + '</b><span>' + esc(al.lowconf) + '</span></div></div>';
+    h += '<div class="audit-stat"><b>' + esc(S.hidden_events || 0) + '</b><span>' + esc(al.hidden) + '</span></div></div>';
     h += '<div class="audit-chips"><button type="button" class="audit-chip' + (auditFilter === "all" ? " on" : "") + '" data-audit-filter="all">' + esc(al.all) + ' ' + pend.length + '</button>';
     AUDIT_CATS.forEach(function(c){
       var n = bc[c] || 0;
       if(n) h += '<button type="button" class="audit-chip' + (auditFilter === c ? " on" : "") + '" data-audit-filter="' + c + '">' + esc(ACAT[c] || c) + ' ' + n + '</button>';
     });
     h += '</div>';
-    h += '<div class="audit-actions"><span class="audit-meta" id="auditDecided">' + esc(al.decided.replace("{n}", decided)) + '</span>'
+    h += '<div class="audit-actions"><span class="audit-meta" id="auditDecided">' + esc(al.decided.replace("{n}", decided).replace("{t}", pend.length)) + '</span>'
        + '<button type="button" class="btn" id="auditExportJson">' + esc(al.exportJson) + '</button>'
        + '<button type="button" class="btn" id="auditExportCsv">' + esc(al.exportCsv) + '</button>'
        + '<button type="button" class="btn" id="auditClear">' + esc(al.clear) + '</button></div>';
@@ -1263,6 +1271,25 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
          + '<button type="button" class="audit-btn' + (dec === "hold" ? " on" : "") + '" data-audit-id="' + esc(x.id) + '" data-dec="hold">' + esc(al.hold) + '</button></div>';
       h += '</div>';
     });
+    // 已复核记录（36 条：采纳 25 / 保持 11；含已应用字段与移出活动）
+    var resolved = A.resolved || [];
+    h += '<details class="audit-applied audit-resolved"><summary>' + esc(al.resolvedTitle.replace("{n}", resolved.length).replace("{a}", dc.approve || 0).replace("{r}", dc.reject || 0)) + '</summary>'
+       + '<div class="tscroll"><table class="geotable"><thead><tr><th>' + esc(al.appliedColTitle) + '</th><th>' + esc(al.appliedColDate) + '</th><th>' + esc(al.colDecision) + '</th><th>' + esc(al.colResult) + '</th></tr></thead><tbody>';
+    resolved.forEach(function(x){
+      var resultHtml = "";
+      if(x.effect === "hidden") resultHtml = esc(al.effectHidden);
+      else if(x.effect === "applied"){
+        var parts = [];
+        (x.applied_fields || []).forEach(function(f){ parts.push((AF[f] || f) + ': ' + auditVal(x, f, "suggested", (x.suggested || {})[f])); });
+        resultHtml = esc(al.effectApplied) + ' — ' + esc(parts.join(" · "));
+      } else if(x.effect === "noop") resultHtml = esc(al.effectNoop);
+      else resultHtml = esc(al.effectKept);
+      var decLabel = x.decision === "approve" ? al.decisionApprove : al.decisionReject;
+      var rTitle = (x.effect === "applied" && (x.applied_fields || []).indexOf("title") >= 0)
+        ? auditVal(x, "title", "suggested", (x.suggested || {})["title"]) : auditText(x, "title", x.title);
+      h += '<tr data-audit-resolved="' + esc(x.id) + '"><td><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(rTitle) + '</a></td><td>' + esc(auditFmtDate(x.date || "")) + '</td><td>' + esc(decLabel) + '</td><td>' + resultHtml + '</td></tr>';
+    });
+    h += '</tbody></table></div></details>';
     h += '<details class="audit-applied"><summary>' + esc(al.appliedTitle.replace("{n}", S.applied_events).replace("{m}", S.applied_fields)) + '</summary>'
        + '<div class="tscroll"><table class="geotable"><thead><tr><th>' + esc(al.appliedColTitle) + '</th><th>' + esc(al.appliedColDate) + '</th><th>' + esc(al.appliedColFields) + '</th><th>' + esc(al.appliedColChanges) + '</th></tr></thead><tbody>';
     (A.applied || []).forEach(function(x){

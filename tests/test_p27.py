@@ -1,0 +1,87 @@
+# -*- coding: utf-8 -*-
+"""P27：按用户导出的人工审核决定执行——25 采纳 / 11 保持 / 2 待定 / 1 暂缓。
+- 7 条 approved 非活动移出活动列表（630→623），原始记录保留可恢复；
+- 16 个活动应用 20 个 approved 字段；
+- 3 条待定/暂缓保持原样，仍在审核区；36 条已复核（采纳25 / 保持11）。
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+sys.path.insert(0, str(ROOT))
+HIDDEN = ["199b0481536680c4624a", "6d69a7a3867c7a2a407d", "59ba2b7af9c966176a91", "c1f6a223346a11720e7f",
+          "3dc142f5f13afb7c8982", "4d87e49ffd440a365e2d", "848bdd8e393739f39b38"]
+
+
+def test_p27_decisions_and_built_site():
+    dec = json.loads((ROOT / "src" / "audit_decisions.json").read_text(encoding="utf-8"))
+    assert dec["counts"] == {"approve": 25, "undecided": 2, "reject": 11, "hold": 1}
+    assert set(dec["hidden_ids"]) == set(HIDDEN) and len(dec["approved_overrides"]) == 16
+    assert sum(len(v) for v in dec["approved_overrides"].values()) == 20
+    assert set(dec["unresolved_ids"]) == {"03441c1979d6c521ed5a", "34524f59c69713a1e40c", "7e54d7d7eb4aec60bc77"}
+    h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
+    by = {e["id"]: e for e in ev}
+    assert len(ev) == 623 and not any(i in by for i in HIDDEN)
+    # approved 字段
+    x = by["ad7126f46bb745bd53ae"]
+    assert x["t"] == "Рождественская ярмарка «Каляды над Дзвиной»" and x["oh"].startswith("Пн–Пт 16:00–21:00") and x["tl"]["zh"]
+    x = by["30158bf301c6275fa744"]
+    assert x["t"] == "Тайна Снежной Капибары" and x["cat"] == "kids" and x["tm"] == "11:00" and x["tl"]["zh"] == "雪地水豚之谜"
+    x = by["f782ef5337dd83b54242"]
+    assert x["t"] == "Дурак вашего мужа" and x["tl"]["zh"] == "您丈夫的傻瓜"
+    assert by["0f1b05db128065a4cb9e"]["cat"] == "other"
+    assert by["8a73e9751de99f0f5855"]["tm"] == "14:00"
+    x = by["e3d7299da01cf3118609"]; assert x["tm"] == "12:00" and x["a"] == "ул. Притыцкого, 146" and x["oh"] == "12:00–20:00"
+    for i, cat in [("dcf695b2e062b6fe6263", "concert"), ("8ee5fd5fce76727c8f7b", "concert"), ("1b37a70877ee78807bd7", "concert"),
+                   ("8453ff1e846edefa2e9f", "concert"), ("88beb4d46a58ec0cb455", "theater"), ("e8847f3c71077fa48c90", "show"),
+                   ("a081dbad91b201bb55e3", "theater"), ("c92458f0f8abba4433b1", "concert"), ("eb368cb8d08752b0ae40", "masterclass"),
+                   ("ceea3ccce74c17736dd8", "theater")]:
+        assert by[i]["cat"] == cat, (i, by[i]["cat"], cat)
+    # 未决/暂缓/拒绝保持原样
+    assert by["03441c1979d6c521ed5a"]["t"].startswith("Завтра на площади Победы")
+    assert by["34524f59c69713a1e40c"]["cat"] == "concert"      # hold: 不改 quiz
+    assert by["0f1b05db128065a4cb9e"]["cat"] == "other"       # approve → other
+    assert by["7e54d7d7eb4aec60bc77"]["v"] == "оздоровительный лагерь «Берёзка»"  # 旧值保留
+    assert by["8a9bea26bd089f99fbd9"]["d"] == "2026-12-25"     # reject: 不改
+    # 计数：623 = 免费21 + 收费589 + 未标注13
+    from collections import Counter
+    c = Counter(str(e.get("f")) for e in ev); assert c == {"0": 589, "1": 21, "None": 13}, c
+    # 质量指标同步
+    q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
+    assert q["events"] == 623 and q["coverage"]["time"]["n"] == 443 and q["coverage"]["price"]["n"] == 413
+    assert q["coverage"]["venue"]["n"] == 601 and q["coverage"]["address"]["n"] == 605
+    # 代码钩子
+    eo = (ROOT / "src" / "event_overrides.py").read_text(encoding="utf-8")
+    assert "audit_decisions.json" in eo and "HIDDEN_IDS" in eo and "DECISION_OVERRIDES" in eo
+    pipe = (ROOT / "src" / "pipeline.py").read_text(encoding="utf-8")
+    assert "人工审核移出活动" in pipe and "_hidden" in pipe
+    # 审核区数据
+    a = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
+    assert a["summary"]["events_now"] == 623 and a["summary"]["pending"] == 3 and a["summary"]["resolved"] == 36
+    assert a["summary"]["hidden_events"] == 7 and a["summary"]["decision_applied_events"] == 16
+    assert {x["id"] for x in a["pending"]} == set(dec["unresolved_ids"])
+    # 成本账本：新增 21 次新标题翻译，今日总成本 ¥0.3914
+    oc = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
+    d20 = [d for d in oc["days"] if d["date"] == "2026-12-20"][0]
+    assert d20["deepseek"]["calls"] >= 156 and 0.38 <= d20["deepseek"]["cost_cny"] < 1.0
+
+
+def main():
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    failed = 0
+    for fn in tests:
+        try:
+            fn(); print(f"P27 PASS {fn.__name__}")
+        except Exception as e:  # noqa: BLE001
+            failed += 1; print(f"P27 FAIL {fn.__name__}: {e}")
+    print(f"P27 人工审核决定执行测试通过：{len(tests) - failed}/{len(tests)} 组")
+    if failed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

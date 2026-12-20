@@ -39,6 +39,22 @@ def _load_audit_overrides() -> dict:
 
 AUDIT_OVERRIDES = _load_audit_overrides()
 
+_DEC_PATH = Path(__file__).with_name("audit_decisions.json")
+
+
+def _load_decisions() -> dict:
+    """P27：人工审核导出结果 → 采纳字段 + 移出活动（hidden）清单。"""
+    try:
+        a = json.loads(_DEC_PATH.read_text(encoding="utf-8"))
+        return a if isinstance(a, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+_DEC = _load_decisions()
+DECISION_OVERRIDES = _DEC.get("approved_overrides") if isinstance(_DEC.get("approved_overrides"), dict) else {}
+HIDDEN_IDS = set(_DEC.get("hidden_ids") or [])
+
 
 def apply_overrides(events) -> int:
     """就地应用展示覆盖；返回命中条数。"""
@@ -47,13 +63,17 @@ def apply_overrides(events) -> int:
         eid = e.get("id")
         ov = OVERRIDES.get(eid)
         aov = AUDIT_OVERRIDES.get(eid)
-        if not ov and not aov:
+        dov = DECISION_OVERRIDES.get(eid)
+        hidden = eid in HIDDEN_IDS
+        if not ov and not aov and not dov and not hidden:
             continue
         merged = {}
         if ov:
             merged.update(ov)
         if aov:
             merged.update(aov)
+        if dov:
+            merged.update(dov)
         for k, v in merged.items():
             if k == "opening_hours_i18n":
                 e[k] = dict(v)
@@ -62,5 +82,7 @@ def apply_overrides(events) -> int:
                 e[k] = 1 if v else 0
             else:
                 e[k] = v
+        if hidden:
+            e["_hidden"] = True
         n += 1
     return n
