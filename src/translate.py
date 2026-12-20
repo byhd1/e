@@ -8,6 +8,7 @@
 import json
 import os
 import re
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -15,12 +16,31 @@ import urllib.request
 from . import util
 
 MYMEMORY_API = "https://api.mymemory.translated.net/get"
+
+# P28：预热/未来并行翻译时保护 USAGE 计数（避免 += 竞态导致成本少记）
+_USAGE_LOCK = threading.Lock()
+
+# P14：按次累计 DeepSeek API 返回的 token usage（供运营成本账本使用；进程内累计，run.py 结束时读取）
+USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0,
+         "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 0, "total_tokens": 0}
+
+
+def get_usage_totals():
+    return dict(USAGE)
+
+
+def reset_usage():
+    for _k in USAGE:
+        USAGE[_k] = 0
 LANG_NAMES = {
-    "zh-CN": "Simplified Chinese",
-    "zh": "Simplified Chinese",
+    "ru": "Russian",
+    "be": "Belarusian",
     "en": "English",
     "hi": "Hindi",
+    "zh-CN": "Simplified Chinese",
+    "zh": "Simplified Chinese",
     "si": "Sinhala",
+    "ta": "Tamil",
     "bn": "Bengali",
     "ar": "Arabic",
     "fr": "French",
@@ -29,22 +49,67 @@ LANG_NAMES = {
     "kk": "Kazakh",
     "ko": "Korean",
     "lt": "Lithuanian",
-    "dv": "Dhivehi (Maldivian)",
+    "dv": "Dhivehi",
     "mn": "Mongolian",
     "ur": "Urdu",
     "tk": "Turkmen",
     "tr": "Turkish",
     "uz": "Uzbek",
     "uk": "Ukrainian",
-    "ru": "Russian",
-    "be": "Belarusian",
-    "ta": "Tamil",
-    "be": "Belarusian",
+    "sq": "Albanian",
+    "hy": "Armenian",
+    "az": "Azerbaijani",
+    "bs": "Bosnian",
+    "bg": "Bulgarian",
+    "ca": "Catalan",
+    "hr": "Croatian",
+    "cs": "Czech",
+    "da": "Danish",
+    "nl": "Dutch",
+    "et": "Estonian",
+    "fo": "Faroese",
+    "fi": "Finnish",
+    "gl": "Galician",
+    "ka": "Georgian",
     "de": "German",
-    "es": "Spanish",
+    "el": "Greek",
+    "kl": "Greenlandic",
+    "hu": "Hungarian",
+    "is": "Icelandic",
+    "ga": "Irish",
     "it": "Italian",
-    "ja": "Japanese",
+    "lv": "Latvian",
+    "lb": "Luxembourgish",
+    "mk": "Macedonian",
+    "mt": "Maltese",
+    "cnr": "Montenegrin",
+    "se": "Northern Sami",
+    "no": "Norwegian",
     "pl": "Polish",
+    "pt": "Portuguese",
+    "ro": "Romanian",
+    "rm": "Romansh",
+    "gd": "Scottish Gaelic",
+    "sr": "Serbian",
+    "sk": "Slovak",
+    "sl": "Slovenian",
+    "es": "Spanish",
+    "sv": "Swedish",
+    "cy": "Welsh",
+    "eu": "Basque",
+    "ky": "Kyrgyz",
+    "tg": "Tajik",
+    "kaa": "Karakalpak",
+    "ms": "Malay",
+    "id": "Indonesian",
+    "th": "Thai",
+    "vi": "Vietnamese",
+    "km": "Khmer",
+    "lo": "Lao",
+    "my": "Burmese",
+    "fil": "Filipino",
+    "tet": "Tetum",
+    "ja": "Japanese",
 }
 
 
@@ -119,13 +184,24 @@ class Translator:
         })
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8", "replace"))
+        try:
+            _u = data.get("usage") or {}
+            with _USAGE_LOCK:
+                USAGE["calls"] += 1
+                for _k in ("prompt_tokens", "completion_tokens", "prompt_cache_hit_tokens",
+                           "prompt_cache_miss_tokens", "total_tokens"):
+                    USAGE[_k] += int(_u.get(_k) or 0)
+        except Exception:  # noqa: BLE001
+            pass
         return data["choices"][0]["message"]["content"]
 
     def _ds_translate_batch(self, texts, lang):
         lang_name = LANG_NAMES.get(lang, lang)
         system = (
-            f"You are a professional translator. Translate each Russian text into {lang_name}. "
-            "Keep event/venue names, numbers, dates and prices accurate. "
+            f"You are a professional translator. Translate each text (English or Russian) into {lang_name}. "
+            "Use the target language's standard native script, spelling and natural grammar; "
+            "translate UI labels and ordinary words. Do not leave source-language text untranslated, "
+            "except proper names, numbers, dates and prices. Keep event/venue names, numbers, dates and prices accurate. "
             "Return ONLY a JSON object of the form "
             '{"translations": ["...", "..."]} with exactly the same number of items '
             "and the same order as the input. No explanations."

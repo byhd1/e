@@ -1,0 +1,615 @@
+{
+ "updated": "2026-12-20",
+ "count": 76,
+ "note": "P28 language catalog: base 22 + 54 new (41 Europe official/co-official/regional, 3 Central Asia, 9 Southeast Asia, 1 Japan; Korean ko already includes 조선말)",
+ "languages": [
+  {
+   "code": "ru",
+   "native": "Русский",
+   "en": "Russian",
+   "zh": "俄语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "be",
+   "native": "Беларуская",
+   "en": "Belarusian",
+   "zh": "白俄罗斯语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "en",
+   "native": "English",
+   "en": "English",
+   "zh": "英语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "hi",
+   "native": "हिन्दी",
+   "en": "Hindi",
+   "zh": "印地语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "zh",
+   "native": "中文",
+   "en": "Chinese",
+   "zh": "中文",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "si",
+   "native": "සිංහල",
+   "en": "Sinhala",
+   "zh": "僧伽罗语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "ta",
+   "native": "தமிழ்",
+   "en": "Tamil",
+   "zh": "泰米尔语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "bn",
+   "native": "বাংলা",
+   "en": "Bengali",
+   "zh": "孟加拉语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "ar",
+   "native": "العربية",
+   "en": "Arabic",
+   "zh": "阿拉伯语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "fr",
+   "native": "Français",
+   "en": "French",
+   "zh": "法语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "he",
+   "native": "עברית",
+   "en": "Hebrew",
+   "zh": "希伯来语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "fa",
+   "native": "فارسی",
+   "en": "Persian",
+   "zh": "波斯语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "kk",
+   "native": "Қазақша",
+   "en": "Kazakh",
+   "zh": "哈萨克语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "ko",
+   "native": "한국어 · 조선말",
+   "en": "Korean",
+   "zh": "韩语 / 朝鲜语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "lt",
+   "native": "Lietuvių",
+   "en": "Lithuanian",
+   "zh": "立陶宛语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "dv",
+   "native": "ދިވެހި",
+   "en": "Dhivehi",
+   "zh": "迪维希语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "mn",
+   "native": "Монгол",
+   "en": "Mongolian",
+   "zh": "蒙古语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "ur",
+   "native": "اردو",
+   "en": "Urdu",
+   "zh": "乌尔都语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "tk",
+   "native": "Türkmençe",
+   "en": "Turkmen",
+   "zh": "土库曼语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "tr",
+   "native": "Türkçe",
+   "en": "Turkish",
+   "zh": "土耳其语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "uz",
+   "native": "Oʻzbekcha",
+   "en": "Uzbek",
+   "zh": "乌兹别克语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "uk",
+   "native": "Українська",
+   "en": "Ukrainian",
+   "zh": "乌克兰语",
+   "region": "base",
+   "locale": null
+  },
+  {
+   "code": "sq",
+   "native": "Shqip",
+   "en": "Albanian",
+   "zh": "阿尔巴尼亚语",
+   "region": "europe",
+   "locale": "sq-AL"
+  },
+  {
+   "code": "hy",
+   "native": "Հայերեն",
+   "en": "Armenian",
+   "zh": "亚美尼亚语",
+   "region": "europe",
+   "locale": "hy-AM"
+  },
+  {
+   "code": "az",
+   "native": "Azərbaycanca",
+   "en": "Azerbaijani",
+   "zh": "阿塞拜疆语",
+   "region": "europe",
+   "locale": "az-AZ"
+  },
+  {
+   "code": "bs",
+   "native": "Bosanski",
+   "en": "Bosnian",
+   "zh": "波斯尼亚语",
+   "region": "europe",
+   "locale": "bs-BA"
+  },
+  {
+   "code": "bg",
+   "native": "Български",
+   "en": "Bulgarian",
+   "zh": "保加利亚语",
+   "region": "europe",
+   "locale": "bg-BG"
+  },
+  {
+   "code": "ca",
+   "native": "Català",
+   "en": "Catalan",
+   "zh": "加泰罗尼亚语",
+   "region": "europe",
+   "locale": "ca-ES"
+  },
+  {
+   "code": "hr",
+   "native": "Hrvatski",
+   "en": "Croatian",
+   "zh": "克罗地亚语",
+   "region": "europe",
+   "locale": "hr-HR"
+  },
+  {
+   "code": "cs",
+   "native": "Čeština",
+   "en": "Czech",
+   "zh": "捷克语",
+   "region": "europe",
+   "locale": "cs-CZ"
+  },
+  {
+   "code": "da",
+   "native": "Dansk",
+   "en": "Danish",
+   "zh": "丹麦语",
+   "region": "europe",
+   "locale": "da-DK"
+  },
+  {
+   "code": "nl",
+   "native": "Nederlands",
+   "en": "Dutch",
+   "zh": "荷兰语",
+   "region": "europe",
+   "locale": "nl-NL"
+  },
+  {
+   "code": "et",
+   "native": "Eesti",
+   "en": "Estonian",
+   "zh": "爱沙尼亚语",
+   "region": "europe",
+   "locale": "et-EE"
+  },
+  {
+   "code": "fo",
+   "native": "Føroyskt",
+   "en": "Faroese",
+   "zh": "法罗语",
+   "region": "europe",
+   "locale": "fo-FO"
+  },
+  {
+   "code": "fi",
+   "native": "Suomi",
+   "en": "Finnish",
+   "zh": "芬兰语",
+   "region": "europe",
+   "locale": "fi-FI"
+  },
+  {
+   "code": "gl",
+   "native": "Galego",
+   "en": "Galician",
+   "zh": "加利西亚语",
+   "region": "europe",
+   "locale": "gl-ES"
+  },
+  {
+   "code": "ka",
+   "native": "ქართული",
+   "en": "Georgian",
+   "zh": "格鲁吉亚语",
+   "region": "europe",
+   "locale": "ka-GE"
+  },
+  {
+   "code": "de",
+   "native": "Deutsch",
+   "en": "German",
+   "zh": "德语",
+   "region": "europe",
+   "locale": "de-DE"
+  },
+  {
+   "code": "el",
+   "native": "Ελληνικά",
+   "en": "Greek",
+   "zh": "希腊语",
+   "region": "europe",
+   "locale": "el-GR"
+  },
+  {
+   "code": "kl",
+   "native": "Kalaallisut",
+   "en": "Greenlandic",
+   "zh": "格陵兰语",
+   "region": "europe",
+   "locale": "kl-GL"
+  },
+  {
+   "code": "hu",
+   "native": "Magyar",
+   "en": "Hungarian",
+   "zh": "匈牙利语",
+   "region": "europe",
+   "locale": "hu-HU"
+  },
+  {
+   "code": "is",
+   "native": "Íslenska",
+   "en": "Icelandic",
+   "zh": "冰岛语",
+   "region": "europe",
+   "locale": "is-IS"
+  },
+  {
+   "code": "ga",
+   "native": "Gaeilge",
+   "en": "Irish",
+   "zh": "爱尔兰语",
+   "region": "europe",
+   "locale": "ga-IE"
+  },
+  {
+   "code": "it",
+   "native": "Italiano",
+   "en": "Italian",
+   "zh": "意大利语",
+   "region": "europe",
+   "locale": "it-IT"
+  },
+  {
+   "code": "lv",
+   "native": "Latviešu",
+   "en": "Latvian",
+   "zh": "拉脱维亚语",
+   "region": "europe",
+   "locale": "lv-LV"
+  },
+  {
+   "code": "lb",
+   "native": "Lëtzebuergesch",
+   "en": "Luxembourgish",
+   "zh": "卢森堡语",
+   "region": "europe",
+   "locale": "lb-LU"
+  },
+  {
+   "code": "mk",
+   "native": "Македонски",
+   "en": "Macedonian",
+   "zh": "马其顿语",
+   "region": "europe",
+   "locale": "mk-MK"
+  },
+  {
+   "code": "mt",
+   "native": "Malti",
+   "en": "Maltese",
+   "zh": "马耳他语",
+   "region": "europe",
+   "locale": "mt-MT"
+  },
+  {
+   "code": "cnr",
+   "native": "Crnogorski",
+   "en": "Montenegrin",
+   "zh": "黑山语",
+   "region": "europe",
+   "locale": "cnr-ME"
+  },
+  {
+   "code": "se",
+   "native": "Davvisámegiella",
+   "en": "Northern Sami",
+   "zh": "北萨米语",
+   "region": "europe",
+   "locale": "se-NO"
+  },
+  {
+   "code": "no",
+   "native": "Norsk",
+   "en": "Norwegian",
+   "zh": "挪威语",
+   "region": "europe",
+   "locale": "no-NO"
+  },
+  {
+   "code": "pl",
+   "native": "Polski",
+   "en": "Polish",
+   "zh": "波兰语",
+   "region": "europe",
+   "locale": "pl-PL"
+  },
+  {
+   "code": "pt",
+   "native": "Português",
+   "en": "Portuguese",
+   "zh": "葡萄牙语",
+   "region": "europe",
+   "locale": "pt-PT"
+  },
+  {
+   "code": "ro",
+   "native": "Română",
+   "en": "Romanian",
+   "zh": "罗马尼亚语",
+   "region": "europe",
+   "locale": "ro-RO"
+  },
+  {
+   "code": "rm",
+   "native": "Rumantsch",
+   "en": "Romansh",
+   "zh": "罗曼什语",
+   "region": "europe",
+   "locale": "rm-CH"
+  },
+  {
+   "code": "gd",
+   "native": "Gàidhlig",
+   "en": "Scottish Gaelic",
+   "zh": "苏格兰盖尔语",
+   "region": "europe",
+   "locale": "gd-GB"
+  },
+  {
+   "code": "sr",
+   "native": "Српски",
+   "en": "Serbian",
+   "zh": "塞尔维亚语",
+   "region": "europe",
+   "locale": "sr-RS"
+  },
+  {
+   "code": "sk",
+   "native": "Slovenčina",
+   "en": "Slovak",
+   "zh": "斯洛伐克语",
+   "region": "europe",
+   "locale": "sk-SK"
+  },
+  {
+   "code": "sl",
+   "native": "Slovenščina",
+   "en": "Slovenian",
+   "zh": "斯洛文尼亚语",
+   "region": "europe",
+   "locale": "sl-SI"
+  },
+  {
+   "code": "es",
+   "native": "Español",
+   "en": "Spanish",
+   "zh": "西班牙语",
+   "region": "europe",
+   "locale": "es-ES"
+  },
+  {
+   "code": "sv",
+   "native": "Svenska",
+   "en": "Swedish",
+   "zh": "瑞典语",
+   "region": "europe",
+   "locale": "sv-SE"
+  },
+  {
+   "code": "cy",
+   "native": "Cymraeg",
+   "en": "Welsh",
+   "zh": "威尔士语",
+   "region": "europe",
+   "locale": "cy-GB"
+  },
+  {
+   "code": "eu",
+   "native": "Euskara",
+   "en": "Basque",
+   "zh": "巴斯克语",
+   "region": "europe",
+   "locale": "eu-ES"
+  },
+  {
+   "code": "ky",
+   "native": "Кыргызча",
+   "en": "Kyrgyz",
+   "zh": "吉尔吉斯语",
+   "region": "central-asia",
+   "locale": "ky-KG"
+  },
+  {
+   "code": "tg",
+   "native": "Тоҷикӣ",
+   "en": "Tajik",
+   "zh": "塔吉克语",
+   "region": "central-asia",
+   "locale": "tg-TJ"
+  },
+  {
+   "code": "kaa",
+   "native": "Qaraqalpaqsha",
+   "en": "Karakalpak",
+   "zh": "卡拉卡尔帕克语",
+   "region": "central-asia",
+   "locale": null
+  },
+  {
+   "code": "ms",
+   "native": "Bahasa Melayu",
+   "en": "Malay",
+   "zh": "马来语",
+   "region": "southeast-asia",
+   "locale": "ms-MY"
+  },
+  {
+   "code": "id",
+   "native": "Bahasa Indonesia",
+   "en": "Indonesian",
+   "zh": "印度尼西亚语",
+   "region": "southeast-asia",
+   "locale": "id-ID"
+  },
+  {
+   "code": "th",
+   "native": "ไทย",
+   "en": "Thai",
+   "zh": "泰语",
+   "region": "southeast-asia",
+   "locale": "th-TH"
+  },
+  {
+   "code": "vi",
+   "native": "Tiếng Việt",
+   "en": "Vietnamese",
+   "zh": "越南语",
+   "region": "southeast-asia",
+   "locale": "vi-VN"
+  },
+  {
+   "code": "km",
+   "native": "ភាសាខ្មែរ",
+   "en": "Khmer",
+   "zh": "高棉语",
+   "region": "southeast-asia",
+   "locale": "km-KH"
+  },
+  {
+   "code": "lo",
+   "native": "ລາວ",
+   "en": "Lao",
+   "zh": "老挝语",
+   "region": "southeast-asia",
+   "locale": "lo-LA"
+  },
+  {
+   "code": "my",
+   "native": "မြန်မာ",
+   "en": "Burmese",
+   "zh": "缅甸语",
+   "region": "southeast-asia",
+   "locale": "my-MM-u-nu-latn"
+  },
+  {
+   "code": "fil",
+   "native": "Filipino",
+   "en": "Filipino",
+   "zh": "菲律宾语",
+   "region": "southeast-asia",
+   "locale": "fil-PH"
+  },
+  {
+   "code": "tet",
+   "native": "Tetun",
+   "en": "Tetum",
+   "zh": "德顿语",
+   "region": "southeast-asia",
+   "locale": null
+  },
+  {
+   "code": "ja",
+   "native": "日本語",
+   "en": "Japanese",
+   "zh": "日语",
+   "region": "east-asia",
+   "locale": "ja-JP"
+  }
+ ]
+}

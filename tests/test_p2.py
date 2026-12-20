@@ -11,7 +11,9 @@ REVIEW = json.loads((ROOT / "config" / "info_review.json").read_text(encoding="u
 OFFICIAL = json.loads((ROOT / "config" / "official_sources.json").read_text(encoding="utf-8"))
 SITE = ROOT / "site" / "index.html"
 P2_KEYS = ["editorialChecked", "scopeBelarus", "officialSourcesTitle", "officialSourcesIntro"]
-LANGS = ["zh", "en", "hi", "si", "bn", "ar", "fr", "he", "fa", "kk", "ko", "lt", "dv", "mn", "ur", "tk", "tr", "uz", "uk", "be", "ta"]
+CATALOG = json.loads((ROOT / "config" / "languages.json").read_text(encoding="utf-8"))["languages"]
+# P28：全部 75 个非俄语配置语种（zh-CN → zh）；原 21 + 新 54
+LANGS = [("zh" if x["code"] == "zh" else x["code"]) for x in CATALOG if x["code"] != "ru"]
 
 
 def _built():
@@ -93,10 +95,10 @@ def test_p2_ui_keys_all_languages():
     if not SITE.exists():
         return
     h, ev, infos, ui, cities = _built()
-    assert len(ui) == 17
+    assert len(ui) == 71, len(ui)  # P28：原 17 + 新 54
     for lg, obj in ui.items():
         s = obj.get("strings", {})
-        # P2 时 213 keys；P6 +5 → 218；P8 +5 → 223；P9 地图来源说明 +1 → 224
+        # P2 时 213 keys；P6 +5 → 218；P8 +5 → 223；P9 地图来源说明 +1 → 224（P28 不新增 key）
         assert len(s) == 224, f"{lg} keys={len(s)}"
         for k in P2_KEYS:
             assert s.get(k), f"{lg} 缺 {k}"

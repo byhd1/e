@@ -39,9 +39,9 @@ def test_p20_built_title_time_category_and_translations():
     assert x["t"] == OFFICIAL, x["t"]
     assert x["d"] == "2026-12-27" and x["sd"] == "2026-11-26" and x["tm"] == "", (x["d"], x["sd"], x["tm"])
     assert x["cat"] == "exhibition" and x["f"] == 0 and x["p"] == "", (x["cat"], x["f"], x["p"])
-    # 21 种语言全集、无空缺；中文/英文用官方标题的译文，不再是“明天17:00”
+    # P28：76 种语言全集（tl 不含源语言 ru，共 75 条译文）、无空缺；中文/英文用官方标题的译文，不再是“明天17:00”
     tl = x.get("tl") or {}
-    assert len(tl) == 21 and all(tl.values()), (len(tl), [k for k, v in tl.items() if not v])
+    assert len(tl) == 75 and all(tl.values()), (len(tl), [k for k, v in tl.items() if not v])
     assert "艺术博物馆" in tl["zh"] and "玩具" in tl["zh"] and "明天" not in tl["zh"] and "17:00" not in tl["zh"], tl["zh"]
     assert "Art Museum" in tl["en"] and "postcards" in tl["en"] and "Tomorrow" not in tl["en"], tl["en"]
     bad = [(k, v) for k, v in tl.items() if re.search(r"tomorrow|明日|明天|17[:.]00|завтра", v, re.I)]

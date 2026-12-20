@@ -113,13 +113,21 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     except Exception as e:  # noqa: BLE001
         util.log(f"翻译跳过：{e}")
 
-    # ---- 界面文字翻译（15 种新语言） ----
+    # ---- 界面文字翻译（P28：71 种生成语言；原有 17 + 新增 54） ----
     ui_i18n = {}
     try:
         from .translate import Translator
         tr = Translator(settings)
-        NEW_CODES = ["be", "ta", "bn", "ar", "fr", "he", "fa", "kk", "ko", "lt",
-                     "dv", "mn", "ur", "tk", "tr", "uz", "uk"]
+        NEW_CODES = [
+            "be", "ta", "bn", "ar", "fr", "he", "fa", "kk", "ko", "lt",
+            "dv", "mn", "ur", "tk", "tr", "uz", "uk", "sq", "hy", "az",
+            "bs", "bg", "ca", "hr", "cs", "da", "nl", "et", "fo", "fi",
+            "gl", "ka", "de", "el", "kl", "hu", "is", "ga", "it", "lv",
+            "lb", "mk", "mt", "cnr", "se", "no", "pl", "pt", "ro", "rm",
+            "gd", "sr", "sk", "sl", "es", "sv", "cy", "eu", "ky", "tg",
+            "kaa", "ms", "id", "th", "vi", "km", "lo", "my", "fil", "tet",
+            "ja",
+        ]
         UI_STRINGS = {
             "siteTitle": "Belarus Events Calendar",
             "subtitle": "Auto-aggregated from venue websites and public Telegram channels",

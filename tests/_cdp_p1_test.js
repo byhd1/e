@@ -32,10 +32,10 @@ await send("Page.reload"); await sleep(2300);
 const u2 = await ev("({search:location.search,lang:document.documentElement.lang,q:document.getElementById('q').value,cards:document.querySelectorAll('#list .card').length})");
     check("刷新后语言/搜索/筛选保持", u2.lang === "zh" && u2.q === "Новый год" && u2.cards >= 1, JSON.stringify(u2));
 
-// 2) 语言面板：22 个母语名称、搜索、键盘、焦点归还、记忆、上下文保留
+// 2) 语言面板：76 个母语名称、搜索、键盘、焦点归还、记忆、上下文保留（P28）
 await ev("document.getElementById('langBtn').click(); true"); await sleep(350);
 const lp = await ev("({hidden:document.getElementById('langPanel').hidden,count:document.querySelectorAll('.lang-option').length,focus:document.activeElement.id,aria:document.getElementById('langBtn').getAttribute('aria-label'),searchAria:document.getElementById('langSearch').getAttribute('aria-label'),flags:Array.from(document.querySelectorAll('.lang-option')).some(function(x){return /[\\u{1F1E6}-\\u{1F1FF}]{2}/u.test(x.textContent);})})");
-check("语言面板可搜索/母语名称/无国旗/22 种", !lp.hidden && lp.count === 22 && lp.focus === "langSearch" && lp.searchAria === "查找语言…" && !lp.flags, JSON.stringify(lp));
+check("语言面板可搜索/母语名称/无国旗/76 种", !lp.hidden && lp.count === 76 && lp.focus === "langSearch" && lp.searchAria === "查找语言…" && !lp.flags, JSON.stringify(lp));
 check("语言按钮 aria-label 本地化", lp.aria === "界面语言: 中文", lp.aria);
 await ev("(function(){var s=document.getElementById('langSearch'); s.value='中文'; s.dispatchEvent(new Event('input',{bubbles:true})); return true;})()"); await sleep(200);
 const filt = await ev("Array.from(document.querySelectorAll('.lang-option')).map(function(x){return x.getAttribute('data-lang');})");
@@ -117,7 +117,10 @@ const d2 = await nav("?x=2"); check("已记忆 zh 优先于浏览器 fr", d2.lan
 const d3 = await nav("?lang=ar&x=3"); check("URL ?lang=ar 优先于记忆 zh 并写入记忆", d3.lang === "ar" && d3.saved === "ar", JSON.stringify(d3));
 await override(["de-DE"]);
 await ev("try{localStorage.removeItem('be_lang_v2');}catch(e){}; true");
-const d4 = await nav("?x=4"); check("浏览器语言不支持 → ru", d4.lang === "ru", JSON.stringify(d4));
+const d3b = await nav("?x=3b"); check("P28 新增语言：浏览器 de-DE 自动识别 → de", d3b.lang === "de" && /lang=de/.test(d3b.search), JSON.stringify(d3b));
+await override(["eo-EO"]);
+await ev("try{localStorage.removeItem('be_lang_v2');}catch(e){}; true");
+const d4 = await nav("?x=4"); check("浏览器语言不支持（eo-EO）→ ru", d4.lang === "ru", JSON.stringify(d4));
 if (sid) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: sid });
 await go(390, 844, true, "?lang=ru"); await ev("try{localStorage.clear();}catch(e){}; true");
 

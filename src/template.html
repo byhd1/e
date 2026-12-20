@@ -1941,7 +1941,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     <div class="trip-links-wrap" id="tripLinksWrap">
       <div class="trip-links-head">
         <div class="trip-links-title"><span data-i18n="tripTools">Транспорт и бронирование</span></div>
-        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true"><span id="tripToolsToggleLabel">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
+        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true"><span id="tripToolsToggleLabel" data-i18n="tripToolsCollapse">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
       </div>
       <div id="tripLinks" class="quick-links trip-links"></div>
     </div>
@@ -3165,17 +3165,46 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     }
   };
 
+  // P28：76 种语言（原有 22 + 欧洲 41 / 中亚 3 / 东南亚 9 / 日本 1；韩语 ko 已含 조선말）。
+  // 字段：[代码, 母语名, 英文名(搜索用), 中文名(搜索用)]；面板/下拉显示母语名，搜索匹配 4 个字段。
   var LANG_LIST = [
-    ["ru","Русский"],["be","Беларуская"],["en","English"],["hi","हिन्दी"],
-    ["zh","中文"],["si","සිංහල"],["ta","தமிழ்"],
-    ["bn","বাংলা"],["ar","العربية"],["fr","Français"],["he","עברית"],["fa","فارسی"],
-    ["kk","Қазақша"],["ko","한국어"],["lt","Lietuvių"],["dv","ދިވެހި"],["mn","Монгол"],
-    ["ur","اردو"],["tk","Türkmençe"],["tr","Türkçe"],["uz","Oʻzbekcha"],["uk","Українська"]
+    // 原有 22 种（顺序不变）
+    ["ru","Русский","Russian","俄语"],["be","Беларуская","Belarusian","白俄罗斯语"],["en","English","English","英语"],
+    ["hi","हिन्दी","Hindi","印地语"],["zh","中文","Chinese","中文"],["si","සිංහල","Sinhala","僧伽罗语"],
+    ["ta","தமிழ்","Tamil","泰米尔语"],["bn","বাংলা","Bengali","孟加拉语"],["ar","العربية","Arabic","阿拉伯语"],
+    ["fr","Français","French","法语"],["he","עברית","Hebrew","希伯来语"],["fa","فارسی","Persian","波斯语"],
+    ["kk","Қазақша","Kazakh","哈萨克语"],["ko","한국어 · 조선말","Korean","韩语 / 朝鲜语"],["lt","Lietuvių","Lithuanian","立陶宛语"],
+    ["dv","ދިވެހި","Dhivehi","迪维希语"],["mn","Монгол","Mongolian","蒙古语"],["ur","اردو","Urdu","乌尔都语"],
+    ["tk","Türkmençe","Turkmen","土库曼语"],["tr","Türkçe","Turkish","土耳其语"],["uz","Oʻzbekcha","Uzbek","乌兹别克语"],
+    ["uk","Українська","Ukrainian","乌克兰语"],
+    // P28 欧洲 41 种（各国官方/共同官方 + 萨米/法罗/格陵兰区域语言）
+    ["sq","Shqip","Albanian","阿尔巴尼亚语"],["hy","Հայերեն","Armenian","亚美尼亚语"],["az","Azərbaycanca","Azerbaijani","阿塞拜疆语"],
+    ["bs","Bosanski","Bosnian","波斯尼亚语"],["bg","Български","Bulgarian","保加利亚语"],["ca","Català","Catalan","加泰罗尼亚语"],
+    ["hr","Hrvatski","Croatian","克罗地亚语"],["cs","Čeština","Czech","捷克语"],["da","Dansk","Danish","丹麦语"],
+    ["nl","Nederlands","Dutch","荷兰语"],["et","Eesti","Estonian","爱沙尼亚语"],["fo","Føroyskt","Faroese","法罗语"],
+    ["fi","Suomi","Finnish","芬兰语"],["gl","Galego","Galician","加利西亚语"],["ka","ქართული","Georgian","格鲁吉亚语"],
+    ["de","Deutsch","German","德语"],["el","Ελληνικά","Greek","希腊语"],["kl","Kalaallisut","Greenlandic","格陵兰语"],
+    ["hu","Magyar","Hungarian","匈牙利语"],["is","Íslenska","Icelandic","冰岛语"],["ga","Gaeilge","Irish","爱尔兰语"],
+    ["it","Italiano","Italian","意大利语"],["lv","Latviešu","Latvian","拉脱维亚语"],["lb","Lëtzebuergesch","Luxembourgish","卢森堡语"],
+    ["mk","Македонски","Macedonian","马其顿语"],["mt","Malti","Maltese","马耳他语"],["cnr","Crnogorski","Montenegrin","黑山语"],
+    ["se","Davvisámegiella","Northern Sami","北萨米语"],["no","Norsk","Norwegian","挪威语"],["pl","Polski","Polish","波兰语"],
+    ["pt","Português","Portuguese","葡萄牙语"],["ro","Română","Romanian","罗马尼亚语"],["rm","Rumantsch","Romansh","罗曼什语"],
+    ["gd","Gàidhlig","Scottish Gaelic","苏格兰盖尔语"],["sr","Српски","Serbian","塞尔维亚语"],["sk","Slovenčina","Slovak","斯洛伐克语"],
+    ["sl","Slovenščina","Slovenian","斯洛文尼亚语"],["es","Español","Spanish","西班牙语"],["sv","Svenska","Swedish","瑞典语"],
+    ["cy","Cymraeg","Welsh","威尔士语"],["eu","Euskara","Basque","巴斯克语"],
+    // P28 中亚 3 种（吉尔吉斯、塔吉克、卡拉卡尔帕克）
+    ["ky","Кыргызча","Kyrgyz","吉尔吉斯语"],["tg","Тоҷикӣ","Tajik","塔吉克语"],["kaa","Qaraqalpaqsha","Karakalpak","卡拉卡尔帕克语"],
+    // P28 东南亚 9 种（文莱/马来西亚、印尼、泰国、越南、柬埔寨、老挝、缅甸、菲律宾、东帝汶）
+    ["ms","Bahasa Melayu","Malay","马来语"],["id","Bahasa Indonesia","Indonesian","印度尼西亚语"],["th","ไทย","Thai","泰语"],
+    ["vi","Tiếng Việt","Vietnamese","越南语"],["km","ភាសាខ្មែរ","Khmer","高棉语"],["lo","ລາວ","Lao","老挝语"],
+    ["my","မြန်မာ","Burmese","缅甸语"],["fil","Filipino","Filipino","菲律宾语"],["tet","Tetun","Tetum","德顿语"],
+    // P28 东亚：日本（朝鲜语由原有 ko 覆盖）
+    ["ja","日本語","Japanese","日语"]
   ];
   // 新增语言：用构建时翻译好的界面文案合并；缺项回退英文
   var UI_I18N = JSON.parse(document.getElementById("ui-data").textContent || "{}");
   var RTL_LANGS = ["ar","he","fa","ur","dv"];
-  ["be","ta","bn","ar","fr","he","fa","kk","ko","lt","dv","mn","ur","tk","tr","uz","uk"].forEach(function(code){
+  Object.keys(UI_I18N).forEach(function(code){
     var u = UI_I18N[code];
     if(!u){ if(!DATA[code]) DATA[code] = DATA.en; return; }
     var base = {};
@@ -3195,13 +3224,15 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
   var CITY_I18N = JSON.parse(document.getElementById("cities-data").textContent || "{}");
 
   // =============================== P1-B 日期本地化 ===============================
-  // 17 个生成语种 + hi/si/en 等统一用 Intl（自然顺序/变格）；fa 强制公历；数字统一拉丁以与计数一致；
+  // P28 起 71 个生成语种 + hi/si/en 等统一用 Intl（自然顺序/变格）；fa 强制公历；数字统一拉丁以与计数一致；
   // si / dv 的 ICU 月份不理想/缺失 → 用本地月份模板（日在前），避免回退成中文/英文。
   var LOCALE_TAGS = {
     ru:"ru-RU", be:"be-BY", en:"en-US", hi:"hi-IN", zh:"zh-CN", ta:"ta-IN",
     bn:"bn-BD-u-nu-latn", ar:"ar-EG-u-nu-latn", fr:"fr-FR", he:"he-IL",
     fa:"fa-IR-u-ca-gregory-nu-latn", kk:"kk-KZ", ko:"ko-KR", lt:"lt-LT",
-    mn:"mn-MN", ur:"ur-PK-u-nu-latn", tk:"tk-TM", tr:"tr-TR", uz:"uz-UZ", uk:"uk-UA"
+    mn:"mn-MN", ur:"ur-PK-u-nu-latn", tk:"tk-TM", tr:"tr-TR", uz:"uz-UZ", uk:"uk-UA",
+    // P28 新增 52 个 ICU 可用的语种（kaa/tet 由下方本地月份覆盖）
+        sq:"sq-AL",     hy:"hy-AM",     az:"az-AZ",     bs:"bs-BA",     bg:"bg-BG",     ca:"ca-ES",     hr:"hr-HR",     cs:"cs-CZ",     da:"da-DK",     nl:"nl-NL",     et:"et-EE",     fo:"fo-FO",     fi:"fi-FI",     gl:"gl-ES",     ka:"ka-GE",     de:"de-DE",     el:"el-GR",     kl:"kl-GL",     hu:"hu-HU",     is:"is-IS",     ga:"ga-IE",     it:"it-IT",     lv:"lv-LV",     lb:"lb-LU",     mk:"mk-MK",     mt:"mt-MT",     cnr:"cnr-ME",     se:"se-NO",     no:"no-NO",     pl:"pl-PL",     pt:"pt-PT",     ro:"ro-RO",     rm:"rm-CH",     gd:"gd-GB",     sr:"sr-RS",     sk:"sk-SK",     sl:"sl-SI",     es:"es-ES",     sv:"sv-SE",     cy:"cy-GB",     eu:"eu-ES",     ky:"ky-KG",     tg:"tg-TJ",     ms:"ms-MY",     id:"id-ID",     th:"th-TH",     vi:"vi-VN",     km:"km-KH",     lo:"lo-LA",     my:"my-MM-u-nu-latn",     fil:"fil-PH",     ja:"ja-JP"
   };
   var QUALITY_LANGS = ["dv","kk","mn","be","uk"];
   (function setupDateFormats(){
@@ -3256,6 +3287,16 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
       };
     })(x.months, x.dayFirst);
     if(x.weekdays && x.weekdays.length === 7) DATA[code].weekdays = x.weekdays.slice();
+  });
+  // P28：Chrome 内置 ICU 实测缺少 sq/hy/fo/gl/ka/kl/is/ga/lb/mk/mt/se/rm/gd/cy/eu/ky/tg/km/lo/my，
+  // az/bs 的月份格式坏成 "M12 18"；kaa/tet 也无数据 → 统一用构建时翻译的月份/星期手动格式化。
+  var MANUAL_DATE_LANGS = ["kaa","tet","sq","hy","az","bs","fo","gl","ka","kl","is","ga","lb","mk","mt","se","rm","gd","cy","eu","ky","tg","km","lo","my"];
+  MANUAL_DATE_LANGS.forEach(function(code){
+    var u = UI_I18N[code];
+    if(!u || !DATA[code]) return;
+    var mm = u.months || [], ww = u.weekdays || [];
+    DATA[code].fmtDate = (function(months){ return function(d){ return d.getDate() + " " + (months[d.getMonth()] || (d.getMonth()+1)); }; })(mm);
+    if(ww.length === 7) DATA[code].weekdays = ww.slice();
   });
 
   var CAT_ORDER = ["concert","theater","exhibition","festival","fair","cinema","show",
@@ -4466,7 +4507,8 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     var html = "", matched = 0;
     LANG_LIST.forEach(function(pair){
       var code = pair[0], name = pair[1];
-      if(f && name.toLowerCase().indexOf(f) < 0 && code.indexOf(f) < 0) return;
+      var hay = (name + " " + (pair[2] || "") + " " + (pair[3] || "") + " " + code).toLowerCase();
+      if(f && hay.indexOf(f) < 0) return;
       matched++;
       var on = (code === LANG);
       html += '<button type="button" class="lang-option" role="option" data-lang="' + esc(code) + '" aria-selected="' + (on ? "true" : "false") + '" tabindex="' + (matched === 1 ? "0" : "-1") + '">'

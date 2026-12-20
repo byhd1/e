@@ -60,15 +60,16 @@ def test_p6_new_keys_in_build_ui():
     m = re.search(r'<script id="ui-data" type="application/json">(.*?)</script>', h, re.S)
     assert m
     ui = json.loads(m.group(1))
-    assert len(ui) == 17
+    assert len(ui) == 71, len(ui)  # P28
     for lg in ui:
         for k in NEW_KEYS:
             assert (ui[lg].get("strings") or {}).get(k), (lg, k)
     assert '<style id="p6">' in h and 'id="tripSearch"' in h and 'id="tripPicker"' in h
     assert 'tripPickMatches' in h
     raw = SITE.read_bytes()
-    assert len(raw) < 2_100_000
-    assert len(gzip.compress(raw, 9)) < 620_000  # P7 数据增长后由 560KB 调到 620KB
+    # P28：76 语种全量内嵌后预算上调（原 2.10MB / 620KB；实测 raw 4.24MB / gzip 1.43MB）
+    assert len(raw) < 4_500_000, len(raw)
+    assert len(gzip.compress(raw, 9)) < 1_500_000  # P28 由 620KB 调到 1.50MB
 
 
 def test_p6_keeps_prior_contracts():

@@ -22,13 +22,13 @@ def test_p22_audit_ledger_and_budget():
     assert d["calls"] == 63 and d["events"] == 630 and d["total_tokens"] == 180648
     assert abs(d["cost_cny"] - 0.1945) < 0.001, d["cost_cny"]
     assert all(f.get("evidence") and f.get("suggested") and 0 <= f.get("confidence", -1) <= 1 for f in a["findings"])
-    # 总成本已合并进今日账本（extraction 22 次 + audit 63 次 + 新标题翻译 42 次）
+    # 总成本已合并进今日账本（extraction 22 次 + audit 63 次 + 新标题翻译 42 次 + P28 翻译预热/探测 942 次）
     oc = json.loads((ROOT / "docs" / "ops-costs.json").read_text(encoding="utf-8"))
     d20 = [x for x in oc["days"] if x["date"] == "2026-12-20"][0]
-    assert d20["deepseek"]["calls"] >= 127 and d20["deepseek"]["total_tokens"] >= 250000
-    assert 0.30 <= d20["deepseek"]["cost_cny"] <= 1.0, d20["deepseek"]["cost_cny"]
+    assert d20["deepseek"]["calls"] >= 1101 and d20["deepseek"]["total_tokens"] >= 1553945
+    assert 3.80 <= d20["deepseek"]["cost_cny"] <= 4.50, d20["deepseek"]["cost_cny"]
     bs = oc["budget_status"]
-    assert bs["spent_today_cny"] < 1.0 and bs["optional_llm_allowed"] is True
+    assert bs["spent_today_cny"] <= oc["budget"]["daily_cny"] and bs["optional_llm_allowed"] is True
     assert oc["budget"]["daily_cny"] == 10.0 and oc["budget"]["monthly_cny"] == 300.0
 
 

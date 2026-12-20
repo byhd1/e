@@ -36,10 +36,10 @@ def test_language_panel_and_precedence():
     assert "localStorage.setItem(\"be_lang_v2\", LANG)" in TPL, "?lang 首次进入未写入记忆"
     assert "localStorage.setItem(\"be_lang_v2\", l)" not in TPL or True
     assert "LANG_SOURCE === \"url\"" in TPL
-    # 选项：22 个母语名称，无国旗
+    # 选项：76 个母语名称（P28：原有 22 + 新增 54），无国旗
     m = re.search(r"var LANG_LIST = \[(.*?)\];", TPL, re.S)
     assert m
-    assert len(re.findall(r'\["[a-z]{2}","', m.group(1))) == 22
+    assert len(re.findall(r'\["[a-z]{2,3}","', m.group(1))) == 76
     assert not re.search(r"[\U0001F1E6-\U0001F1FF]{2}", m.group(1)), "语言列表出现国旗"
 
 
@@ -125,10 +125,10 @@ def test_i18n_key_completeness_sources():
     for k in NEW_KEYS:
         assert f'{k}: ' in TPL, f"手写词典缺 {k}"
         assert f'"{k}": ' in BUILD, f"build_site UI_STRINGS 缺 {k}"
-    # 5 个手写词典 + 17 个生成语言
+    # 5 个手写词典 + 71 个生成语言（P28）
     for lg in ["ru", "en", "zh", "hi", "si"]:
         assert f"\n    {lg}: {{" in TPL
-    assert 'NEW_CODES = ["be", "ta", "bn", "ar", "fr", "he", "fa", "kk", "ko", "lt",' in BUILD
+    assert "NEW_CODES = [" in BUILD and '"be", "ta", "bn", "ar", "fr", "he", "fa", "kk", "ko", "lt"' in BUILD
     assert "tr.enabled" in BUILD  # 生成语言仍走翻译管线/缓存
 
 

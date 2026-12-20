@@ -103,7 +103,7 @@ def test_p9_attribution_and_i18n():
     if not SITE.exists():
         return  # CI 在生成 site 前先跑回归；构建产物相关断言在 run.py all 之后验证
     h, ev, infos, ui, rej = _built()
-    assert len(ui) == 17
+    assert len(ui) == 71, len(ui)  # P28
     for lg, obj in ui.items():
         s = obj.get("strings") or {}
         assert len(s) == 224, f"{lg} keys={len(s)}"
@@ -125,9 +125,10 @@ def test_p9_budget_and_p8_features_kept():
         return  # CI 生成 site 之前：跳过构建产物断言
     b = SITE.read_bytes()
     # P9 v4 地图 + P11 真实地标白模：raw 观察上限 2MB→2.10MB；gzip 仍守 620KB；DOM 守 15,200
-    assert len(b) < 2_100_000, len(b)
+    # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 4.50MB / 1.50MB
+    assert len(b) < 4_500_000, len(b)
     gz = len(gzip.compress(b, 9))
-    assert gz < 620_000, gz
+    assert gz < 1_500_000, gz
     h, ev, infos, ui, rej = _built()
     assert 600 <= len(ev) <= 700, len(ev)
     reviewed = [i for i in infos if i.get("checked")]

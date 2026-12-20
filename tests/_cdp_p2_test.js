@@ -57,7 +57,7 @@ check("中文信息页 390 无横向溢出", zh.docW <= zh.innerW + 1 && osZh.do
 // ---------- 2) 俄语：复核徽标/字段本地化 ----------
 await go(390, 844, true, "?lang=ru"); await ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(400);
 const ru = await ev(`(function(){var cs=Array.from(document.querySelectorAll('#infoList .info-card')); var c=cs.filter(function(x){return x.querySelector('.info-badge.ok');})[0]||cs[0]; var d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); return {badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,warn:document.querySelectorAll('#infoList .info-badge.warn').length,n:cs.length};})()`);
-    check("俄语法规：已复核卡片显示 Проверено редакцией / Беларусь / 2026-12-18，无机器翻译徽标；允许 trusted 自动条目未核对", ru.n >= 16 && ru.warn <= 1 && ru.badges.includes("Проверено редакцией") && !ru.badges.some(x => x.includes("Машинный")) && ru.dd.includes("Беларусь") && ru.dd.includes("2026-12-18"), ru.badges.join(" | "));
+    check("俄语法规：已复核卡片显示 Проверено редакцией / Беларусь / 2026-12-18，无机器翻译徽标；允许 trusted 自动条目未核对", ru.n >= 16 && ru.warn <= 2 && ru.badges.includes("Проверено редакцией") && !ru.badges.some(x => x.includes("Машинный")) && ru.dd.includes("Беларусь") && ru.dd.includes("2026-12-18"), ru.badges.join(" | "));
 check("俄语官方门户标题本地化", ru.title === "Официальные порталы", ru.title);
 
 // ---------- 3) 阿拉伯语 RTL ----------

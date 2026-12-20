@@ -64,10 +64,10 @@ def test_p27_decisions_and_built_site():
     assert a["summary"]["events_now"] == 623 and a["summary"]["pending"] == 3 and a["summary"]["resolved"] == 36
     assert a["summary"]["hidden_events"] == 7 and a["summary"]["decision_applied_events"] == 16
     assert {x["id"] for x in a["pending"]} == set(dec["unresolved_ids"])
-    # 成本账本：新增 21 次新标题翻译，今日总成本 ¥0.3914
+    # 成本账本：P27 新增 21 次新标题翻译；P28 计入预热/探测 942 次后，今日总成本 ¥3.8495
     oc = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
     d20 = [d for d in oc["days"] if d["date"] == "2026-12-20"][0]
-    assert d20["deepseek"]["calls"] >= 156 and 0.38 <= d20["deepseek"]["cost_cny"] < 1.0
+    assert d20["deepseek"]["calls"] >= 1101 and 3.80 <= d20["deepseek"]["cost_cny"] <= 4.50, d20["deepseek"]
 
 
 def main():

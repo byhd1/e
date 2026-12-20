@@ -42,13 +42,14 @@ def test_p8_built_i18n_and_budget():
         return
     raw = SITE.read_bytes()
     h = raw.decode("utf-8")
-    assert len(raw) < 2_100_000, f"index {len(raw)} B 超过 2.10MB"
-    assert len(gzip.compress(raw, 9)) < 620_000, f"gzip {len(gzip.compress(raw, 9))} 超过 620KB"
+    # P28：76 语种全量内嵌（原 2.10MB / 620KB → 4.50MB / 1.50MB；实测 raw 4.24MB / gzip 1.43MB）
+    assert len(raw) < 4_500_000, f"index {len(raw)} B 超过 4.50MB"
+    assert len(gzip.compress(raw, 9)) < 1_500_000, f"gzip {len(gzip.compress(raw, 9))} 超过 1.50MB"
     assert '<style id="p8">' in h and 'id="toTop"' in h
     m = re.search(r'<script id="ui-data" type="application/json">(.*?)</script>', h, re.S)
     assert m
     ui = json.loads(m.group(1))
-    assert len(ui) == 17, len(ui)
+    assert len(ui) == 71, len(ui)  # P28
     for lg, obj in ui.items():
         s = obj.get("strings", {})
         assert len(s) == 224, f"{lg} keys={len(s)}"

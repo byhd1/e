@@ -63,11 +63,11 @@ def test_p26_i18n_data():
     p = a["pending"][0]
     assert p["id"] == "03441c1979d6c521ed5a"
     assert "圣诞集市" in p["i18n"]["zh"]["title"] and "Christmas fair" in p["i18n"]["en"]["title"]
-    # 成本已记入今日账本（审核/翻译/新标题/审计）
+    # 成本已记入今日账本（审核/翻译/新标题/审计 + P28 翻译预热/探测 942 次）
     oc = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
     d20 = [d for d in oc["days"] if d["date"] == "2026-12-20"][0]
-    assert d20["deepseek"]["calls"] >= 156 and 0.38 <= d20["deepseek"]["cost_cny"] < 1.0, d20["deepseek"]
-    assert oc["budget_status"]["spent_today_cny"] < 1.0 and oc["budget_status"]["optional_llm_allowed"] is True
+    assert d20["deepseek"]["calls"] >= 1101 and 3.80 <= d20["deepseek"]["cost_cny"] <= 4.50, d20["deepseek"]
+    assert oc["budget_status"]["spent_today_cny"] <= oc["budget"]["daily_cny"] and oc["budget_status"]["optional_llm_allowed"] is True
 
 
 def test_p26_dashboard_support():
