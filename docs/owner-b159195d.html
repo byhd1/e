@@ -178,14 +178,6 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       </div>
     </section>
 
-    <section class="panel" aria-labelledby="auditReviewTitle">
-      <div class="ptop">
-        <div><h2 id="auditReviewTitle"></h2><div class="sub" id="auditReviewSub"></div></div>
-        <div class="acts"><span class="stamp" id="auditReviewStamp"></span></div>
-      </div>
-      <div id="auditReviewBody"><div class="audit-empty">…</div></div>
-    </section>
-
     <section class="panel" aria-labelledby="costTitle">
       <div class="ptop">
         <div><h2 id="costTitle">运营成本（活动网站 · 每日维护成本）</h2><div class="sub">GitHub Pages / Actions / Abacus 计数 = ¥0（公开仓库免费）；唯一变动项是 DeepSeek 翻译 token 费（2026-12-20 起按真实 usage；12-19 为估算）。不含 AI 改版/对话等一次性开发费与人工时间。</div></div>
@@ -212,6 +204,15 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
         </div>
       </div>
       <p class="costnotes" id="costNotes"><b>口径：</b>DeepSeek 按官方 Flash 现价（cache hit / miss / output）+ 峰谷时段 + 汇率 $1=¥7.2 估算，实际以 DeepSeek 平台账单为准；GitHub Actions 为公开仓库免费额度（分钟数仅记录资源用量，¥0）；GitHub Pages、Abacus、github.io 域名/HTTPS 均 ¥0。账本保存在 <code>docs/ops-costs.json</code>，随每小时自动更新写入并提交，保留全部历史（≥1 年、不裁剪）。<b>若仓库改私有 / 买自定义域名 / 流量超 GitHub Pages 免费额度，成本会变化</b>（当前不适用）。</p>
+    </section>
+
+    <!-- P25：人工审核区较长，放在运营成本之后，避免把成本压到很下面 -->
+    <section class="panel" aria-labelledby="auditReviewTitle">
+      <div class="ptop">
+        <div><h2 id="auditReviewTitle"></h2><div class="sub" id="auditReviewSub"></div></div>
+        <div class="acts"><span class="stamp" id="auditReviewStamp"></span></div>
+      </div>
+      <div id="auditReviewBody"><div class="audit-empty">…</div></div>
     </section>
 
     <div class="twocol">

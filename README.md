@@ -180,6 +180,13 @@
 - 测试：`test_p24.py` 2/2；`_cdp_p24_test.js` 8/8（加载/计数、分类筛选、决定/导出/清除、RU/EN 无中文、390）；P18 13/13、P19 10/10、P17 6/6 回归通过。截图 `p12_audit/shots/p24_review_zh_1280.png`、`p24_review_zh_390.png`、线上 `p12_audit/shots_live/p24_live_review_zh_1280.png`。
 - 回退：上一版 `fa8113d3b3`。
 
+### P25 版块顺序：运营成本移到人工审核之前
+
+- 用户反馈：「人工审核」39 条太长，往下划很久才找到「运营成本」。
+- 调整私密看板版块顺序：**数据质量 → 运营成本 → 人工审核 · 活动 → 月度归档 → 数据留存**（原为 数据质量 → 人工审核 → 运营成本）。成本区紧跟在数据质量之后，仍保留预算条/4 卡/每日明细/构成/CSV；人工审核区内容与功能不变。
+- 测试：`test_p25.py` 1/1（section 顺序 + docs/src/site 同步）；`_cdp_p25_test.js` 3/3（DOM Y 坐标顺序：质量 1330 < 成本 1917 < 人工审核 2572 < 月度归档；成本数据正常渲染；0 JS 错）；P24 8/8、P18 13/13、P19 10/10、P17 6/6 回归通过；截图 `p12_audit/shots/p25_cost_before_review_zh_1280.png`、线上 `p12_audit/shots_live/p25_live_cost_before_review_zh_1280.png`。
+- 回退：上一版 `093180ec58`；仅改 `src/assets/owner-b159195d.html` 的 section 顺序（+测试/README）。
+
 ---
 
 ## 一、怎么用
