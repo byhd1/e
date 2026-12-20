@@ -230,6 +230,19 @@
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
 
+### P29 视觉改版 · 首屏方向提案（3 个概念稿，2026-12-20）
+
+- 用户选定改版方向：**现有白俄罗斯活动日历改版；目标 = 品牌视觉升级与信任感；风格 = 编辑部日历风（纸张白底、强标题排版、少量高饱和点缀）；仅重做视觉，不改变现有功能与信息结构**。模型预算选项为「充足」，后续可接 GPT-6.3 Astra / Claude Fable 5.2 / Gemini 4 Neon；本环境当前仅配置 DeepSeek，按交接流程先用现有 DeepSeek Flash 出 3 个明显不同的首屏方向。
+- **线上预览（独立路径，不影响现网首页）**：<https://byhd1.github.io/e/p29/>。一页对照板 + 3 个可交互、可滚动的自包含样稿（1440 / 768 / 390 均检查）：
+  - **A · 晨刊 / УТРЕННИЙ ЛИСТ（报纸头版）** — 新闻纸白、油墨黑、报红；超粗宋体刊头、`83 今日` 头条、四格数据、红色专题条、三栏海报卡。`docs/p29/directions/a-utrennii-list.html`
+  - **B · 城市索引 / КУЛЬТУРНЫЙ ИНДЕКС（数据封面）** — 白、墨蓝、电光蓝、荧光黄绿；巨型无衬线标题 + 蓝色 83 数据面板 + 深蓝数据带 + 索引表格式活动行。`docs/p29/directions/b-index.html`
+  - **C · 周末副刊 / THE WEEKEND ISSUE（周末杂志）** — 奶油纸、森林绿、番茄橙、蜂蜜黄；原创 inline SVG 剪纸冬景封面（拱形相框、橙日、三栋小屋、松树、邮票、缎带）、8 瓣花符号、三色精选卡。`docs/p29/directions/c-weekend.html`
+- 三案使用同一批 2026-12-20 真实数据（**623 活动 / 今日 83 / 38 来源 / 37·38 在线 / 104 场新年专题 / 3 场真实活动**），为方便比较统一用中文展示；**仅视觉概念，不接搜索/筛选/行程/76 语种切换**。正式实施保留俄语默认、76 语种、RTL 与全部功能/信息结构。
+- 自包含资产：`p29_design/fonts/` 12 个 woff2 子集共 805,220 B（Noto Serif SC、Noto Sans SC、Playfair Display、Unbounded、Golos Text、Fraunces、IBM Plex Mono），生成脚本 `p29_design/tools/build_fonts.py`；`p29_design/assets/grain.png` 纸张颗粒；插画与符号均为 inline SVG，无外链图片/字体。
+- 验收（`p29_design/tools/capture.mjs` / `capture_hub.mjs`）：A 1440 `1425×1194`、768 `753×1985`、390 `390×2333`；B `1425×1486` / `753×2073` / `390×2268`；C `1425×1396` / `753×2097` / `390×2365`；对照板 `1425×3276` / `753×6055` / `390×6750`；全部 **overflow 0、JS errors 0**。首轮 favicon 404 已用 data URI 修复；`fontsNotLoaded` 仅为 CSS 中声明但当前页未用的字重/字体，不影响显示。选择按钮在 HTTPS 下复制选择文案；无剪贴板权限时回退为提示直接回复 A/B/C。
+- 文件：`p29_design/index.html`（对照板）、`p29_design/directions/`、`p29_design/shots/`、`p29_design/tools/`、`p29_design/fonts/`、`p29_design/assets/grain.png`；说明报告 [`p29_design/P29-首屏方向说明.md`](p29_design/P29-首屏方向说明.md)；发布脚本 `p29_design/publish_preview.py`。
+- 下一步：等用户选 A / B / C → 按所选方向出完整首页 1440 / 768 / 390 深化稿 → 确认后接入真实站点（保留 76 语种与全部功能）；付费模型如启用需先指导配置。**未改动生产 `src/`、`site/`、`config/` 或首页。**
+
 ---
 
 ## 一、怎么用

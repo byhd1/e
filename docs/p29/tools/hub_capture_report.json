@@ -1,0 +1,265 @@
+{
+  "390": {
+    "viewport": 390,
+    "docW": 390,
+    "docH": 6750,
+    "overflow": [],
+    "dirs": [
+      {
+        "id": "dir-a",
+        "x": 16,
+        "y": 563,
+        "w": 358,
+        "h": 751
+      },
+      {
+        "id": "dir-b",
+        "x": 16,
+        "y": 1340,
+        "w": 358,
+        "h": 771
+      },
+      {
+        "id": "dir-c",
+        "x": 16,
+        "y": 2137,
+        "w": 358,
+        "h": 771
+      }
+    ],
+    "images": [
+      {
+        "src": "shots/a_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/a_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/a_768.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/b_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/b_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/b_768.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/c_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/c_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/c_768.png",
+        "ok": false,
+        "nw": 0
+      }
+    ],
+    "fontStatus": [
+      "Playfair Display unloaded",
+      "Unbounded unloaded",
+      "IBM Plex Mono unloaded",
+      "IBM Plex Mono unloaded"
+    ],
+    "links": 26,
+    "buttons": 6,
+    "fullHeight": 6750,
+    "errors": []
+  },
+  "768": {
+    "viewport": 768,
+    "docW": 753,
+    "docH": 6055,
+    "overflow": [],
+    "dirs": [
+      {
+        "id": "dir-a",
+        "x": 24,
+        "y": 470,
+        "w": 705,
+        "h": 937
+      },
+      {
+        "id": "dir-b",
+        "x": 24,
+        "y": 1432,
+        "w": 705,
+        "h": 956
+      },
+      {
+        "id": "dir-c",
+        "x": 24,
+        "y": 2415,
+        "w": 705,
+        "h": 956
+      }
+    ],
+    "images": [
+      {
+        "src": "shots/a_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/a_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/a_768.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/b_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/b_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/b_768.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/c_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/c_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/c_768.png",
+        "ok": false,
+        "nw": 0
+      }
+    ],
+    "fontStatus": [
+      "Playfair Display unloaded",
+      "Unbounded unloaded",
+      "IBM Plex Mono unloaded",
+      "IBM Plex Mono unloaded"
+    ],
+    "links": 26,
+    "buttons": 6,
+    "fullHeight": 6055,
+    "errors": []
+  },
+  "1440": {
+    "viewport": 1440,
+    "docW": 1425,
+    "docH": 3276,
+    "overflow": [],
+    "dirs": [
+      {
+        "id": "dir-a",
+        "x": 53,
+        "y": 545,
+        "w": 425,
+        "h": 817
+      },
+      {
+        "id": "dir-b",
+        "x": 500,
+        "y": 545,
+        "w": 425,
+        "h": 817
+      },
+      {
+        "id": "dir-c",
+        "x": 947,
+        "y": 545,
+        "w": 425,
+        "h": 817
+      }
+    ],
+    "images": [
+      {
+        "src": "shots/a_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/a_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/a_768.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/b_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/b_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/b_768.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/c_1440.png",
+        "ok": true,
+        "nw": 1440
+      },
+      {
+        "src": "shots/c_390.png",
+        "ok": false,
+        "nw": 0
+      },
+      {
+        "src": "shots/c_768.png",
+        "ok": false,
+        "nw": 0
+      }
+    ],
+    "fontStatus": [
+      "Playfair Display unloaded",
+      "Unbounded unloaded",
+      "IBM Plex Mono unloaded",
+      "IBM Plex Mono unloaded"
+    ],
+    "links": 26,
+    "buttons": 6,
+    "fullHeight": 3276,
+    "errors": []
+  },
+  "choiceSmoke": {
+    "toast": "当前浏览器不允许自动复制。请直接在对话里回复：C（周末副刊 · 周末杂志）。",
+    "cls": "toast fail",
+    "btn": "选 C"
+  }
+}

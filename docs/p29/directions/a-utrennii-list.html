@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晨刊 · 白俄罗斯活动日历 — P29 首屏方向 A</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d93a24'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23f2ebdc'%3E%D0%91%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  :root {
+    --paper: #f2ebdc;
+    --paper-deep: #e9dfcb;
+    --ink: #17140f;
+    --muted: #665d4e;
+    --rule: rgba(23, 20, 15, .32);
+    --rule-soft: rgba(23, 20, 15, .15);
+    --red: #d93a24;
+    --red-deep: #b72a17;
+    --cream: #fff8e9;
+    --serif-cn: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --serif: "Playfair Display", "Noto Serif SC", Georgia, serif;
+    --sans: "Golos Text", "Noto Sans SC", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -8%, rgba(255, 251, 240, .8), transparent 65%),
+      linear-gradient(180deg, #f3ecde 0%, var(--paper) 46%, #efe7d6 100%);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background-image: url("../assets/grain.png");
+    opacity: .55;
+    mix-blend-mode: multiply;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  ::selection { background: var(--red); color: var(--cream); }
+  .wrap { width: min(1240px, calc(100% - 72px)); margin-inline: auto; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: fixed; left: 16px; top: -60px; z-index: 100; padding: 8px 14px;
+    background: var(--ink); color: var(--cream); font-size: 13px;
+  }
+  .skip:focus { top: 12px; }
+
+  /* ——— top line / masthead ——— */
+  .site-head { padding-top: 12px; }
+  .topline {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--ink);
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    letter-spacing: .13em; text-transform: uppercase; white-space: nowrap;
+  }
+  .brandline, .top-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-sigil {
+    display: inline-grid; place-items: center; width: 25px; height: 25px;
+    background: var(--red); color: var(--cream);
+    font-family: var(--serif); font-size: 12px; font-weight: 800; letter-spacing: -.03em;
+  }
+  .brand-name { font-family: var(--serif); font-size: 14px; font-weight: 800; letter-spacing: .05em; }
+  .top-rule { width: 26px; height: 1px; background: var(--rule); }
+  .top-edition { color: var(--muted); font-size: 9.5px; }
+  .top-place { color: var(--muted); font-size: 9.5px; }
+  .top-sep { color: var(--rule); }
+  .langbtn {
+    background: none; border: 0; padding: 2px 0 2px 4px;
+    font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0;
+  }
+  .langbtn .caret { color: var(--red); font-size: 9px; margin-left: 4px; }
+  .rule-band { height: 7px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 2px; }
+
+  .nameplate {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) 294px; gap: 52px;
+    align-items: stretch; padding: 18px 0 13px;
+  }
+  .masthead { position: relative; min-width: 0; }
+  .kicker {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    letter-spacing: .17em; text-transform: uppercase; color: var(--muted);
+  }
+  .kicker .k-num {
+    display: inline-grid; place-items: center; min-width: 25px; height: 19px;
+    background: var(--ink); color: var(--cream); font-size: 9px; letter-spacing: .03em;
+  }
+  .kicker .k-slash { color: var(--red); }
+  .kicker .k-cn { color: var(--ink); font-family: var(--sans); font-size: 10.5px; letter-spacing: .16em; }
+  h1 {
+    margin: 12px 0 0;
+    font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(66px, 6.95vw, 100px);
+    line-height: 1.02; letter-spacing: -.045em; white-space: nowrap;
+  }
+  h1 .red { color: var(--red); }
+  h1 .br-m { display: none; }
+  .stamp {
+    position: absolute; right: -8px; bottom: -12px;
+    width: 82px; height: 82px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0;
+    color: var(--red); border: 2px solid var(--red); border-radius: 50%;
+    transform: rotate(-8deg); line-height: 1.05; text-align: center;
+    box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--red);
+  }
+  .stamp strong { font-family: var(--serif-cn); font-size: 18px; letter-spacing: .03em; }
+  .stamp small { font-family: var(--mono); font-size: 6.3px; letter-spacing: .12em; margin-top: 4px; }
+  .stamp .st-star { font-size: 8px; line-height: 1; margin-bottom: 2px; }
+
+  .today-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
+    padding: 9px 0 7px; min-height: 146px;
+  }
+  .today-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--mono); font-size: 9px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .today-top span:last-child { color: var(--ink); font-family: var(--sans); letter-spacing: .08em; }
+  .today-main { display: flex; align-items: flex-end; gap: 14px; margin: 2px 0 0; }
+  .today-num {
+    font-family: var(--serif); font-weight: 800; font-size: 94px; line-height: .78;
+    letter-spacing: -.06em; color: var(--red); padding-left: 2px;
+  }
+  .today-unit { padding-bottom: 7px; font-family: var(--serif-cn); font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .today-unit em { display: block; margin-top: 4px; font-style: normal; font-family: var(--mono); font-size: 8px; font-weight: 400; letter-spacing: .1em; color: var(--muted); }
+  .today-foot {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 8px; border-top: 1px dotted var(--rule);
+    font-family: var(--mono); font-size: 9px; letter-spacing: .09em; color: var(--muted); text-transform: uppercase;
+  }
+
+  .hero-deck {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+    padding: 12px 0 10px; border-top: 1px solid var(--ink);
+  }
+  .quote {
+    margin: 0; font-family: var(--serif-cn); font-size: 23px; font-weight: 600;
+    letter-spacing: .005em; line-height: 1.45; color: var(--ink);
+    position: relative; padding-left: 24px;
+  }
+  .quote::before { content: "“"; position: absolute; left: -2px; top: -10px; font-family: var(--serif); font-size: 48px; line-height: 1; color: var(--red); }
+  .q-br { display: none; }
+  .stats-row { display: flex; align-items: baseline; gap: 28px; flex-shrink: 0; padding-bottom: 2px; }
+  .stat { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .stat + .stat { padding-left: 28px; border-left: 1px solid var(--rule); }
+  .stat-n { font-family: var(--serif); font-size: 32px; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  .stat-l { font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: .06em; }
+  .subline {
+    display: flex; align-items: flex-start; gap: 8px; margin: 0 0 11px;
+    font-size: 11.5px; line-height: 1.7; color: var(--muted); letter-spacing: .015em;
+  }
+  .subline .dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-top: 6px; }
+  .subline b { font-weight: 600; color: var(--ink); }
+
+  /* ——— finder / controls ——— */
+  .finder { padding-top: 14px; }
+  .searchbar {
+    display: flex; align-items: center; gap: 13px;
+    min-height: 54px; padding: 0 0 0 2px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .searchbar .mag { width: 23px; height: 23px; flex: 0 0 auto; color: var(--ink); }
+  .searchbar input {
+    flex: 1 1 auto; min-width: 0; height: 50px; border: 0; outline: 0; background: transparent;
+    font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: .01em;
+  }
+  .searchbar input::placeholder { color: #6f6554; opacity: 1; }
+  .searchbar kbd {
+    flex: 0 0 auto; border: 1px solid var(--rule); background: rgba(255, 248, 233, .46);
+    padding: 2px 8px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  .search-go {
+    flex: 0 0 auto; height: 36px; padding: 0 17px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--cream); font-family: var(--sans);
+    font-size: 12.5px; font-weight: 600; letter-spacing: .08em;
+    display: inline-flex; align-items: center; gap: 9px;
+  }
+  .search-go span { color: var(--red); font-size: 15px; line-height: 1; }
+  .search-go:hover { background: var(--red); border-color: var(--red); }
+  .search-go:hover span { color: var(--cream); }
+  .tab-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .tabs { display: flex; align-items: baseline; gap: 33px; flex-wrap: wrap; }
+  .tab {
+    position: relative; border: 0; background: none; padding: 11px 0 8px;
+    font-family: var(--serif-cn); font-size: 17px; font-weight: 700; letter-spacing: .01em;
+    color: var(--muted);
+  }
+  .tab sup { position: relative; top: -5px; font-family: var(--mono); font-size: 8px; font-weight: 400; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+  .tab::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
+  }
+  .tab:hover, .tab.active { color: var(--ink); }
+  .tab.active::after, .tab:hover::after { transform: scaleX(1); }
+  .tab.active sup { color: var(--red); }
+  .outline-btn {
+    border: 1px solid var(--ink); background: transparent; padding: 8px 14px;
+    margin-bottom: 8px; font-family: var(--sans); font-size: 12px; font-weight: 600;
+    letter-spacing: .07em; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .outline-btn:hover { background: var(--ink); color: var(--cream); }
+  .chips-row {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 8px 0 10px; border-bottom: 1px solid var(--rule);
+  }
+  .chips-label, .services-label {
+    flex: 0 0 auto; font-family: var(--mono); font-size: 8.5px; font-weight: 500;
+    letter-spacing: .13em; text-transform: uppercase; color: var(--muted);
+  }
+  .chips-label i, .services-label i { font-style: normal; opacity: .65; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    border: 1px solid var(--rule); background: transparent; border-radius: 999px;
+    padding: 5px 14px 6px; font-family: var(--sans); font-size: 12px; font-weight: 500;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip.active { background: var(--red); border-color: var(--red); color: var(--cream); }
+  .services { display: flex; align-items: flex-start; gap: 16px; padding: 8px 0 5px; }
+  .services-label { padding-top: 2px; }
+  .services-links { display: flex; flex-wrap: wrap; gap: 4px 0; }
+  .services-links a { font-size: 11px; color: var(--muted); padding: 0 11px; border-left: 1px solid var(--rule); line-height: 1.55; }
+  .services-links a:first-child { padding-left: 0; border-left: 0; }
+  .services-links a:hover { color: var(--red); }
+  .services-links a span { font-family: var(--mono); font-size: 9px; margin-left: 2px; color: var(--red); }
+
+  /* ——— season banner ——— */
+  .season-banner {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 22px;
+    margin-top: 10px; padding: 11px 20px 12px; background: var(--red); color: var(--cream);
+    position: relative;
+  }
+  .season-star { width: 44px; height: 44px; opacity: .96; }
+  .season-kicker { display: block; font-family: var(--mono); font-size: 8.5px; letter-spacing: .16em; opacity: .76; margin-bottom: 2px; }
+  .season-copy h2 { margin: 0; font-family: var(--serif-cn); font-size: 23px; font-weight: 900; letter-spacing: .02em; line-height: 1.25; }
+  .season-copy p { margin: 2px 0 0; font-size: 12px; opacity: .86; letter-spacing: .04em; }
+  .season-count { display: flex; align-items: baseline; gap: 9px; padding: 0 22px; border-left: 1px solid rgba(255, 248, 233, .35); border-right: 1px solid rgba(255, 248, 233, .35); }
+  .season-count b { font-family: var(--serif); font-size: 40px; font-weight: 800; line-height: .8; letter-spacing: -.04em; }
+  .season-count small { font-size: 10.5px; opacity: .8; line-height: 1.4; white-space: nowrap; }
+  .season-go {
+    display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px;
+    background: var(--cream); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .05em;
+    white-space: nowrap; border: 1px solid var(--cream);
+  }
+  .season-go span { color: var(--red); font-size: 15px; line-height: 1; }
+  .season-go:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+  /* ——— list header / event cards ——— */
+  .list-meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+    padding: 11px 0 0; font-size: 12px; color: var(--muted);
+  }
+  .list-meta b { font-weight: 600; color: var(--ink); }
+  .list-meta a { color: var(--ink); border-bottom: 1px solid var(--red); padding-bottom: 1px; font-weight: 600; font-size: 12px; }
+  .list-meta a:hover { color: var(--red); }
+  .day-head {
+    display: flex; align-items: flex-end; gap: 14px; padding: 6px 0 9px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .day-number { font-family: var(--serif); font-size: 54px; font-weight: 800; line-height: .75; letter-spacing: -.05em; padding-left: 2px; }
+  .day-text { display: flex; flex-direction: column; gap: 2px; padding-bottom: 1px; }
+  .day-cn { font-family: var(--serif-cn); font-size: 19px; font-weight: 800; letter-spacing: .01em; }
+  .day-en { font-family: var(--mono); font-size: 8px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .day-count { margin-left: auto; font-family: var(--serif-cn); font-size: 13px; font-weight: 600; color: var(--muted); padding-bottom: 3px; white-space: nowrap; }
+  .day-count b { font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; margin-right: 3px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .event {
+    display: flex; flex-direction: column; min-width: 0;
+    padding: 20px 27px 17px; border-right: 1px solid var(--rule);
+  }
+  .event:first-child { padding-left: 0; }
+  .event:last-child { padding-right: 0; border-right: 0; }
+  .event-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .event-cat { font-family: var(--serif-cn); font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+  .event-cat i { font-style: normal; font-family: var(--mono); font-size: 8px; font-weight: 400; color: var(--muted); letter-spacing: .11em; margin-left: 7px; }
+  .event-no { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--red); letter-spacing: .02em; }
+  .event-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; min-height: 24px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rule);
+    padding: 2px 6px 2px; font-family: var(--sans); font-size: 10px; font-weight: 500;
+    line-height: 1.55; letter-spacing: .04em; color: var(--muted); white-space: nowrap;
+  }
+  .badge.live { color: var(--red); border-color: rgba(217, 58, 36, .65); }
+  .badge.live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+  .badge.mt { font-family: var(--mono); font-size: 9px; letter-spacing: .02em; }
+  .event-time {
+    font-family: var(--serif); font-weight: 700; font-size: 45px; line-height: .92;
+    letter-spacing: -.035em; margin-top: 16px;
+  }
+  .event h2 {
+    margin: 9px 0 15px; font-family: var(--serif-cn); font-weight: 900;
+    font-size: clamp(25px, 2.12vw, 31px); line-height: 1.38; letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+  .event-venue { font-size: 12.5px; font-weight: 600; line-height: 1.55; }
+  .event-addr { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .event-rule { height: 1px; background: var(--rule-soft); margin-top: auto; margin-bottom: 12px; }
+  .event-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0; }
+  .event-price { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .01em; }
+  .trip-btn {
+    border: 1px solid var(--ink); background: transparent; padding: 6px 11px;
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .03em;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .trip-btn span { font-family: var(--serif); font-size: 15px; line-height: 1; margin-top: -2px; }
+  .trip-btn:hover { background: var(--ink); color: var(--cream); }
+  .event-source { display: flex; align-items: flex-start; gap: 6px; margin-top: 13px; font-size: 10px; line-height: 1.5; color: var(--muted); }
+  .event-source .src-mark { font-family: var(--mono); font-size: 7.5px; letter-spacing: .08em; color: var(--red); padding-top: 2px; white-space: nowrap; }
+
+  /* ——— closing note ——— */
+  .concept-end {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px;
+    margin-top: 26px; padding: 14px 0 28px; border-top: 1px solid var(--ink);
+    font-family: var(--mono); font-size: 9px; line-height: 1.7; letter-spacing: .04em; color: var(--muted);
+  }
+  .end-brand { display: inline-flex; align-items: center; gap: 9px; }
+  .end-letter { display: inline-grid; place-items: center; width: 22px; height: 22px; background: var(--red); color: var(--cream); font-family: var(--serif); font-size: 13px; font-weight: 800; }
+  .end-brand b { font-family: var(--serif-cn); font-size: 12px; letter-spacing: .06em; color: var(--ink); }
+  .concept-end a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .concept-end a:hover { color: var(--red); border-color: var(--red); }
+
+  /* ——— responsive ——— */
+  @media (max-width: 1180px) {
+    .stamp { display: none; }
+    .nameplate { grid-template-columns: minmax(0, 1fr) 255px; gap: 34px; }
+    h1 { font-size: clamp(62px, 8vw, 94px); }
+    .today-card { min-height: 164px; }
+    .today-num { font-size: 96px; }
+    .quote { font-size: 22px; }
+    .stats-row { gap: 18px; }
+    .stat + .stat { padding-left: 18px; }
+    .stat-n { font-size: 27px; }
+  }
+  @media (max-width: 960px) {
+    .wrap { width: calc(100% - 48px); }
+    .top-edition, .top-place, .top-sep, .top-rule { display: none; }
+    .nameplate { grid-template-columns: 1fr; gap: 18px; padding-top: 22px; }
+    h1 { font-size: clamp(58px, 10.5vw, 92px); white-space: normal; }
+    h1 .br-m { display: block; }
+    .today-card { min-height: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 20px; padding: 10px 0 9px; }
+    .today-top { grid-column: 1 / -1; }
+    .today-main { margin-top: 9px; align-self: end; }
+    .today-num { font-size: 76px; }
+    .today-foot { grid-column: 2; grid-row: 2; flex-direction: column; align-items: flex-end; gap: 2px; border-top: 0; padding-top: 0; padding-bottom: 6px; }
+    .hero-deck { flex-wrap: wrap; gap: 16px 28px; padding-top: 16px; }
+    .quote { font-size: 23px; }
+    .stats-row { gap: 18px; }
+    .stat + .stat { padding-left: 18px; }
+    .cards { grid-template-columns: 1fr; }
+    .event { padding: 21px 0 20px; border-right: 0; border-top: 1px solid var(--rule-soft); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 26px; }
+    .event:first-child { border-top: 0; padding-top: 20px; }
+    .event-top, .event-badges, .event-time, .event h2, .event-venue, .event-addr, .event-rule, .event-foot, .event-source { grid-column: 1; }
+    .event-time { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: end; text-align: right; font-size: 44px; }
+    .event h2 { font-size: 30px; margin-bottom: 12px; }
+    .event-foot { max-width: 360px; }
+    .event-source { max-width: 440px; }
+    .season-banner { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .season-go { grid-column: 1 / -1; justify-self: start; margin-top: -2px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 32px); }
+    .site-head { padding-top: 10px; }
+    .topline { font-size: 9px; gap: 10px; padding-bottom: 9px; }
+    .brandline, .top-right { gap: 8px; }
+    .brand-sigil { width: 23px; height: 23px; font-size: 11px; }
+    .brand-name { font-size: 13px; }
+    .nameplate { padding: 18px 0 13px; gap: 14px; }
+    .kicker { font-size: 8px; gap: 8px; letter-spacing: .1em; }
+    .kicker .k-cn { font-size: 9.5px; }
+    h1 { font-size: clamp(48px, 13.8vw, 66px); margin-top: 14px; letter-spacing: -.055em; line-height: 1.05; }
+    .today-card { padding: 9px 0 8px; }
+    .today-top { font-size: 8px; }
+    .today-num { font-size: 63px; }
+    .today-unit { font-size: 14px; padding-bottom: 5px; }
+    .today-foot { font-size: 8px; }
+    .hero-deck { padding: 13px 0 11px; gap: 13px; display: block; }
+    .quote { font-size: 21px; padding-left: 22px; }
+    .q-br { display: block; }
+    .stats-row { margin-top: 13px; gap: 13px; justify-content: space-between; }
+    .stat { gap: 5px; }
+    .stat + .stat { padding-left: 12px; }
+    .stat-n { font-size: 24px; }
+    .stat-l { font-size: 10px; letter-spacing: .02em; }
+    .subline { font-size: 10.5px; line-height: 1.6; margin-bottom: 13px; }
+    .finder { padding-top: 15px; }
+    .searchbar { min-height: 51px; gap: 9px; padding-left: 0; flex-wrap: wrap; }
+    .searchbar .mag { width: 19px; height: 19px; }
+    .searchbar input { height: 48px; font-size: 13px; flex-basis: calc(100% - 80px); }
+    .searchbar kbd { display: none; }
+    .search-go { height: 34px; padding: 0 11px; font-size: 11px; margin-left: auto; margin-bottom: 7px; }
+    .tabs { gap: 19px; width: 100%; }
+    .tab { font-size: 15px; padding: 12px 0 9px; }
+    .tab sup { font-size: 7px; top: -4px; }
+    .tab-row { align-items: flex-start; flex-wrap: wrap; gap: 4px; }
+    .outline-btn { margin: 6px 0 0; padding: 6px 10px; font-size: 11px; }
+    .chips-row { align-items: flex-start; gap: 7px; padding: 10px 0 12px; }
+    .chips-label, .services-label { width: 100%; }
+    .chip { padding: 5px 12px 6px; font-size: 11.5px; }
+    .services { display: block; padding-top: 10px; }
+    .services-links a { font-size: 10px; padding: 0 8px; }
+    .season-banner { grid-template-columns: auto minmax(0, 1fr); gap: 11px 13px; padding: 14px; margin-top: 9px; }
+    .season-star { width: 39px; height: 39px; }
+    .season-copy h2 { font-size: 21px; }
+    .season-copy p { font-size: 11px; }
+    .season-count { grid-column: 1 / -1; justify-self: start; padding: 7px 0 0; border-left: 0; border-right: 0; border-top: 1px solid rgba(255, 248, 233, .35); width: 100%; }
+    .season-count b { font-size: 32px; }
+    .season-go { grid-column: 1 / -1; margin-top: 0; padding: 8px 12px; font-size: 11.5px; }
+    .list-meta { padding-top: 14px; font-size: 11px; }
+    .list-meta a { font-size: 11px; }
+    .day-head { gap: 10px; padding: 7px 0 11px; }
+    .day-number { font-size: 53px; }
+    .day-cn { font-size: 17px; }
+    .day-en { font-size: 7px; letter-spacing: .06em; }
+    .day-count { font-size: 11.5px; }
+    .day-count b { font-size: 17px; }
+    .event { display: block; padding: 17px 0 17px; }
+    .event-top { margin-bottom: 0; }
+    .event-time { text-align: left; font-size: 41px; margin-top: 14px; }
+    .event h2 { font-size: 27px; margin-top: 8px; }
+    .event-venue { font-size: 12.5px; }
+    .event-foot { max-width: none; }
+    .concept-end { margin-top: 12px; padding: 12px 0 22px; font-size: 8px; }
+    .concept-end .end-note { order: 3; flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head wrap">
+  <div class="topline">
+    <div class="brandline">
+      <span class="brand-sigil" aria-hidden="true">BE</span>
+      <span class="brand-name">BY EVENTS</span>
+      <span class="top-rule" aria-hidden="true"></span>
+      <span class="top-edition">Ежедневная культурная газета Беларуси</span>
+    </div>
+    <div class="top-right">
+      <span class="top-place">Минск · 20 декабря 2026</span>
+      <span class="top-sep" aria-hidden="true">/</span>
+      <button class="langbtn" type="button" aria-label="切换语言，当前为中文">中文 <span class="caret" aria-hidden="true">▾</span></button>
+    </div>
+  </div>
+  <div class="rule-band" aria-hidden="true"></div>
+
+  <div class="nameplate">
+    <div class="masthead">
+      <div class="kicker">
+        <span class="k-num">01</span>
+        <span>Афиша Беларуси</span>
+        <span class="k-slash" aria-hidden="true">/</span>
+        <span class="k-cn">每日文化日程</span>
+      </div>
+      <h1>白俄罗斯<br class="br-m"><span class="red">活动日历</span></h1>
+      <div class="stamp" aria-hidden="true">
+        <span class="st-star">✦</span>
+        <strong>来源可查</strong>
+        <small>38 SOURCES</small>
+      </div>
+    </div>
+
+    <aside class="today-card" aria-label="今日活动概览">
+      <div class="today-top">
+        <span>Только сегодня</span>
+        <span>今日 · 12月20日</span>
+      </div>
+      <div class="today-main">
+        <span class="today-num">83</span>
+        <span class="today-unit">个活动<br>就在今天<em>ВОСКРЕСЕНЬЕ / 周日</em></span>
+      </div>
+      <div class="today-foot">
+        <span>更新 · 18:18</span>
+        <span>Минск</span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero-deck">
+    <blockquote class="quote">把快乐安排进日程，<br class="q-br">也是一件重要的事。</blockquote>
+    <div class="stats-row" aria-label="站点数据">
+      <div class="stat"><span class="stat-n">623</span><span class="stat-l">未来活动</span></div>
+      <div class="stat"><span class="stat-n">623</span><span class="stat-l">收录总数</span></div>
+      <div class="stat"><span class="stat-n">38</span><span class="stat-l">数据来源</span></div>
+    </div>
+  </div>
+  <p class="subline">
+    <span class="dot" aria-hidden="true"></span>
+    <span>自动汇总场馆官网与 Telegram 公开频道 · 更新于 <b>2026-12-20 18:18</b>（明斯克时间） · <b>37 / 38</b> 个来源当前在线</span>
+  </p>
+</header>
+
+<main class="wrap" id="main">
+  <section class="finder" aria-label="查找活动">
+    <form class="searchbar" action="#" method="get" onsubmit="return false">
+      <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.7"/><path d="M15.6 15.6L21 21"/></svg>
+      <label class="sr-only" for="q">搜索活动、场馆、地址或城市</label>
+      <input id="q" name="q" type="search" placeholder="搜索活动、场馆、地址或城市…（支持俄语/中文）" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+      <button class="search-go" type="submit">搜索 <span aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="tab-row">
+      <nav class="tabs" aria-label="内容导航">
+        <button type="button" class="tab active" data-tab="events">活动<sup>01</sup></button>
+        <button type="button" class="tab" data-tab="new">新活动<sup>02</sup></button>
+        <button type="button" class="tab" data-tab="trip">我的行程<sup>03</sup></button>
+        <button type="button" class="tab" data-tab="info">法律法规<sup>04</sup></button>
+      </nav>
+      <button type="button" class="outline-btn">筛选 <span aria-hidden="true">＋</span></button>
+    </div>
+
+    <div class="chips-row">
+      <span class="chips-label">快速找 <i>/ QUICK</i></span>
+      <div class="chips" role="group" aria-label="快捷筛选">
+        <button type="button" class="chip active">新年</button>
+        <button type="button" class="chip">周末</button>
+        <button type="button" class="chip">今天</button>
+        <button type="button" class="chip">明天</button>
+        <button type="button" class="chip">免费</button>
+        <button type="button" class="chip">亲子</button>
+        <button type="button" class="chip">音乐会</button>
+        <button type="button" class="chip">戏剧</button>
+        <button type="button" class="chip">展览</button>
+        <button type="button" class="chip">节庆</button>
+      </div>
+    </div>
+
+    <div class="services" aria-label="实用信息">
+      <span class="services-label">实用信息 <i>/ СЕРВИСЫ</i></span>
+      <div class="services-links">
+        <a href="#">火车票 / 铁路（pass.rw.by）<span>↗</span></a>
+        <a href="#">天气（Ventusky）<span>↗</span></a>
+        <a href="#">货币汇率（myfin.by）<span>↗</span></a>
+        <a href="#">长途汽车票（atlasbus.by）<span>↗</span></a>
+        <a href="#">全球航班航线<span>↗</span></a>
+        <a href="#">酒店、民宿预订<span>↗</span></a>
+        <a href="#">青旅预订<span>↗</span></a>
+        <a href="#">网吧（临时过夜）<span>↗</span></a>
+        <a href="#">白俄罗斯法律（pravo.by）<span>↗</span></a>
+        <a href="#">肯德基 KFC（kfc.by）<span>↗</span></a>
+        <a href="#">意见反馈<span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <aside class="season-banner" aria-label="新年与圣诞专题">
+    <svg class="season-star" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 2l6.2 18.6L58 14.2 44.2 32 58 49.8l-19.8-6.4L32 62l-6.2-18.6L6 49.8 19.8 32 6 14.2l19.8 6.4z"/><circle cx="32" cy="32" r="5.2" fill="#d93a24"/></svg>
+    <div class="season-copy">
+      <span class="season-kicker">专题 · СПЕЦВЫПУСК</span>
+      <h2>新年与圣诞</h2>
+      <p>圣诞树、演出、集市与音乐会</p>
+    </div>
+    <div class="season-count"><b>104</b><small>个节日现场<br>值得提前安排</small></div>
+    <a class="season-go" href="#events">查看全部 <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <div class="list-meta">
+    <span>共 <b>623</b> 个活动 <span aria-hidden="true">·</span> 38 个来源</span>
+    <a href="#events">导出 CSV <span aria-hidden="true">↓</span></a>
+  </div>
+
+  <section id="events" aria-label="12月20日活动">
+    <div class="day-head">
+      <div class="day-number" aria-hidden="true">20</div>
+      <div class="day-text">
+        <span class="day-cn">12月20日 · 周日</span>
+        <span class="day-en">20 December 2026 / Воскресенье</span>
+      </div>
+      <div class="day-count"><b>83</b> 个活动</div>
+    </div>
+
+    <div class="cards">
+      <article class="event">
+        <div class="event-top"><span class="event-cat">戏剧<i>ТЕАТР</i></span><span class="event-no">01</span></div>
+        <div class="event-badges">
+          <span class="badge live">正在进行</span>
+          <span class="badge mt">机器翻译</span>
+        </div>
+        <div class="event-time">17:00</div>
+        <h2>雪女王</h2>
+        <div class="event-venue">Брестский академический театр драмы · 布列斯特</div>
+        <div class="event-addr">ул. Ленина, 21</div>
+        <div class="event-rule"></div>
+        <div class="event-foot">
+          <span class="event-price">20.00 BYN</span>
+          <button type="button" class="trip-btn"><span aria-hidden="true">＋</span> 行程</button>
+        </div>
+        <div class="event-source"><span class="src-mark">来源 / SOURCE</span><span>Брестский академический театр драмы</span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-top"><span class="event-cat">亲子<i>ДЕТЯМ</i></span><span class="event-no">02</span></div>
+        <div class="event-badges">
+          <span class="badge live">正在进行</span>
+          <span class="badge mt">机器翻译</span>
+        </div>
+        <div class="event-time">18:00</div>
+        <h2>圣诞树旁的元旦表演和童话《十二个月》</h2>
+        <div class="event-venue">Гродненский областной драматический театр · 格罗德诺</div>
+        <div class="event-addr">ул. Мостовая, 35</div>
+        <div class="event-rule"></div>
+        <div class="event-foot">
+          <span class="event-price">收费</span>
+          <button type="button" class="trip-btn"><span aria-hidden="true">＋</span> 行程</button>
+        </div>
+        <div class="event-source"><span class="src-mark">来源 / SOURCE</span><span>Гродненский областной драматический театр</span></div>
+      </article>
+
+      <article class="event">
+        <div class="event-top"><span class="event-cat">戏剧<i>ТЕАТР</i></span><span class="event-no">03</span></div>
+        <div class="event-badges">
+          <span class="badge mt">机器翻译</span>
+        </div>
+        <div class="event-time">19:00</div>
+        <h2>新年混合鸡尾酒-2</h2>
+        <div class="event-venue">Брестский академический театр драмы · 布列斯特</div>
+        <div class="event-addr">ул. Ленина, 21</div>
+        <div class="event-rule"></div>
+        <div class="event-foot">
+          <span class="event-price">50.00–55.00 BYN</span>
+          <button type="button" class="trip-btn"><span aria-hidden="true">＋</span> 行程</button>
+        </div>
+        <div class="event-source"><span class="src-mark">来源 / SOURCE</span><span>Брестский академический театр драмы</span></div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="concept-end">
+    <div class="end-brand"><span class="end-letter">A</span><span><b>晨刊</b> · УТРЕННИЙ ЛИСТ</span></div>
+    <div class="end-note">P29 首屏概念样稿 · 仅展示视觉方向，搜索 / 筛选 / 语言切换未接入 · 功能与信息结构沿用现状</div>
+    <a href="../index.html">← 三案对照</a>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.tabs .tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tabs .tab').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.chips .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('.chips .chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    const el = document.activeElement;
+    const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT');
+    if (e.key === '/' && !typing) {
+      const q = document.getElementById('q');
+      if (q) { e.preventDefault(); q.focus(); }
+    }
+  });
+</script>
+</body>
+</html>

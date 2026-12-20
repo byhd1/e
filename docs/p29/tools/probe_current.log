@@ -1,0 +1,172 @@
+﻿SHOT baseline_zh_1440.png
+{
+  "title": "白俄罗斯活动日历",
+  "htmlLang": "zh",
+  "keys": [
+    {
+      "tag": "SECTION",
+      "id": "",
+      "cls": "controls",
+      "text": "/\n活动\n新活动\n我的行程\n法律法规\n新年\n周末\n今天\n明天\n免费\n亲子\n音乐会\n戏剧\n展览\n节庆\n火车票 / 铁路（pass.rw.by）\n↗\n天气（Ventusky）\n↗\n货币汇率（myfin.by）\n↗\n长途汽车票（atlasbus.by）\n↗\n全球航班航线\n↗\n酒店、民宿"
+    },
+    {
+      "tag": "DIV",
+      "id": "nyBanner",
+      "cls": "ny-banner events-only",
+      "text": "新年与圣诞\n圣诞树、演出、集市与音乐会\n查看全部 · 104 →"
+    },
+    {
+      "tag": "DIV",
+      "id": "metaRow",
+      "cls": "meta-row",
+      "text": "共 623 个活动\n导出 CSV ↓"
+    },
+    {
+      "tag": "DIV",
+      "id": "list",
+      "cls": "",
+      "text": "12月20日\n周日\n83 个活动\n雪女王\n正在进行\n机器翻译\n17:00\nБрестский академический театр драмы · 布列斯特\nул. Ленина, 21\n戏剧\n20.00 BYN\n＋ 行程\nБрестский академический теа"
+    },
+    {
+      "tag": "DIV",
+      "id": "empty",
+      "cls": "empty",
+      "text": "没有匹配的活动\n    试试换个关键词，或点「全部」重置筛选\n    清除全部筛选"
+    },
+    {
+      "tag": "DIV",
+      "id": "newSection",
+      "cls": "",
+      "text": "城市\n      费用\n    \n    \n    \n    \n      \n        \n        \n        \n        \n      \n      今天暂无新发布的活动\n      按城市分组 · 仅显示今天发布的活动"
+    },
+    {
+      "tag": "DIV",
+      "id": "tripSection",
+      "cls": "",
+      "text": "⋯\n        \n          \n          \n          \n          \n          \n          \n        \n      \n    \n    \n      \n        添加活动到行程\n        输入关键词，"
+    },
+    {
+      "tag": "DIV",
+      "id": "infoSection",
+      "cls": "",
+      "text": "类别\n      城市\n    \n    \n    \n      \n        ✓\n        官方来源\n        13\n        ▾\n      \n      \n        本页卡片来自城市与新闻 Telegram 频道，不是官方公告。涉及法律、边境、交"
+    }
+  ],
+  "siteTitle": "白俄罗斯活动日历",
+  "sub": "自动汇总场馆官网与 Telegram 公开频道 · 更新于 2026-12-20 18:18 (明斯克时间)",
+  "searchPh": "搜索活动、场馆、地址或城市…（支持俄语/中文）",
+  "tabs": [
+    "活动",
+    "新活动",
+    "我的行程",
+    "法律法规"
+  ],
+  "chips": [
+    "全部623",
+    "音乐会100",
+    "戏剧398",
+    "展览16",
+    "节庆9",
+    "集市7",
+    "电影7",
+    "演出/秀13",
+    "脱口秀2",
+    "派对2",
+    "亲子26",
+    "课程/讲座4",
+    "导览4",
+    "体育25",
+    "其他10",
+    "全部623",
+    "明斯克345",
+    "布列斯特61",
+    "戈梅利58",
+    "维捷布斯克55"
+  ],
+  "stats": [
+    "623\n未来活动",
+    "623\n收录总数",
+    "38\n数据来源"
+  ],
+  "cards": [
+    "雪女王\n正在进行\n机器翻译\n17:00\nБрестский академический театр драмы · 布列斯特\nул. Ленина, 21\n戏剧\n20.00 BYN\n＋ 行程\nБрестский академический театр драмы\n⚑",
+    "圣诞树旁的元旦表演和童话《十二个月》\n正在进行\n机器翻译\n18:00\nГродненский областной драматический театр · 格罗德诺\nул. Мостовая, 35\n亲子\n收费\n＋ 行程\nГродненский областной драматический театр\n⚑",
+    "新年混合鸡尾酒-2\n机器翻译\n19:00\nБрестский академический театр драмы · 布列斯特\nул. Ленина, 21\n戏剧\n50.00–55.00 BYN\n＋ 行程\nБрестский академический театр драмы\n⚑"
+  ],
+  "cardHTML": "<article class=\"card\" data-id=\"da8bd8a2f014d04cdebb\" data-when=\"ongoing\"><a class=\"card-title\" href=\"?event=da8bd8a2f014d04cdebb&amp;lang=zh\" data-eid=\"da8bd8a2f014d04cdebb\">雪女王</a><div class=\"card-flags\"><span class=\"when-badge now\">正在进行</span><button type=\"button\" class=\"tr-badge mt\" data-tr-open=\"1\" data-eid=\"da8bd8a2f014d04cdebb\" title=\"机器翻译 — 机器翻译，仅供参考；请以原文为准\" aria-label=\"机器翻译\">机器翻译</button></div><div class=\"card-info\"><span><span class=\"ico ico-clock\" aria-hidden=\"true\"></span>17:00</span><span class=\"clamp\"><span class=\"ico ico-venue\" aria-hidden=\"true\"></span>Брестский академический театр драмы · 布列斯特</span><span class=\"clamp addr-line\" title=\"ул. Ленина, 21\"><span class=\"ico ico-pin\" aria-hidden=\"true\"></span><span class=\"addr-text\">ул. Ленина, 21</span><button class=\"copy-btn\" type=\"button\" data-addr=\"ул. Ленина, 21\" title=\"复制地址\" aria-label=\"复制地址\"><span class=\"ico ico-copy\" aria-hidden=\"true\"></span></button></span></div><div class=\"card-foot\"><span class=\"pill cat-theater\">戏剧</span><span class=\"price\">20.00 BYN</span><button class=\"trip-add\" type=\"button\" data-eid=\"da8bd8a2f014d04cdebb\" title=\"加入我的行程\">＋ 行程</button><a class=\"src\" href=\"https://megavenue.by/widget/event.ph",
+  "fonts": {
+    "title": {
+      "font": "ui-sans-serif, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei\", \"Noto Sans SC\", \"Noto Sans\", sans-serif",
+      "size": "36px",
+      "weight": "800",
+      "lh": "41.04px",
+      "color": "rgb(32, 41, 49)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "ls": "-1.008px"
+    },
+    "h1": {
+      "font": "ui-sans-serif, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei\", \"Noto Sans SC\", \"Noto Sans\", sans-serif",
+      "size": "36px",
+      "weight": "800",
+      "lh": "41.04px",
+      "color": "rgb(32, 41, 49)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "ls": "-1.008px"
+    },
+    "body": {
+      "font": "ui-sans-serif, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei\", \"Noto Sans SC\", \"Noto Sans\", sans-serif",
+      "size": "15px",
+      "weight": "400",
+      "lh": "23.25px",
+      "color": "rgb(32, 41, 49)",
+      "bg": "rgb(251, 250, 247)",
+      "ls": "normal"
+    },
+    "card": {
+      "font": "ui-sans-serif, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Microsoft YaHei\", \"Noto Sans SC\", \"Noto Sans\", sans-serif",
+      "size": "15px",
+      "weight": "400",
+      "lh": "23.25px",
+      "color": "rgb(32, 41, 49)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "ls": "normal"
+    }
+  },
+  "cssVars": [
+    [
+      "--bg",
+      "#FBFAF7"
+    ],
+    [
+      "--paper",
+      ""
+    ],
+    [
+      "--ink",
+      "#202931"
+    ],
+    [
+      "--accent",
+      "#4C63D2"
+    ],
+    [
+      "--blue",
+      "#4C63D2"
+    ],
+    [
+      "--muted",
+      "#5A6570"
+    ]
+  ],
+  "dataKeys": [],
+  "zhStrings": {},
+  "langSel": {
+    "lang": "zh",
+    "langs": 76
+  },
+  "titleFonts": []
+}
+SHOT baseline_zh_1440_full.png h=12000
+SHOT baseline_ru_1440.png
+RU {"site":"Календарь событий Беларуси","sub":"Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-20 18:18 (время Минска)","ph":"Поиск по названию, площадке, адресу или городу…","tabs":["События","Новое","Мой маршрут","Законы и правила"]}
+SHOT baseline_zh_390.png

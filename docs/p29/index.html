@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BY EVENTS 视觉改版 · 三个首屏方向（P29）</title>
+<meta name="description" content="BY EVENTS / 白俄罗斯活动日历 视觉改版提案：晨刊、城市索引、周末副刊，三个可交互首屏方向。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171511'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f1c24b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --bg: #e9e4da;
+    --sheet: #faf8f2;
+    --ink: #171511;
+    --muted: #6b6458;
+    --faint: #928b7e;
+    --line: rgba(23, 21, 17, .18);
+    --line-strong: rgba(23, 21, 17, .62);
+    --a: #d93a24;
+    --b: #1148e8;
+    --c: #163d2d;
+    --honey: #f1c24b;
+    --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --mono: "IBM Plex Mono", "Consolas", monospace;
+    --eng: "Fraunces", "Playfair Display", Georgia, serif;
+    --ui: "Golos Text", "Arial", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1320px, 100% - 72px); margin-inline: auto; }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kicker::before { content: ""; width: 22px; height: 1px; background: var(--ink); }
+
+  /* ── masthead ─────────────────────────────────────────────── */
+  .tri { display: flex; height: 5px; }
+  .tri i { flex: 1; }
+  .tri i:nth-child(1) { background: var(--a); }
+  .tri i:nth-child(2) { background: var(--b); }
+  .tri i:nth-child(3) { background: var(--c); }
+  .mast { border-bottom: 1px solid var(--line-strong); background: rgba(250, 248, 242, .62); }
+  .mast-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; }
+  .mast-brand { display: flex; align-items: center; gap: 10px; font-family: var(--ui); font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+  .mast-brand .mark {
+    width: 27px; height: 27px; background: var(--ink); color: var(--sheet);
+    display: grid; place-items: center; font-family: var(--eng); font-size: 16px;
+    font-weight: 700; letter-spacing: -.04em; line-height: 1;
+  }
+  .mast-brand .slash { color: var(--faint); margin: 0 2px; }
+  .mast-brand .sub { font-weight: 500; letter-spacing: .08em; color: var(--muted); }
+  .mast-meta { font-family: var(--mono); font-size: 10px; letter-spacing: .13em; color: var(--muted); white-space: nowrap; }
+
+  /* ── intro ────────────────────────────────────────────────── */
+  .intro { padding-top: 48px; padding-bottom: 38px; }
+  .intro h1 {
+    margin: 18px 0 0;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(44px, 6.5vw, 88px);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .intro h1 .mark {
+    background: linear-gradient(transparent 66%, var(--honey) 66%, var(--honey) 93%, transparent 93%);
+    padding: 0 .04em;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .65fr);
+    gap: 60px;
+    align-items: start;
+    margin-top: 26px;
+  }
+  .lead { margin: 0; font-size: 17px; line-height: 1.85; color: #322e27; max-width: 40em; }
+  .lead strong { font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+  .brief-note { border-top: 1px solid var(--line-strong); padding-top: 12px; }
+  .brief-note p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+  .brief-note p:last-child { margin-bottom: 0; }
+  .brief-note b { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* ── direction sheets ─────────────────────────────────────── */
+  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+  .dir {
+    --acc: var(--ink);
+    --acc-soft: #eeeae0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--acc);
+    box-shadow: 0 14px 30px -24px rgba(23, 21, 17, .45);
+    padding: 20px 20px 18px;
+  }
+  .dir.a { --acc: var(--a); --acc-soft: #f7e4dd; }
+  .dir.b { --acc: var(--b); --acc-soft: #e7edff; }
+  .dir.c { --acc: var(--c); --acc-soft: #e9efe4; }
+  .d-head { display: flex; align-items: flex-start; gap: 12px; min-height: 62px; }
+  .d-letter {
+    font-family: var(--eng);
+    font-weight: 600;
+    font-size: 50px;
+    line-height: .82;
+    color: var(--acc);
+    width: 41px;
+    flex: none;
+    letter-spacing: -.05em;
+  }
+  .d-pos { margin: 1px 0 5px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .d-name { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 27px; line-height: 1.15; letter-spacing: -.02em; }
+  .d-name span {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--ui);
+    font-weight: 600;
+    font-size: 9.5px;
+    letter-spacing: .13em;
+    color: var(--muted);
+  }
+  .shot {
+    display: block;
+    margin: 16px 0 0;
+    border: 1px solid var(--line-strong);
+    background: var(--acc-soft);
+    overflow: hidden;
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+  .shot:hover, .shot:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 26px -20px rgba(23, 21, 17, .6); }
+  .shot-cap { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--faint); }
+  .shot-cap a { text-decoration: none; border-bottom: 1px solid transparent; }
+  .shot-cap a:hover { border-color: var(--ink); color: var(--ink); }
+  .d-body { display: flex; flex-direction: column; flex: 1; padding-top: 14px; }
+  .d-desc { margin: 0 0 15px; font-size: 13.5px; line-height: 1.78; color: #322e27; min-height: 4.9em; }
+  .d-facts { margin: 0; display: grid; grid-template-columns: 48px 1fr; gap: 5px 10px; font-size: 12px; line-height: 1.55; }
+  .d-facts dt { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--faint); padding-top: 2px; }
+  .d-facts dd { margin: 0; color: #3b3730; }
+  .d-pal { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+  .d-pal i { width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(23, 21, 17, .22); display: block; }
+  .d-pal span { margin-left: 4px; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em; color: var(--muted); }
+  .d-fit { margin: 13px 0 0; padding: 10px 12px; background: var(--acc-soft); font-size: 12px; line-height: 1.65; }
+  .d-fit b { font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em; display: block; margin-bottom: 2px; color: var(--muted); font-weight: 600; }
+  .d-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 34px; padding: 6px 12px;
+    border: 1px solid var(--line-strong); background: transparent;
+    font-family: var(--sans); font-size: 12px; font-weight: 600; line-height: 1.3;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+  .btn.primary:hover, .btn.primary:focus-visible { background: var(--acc); border-color: var(--acc); color: var(--sheet); }
+  .dir.c .btn.primary:hover, .dir.c .btn.primary:focus-visible { color: var(--honey); }
+  .btn.choice { border-style: dashed; }
+  .btn.choice:hover, .btn.choice:focus-visible { background: var(--acc); border-color: var(--acc); color: var(--sheet); }
+  .dir.c .btn.choice:hover, .dir.c .btn.choice:focus-visible { color: var(--honey); }
+  .mob { margin-top: 10px; border-top: 1px dotted var(--line); padding-top: 0; }
+  .mob summary { cursor: pointer; padding: 9px 0 3px; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--muted); list-style: none; }
+  .mob summary::-webkit-details-marker { display: none; }
+  .mob summary::before { content: "+ "; color: var(--ink); }
+  .mob[open] summary::before { content: "− "; }
+  .mob-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; padding: 8px 0 2px; }
+  .mob-imgs a { border: 1px solid var(--line); display: block; }
+  .mob-imgs img { width: 100%; height: auto; }
+  .mob-note { grid-column: 1 / -1; margin: 0; font-family: var(--mono); font-size: 8.5px; color: var(--faint); line-height: 1.6; }
+
+  /* ── compare ──────────────────────────────────────────────── */
+  .compare { padding-top: 70px; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: 14px 0 22px; }
+  .sec-head h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.16; letter-spacing: -.025em; }
+  .sec-head p { margin: 0; max-width: 30em; font-size: 12.5px; color: var(--muted); text-align: right; }
+  .cmp { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); background: rgba(250, 248, 242, .5); }
+  .cmp-row { display: grid; grid-template-columns: 148px repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .cmp-row:last-child { border-bottom: 0; }
+  .cmp-row > div { padding: 13px 16px; }
+  .cmp-row > div + div { border-left: 1px solid var(--line); }
+  .cmp-head { background: var(--ink); color: var(--sheet); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; }
+  .cmp-head > div { padding: 10px 16px; }
+  .cmp-head .ca { color: #ff917f; }
+  .cmp-head .cb { color: #a9bbff; }
+  .cmp-head .cc { color: var(--honey); }
+  .cmp-label { font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; color: var(--muted); padding-top: 16px !important; }
+  .cmp-val { font-size: 12.5px; line-height: 1.65; color: #343029; }
+  .cmp-val b { display: block; font-family: var(--serif); font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .cmp-note { color: var(--muted); }
+
+  /* ── recommendation ───────────────────────────────────────── */
+  .rec {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+    background: var(--ink);
+    color: #f4f0e6;
+    padding: 28px 32px;
+  }
+  .rec .kicker { color: #bdb6a6; }
+  .rec .kicker::before { background: var(--honey); }
+  .rec-title { margin-top: 9px; font-family: var(--serif); font-weight: 900; font-size: 26px; line-height: 1.25; }
+  .rec-title span { color: var(--honey); font-family: var(--eng); font-style: italic; font-weight: 500; font-size: 25px; }
+  .rec p { margin: 0; font-size: 13.5px; line-height: 1.9; color: #e5dfd2; }
+  .rec p b { color: var(--sheet); }
+  .rec p + p { margin-top: 8px; }
+  .rec .en { font-family: var(--eng); font-style: italic; color: var(--honey); }
+
+  /* ── constants ────────────────────────────────────────────── */
+  .constants { padding-top: 74px; }
+  .const-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-strong); margin-top: 14px; }
+  .const-item { padding: 18px 22px 20px 0; }
+  .const-item + .const-item { border-left: 1px solid var(--line); padding-left: 22px; }
+  .const-item .num { font-family: var(--eng); font-size: 29px; font-weight: 500; line-height: 1; color: #b2a893; }
+  .const-item h3 { margin: 8px 0 6px; font-family: var(--serif); font-weight: 700; font-size: 18px; }
+  .const-item p { margin: 0; font-size: 12px; line-height: 1.75; color: var(--muted); }
+  .const-item b { color: #3d382f; font-weight: 600; }
+
+  /* ── decide ───────────────────────────────────────────────── */
+  .decide { padding-top: 66px; padding-bottom: 54px; }
+  .decide-inner { border-top: 1.5px solid var(--ink); padding-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 52px; align-items: start; }
+  .decide h2 { margin: 12px 0 10px; font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 4vw, 54px); line-height: 1.15; letter-spacing: -.03em; }
+  .decide p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .decide p b { color: var(--ink); }
+  .choose-btns { display: grid; gap: 9px; margin-top: 17px; }
+  .choose {
+    display: grid; grid-template-columns: 34px 94px 1fr; align-items: center; gap: 10px;
+    width: 100%; min-height: 54px; text-align: left; padding: 13px 14px;
+    background: transparent; border: 1px solid var(--line-strong); cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+  }
+  .choose:hover, .choose:focus-visible { background: var(--ink); color: var(--sheet); }
+  .choose .let { font-family: var(--eng); font-size: 25px; line-height: 1; }
+  .choose:nth-child(1) .let { color: var(--a); }
+  .choose:nth-child(2) .let { color: var(--b); }
+  .choose:nth-child(3) .let { color: var(--c); }
+  .choose:hover .let, .choose:focus-visible .let { color: var(--honey); }
+  .choose .nm { font-family: var(--serif); font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .choose .hint { justify-self: end; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; color: var(--faint); }
+  .choose:hover .hint, .choose:focus-visible .hint { color: #cfc7b7; }
+  .toast { min-height: 22px; margin-top: 9px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .toast.show { color: #2f5c38; }
+  .toast.fail { color: #a43a28; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); margin-top: 26px; }
+  .step { padding: 12px 14px 0 0; }
+  .step + .step { border-left: 1px solid var(--line); padding-left: 14px; }
+  .step span { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; color: var(--faint); }
+  .step b { display: block; margin-top: 3px; font-family: var(--serif); font-size: 14px; font-weight: 700; }
+  .step small { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.6; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line-strong); padding: 18px 0 28px; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .foot p { margin: 0; font-family: var(--mono); font-size: 9px; line-height: 1.8; letter-spacing: .04em; color: var(--faint); }
+  .foot a { text-decoration: none; border-bottom: 1px solid var(--line-strong); color: var(--muted); }
+  .foot a:hover { color: var(--ink); }
+
+  /* ── responsive ───────────────────────────────────────────── */
+  @media (max-width: 1080px) {
+    .wrap { width: min(100% - 48px, 960px); }
+    .dirs { grid-template-columns: 1fr; gap: 26px; }
+    .dir { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); column-gap: 24px; padding: 22px; }
+    .d-head { grid-column: 1 / -1; }
+    .shot, .shot-cap { grid-column: 1; }
+    .d-body { grid-column: 2; grid-row: 2 / span 2; padding-top: 16px; }
+    .mob { grid-column: 1; }
+    .d-desc { min-height: 0; }
+    .const-grid { grid-template-columns: repeat(2, 1fr); }
+    .const-item:nth-child(3) { border-left: 0; padding-left: 0; }
+    .const-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .rec { grid-template-columns: 170px 1fr; gap: 22px; }
+    .decide-inner { gap: 32px; }
+  }
+  @media (max-width: 820px) {
+    .intro { padding-top: 34px; padding-bottom: 28px; }
+    .intro-grid { grid-template-columns: 1fr; gap: 22px; margin-top: 20px; }
+    .lead { font-size: 15.5px; }
+    .dir { display: flex; padding: 18px; }
+    .d-head { min-height: 0; }
+    .d-desc { min-height: 0; }
+    .cmp-row { grid-template-columns: 96px repeat(3, minmax(0, 1fr)); }
+    .cmp-row > div { padding: 10px 10px; }
+    .cmp-val { font-size: 11.5px; }
+    .cmp-head { font-size: 9px; letter-spacing: .03em; }
+    .cmp-label { padding-top: 13px !important; font-size: 9px; }
+    .sec-head { display: block; }
+    .sec-head p { margin-top: 10px; text-align: left; }
+    .rec { grid-template-columns: 1fr; gap: 12px; padding: 22px; }
+    .decide-inner { grid-template-columns: 1fr; gap: 24px; }
+    .const-grid { grid-template-columns: 1fr; }
+    .const-item { padding: 16px 0; }
+    .const-item + .const-item { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: calc(100% - 32px); }
+    .mast-in { padding: 12px 0; flex-wrap: wrap; row-gap: 4px; }
+    .mast-meta { font-size: 8.5px; letter-spacing: .07em; }
+    .intro h1 { font-size: 43px; }
+    .kicker { font-size: 9.5px; letter-spacing: .12em; }
+    .dir { padding: 15px 15px 14px; }
+    .d-letter { font-size: 42px; width: 35px; }
+    .d-name { font-size: 24px; }
+    .d-body { padding-top: 12px; }
+    .shot { margin-top: 12px; }
+    .d-actions { gap: 6px; }
+    .btn { min-height: 36px; padding: 6px 10px; font-size: 11.5px; }
+    .compare { padding-top: 50px; }
+    .cmp-row { display: block; border-bottom: 1px solid var(--line-strong); padding: 10px 2px 12px; }
+    .cmp-head { display: none; }
+    .cmp-row > div { border-left: 0 !important; padding: 2px 4px; }
+    .cmp-label { padding: 0 4px 5px !important; color: var(--ink); border-bottom: 1px dotted var(--line); margin-bottom: 4px; }
+    .cmp-val { padding: 5px 4px !important; }
+    .cmp-val b { display: inline; font-size: 14px; margin-right: 5px; }
+    .cmp-val::before { display: inline-block; width: 18px; font-family: var(--eng); font-size: 13px; color: var(--muted); }
+    .cmp-row > div.cmp-val:nth-child(2)::before { content: "A"; }
+    .cmp-row > div.cmp-val:nth-child(3)::before { content: "B"; }
+    .cmp-row > div.cmp-val:nth-child(4)::before { content: "C"; }
+    .rec { margin-top: 22px; }
+    .rec-title { font-size: 23px; }
+    .constants { padding-top: 52px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { padding: 9px 0; }
+    .step + .step { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+    .choose { grid-template-columns: 26px 76px 1fr; padding: 11px 10px; }
+    .choose .hint { font-size: 8px; }
+    .toast { font-size: 10.5px; }
+    .foot { display: block; }
+    .foot p + p { margin-top: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="mast">
+  <div class="wrap mast-in">
+    <div class="mast-brand">
+      <span class="mark">by</span>
+      <span>BY EVENTS</span>
+      <span class="slash">/</span>
+      <span class="sub">视觉改版 · 首屏方向评审</span>
+    </div>
+    <div class="mast-meta">P29&nbsp;&nbsp;/&nbsp;&nbsp;2026.12.20&nbsp;&nbsp;/&nbsp;&nbsp;CONCEPT REVIEW</div>
+  </div>
+</header>
+
+<section class="intro wrap">
+  <div class="kicker">Design directions <span>·</span> 首屏方向 01 — 03</div>
+  <h1>同一个日历，<br><span class="mark">三种</span>打开方式。</h1>
+  <div class="intro-grid">
+    <p class="lead">同一份真实数据、同一套栏目与入口，只改变版式、字体、色彩与第一眼的气质。下面三份都是<strong>可直接打开、滚动、点按</strong>的视觉样稿；请选一个你最想继续深化的方向。</p>
+    <div class="brief-note">
+      <p><b>LOOK FOR / 看什么</b>第一眼是否像你想要的品牌？标题、色彩与留白是否耐看？手机端是否仍然清楚？</p>
+      <p><b>SCOPE / 本轮范围</b>仅视觉概念，以中文展示，使用 2026-12-20 的真实数据。正式实施将保留 76 种语言、现有全部功能与信息结构。</p>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="dirs wrap" aria-label="三个首屏方向">
+
+  <!-- A ─────────────────────────────────────────────────── -->
+  <article class="dir a" id="dir-a">
+    <div class="d-head">
+      <div class="d-letter" aria-hidden="true">A</div>
+      <div>
+        <p class="d-pos">Direction A · 报纸头版</p>
+        <h2 class="d-name">晨刊 <span>УТРЕННИЙ ЛИСТ</span></h2>
+      </div>
+    </div>
+    <a class="shot" href="directions/a-utrennii-list.html" target="_blank" rel="noopener" aria-label="打开方向 A 晨刊的交互样稿">
+      <img src="shots/a_1440.png" alt="方向 A 晨刊 1440 像素首屏：报头式大标题与 83 今日活动" width="1440" height="900" loading="eager">
+    </a>
+    <div class="shot-cap"><span>1440 首屏 · 可点开</span><span><a href="shots/a_1440_full.png" target="_blank" rel="noopener">整页长图 ↗</a> &nbsp; <a href="shots/a_768.png" target="_blank" rel="noopener">768</a> &nbsp; <a href="shots/a_390.png" target="_blank" rel="noopener">390</a></span></div>
+    <div class="d-body">
+      <p class="d-desc">把首页当作一份每天早上送到的文化报纸：超粗宋体大标题、油墨黑与泛黄新闻纸，整页的红色只留给「今天」。</p>
+      <dl class="d-facts">
+        <dt>版式</dt><dd>报头 + 「今日 83」头条 + 三栏活动</dd>
+        <dt>字体</dt><dd>Noto Serif SC 900 · Playfair · Fraunces</dd>
+        <dt>色彩</dt><dd>新闻纸白 · 油墨黑 · 报红（约 5% 面积）</dd>
+        <dt>气质</dt><dd>克制 · 文学 · 可信</dd>
+      </dl>
+      <div class="d-pal" aria-label="方向 A 色板"><i style="background:#f2ebdc"></i><i style="background:#17140f"></i><i style="background:#d93a24"></i><span>#F2EBDC / #17140F / #D93A24</span></div>
+      <div class="d-fit"><b>最适合</b>想做一本耐看、有新闻性的「文化日报」——红色一多就会像节庆海报，因此必须克制。</div>
+      <details class="mob">
+        <summary>手机端首屏 · 390 预览</summary>
+        <div class="mob-imgs">
+          <a href="shots/a_390.png" target="_blank" rel="noopener"><img src="shots/a_390.png" alt="方向 A 手机端 390 首屏" loading="lazy"></a>
+          <a href="shots/a_768.png" target="_blank" rel="noopener"><img src="shots/a_768.png" alt="方向 A 平板 768 首屏" loading="lazy"></a>
+          <p class="mob-note">390 手机 / 768 平板 · 点击看原图 · 三案均无横向溢出</p>
+        </div>
+      </details>
+      <div class="d-actions">
+        <a class="btn primary" href="directions/a-utrennii-list.html" target="_blank" rel="noopener">打开 A 样稿 ↗</a>
+        <button class="btn choice" type="button" data-choice="A">选 A</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- B ─────────────────────────────────────────────────── -->
+  <article class="dir b" id="dir-b">
+    <div class="d-head">
+      <div class="d-letter" aria-hidden="true">B</div>
+      <div>
+        <p class="d-pos">Direction B · 数据封面</p>
+        <h2 class="d-name">城市索引 <span>КУЛЬТУРНЫЙ ИНДЕКС</span></h2>
+      </div>
+    </div>
+    <a class="shot" href="directions/b-index.html" target="_blank" rel="noopener" aria-label="打开方向 B 城市索引的交互样稿">
+      <img src="shots/b_1440.png" alt="方向 B 城市索引 1440 像素首屏：电光蓝大标题与 83 数据面板" width="1440" height="900" loading="eager">
+    </a>
+    <div class="shot-cap"><span>1440 首屏 · 可点开</span><span><a href="shots/b_1440_full.png" target="_blank" rel="noopener">整页长图 ↗</a> &nbsp; <a href="shots/b_768.png" target="_blank" rel="noopener">768</a> &nbsp; <a href="shots/b_390.png" target="_blank" rel="noopener">390</a></span></div>
+    <div class="d-body">
+      <p class="d-desc">把首页做成一张会动的城市数据封面：瑞士网格、电光蓝大数字、荧光黄绿信号条，一眼告诉你「今天有多少事可做」。</p>
+      <dl class="d-facts">
+        <dt>版式</dt><dd>巨型标题 + 83 数据面板 + 索引表格式活动</dd>
+        <dt>字体</dt><dd>Noto Sans SC 900 · Unbounded · Golos Text</dd>
+        <dt>色彩</dt><dd>白 · 墨蓝 · 电光蓝 · 荧光黄绿（限量）</dd>
+        <dt>气质</dt><dd>快速 · 精确 · 现代</dd>
+      </dl>
+      <div class="d-pal" aria-label="方向 B 色板"><i style="background:#f7f6f0"></i><i style="background:#0b1634"></i><i style="background:#1148e8"></i><i style="background:#d9ff4f"></i><span>#F7F6F0 / #0B1634 / #1148E8 / #D9FF4F</span></div>
+      <div class="d-fit"><b>最适合</b>想强调覆盖量、实时更新与工具属性——让数据本身成为品牌，一眼看见 623 与 83。留意荧光色面积，避免滑向 SaaS 仪表盘。</div>
+      <details class="mob">
+        <summary>手机端首屏 · 390 预览</summary>
+        <div class="mob-imgs">
+          <a href="shots/b_390.png" target="_blank" rel="noopener"><img src="shots/b_390.png" alt="方向 B 手机端 390 首屏" loading="lazy"></a>
+          <a href="shots/b_768.png" target="_blank" rel="noopener"><img src="shots/b_768.png" alt="方向 B 平板 768 首屏" loading="lazy"></a>
+          <p class="mob-note">390 手机 / 768 平板 · 点击看原图 · 三案均无横向溢出</p>
+        </div>
+      </details>
+      <div class="d-actions">
+        <a class="btn primary" href="directions/b-index.html" target="_blank" rel="noopener">打开 B 样稿 ↗</a>
+        <button class="btn choice" type="button" data-choice="B">选 B</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- C ─────────────────────────────────────────────────── -->
+  <article class="dir c" id="dir-c">
+    <div class="d-head">
+      <div class="d-letter" aria-hidden="true">C</div>
+      <div>
+        <p class="d-pos">Direction C · 周末杂志</p>
+        <h2 class="d-name">周末副刊 <span>THE WEEKEND ISSUE</span></h2>
+      </div>
+    </div>
+    <a class="shot" href="directions/c-weekend.html" target="_blank" rel="noopener" aria-label="打开方向 C 周末副刊的交互样稿">
+      <img src="shots/c_1440.png" alt="方向 C 周末副刊 1440 像素首屏：奶油纸、剪纸冬景封面与番茄橙标题" width="1440" height="900" loading="eager">
+    </a>
+    <div class="shot-cap"><span>1440 首屏 · 可点开</span><span><a href="shots/c_1440_full.png" target="_blank" rel="noopener">整页长图 ↗</a> &nbsp; <a href="shots/c_768.png" target="_blank" rel="noopener">768</a> &nbsp; <a href="shots/c_390.png" target="_blank" rel="noopener">390</a></span></div>
+    <div class="d-body">
+      <p class="d-desc">把首页做成一本周末杂志的封面：奶油纸、剪纸冬景、森林绿与番茄橙；日期有温度，节日有画面，封面值得被截图分享。</p>
+      <dl class="d-facts">
+        <dt>版式</dt><dd>杂志封面 + 4 格数据 + 3 张主题精选卡</dd>
+        <dt>字体</dt><dd>Noto Serif SC 900 · Fraunces · Golos Text</dd>
+        <dt>色彩</dt><dd>奶油纸 · 森林绿 · 番茄橙 · 蜂蜜黄</dd>
+        <dt>气质</dt><dd>温暖 · 编辑感 · 可收藏</dd>
+      </dl>
+      <div class="d-pal" aria-label="方向 C 色板"><i style="background:#f5eedf"></i><i style="background:#163d2d"></i><i style="background:#e6542e"></i><i style="background:#f1c24b"></i><span>#F5EEDF / #163D2D / #E6542E / #F1C24B</span></div>
+      <div class="d-fit"><b>最适合</b>想建立鲜明、有温度的专属品牌资产——花标、色板、剪纸封面都能延续。需要按季节/节日准备 2–3 套插画，并控制深色卡片的密度。</div>
+      <details class="mob">
+        <summary>手机端首屏 · 390 预览</summary>
+        <div class="mob-imgs">
+          <a href="shots/c_390.png" target="_blank" rel="noopener"><img src="shots/c_390.png" alt="方向 C 手机端 390 首屏" loading="lazy"></a>
+          <a href="shots/c_768.png" target="_blank" rel="noopener"><img src="shots/c_768.png" alt="方向 C 平板 768 首屏" loading="lazy"></a>
+          <p class="mob-note">390 手机 / 768 平板 · 点击看原图 · 三案均无横向溢出</p>
+        </div>
+      </details>
+      <div class="d-actions">
+        <a class="btn primary" href="directions/c-weekend.html" target="_blank" rel="noopener">打开 C 样稿 ↗</a>
+        <button class="btn choice" type="button" data-choice="C">选 C</button>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- compare ─────────────────────────────────────────────── -->
+<section class="compare wrap" id="compare">
+  <div class="kicker">Side by side <span>·</span> 一眼对照</div>
+  <div class="sec-head">
+    <h2>三种气质，<br>不是三套换色。</h2>
+    <p>版式基因、字体关系、色彩比例与信息节奏都不同；但底层的内容与功能完全一致。</p>
+  </div>
+  <div class="cmp" role="table" aria-label="三个方向对照表">
+    <div class="cmp-row cmp-head" role="row">
+      <div role="columnheader">CRITERIA / 维度</div>
+      <div class="ca" role="columnheader">A · 晨刊</div>
+      <div class="cb" role="columnheader">B · 城市索引</div>
+      <div class="cc" role="columnheader">C · 周末副刊</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">第一眼</div>
+      <div class="cmp-val" role="cell"><b>一份报纸的头版</b>像刚印出来、还带着油墨味的文化日报。</div>
+      <div class="cmp-val" role="cell"><b>一张城市数据封面</b>蓝得果断，83 像记分牌一样先跳出来。</div>
+      <div class="cmp-val" role="cell"><b>一本周末杂志的封面</b>先看到冬景插画，再看到标题与引语。</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">视觉重心</div>
+      <div class="cmp-val" role="cell">报头标题 + 右上「83 今日」+ 红色专题条</div>
+      <div class="cmp-val" role="cell">蓝色 83 面板 + 深蓝数据带 + 荧光黄绿标点</div>
+      <div class="cmp-val" role="cell">剪纸冬景 + 双色大标题 + 墨绿专题条</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">标题 / 字体</div>
+      <div class="cmp-val" role="cell">Noto Serif SC 900 + Playfair / Fraunces 英文点缀，像报纸刊头。</div>
+      <div class="cmp-val" role="cell">Noto Sans SC 900 + Unbounded 数字，粗黑、直接、像导视系统。</div>
+      <div class="cmp-val" role="cell">Noto Serif SC 900 + Fraunces italic，衬线更圆润，像杂志封面。</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">色彩关系</div>
+      <div class="cmp-val" role="cell">纸白 70 / 墨黑 25 / 报红 5 —— 最克制，红色是信号。</div>
+      <div class="cmp-val" role="cell">白 55 / 墨蓝 25 / 蓝 15 / 黄绿 5 —— 最现代，对比最强。</div>
+      <div class="cmp-val" role="cell">奶油纸 50 / 森林绿 25 / 番茄橙 15 / 蜂蜜黄 10 —— 最温暖，层次最多。</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">活动列表</div>
+      <div class="cmp-val" role="cell">三栏「剧目海报」卡片：大时间、大标题、剧目感。</div>
+      <div class="cmp-val" role="cell">索引表格式：一行一场，时间—标题—场馆—分类/票价，扫读最快。</div>
+      <div class="cmp-val" role="cell">三色精选卡：深绿 / 纸白 / 蜂蜜黄，像编辑挑出的今日三件套。</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">气质关键词</div>
+      <div class="cmp-val" role="cell">新闻性 · 文学性 · 耐看 · 克制</div>
+      <div class="cmp-val" role="cell">实时 · 精确 · 效率 · 工具感</div>
+      <div class="cmp-val" role="cell">温暖 · 编辑感 · 生活气 · 可收藏</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">更适合</div>
+      <div class="cmp-val" role="cell">强调新闻可信度与长期阅读感，不想让品牌「太设计」。</div>
+      <div class="cmp-val" role="cell">强调覆盖 623 活动、38 来源、实时更新，希望像城市数据基础设施。</div>
+      <div class="cmp-val" role="cell">强调品牌升级、记忆点与分享欲，希望日历有「周末要去哪儿」的情绪。</div>
+    </div>
+    <div class="cmp-row" role="row">
+      <div class="cmp-label" role="rowheader">要留意的</div>
+      <div class="cmp-val cmp-note" role="cell">红色面积、衬线小字与双栏信息的节奏，正式站需继续微调。</div>
+      <div class="cmp-val cmp-note" role="cell">荧光色与深蓝色块多，大面积铺开容易「像 SaaS 看板」。</div>
+      <div class="cmp-val cmp-note" role="cell">插画需要季节版本；暖黄+墨绿+橙同时出现时，卡片内容需精简。</div>
+    </div>
+  </div>
+
+  <div class="rec">
+    <div>
+      <div class="kicker">Editor’s note</div>
+      <div class="rec-title">我的判断，<br>供你参考。</div>
+    </div>
+    <div>
+      <p>如果「<b>品牌视觉升级</b>」排在第一位，我会先推 <span class="en">C · 周末副刊</span>：它拥有最明确的专属视觉资产——八瓣花符号、纸感色板、剪纸封面——同时仍然是「编辑部日历」的纸张与铅字气质，不只是换一套颜色。</p>
+      <p>但若你更看重<b>可信、克制、每天打开都舒服</b>，<span class="en">A · 晨刊</span> 是最稳的答案；若「<b>覆盖全城、实时更新</b>」才是你最想让人记住的事，<span class="en">B · 城市索引</span> 把这一点说得最清楚。</p>
+      <p>无论选哪个，另外两案的细节都不会浪费：A 的报纸式排版、B 的数据带、C 的色板与卡片节奏，都可以被吸收进最终稿。</p>
+    </div>
+  </div>
+</section>
+
+<!-- constants ───────────────────────────────────────────── -->
+<section class="constants wrap" id="constants">
+  <div class="kicker">Constants <span>·</span> 三案共同的底线</div>
+  <div class="sec-head">
+    <h2>我们只换皮，<br>不拆骨头。</h2>
+    <p>这轮刻意不改任何功能与信息结构：你看到的是同一套产品，只是穿上了三种不同的编辑语言。</p>
+  </div>
+  <div class="const-grid">
+    <div class="const-item">
+      <div class="num">01</div>
+      <h3>信息结构不动</h3>
+      <p><b>标题 → 数据 → 搜索 → 栏目与标签 → 实用链接 → 专题 → 今日活动</b>。顺序与归属保持现状，不新增／不删除任何一个板块。</p>
+    </div>
+    <div class="const-item">
+      <div class="num">02</div>
+      <h3>功能入口都在</h3>
+      <p>活动 / 新活动 / 我的行程 / 法律法规四个栏目、搜索、筛选、快捷标签、11 条实用链接、专题入口、＋行程与 CSV 导出位置都保留；样稿中仅为视觉演示，正式接入时全部可用。</p>
+    </div>
+    <div class="const-item">
+      <div class="num">03</div>
+      <h3>真实数据与信任标记</h3>
+      <p>使用 <b>623 场活动、今日 83、38 个来源、37/38 在线、104 场新年专题</b>及 12 月 20 日三场真实活动。保留「正在进行 / 机器翻译 / 来源 / 更新时间」等诚实标记，不添加评分、评论、虚构图片。</p>
+    </div>
+    <div class="const-item">
+      <div class="num">04</div>
+      <h3>76 语种与响应式</h3>
+      <p>样稿为方便比较统一用<b>中文</b>展示；正式实施保留俄语默认、中/俄/英与其余 73 语种、RTL、字号与对比度。三案已检查 <b>1440 / 768 / 390</b>，无横向溢出。</p>
+    </div>
+  </div>
+</section>
+
+<!-- decide ──────────────────────────────────────────────── -->
+<section class="decide wrap" id="choose">
+  <div class="decide-inner">
+    <div>
+      <div class="kicker">Your call <span>·</span> 请选一个方向</div>
+      <h2>选 A、B 还是 C？</h2>
+      <p>从三个方向里先选一个作为「主方向」——不用担心细节，我会在完整首页阶段吸收另外两案可用的部分。点下面的按钮会复制选择文字，回到对话粘贴即可；也可以直接回复 <b>A</b>、<b>B</b> 或 <b>C</b>。</p>
+      <div class="steps">
+        <div class="step"><span>STEP 01</span><b>选方向</b><small>现在：回复 A / B / C</small></div>
+        <div class="step"><span>STEP 02</span><b>完整首页深化</b><small>1440 / 768 / 390 三端</small></div>
+        <div class="step"><span>STEP 03</span><b>接入真实站点</b><small>保留全部功能与 76 语种</small></div>
+      </div>
+    </div>
+    <div>
+      <div class="choose-btns">
+        <button class="choose" type="button" data-choice="A"><span class="let">A</span><span class="nm">晨刊</span><span class="hint">报纸头版 · 复制选择</span></button>
+        <button class="choose" type="button" data-choice="B"><span class="let">B</span><span class="nm">城市索引</span><span class="hint">数据封面 · 复制选择</span></button>
+        <button class="choose" type="button" data-choice="C"><span class="let">C</span><span class="nm">周末副刊</span><span class="hint">周末杂志 · 复制选择</span></button>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite">选一个方向；细节可以在对话里慢慢聊。</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>BY EVENTS · P29 视觉方向提案 · 3 个首屏概念 + 1 张对照板<br>2026.12.20 · 仅视觉概念，不是最终上线版本；请勿作为正式活动入口使用。</p>
+    <p><a href="https://byhd1.github.io/e/" target="_blank" rel="noopener">← 返回现有站点</a> &nbsp;·&nbsp; <a href="#dir-a">A</a> &nbsp; <a href="#dir-b">B</a> &nbsp; <a href="#dir-c">C</a> &nbsp;·&nbsp; <a href="#choose">选方向 ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LABELS = {
+    A: "A · 晨刊",
+    B: "B · 城市索引",
+    C: "C · 周末副刊"
+  };
+  var SHORT = { A: "晨刊 · 报纸头版", B: "城市索引 · 数据封面", C: "周末副刊 · 周末杂志" };
+  var toast = document.getElementById("toast");
+  var timer = null;
+  function say(msg, fail) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.toggle("show", !fail);
+    toast.classList.toggle("fail", !!fail);
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      toast.classList.remove("show", "fail");
+      toast.textContent = "选一个方向；细节可以在对话里慢慢聊。";
+    }, 6000);
+  }
+  function copyText(msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(msg);
+    }
+    return Promise.reject(new Error("no clipboard"));
+  }
+  function legacyCopy(msg) {
+    var ta = document.createElement("textarea");
+    ta.value = msg;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  document.querySelectorAll("[data-choice]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var c = btn.getAttribute("data-choice");
+      var msg = "我选方向 " + LABELS[c] + "。请按这个方向继续深化。";
+      var old = btn.textContent;
+      function done() {
+        btn.textContent = "已复制 ✓";
+        say("已复制：「" + msg + "」— 回到对话粘贴，或直接回复 " + c + "。", false);
+        setTimeout(function () { btn.textContent = old; }, 2600);
+      }
+      copyText(msg).then(done).catch(function () {
+        if (legacyCopy(msg)) done();
+        else say("当前浏览器不允许自动复制。请直接在对话里回复：" + c + "（" + SHORT[c] + "）。", true);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
