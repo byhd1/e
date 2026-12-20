@@ -1,0 +1,1238 @@
+{
+  "at": "2026-12-20T17:18:18.502Z",
+  "results": [
+    {
+      "name": "1440: no horizontal overflow",
+      "ok": true,
+      "detail": "docW=1425 vw=1440 bad=[]"
+    },
+    {
+      "name": "1440: fonts loaded",
+      "ok": true,
+      "detail": "loaded=3 bad=0 check={\"inter\":true,\"noto\":true,\"mono\":true}"
+    },
+    {
+      "name": "1440: 3 cards + main content",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "1440: no JS errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "1440: promo children inside bounds",
+      "ok": true,
+      "detail": "[{\"cls\":\"promo-ico\",\"x\":141.5,\"y\":825.1,\"w\":42,\"h\":42,\"right\":183.5,\"bottom\":867.1},{\"cls\":\"promo-copy\",\"x\":201.5,\"y\":813.2,\"w\":813.7,\"h\":65.8,\"right\":1015.2,\"bottom\":879},{\"cls\":\"promo-stat\",\"x\":1033.2,\"y\":825.1,\"w\":134.3,\"h\":42,\"right\":1167.5,\"bottom\":867.1},{\"cls\":\"promo-go\",\"x\":1185.5,\"y\":826.1,\"w\":98,\"h\":40,\"right\":1283.5,\"bottom\":866.1}]"
+    },
+    {
+      "name": "1440: promo copy/stat not overlapping",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":201.5,\"y\":813.1875,\"w\":813.703125,\"h\":65.796875,\"right\":1015.203125,\"bottom\":878.984375},\"stat\":{\"x\":1033.203125,\"y\":825.078125,\"w\":134.296875,\"h\":42,\"right\":1167.5,\"bottom\":867.078125}}"
+    },
+    {
+      "name": "1440: promo stat on same row as copy",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":201.5,\"y\":813.1875,\"w\":813.703125,\"h\":65.796875,\"right\":1015.203125,\"bottom\":878.984375},\"stat\":{\"x\":1033.203125,\"y\":825.078125,\"w\":134.296875,\"h\":42,\"right\":1167.5,\"bottom\":867.078125}}"
+    },
+    {
+      "name": "1440: full placeholder",
+      "ok": true,
+      "detail": "搜索活动、场馆、地址或城市…（支持俄语/中文）"
+    },
+    {
+      "name": "1440: promo stat long label",
+      "ok": true,
+      "detail": "short=none long=block"
+    },
+    {
+      "name": "1440: t-foot readable & not covered by float badge",
+      "ok": true,
+      "detail": "{\"tfoot\":[{\"txt\":\"37/38 来源在线\",\"x\":862,\"y\":539,\"w\":67,\"right\":930}],\"floatOk\":{\"x\":1176.375,\"y\":532.160888671875,\"w\":159.109375,\"h\":38,\"right\":1335.484375,\"bottom\":570.160888671875}}"
+    },
+    {
+      "name": "768: no horizontal overflow",
+      "ok": true,
+      "detail": "docW=753 vw=768 bad=[]"
+    },
+    {
+      "name": "768: fonts loaded",
+      "ok": true,
+      "detail": "loaded=3 bad=0 check={\"inter\":true,\"noto\":true,\"mono\":true}"
+    },
+    {
+      "name": "768: 3 cards + main content",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "768: no JS errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "768: promo children inside bounds",
+      "ok": true,
+      "detail": "[{\"cls\":\"promo-ico\",\"x\":57,\"y\":1277.7,\"w\":42,\"h\":42,\"right\":99,\"bottom\":1319.7},{\"cls\":\"promo-copy\",\"x\":113,\"y\":1265.8,\"w\":329.9,\"h\":65.8,\"right\":442.9,\"bottom\":1331.6},{\"cls\":\"promo-stat\",\"x\":456.9,\"y\":1279.3,\"w\":127.1,\"h\":38.8,\"right\":584,\"bottom\":1318.1},{\"cls\":\"promo-go\",\"x\":598,\"y\":1278.7,\"w\":98,\"h\":40,\"right\":696,\"bottom\":1318.7}]"
+    },
+    {
+      "name": "768: promo copy/stat not overlapping",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":113,\"y\":1265.765625,\"w\":329.921875,\"h\":65.796875,\"right\":442.921875,\"bottom\":1331.5625},\"stat\":{\"x\":456.921875,\"y\":1279.265625,\"w\":127.078125,\"h\":38.796875,\"right\":584,\"bottom\":1318.0625}}"
+    },
+    {
+      "name": "768: promo stat on same row as copy",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":113,\"y\":1265.765625,\"w\":329.921875,\"h\":65.796875,\"right\":442.921875,\"bottom\":1331.5625},\"stat\":{\"x\":456.921875,\"y\":1279.265625,\"w\":127.078125,\"h\":38.796875,\"right\":584,\"bottom\":1318.0625}}"
+    },
+    {
+      "name": "768: full placeholder",
+      "ok": true,
+      "detail": "搜索活动、场馆、地址或城市…（支持俄语/中文）"
+    },
+    {
+      "name": "768: promo stat long label",
+      "ok": true,
+      "detail": "short=none long=block"
+    },
+    {
+      "name": "768: t-foot readable & not covered by float badge",
+      "ok": true,
+      "detail": "{\"tfoot\":[{\"txt\":\"37/38 来源在线\",\"x\":165,\"y\":885,\"w\":67,\"right\":232}],\"floatOk\":{\"x\":490.390625,\"y\":954.1157836914062,\"w\":159.109375,\"h\":38,\"right\":649.5,\"bottom\":992.1157836914062}}"
+    },
+    {
+      "name": "390: no horizontal overflow",
+      "ok": true,
+      "detail": "docW=390 vw=390 bad=[]"
+    },
+    {
+      "name": "390: fonts loaded",
+      "ok": true,
+      "detail": "loaded=3 bad=0 check={\"inter\":true,\"noto\":true,\"mono\":true}"
+    },
+    {
+      "name": "390: 3 cards + main content",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "390: no JS errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: promo children inside bounds",
+      "ok": true,
+      "detail": "[{\"cls\":\"promo-ico\",\"x\":45,\"y\":1155.1,\"w\":36,\"h\":36,\"right\":81,\"bottom\":1191.1},{\"cls\":\"promo-copy\",\"x\":91,\"y\":1135.8,\"w\":170.8,\"h\":74.6,\"right\":261.8,\"bottom\":1210.4},{\"cls\":\"promo-stat\",\"x\":271.8,\"y\":1157.1,\"w\":73.3,\"h\":32,\"right\":345,\"bottom\":1189.1},{\"cls\":\"promo-go\",\"x\":45,\"y\":1220.4,\"w\":300,\"h\":38,\"right\":345,\"bottom\":1258.4}]"
+    },
+    {
+      "name": "390: promo copy/stat not overlapping",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":91,\"y\":1135.8125,\"w\":170.75,\"h\":74.609375,\"right\":261.75,\"bottom\":1210.421875},\"stat\":{\"x\":271.75,\"y\":1157.109375,\"w\":73.25,\"h\":32,\"right\":345,\"bottom\":1189.109375}}"
+    },
+    {
+      "name": "390: promo stat on same row as copy",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":91,\"y\":1135.8125,\"w\":170.75,\"h\":74.609375,\"right\":261.75,\"bottom\":1210.421875},\"stat\":{\"x\":271.75,\"y\":1157.109375,\"w\":73.25,\"h\":32,\"right\":345,\"bottom\":1189.109375}}"
+    },
+    {
+      "name": "390: short placeholder",
+      "ok": true,
+      "detail": "搜索活动、场馆、地址或城市…"
+    },
+    {
+      "name": "390: promo stat short label",
+      "ok": true,
+      "detail": "short=block long=none"
+    },
+    {
+      "name": "390: t-foot readable & not covered by float badge",
+      "ok": true,
+      "detail": "{\"tfoot\":[{\"txt\":\"37/38 来源在线\",\"x\":43,\"y\":766,\"w\":64,\"right\":107}],\"floatOk\":{\"x\":223.25,\"y\":784.80615234375,\"w\":144.75,\"h\":34,\"right\":368,\"bottom\":818.80615234375}}"
+    },
+    {
+      "name": "360: no horizontal overflow",
+      "ok": true,
+      "detail": "docW=360 vw=360 bad=[]"
+    },
+    {
+      "name": "360: fonts loaded",
+      "ok": true,
+      "detail": "loaded=3 bad=0 check={\"inter\":true,\"noto\":true,\"mono\":true}"
+    },
+    {
+      "name": "360: 3 cards + main content",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "360: no JS errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "360: promo children inside bounds",
+      "ok": true,
+      "detail": "[{\"cls\":\"promo-ico\",\"x\":45,\"y\":1200.4,\"w\":36,\"h\":36,\"right\":81,\"bottom\":1236.4},{\"cls\":\"promo-copy\",\"x\":91,\"y\":1181.1,\"w\":140.8,\"h\":74.6,\"right\":231.8,\"bottom\":1255.8},{\"cls\":\"promo-stat\",\"x\":241.8,\"y\":1202.4,\"w\":73.3,\"h\":32,\"right\":315,\"bottom\":1234.4},{\"cls\":\"promo-go\",\"x\":45,\"y\":1265.8,\"w\":270,\"h\":38,\"right\":315,\"bottom\":1303.8}]"
+    },
+    {
+      "name": "360: promo copy/stat not overlapping",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":91,\"y\":1181.140625,\"w\":140.75,\"h\":74.609375,\"right\":231.75,\"bottom\":1255.75},\"stat\":{\"x\":241.75,\"y\":1202.4375,\"w\":73.25,\"h\":32,\"right\":315,\"bottom\":1234.4375}}"
+    },
+    {
+      "name": "360: promo stat on same row as copy",
+      "ok": true,
+      "detail": "{\"copy\":{\"x\":91,\"y\":1181.140625,\"w\":140.75,\"h\":74.609375,\"right\":231.75,\"bottom\":1255.75},\"stat\":{\"x\":241.75,\"y\":1202.4375,\"w\":73.25,\"h\":32,\"right\":315,\"bottom\":1234.4375}}"
+    },
+    {
+      "name": "360: short placeholder",
+      "ok": true,
+      "detail": "搜索活动、场馆、地址或城市…"
+    },
+    {
+      "name": "360: promo stat short label",
+      "ok": true,
+      "detail": "short=block long=none"
+    },
+    {
+      "name": "360: t-foot readable & not covered by float badge",
+      "ok": true,
+      "detail": "{\"tfoot\":[{\"txt\":\"37/38 来源在线\",\"x\":43,\"y\":773,\"w\":64,\"right\":107}],\"floatOk\":{\"x\":193.25,\"y\":791.7490844726562,\"w\":144.75,\"h\":34,\"right\":338,\"bottom\":825.7490844726562}}"
+    },
+    {
+      "name": "tab click switches active + toast",
+      "ok": true,
+      "detail": "{\"on\":[\"new\"],\"sel\":[\"false\",\"true\",\"false\",\"false\"],\"toast\":\"视觉样稿：停留在「新活动」栏目预览\",\"shown\":true}"
+    },
+    {
+      "name": "chip toggles on/off",
+      "ok": true,
+      "detail": "{\"a\":true,\"b\":false}"
+    },
+    {
+      "name": "add-to-trip toggles state/label/toast",
+      "ok": true,
+      "detail": "{\"a\":{\"pressed\":\"true\",\"on\":true,\"text\":\"已加入\",\"toast\":\"已加入「我的行程」示例\"},\"c\":{\"pressed\":\"false\",\"on\":false,\"text\":\"行程\"}}"
+    },
+    {
+      "name": "search submit shows scoped toast",
+      "ok": true,
+      "detail": "{\"toast\":\"视觉样稿：搜索「戏剧」\",\"shown\":true,\"val\":\"戏剧\"}"
+    },
+    {
+      "name": "'/' focuses search; Escape blurs",
+      "ok": true,
+      "detail": "{\"focused\":\"q\",\"after\":\"BODY\"}"
+    },
+    {
+      "name": "filter popover opens / single-select per group / outside closes",
+      "ok": true,
+      "detail": "{\"o\":{\"hidden\":false,\"exp\":\"true\"},\"before\":[\"全部\"],\"on\":[\"免费\"],\"afterHidden\":true,\"expAfter\":\"false\"}"
+    },
+    {
+      "name": "secondary actions give feedback",
+      "ok": true,
+      "detail": "{\"#langBtn\":\"样稿以中文展示 · 正式接入沿用现有 76 种语言选择器\",\"#promoBtn\":\"视觉样稿：查看全部 104 场「新年与圣诞」专题\",\"#csvBtn\":\"视觉样稿：导出 CSV 沿用现有功能\",\"#moreBtn\":\"视觉样稿：查看今日全部 83 场活动\"}"
+    },
+    {
+      "name": "service link placeholder toast",
+      "ok": true,
+      "detail": "{\"toast\":\"视觉样稿：外部链接沿用现有站点\",\"prevented\":false}"
+    },
+    {
+      "name": "no JS errors during interactions",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 49,
+  "total": 49,
+  "responsive": {
+    "360": {
+      "vw": 360,
+      "docW": 360,
+      "docH": 2484,
+      "over": [],
+      "placeholder": "搜索活动、场馆、地址或城市…",
+      "fonts": 3,
+      "fontBad": 0,
+      "cards": 3,
+      "txt": {
+        "h1": "白俄罗斯活动日历",
+        "foot": "37/38 来源在线"
+      },
+      "tfoot": [
+        {
+          "txt": "37/38 来源在线",
+          "x": 43,
+          "y": 773,
+          "w": 64,
+          "right": 107
+        }
+      ],
+      "floatOk": {
+        "x": 193.25,
+        "y": 791.7490844726562,
+        "w": 144.75,
+        "h": 34,
+        "right": 338,
+        "bottom": 825.7490844726562
+      },
+      "floatNy": {
+        "x": 25,
+        "y": 424.2301025390625,
+        "w": 139.1875,
+        "h": 34,
+        "right": 164.1875,
+        "bottom": 458.2301025390625
+      },
+      "today": {
+        "x": 16,
+        "y": 438.7033996582031,
+        "w": 328,
+        "h": 364.0780944824219,
+        "right": 344,
+        "bottom": 802.781494140625
+      },
+      "promo": {
+        "rect": {
+          "x": 31,
+          "y": 1166.140625,
+          "w": 298,
+          "h": 152.609375,
+          "right": 329,
+          "bottom": 1318.75
+        },
+        "kids": [
+          {
+            "cls": "promo-ico",
+            "x": 45,
+            "y": 1200.4,
+            "w": 36,
+            "h": 36,
+            "right": 81,
+            "bottom": 1236.4
+          },
+          {
+            "cls": "promo-copy",
+            "x": 91,
+            "y": 1181.1,
+            "w": 140.8,
+            "h": 74.6,
+            "right": 231.8,
+            "bottom": 1255.8
+          },
+          {
+            "cls": "promo-stat",
+            "x": 241.8,
+            "y": 1202.4,
+            "w": 73.3,
+            "h": 32,
+            "right": 315,
+            "bottom": 1234.4
+          },
+          {
+            "cls": "promo-go",
+            "x": 45,
+            "y": 1265.8,
+            "w": 270,
+            "h": 38,
+            "right": 315,
+            "bottom": 1303.8
+          }
+        ],
+        "copyR": {
+          "x": 91,
+          "y": 1181.140625,
+          "w": 140.75,
+          "h": 74.609375,
+          "right": 231.75,
+          "bottom": 1255.75
+        },
+        "statR": {
+          "x": 241.75,
+          "y": 1202.4375,
+          "w": 73.25,
+          "h": 32,
+          "right": 315,
+          "bottom": 1234.4375
+        },
+        "goR": {
+          "x": 45,
+          "y": 1265.75,
+          "w": 270,
+          "h": 38,
+          "right": 315,
+          "bottom": 1303.75
+        },
+        "statSameRow": true,
+        "overlapCopyStat": false,
+        "childrenInside": true,
+        "statShort": "block",
+        "statLong": "none"
+      },
+      "promoSameRow": true,
+      "check": {
+        "inter": true,
+        "noto": true,
+        "mono": true
+      },
+      "focusable": 50,
+      "errors": []
+    },
+    "390": {
+      "vw": 390,
+      "docW": 390,
+      "docH": 2423,
+      "over": [],
+      "placeholder": "搜索活动、场馆、地址或城市…",
+      "fonts": 3,
+      "fontBad": 0,
+      "cards": 3,
+      "txt": {
+        "h1": "白俄罗斯活动日历",
+        "foot": "37/38 来源在线"
+      },
+      "tfoot": [
+        {
+          "txt": "37/38 来源在线",
+          "x": 43,
+          "y": 766,
+          "w": 64,
+          "right": 107
+        }
+      ],
+      "floatOk": {
+        "x": 223.25,
+        "y": 784.80615234375,
+        "w": 144.75,
+        "h": 34,
+        "right": 368,
+        "bottom": 818.80615234375
+      },
+      "floatNy": {
+        "x": 25,
+        "y": 407.75927734375,
+        "w": 139.1875,
+        "h": 34,
+        "right": 164.1875,
+        "bottom": 441.75927734375
+      },
+      "today": {
+        "x": 16,
+        "y": 422.06201171875,
+        "w": 358,
+        "h": 373.46875,
+        "right": 374,
+        "bottom": 795.53076171875
+      },
+      "promo": {
+        "rect": {
+          "x": 31,
+          "y": 1120.8125,
+          "w": 328,
+          "h": 152.609375,
+          "right": 359,
+          "bottom": 1273.421875
+        },
+        "kids": [
+          {
+            "cls": "promo-ico",
+            "x": 45,
+            "y": 1155.1,
+            "w": 36,
+            "h": 36,
+            "right": 81,
+            "bottom": 1191.1
+          },
+          {
+            "cls": "promo-copy",
+            "x": 91,
+            "y": 1135.8,
+            "w": 170.8,
+            "h": 74.6,
+            "right": 261.8,
+            "bottom": 1210.4
+          },
+          {
+            "cls": "promo-stat",
+            "x": 271.8,
+            "y": 1157.1,
+            "w": 73.3,
+            "h": 32,
+            "right": 345,
+            "bottom": 1189.1
+          },
+          {
+            "cls": "promo-go",
+            "x": 45,
+            "y": 1220.4,
+            "w": 300,
+            "h": 38,
+            "right": 345,
+            "bottom": 1258.4
+          }
+        ],
+        "copyR": {
+          "x": 91,
+          "y": 1135.8125,
+          "w": 170.75,
+          "h": 74.609375,
+          "right": 261.75,
+          "bottom": 1210.421875
+        },
+        "statR": {
+          "x": 271.75,
+          "y": 1157.109375,
+          "w": 73.25,
+          "h": 32,
+          "right": 345,
+          "bottom": 1189.109375
+        },
+        "goR": {
+          "x": 45,
+          "y": 1220.421875,
+          "w": 300,
+          "h": 38,
+          "right": 345,
+          "bottom": 1258.421875
+        },
+        "statSameRow": true,
+        "overlapCopyStat": false,
+        "childrenInside": true,
+        "statShort": "block",
+        "statLong": "none"
+      },
+      "promoSameRow": true,
+      "check": {
+        "inter": true,
+        "noto": true,
+        "mono": true
+      },
+      "focusable": 50,
+      "errors": []
+    },
+    "768": {
+      "vw": 768,
+      "docW": 753,
+      "docH": 2319,
+      "over": [],
+      "placeholder": "搜索活动、场馆、地址或城市…（支持俄语/中文）",
+      "fonts": 3,
+      "fontBad": 0,
+      "cards": 3,
+      "txt": {
+        "h1": "白俄罗斯活动日历",
+        "foot": "37/38 来源在线"
+      },
+      "tfoot": [
+        {
+          "txt": "37/38 来源在线",
+          "x": 165,
+          "y": 885,
+          "w": 67,
+          "right": 232
+        }
+      ],
+      "floatOk": {
+        "x": 490.390625,
+        "y": 954.1157836914062,
+        "w": 159.109375,
+        "h": 38,
+        "right": 649.5,
+        "bottom": 992.1157836914062
+      },
+      "floatNy": {
+        "x": 98.5,
+        "y": 478.9192810058594,
+        "w": 149.0625,
+        "h": 37.999969482421875,
+        "right": 247.5625,
+        "bottom": 516.9192504882812
+      },
+      "today": {
+        "x": 132.5,
+        "y": 495.6950988769531,
+        "w": 512,
+        "h": 421.3437194824219,
+        "right": 644.5,
+        "bottom": 917.038818359375
+      },
+      "promo": {
+        "rect": {
+          "x": 39,
+          "y": 1247.765625,
+          "w": 675,
+          "h": 101.796875,
+          "right": 714,
+          "bottom": 1349.5625
+        },
+        "kids": [
+          {
+            "cls": "promo-ico",
+            "x": 57,
+            "y": 1277.7,
+            "w": 42,
+            "h": 42,
+            "right": 99,
+            "bottom": 1319.7
+          },
+          {
+            "cls": "promo-copy",
+            "x": 113,
+            "y": 1265.8,
+            "w": 329.9,
+            "h": 65.8,
+            "right": 442.9,
+            "bottom": 1331.6
+          },
+          {
+            "cls": "promo-stat",
+            "x": 456.9,
+            "y": 1279.3,
+            "w": 127.1,
+            "h": 38.8,
+            "right": 584,
+            "bottom": 1318.1
+          },
+          {
+            "cls": "promo-go",
+            "x": 598,
+            "y": 1278.7,
+            "w": 98,
+            "h": 40,
+            "right": 696,
+            "bottom": 1318.7
+          }
+        ],
+        "copyR": {
+          "x": 113,
+          "y": 1265.765625,
+          "w": 329.921875,
+          "h": 65.796875,
+          "right": 442.921875,
+          "bottom": 1331.5625
+        },
+        "statR": {
+          "x": 456.921875,
+          "y": 1279.265625,
+          "w": 127.078125,
+          "h": 38.796875,
+          "right": 584,
+          "bottom": 1318.0625
+        },
+        "goR": {
+          "x": 598,
+          "y": 1278.65625,
+          "w": 98,
+          "h": 40,
+          "right": 696,
+          "bottom": 1318.65625
+        },
+        "statSameRow": true,
+        "overlapCopyStat": false,
+        "childrenInside": true,
+        "statShort": "none",
+        "statLong": "block"
+      },
+      "promoSameRow": true,
+      "check": {
+        "inter": true,
+        "noto": true,
+        "mono": true
+      },
+      "focusable": 50,
+      "errors": []
+    },
+    "1440": {
+      "vw": 1440,
+      "docW": 1425,
+      "docH": 1546,
+      "over": [],
+      "placeholder": "搜索活动、场馆、地址或城市…（支持俄语/中文）",
+      "fonts": 3,
+      "fontBad": 0,
+      "cards": 3,
+      "txt": {
+        "h1": "白俄罗斯活动日历",
+        "foot": "37/38 来源在线"
+      },
+      "tfoot": [
+        {
+          "txt": "37/38 来源在线",
+          "x": 862,
+          "y": 539,
+          "w": 67,
+          "right": 930
+        }
+      ],
+      "floatOk": {
+        "x": 1176.375,
+        "y": 532.160888671875,
+        "w": 159.109375,
+        "h": 38,
+        "right": 1335.484375,
+        "bottom": 570.160888671875
+      },
+      "floatNy": {
+        "x": 784.484375,
+        "y": 125.16974639892578,
+        "w": 149.0625,
+        "h": 37.99999237060547,
+        "right": 933.546875,
+        "bottom": 163.16973876953125
+      },
+      "today": {
+        "x": 826.484375,
+        "y": 142.19940185546875,
+        "w": 504,
+        "h": 430.75,
+        "right": 1330.484375,
+        "bottom": 572.9494018554688
+      },
+      "promo": {
+        "rect": {
+          "x": 119.5,
+          "y": 795.1875,
+          "w": 1186,
+          "h": 101.796875,
+          "right": 1305.5,
+          "bottom": 896.984375
+        },
+        "kids": [
+          {
+            "cls": "promo-ico",
+            "x": 141.5,
+            "y": 825.1,
+            "w": 42,
+            "h": 42,
+            "right": 183.5,
+            "bottom": 867.1
+          },
+          {
+            "cls": "promo-copy",
+            "x": 201.5,
+            "y": 813.2,
+            "w": 813.7,
+            "h": 65.8,
+            "right": 1015.2,
+            "bottom": 879
+          },
+          {
+            "cls": "promo-stat",
+            "x": 1033.2,
+            "y": 825.1,
+            "w": 134.3,
+            "h": 42,
+            "right": 1167.5,
+            "bottom": 867.1
+          },
+          {
+            "cls": "promo-go",
+            "x": 1185.5,
+            "y": 826.1,
+            "w": 98,
+            "h": 40,
+            "right": 1283.5,
+            "bottom": 866.1
+          }
+        ],
+        "copyR": {
+          "x": 201.5,
+          "y": 813.1875,
+          "w": 813.703125,
+          "h": 65.796875,
+          "right": 1015.203125,
+          "bottom": 878.984375
+        },
+        "statR": {
+          "x": 1033.203125,
+          "y": 825.078125,
+          "w": 134.296875,
+          "h": 42,
+          "right": 1167.5,
+          "bottom": 867.078125
+        },
+        "goR": {
+          "x": 1185.5,
+          "y": 826.078125,
+          "w": 98,
+          "h": 40,
+          "right": 1283.5,
+          "bottom": 866.078125
+        },
+        "statSameRow": true,
+        "overlapCopyStat": false,
+        "childrenInside": true,
+        "statShort": "none",
+        "statLong": "block"
+      },
+      "promoSameRow": true,
+      "check": {
+        "inter": true,
+        "noto": true,
+        "mono": true
+      },
+      "focusable": 50,
+      "errors": []
+    }
+  },
+  "interactions": {
+    "contrast": {
+      ".lead": {
+        "color": "rgb(75, 86, 107)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 6.96,
+        "font": "16.5px",
+        "weight": "400"
+      },
+      ".quote": {
+        "color": "rgb(92, 103, 123)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 5.38,
+        "font": "12.5px",
+        "weight": "400"
+      },
+      ".proof .item span": {
+        "color": "rgb(92, 103, 123)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 5.38,
+        "font": "11.5px",
+        "weight": "400"
+      },
+      ".proof .upd": {
+        "color": "rgb(100, 112, 134)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 4.71,
+        "font": "11.5px",
+        "weight": "400"
+      },
+      ".eyebrow": {
+        "color": "rgb(52, 69, 164)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 7.81,
+        "font": "11px",
+        "weight": "600"
+      },
+      ".brand-tag": {
+        "color": "rgb(100, 112, 134)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 4.71,
+        "font": "11.5px",
+        "weight": "500"
+      },
+      ".status": {
+        "color": "rgb(93, 104, 125)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 5.29,
+        "font": "11.5px",
+        "weight": "400"
+      },
+      ".t-head": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 5.38,
+        "font": "10.5px",
+        "weight": "400"
+      },
+      ".t-kicker": {
+        "color": "rgb(11, 18, 32)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 18.72,
+        "font": "11px",
+        "weight": "700"
+      },
+      ".t-cap span": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 5.38,
+        "font": "11px",
+        "weight": "400"
+      },
+      ".t-stats span": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 5.38,
+        "font": "9.5px",
+        "weight": "400"
+      },
+      ".t-event": {
+        "color": "rgb(11, 18, 32)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 18.72,
+        "font": "11px",
+        "weight": "400"
+      },
+      ".te-meta": {
+        "color": "rgb(100, 112, 134)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 5,
+        "font": "9.5px",
+        "weight": "400"
+      },
+      ".t-foot": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 0.93
+        },
+        "ratio": 5.38,
+        "font": "9.5px",
+        "weight": "400"
+      },
+      ".tag.trans": {
+        "color": "rgb(91, 75, 196)",
+        "bg": {
+          "r": 246,
+          "g": 245,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 5.98,
+        "font": "9.5px",
+        "weight": "600"
+      },
+      ".tag.cat": {
+        "color": "rgb(40, 72, 199)",
+        "bg": {
+          "r": 238,
+          "g": 243,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 6.65,
+        "font": "9.5px",
+        "weight": "600"
+      },
+      ".tag.live": {
+        "color": "rgb(6, 118, 71)",
+        "bg": {
+          "r": 236,
+          "g": 253,
+          "b": 243,
+          "a": 1
+        },
+        "ratio": 5.4,
+        "font": "9.5px",
+        "weight": "600"
+      },
+      ".ev-addr": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 5.38,
+        "font": "11px",
+        "weight": "400"
+      },
+      ".ev-src": {
+        "color": "rgb(92, 103, 123)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 5.7,
+        "font": "10.5px",
+        "weight": "400"
+      },
+      ".price.plain": {
+        "color": "rgb(38, 50, 74)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 12.82,
+        "font": "14px",
+        "weight": "600"
+      },
+      ".price .cur": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 5.38,
+        "font": "9px",
+        "weight": "600"
+      },
+      ".svc-label": {
+        "color": "rgb(104, 115, 135)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 4.51,
+        "font": "10px",
+        "weight": "500"
+      },
+      ".svc-links a": {
+        "color": "rgb(93, 105, 126)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 5.22,
+        "font": "11px",
+        "weight": "400"
+      },
+      ".list-meta": {
+        "color": "rgb(95, 107, 128)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 5.07,
+        "font": "11px",
+        "weight": "400"
+      },
+      ".csv": {
+        "color": "rgb(53, 72, 186)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 7.1,
+        "font": "11px",
+        "weight": "600"
+      },
+      ".day-kicker": {
+        "color": "rgb(68, 82, 196)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 6.09,
+        "font": "9px",
+        "weight": "500"
+      },
+      ".tab:not(.on)": {
+        "color": "rgb(90, 101, 121)",
+        "bg": {
+          "r": 240,
+          "g": 242,
+          "b": 248,
+          "a": 1
+        },
+        "ratio": 5.25,
+        "font": "12.5px",
+        "weight": "600"
+      },
+      ".tab.on": {
+        "color": "rgb(11, 18, 32)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 18.72,
+        "font": "12.5px",
+        "weight": "600"
+      },
+      ".chip:not(.on)": {
+        "color": "rgb(71, 83, 106)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 7.29,
+        "font": "11.5px",
+        "weight": "500"
+      },
+      ".chip.on": {
+        "color": "rgb(255, 255, 255)",
+        "bg": {
+          "r": 11,
+          "g": 18,
+          "b": 32,
+          "a": 1
+        },
+        "ratio": 18.72,
+        "font": "11.5px",
+        "weight": "600"
+      },
+      ".promo p": {
+        "color": "rgb(169, 178, 211)",
+        "bg": {
+          "r": 16,
+          "g": 26,
+          "b": 55
+        },
+        "ratio": 8.16,
+        "font": "11.5px",
+        "weight": "400"
+      },
+      ".promo-kicker": {
+        "color": "rgb(154, 167, 216)",
+        "bg": {
+          "r": 16,
+          "g": 26,
+          "b": 55
+        },
+        "ratio": 7.26,
+        "font": "9px",
+        "weight": "600"
+      },
+      ".promo-stat span": {
+        "color": "rgb(170, 179, 211)",
+        "bg": {
+          "r": 16,
+          "g": 26,
+          "b": 55
+        },
+        "ratio": 8.24,
+        "font": "10.5px",
+        "weight": "400"
+      },
+      ".foot-note": {
+        "color": "rgb(100, 112, 134)",
+        "bg": {
+          "r": 248,
+          "g": 249,
+          "b": 253
+        },
+        "ratio": 4.75,
+        "font": "10.5px",
+        "weight": "400"
+      },
+      ".foot-brand": {
+        "color": "rgb(94, 107, 128)",
+        "bg": {
+          "r": 248,
+          "g": 249,
+          "b": 253
+        },
+        "ratio": 5.13,
+        "font": "10.5px",
+        "weight": "600"
+      },
+      ".ev-idx": {
+        "color": "rgb(104, 115, 135)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 4.78,
+        "font": "9px",
+        "weight": "400"
+      },
+      ".add": {
+        "color": "rgb(43, 56, 80)",
+        "bg": {
+          "r": 255,
+          "g": 255,
+          "b": 255,
+          "a": 1
+        },
+        "ratio": 11.77,
+        "font": "11px",
+        "weight": "600"
+      },
+      ".more": {
+        "color": "rgb(52, 65, 90)",
+        "bg": {
+          "r": 247,
+          "g": 248,
+          "b": 252,
+          "a": 1
+        },
+        "ratio": 9.65,
+        "font": "11.5px",
+        "weight": "600"
+      }
+    },
+    "low": []
+  }
+}

@@ -1,0 +1,32 @@
+// P30 — capture the open filter popover / active states for visual QA.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SHOTS = path.join(ROOT, "shots");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const BASE = "http://127.0.0.1:8766/p30_design/index.html";
+const targets = await (await fetch("http://127.0.0.1:9222/json")).json();
+const page = targets.find((t) => t.type === "page");
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+let seq = 0; const pending = new Map();
+ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
+await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+const send = (method, params = {}) => new Promise((res) => { const id = ++seq; pending.set(id, res); ws.send(JSON.stringify({ id, method, params })); });
+const ev = async (expression) => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result?.result?.value; };
+await send("Page.enable"); await send("Runtime.enable"); await send("Page.bringToFront");
+await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+await send("Page.navigate", { url: `${BASE}?states=${Date.now()}` });
+for (let i = 0; i < 120; i++) { await sleep(80); if ((await ev("document.readyState")) === "complete") break; }
+await ev("(async()=>{await document.fonts.ready; await new Promise(r=>setTimeout(r,700)); return true})()");
+await ev(`document.querySelector('#filterBtn').click()`);
+await sleep(350);
+const r = await ev(`(function(){var p=document.querySelector('#filterPop').getBoundingClientRect();return {x:Math.round(p.x),y:Math.round(p.y),right:Math.round(p.right),bottom:Math.round(p.bottom),vw:innerWidth,vh:innerHeight,hidden:document.querySelector('#filterPop').hidden};})()`);
+console.log("filter popover:", JSON.stringify(r));
+const shot = await send("Page.captureScreenshot", { format: "png" });
+fs.writeFileSync(path.join(SHOTS, "p30_filter_1440.png"), Buffer.from(shot.result.data, "base64"));
+await ev(`document.body.click(); document.querySelector('.chip').click(); document.querySelectorAll('.add')[0].click();`);
+await sleep(250);
+const shot2 = await send("Page.captureScreenshot", { format: "png" });
+fs.writeFileSync(path.join(SHOTS, "p30_states_1440.png"), Buffer.from(shot2.result.data, "base64"));
+ws.close();

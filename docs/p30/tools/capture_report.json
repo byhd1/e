@@ -1,0 +1,617 @@
+{
+  "390": {
+    "viewport": 390,
+    "docW": 390,
+    "docH": 2423,
+    "overflow": [],
+    "h1": {
+      "text": "白俄罗斯活动日历",
+      "rect": {
+        "x": 16,
+        "y": 127,
+        "w": 358,
+        "h": 42,
+        "bottom": 169
+      },
+      "font": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "size": "38.61px"
+    },
+    "rects": {
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 64,
+        "bottom": 64
+      },
+      "eyebrow": {
+        "x": 16,
+        "y": 84,
+        "w": 203,
+        "h": 28,
+        "bottom": 112
+      },
+      "lead": {
+        "x": 16,
+        "y": 184,
+        "w": 358,
+        "h": 50,
+        "bottom": 234
+      },
+      "quote": {
+        "x": 16,
+        "y": 245,
+        "w": 358,
+        "h": 18,
+        "bottom": 263
+      },
+      "search": {
+        "x": 16,
+        "y": 281,
+        "w": 358,
+        "h": 54,
+        "bottom": 335
+      },
+      "proof": {
+        "x": 16,
+        "y": 352,
+        "w": 358,
+        "h": 26,
+        "bottom": 378
+      },
+      "stage": {
+        "x": 16,
+        "y": 406,
+        "w": 358,
+        "h": 411,
+        "bottom": 817
+      },
+      "today": {
+        "x": 16,
+        "y": 422,
+        "w": 358,
+        "h": 373,
+        "bottom": 795
+      },
+      "floatNy": {
+        "x": 25,
+        "y": 406,
+        "w": 139,
+        "h": 34,
+        "bottom": 440
+      },
+      "floatOk": {
+        "x": 223,
+        "y": 781,
+        "w": 145,
+        "h": 34,
+        "bottom": 815
+      },
+      "workspace": {
+        "x": 16,
+        "y": 831,
+        "w": 358,
+        "h": 1455,
+        "bottom": 2286
+      },
+      "wsBar": {
+        "x": 31,
+        "y": 848,
+        "w": 328,
+        "h": 41,
+        "bottom": 889
+      },
+      "quick": {
+        "x": 31,
+        "y": 900,
+        "w": 328,
+        "h": 90,
+        "bottom": 990
+      },
+      "services": {
+        "x": 31,
+        "y": 1001,
+        "w": 328,
+        "h": 120,
+        "bottom": 1121
+      },
+      "promo": {
+        "x": 31,
+        "y": 1121,
+        "w": 328,
+        "h": 153,
+        "bottom": 1273
+      },
+      "listTop": {
+        "x": 31,
+        "y": 1286,
+        "w": 328,
+        "h": 16,
+        "bottom": 1302
+      },
+      "dayHead": {
+        "x": 31,
+        "y": 1314,
+        "w": 328,
+        "h": 54,
+        "bottom": 1368
+      },
+      "grid": {
+        "x": 31,
+        "y": 1381,
+        "w": 328,
+        "h": 832,
+        "bottom": 2213
+      },
+      "firstCard": {
+        "x": 31,
+        "y": 1381,
+        "w": 328,
+        "h": 254,
+        "bottom": 1636
+      },
+      "more": {
+        "x": 31,
+        "y": 2225,
+        "w": 328,
+        "h": 42,
+        "bottom": 2267
+      },
+      "foot": {
+        "x": 0,
+        "y": 2314,
+        "w": 390,
+        "h": 109,
+        "bottom": 2423
+      }
+    },
+    "cards": [
+      {
+        "w": 328,
+        "h": 254,
+        "title": "雪女王",
+        "titleH": 27
+      },
+      {
+        "w": 328,
+        "h": 299,
+        "title": "圣诞树旁的元旦表演\n和童话《十二个月》",
+        "titleH": 54
+      },
+      {
+        "w": 328,
+        "h": 254,
+        "title": "新年混合鸡尾酒-2",
+        "titleH": 27
+      }
+    ],
+    "fontsLoaded": [
+      "Inter normal 400 800",
+      "Noto Sans SC normal 400 800",
+      "JetBrains Mono normal 400 600"
+    ],
+    "fontStatus": [],
+    "check": {
+      "inter": true,
+      "noto": true,
+      "mono": true
+    },
+    "h1Font": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "h1Weight": "700",
+    "bodyFont": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "links": 18,
+    "buttons": 31,
+    "fullHeight": 2423,
+    "errors": []
+  },
+  "768": {
+    "viewport": 768,
+    "docW": 753,
+    "docH": 2319,
+    "overflow": [],
+    "h1": {
+      "text": "白俄罗斯活动日历",
+      "rect": {
+        "x": 20,
+        "y": 150,
+        "w": 680,
+        "h": 43,
+        "bottom": 193
+      },
+      "font": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "size": "40px"
+    },
+    "rects": {
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "w": 753,
+        "h": 76,
+        "bottom": 76
+      },
+      "eyebrow": {
+        "x": 20,
+        "y": 102,
+        "w": 223,
+        "h": 30,
+        "bottom": 132
+      },
+      "lead": {
+        "x": 20,
+        "y": 213,
+        "w": 548,
+        "h": 57,
+        "bottom": 271
+      },
+      "quote": {
+        "x": 20,
+        "y": 285,
+        "w": 680,
+        "h": 20,
+        "bottom": 305
+      },
+      "search": {
+        "x": 20,
+        "y": 331,
+        "w": 680,
+        "h": 60,
+        "bottom": 391
+      },
+      "proof": {
+        "x": 20,
+        "y": 413,
+        "w": 680,
+        "h": 29,
+        "bottom": 441
+      },
+      "stage": {
+        "x": 107,
+        "y": 467,
+        "w": 540,
+        "h": 530,
+        "bottom": 997
+      },
+      "today": {
+        "x": 133,
+        "y": 495,
+        "w": 512,
+        "h": 421,
+        "bottom": 917
+      },
+      "floatNy": {
+        "x": 99,
+        "y": 477,
+        "w": 149,
+        "h": 38,
+        "bottom": 515
+      },
+      "floatOk": {
+        "x": 490,
+        "y": 951,
+        "w": 159,
+        "h": 38,
+        "bottom": 989
+      },
+      "workspace": {
+        "x": 20,
+        "y": 1015,
+        "w": 713,
+        "h": 1145,
+        "bottom": 2160
+      },
+      "wsBar": {
+        "x": 39,
+        "y": 1036,
+        "w": 675,
+        "h": 46,
+        "bottom": 1082
+      },
+      "quick": {
+        "x": 39,
+        "y": 1096,
+        "w": 675,
+        "h": 32,
+        "bottom": 1128
+      },
+      "services": {
+        "x": 39,
+        "y": 1141,
+        "w": 675,
+        "h": 106,
+        "bottom": 1248
+      },
+      "promo": {
+        "x": 39,
+        "y": 1248,
+        "w": 675,
+        "h": 102,
+        "bottom": 1350
+      },
+      "listTop": {
+        "x": 39,
+        "y": 1366,
+        "w": 675,
+        "h": 18,
+        "bottom": 1383
+      },
+      "dayHead": {
+        "x": 39,
+        "y": 1398,
+        "w": 675,
+        "h": 60,
+        "bottom": 1459
+      },
+      "grid": {
+        "x": 39,
+        "y": 1475,
+        "w": 675,
+        "h": 602,
+        "bottom": 2077
+      },
+      "firstCard": {
+        "x": 39,
+        "y": 1475,
+        "w": 330,
+        "h": 317,
+        "bottom": 1791
+      },
+      "more": {
+        "x": 39,
+        "y": 2093,
+        "w": 675,
+        "h": 46,
+        "bottom": 2139
+      },
+      "foot": {
+        "x": 0,
+        "y": 2194,
+        "w": 753,
+        "h": 125,
+        "bottom": 2319
+      }
+    },
+    "cards": [
+      {
+        "w": 330,
+        "h": 317,
+        "title": "雪女王",
+        "titleH": 57
+      },
+      {
+        "w": 330,
+        "h": 317,
+        "title": "圣诞树旁的元旦表演\n和童话《十二个月》",
+        "titleH": 57
+      },
+      {
+        "w": 675,
+        "h": 270,
+        "title": "新年混合鸡尾酒-2",
+        "titleH": 28
+      }
+    ],
+    "fontsLoaded": [
+      "Inter normal 400 800",
+      "Noto Sans SC normal 400 800",
+      "JetBrains Mono normal 400 600"
+    ],
+    "fontStatus": [],
+    "check": {
+      "inter": true,
+      "noto": true,
+      "mono": true
+    },
+    "h1Font": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "h1Weight": "700",
+    "bodyFont": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "links": 18,
+    "buttons": 31,
+    "fullHeight": 2319,
+    "errors": []
+  },
+  "1440": {
+    "viewport": 1440,
+    "docW": 1425,
+    "docH": 1546,
+    "overflow": [],
+    "h1": {
+      "text": "白俄罗斯活动日历",
+      "rect": {
+        "x": 93,
+        "y": 208,
+        "w": 610,
+        "h": 73,
+        "bottom": 282
+      },
+      "font": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "size": "68px"
+    },
+    "rects": {
+      "nav": {
+        "x": 0,
+        "y": 0,
+        "w": 1425,
+        "h": 76,
+        "bottom": 76
+      },
+      "eyebrow": {
+        "x": 93,
+        "y": 160,
+        "w": 223,
+        "h": 30,
+        "bottom": 190
+      },
+      "lead": {
+        "x": 93,
+        "y": 302,
+        "w": 548,
+        "h": 57,
+        "bottom": 359
+      },
+      "quote": {
+        "x": 93,
+        "y": 373,
+        "w": 610,
+        "h": 20,
+        "bottom": 393
+      },
+      "search": {
+        "x": 93,
+        "y": 419,
+        "w": 610,
+        "h": 60,
+        "bottom": 479
+      },
+      "proof": {
+        "x": 93,
+        "y": 501,
+        "w": 610,
+        "h": 29,
+        "bottom": 530
+      },
+      "stage": {
+        "x": 792,
+        "y": 114,
+        "w": 540,
+        "h": 462,
+        "bottom": 576
+      },
+      "today": {
+        "x": 826,
+        "y": 142,
+        "w": 504,
+        "h": 431,
+        "bottom": 573
+      },
+      "floatNy": {
+        "x": 784,
+        "y": 124,
+        "w": 149,
+        "h": 38,
+        "bottom": 162
+      },
+      "floatOk": {
+        "x": 1176,
+        "y": 530,
+        "w": 159,
+        "h": 38,
+        "bottom": 568
+      },
+      "workspace": {
+        "x": 93,
+        "y": 600,
+        "w": 1240,
+        "h": 809,
+        "bottom": 1409
+      },
+      "wsBar": {
+        "x": 120,
+        "y": 625,
+        "w": 1186,
+        "h": 46,
+        "bottom": 671
+      },
+      "quick": {
+        "x": 120,
+        "y": 685,
+        "w": 1186,
+        "h": 32,
+        "bottom": 717
+      },
+      "services": {
+        "x": 120,
+        "y": 730,
+        "w": 1186,
+        "h": 65,
+        "bottom": 795
+      },
+      "promo": {
+        "x": 120,
+        "y": 795,
+        "w": 1186,
+        "h": 102,
+        "bottom": 897
+      },
+      "listTop": {
+        "x": 120,
+        "y": 913,
+        "w": 1186,
+        "h": 18,
+        "bottom": 931
+      },
+      "dayHead": {
+        "x": 120,
+        "y": 946,
+        "w": 1186,
+        "h": 60,
+        "bottom": 1006
+      },
+      "grid": {
+        "x": 120,
+        "y": 1022,
+        "w": 1186,
+        "h": 299,
+        "bottom": 1320
+      },
+      "firstCard": {
+        "x": 120,
+        "y": 1022,
+        "w": 385,
+        "h": 299,
+        "bottom": 1320
+      },
+      "more": {
+        "x": 120,
+        "y": 1336,
+        "w": 1186,
+        "h": 46,
+        "bottom": 1382
+      },
+      "foot": {
+        "x": 0,
+        "y": 1451,
+        "w": 1425,
+        "h": 95,
+        "bottom": 1546
+      }
+    },
+    "cards": [
+      {
+        "w": 385,
+        "h": 299,
+        "title": "雪女王",
+        "titleH": 57
+      },
+      {
+        "w": 385,
+        "h": 299,
+        "title": "圣诞树旁的元旦表演\n和童话《十二个月》",
+        "titleH": 57
+      },
+      {
+        "w": 385,
+        "h": 299,
+        "title": "新年混合鸡尾酒-2",
+        "titleH": 57
+      }
+    ],
+    "fontsLoaded": [
+      "Inter normal 400 800",
+      "Noto Sans SC normal 400 800",
+      "JetBrains Mono normal 400 600"
+    ],
+    "fontStatus": [],
+    "check": {
+      "inter": true,
+      "noto": true,
+      "mono": true
+    },
+    "h1Font": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "h1Weight": "700",
+    "bodyFont": "Inter, \"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "links": 18,
+    "buttons": 31,
+    "fullHeight": 1546,
+    "errors": []
+  }
+}

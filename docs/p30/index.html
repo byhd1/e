@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白俄罗斯活动日历 · BY EVENTS</title>
+<meta name="description" content="BY EVENTS · 白俄罗斯活动日历 — P30 现代极简产品官网方向重做稿">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%233b5bff'/%3E%3Cstop offset='1' stop-color='%237a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='8' y='8' width='6.5' height='6.5' rx='1.8' fill='%23fff'/%3E%3Crect x='17.5' y='8' width='6.5' height='6.5' rx='1.8' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='8' y='17.5' width='6.5' height='6.5' rx='1.8' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='17.5' y='17.5' width='6.5' height='6.5' rx='1.8' fill='%23fff' fill-opacity='.9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --ink: #0b1220;
+    --ink-2: #26324a;
+    --muted: #5d687d;
+    --faint: #647086;
+    --line: #e8ecf3;
+    --line-2: #dce3ee;
+    --blue: #3b5bff;
+    --violet: #7a5cff;
+    --blue-ink: #2540d8;
+    --green: #12b76a;
+    --grad: linear-gradient(135deg, #3b5bff 0%, #615cff 53%, #8a5cff 100%);
+    --grad-text: linear-gradient(98deg, #2c54ff 0%, #635eff 56%, #a05cff 100%);
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .05);
+    --shadow-md: 0 18px 42px -20px rgba(25, 40, 95, .26), 0 2px 6px rgba(16, 24, 40, .04);
+    --shadow-lg: 0 42px 96px -36px rgba(35, 48, 112, .36), 0 16px 36px -18px rgba(16, 24, 40, .12), 0 0 0 1px rgba(15, 23, 42, .035);
+    --sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-width: 300px;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; }
+  .ico {
+    width: 18px; height: 18px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .ico.solid { fill: currentColor; stroke: none; }
+  ::selection { background: #dbe3ff; color: #0b1220; }
+  :focus-visible { outline: 2px solid #6278ff; outline-offset: 2px; }
+  .skip {
+    position: fixed; left: 12px; top: -60px; z-index: 99;
+    background: var(--ink); color: #fff; padding: 9px 14px; border-radius: 10px;
+    transition: top .2s;
+  }
+  .skip:focus { top: 12px; }
+  .wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+
+  /* ---- background ---- */
+  .bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+  .bg::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1080px;
+    background:
+      radial-gradient(820px 500px at 84% -8%, rgba(124, 92, 255, .23), transparent 66%),
+      radial-gradient(720px 500px at 4% -4%, rgba(59, 91, 255, .20), transparent 64%),
+      radial-gradient(660px 440px at 53% 16%, rgba(45, 212, 191, .11), transparent 68%),
+      linear-gradient(180deg, #f4f6ff 0%, #f8f9fd 58%, #f7f8fc 100%);
+  }
+  .bg::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 900px;
+    background-image:
+      linear-gradient(rgba(11, 18, 32, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 18, 32, .045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(78% 66% at 54% 16%, rgba(0, 0, 0, .9), transparent 78%);
+    mask-image: radial-gradient(78% 66% at 54% 16%, rgba(0, 0, 0, .9), transparent 78%);
+    opacity: .55;
+  }
+
+  /* ---- top bar ---- */
+  .nav { position: relative; z-index: 20; height: 76px; display: flex; align-items: center; }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 11px; flex: none;
+    background: var(--grad);
+    display: grid; place-items: center;
+    box-shadow: 0 8px 18px -7px rgba(59, 91, 255, .68), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .brand-word {
+    font-size: 15px; font-weight: 800; letter-spacing: .065em;
+    color: var(--ink); white-space: nowrap;
+  }
+  .brand-tag {
+    font-size: 11.5px; font-weight: 500; color: var(--faint);
+    border-left: 1px solid var(--line-2); margin-left: 3px; padding-left: 13px;
+    white-space: nowrap;
+  }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(18, 183, 106, .14); }
+  .lang-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 11px 0 12px;
+    background: rgba(255, 255, 255, .72); border: 1px solid var(--line-2); border-radius: 12px;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .03);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transition: border-color .18s, background .18s, box-shadow .18s;
+  }
+  .lang-btn:hover { background: #fff; border-color: #c9d2e2; box-shadow: 0 4px 12px -6px rgba(16, 24, 40, .16); }
+  .lang-btn .ico { width: 15px; height: 15px; color: #657187; }
+  .lang-btn .chev { width: 12px; height: 12px; color: #8a95a8; margin-left: 1px; }
+
+  /* ---- hero ---- */
+  .hero {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    align-items: center; gap: 56px;
+    padding: 38px 0 24px;
+  }
+  .hero-copy { position: relative; z-index: 2; min-width: 0; max-width: 610px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 30px; padding: 0 12px 0 11px;
+    border: 1px solid rgba(59, 91, 255, .16); border-radius: 999px;
+    background: rgba(255, 255, 255, .68);
+    font-size: 11px; font-weight: 600; color: #3445a4; letter-spacing: .01em;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .03);
+  }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(18, 183, 106, .14); }
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  h1 .grad {
+    background: var(--grad-text);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .lead {
+    margin: 20px 0 0; max-width: 548px;
+    font-size: 16.5px; line-height: 1.74; color: #4b566b;
+    letter-spacing: .002em; font-weight: 400;
+  }
+  .quote {
+    position: relative; margin: 14px 0 0; padding-left: 13px;
+    font-size: 12.5px; line-height: 1.6; color: #5c677b; letter-spacing: .02em;
+  }
+  .quote::before {
+    content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 2px;
+    border-radius: 2px; background: var(--grad);
+  }
+  .search {
+    position: relative; display: flex; align-items: center; gap: 9px;
+    height: 60px; margin-top: 26px; padding: 7px 7px 7px 17px;
+    background: #fff; border: 1px solid rgba(15, 23, 42, .085); border-radius: 18px;
+    box-shadow: 0 18px 44px -24px rgba(32, 48, 110, .30), 0 2px 6px rgba(16, 24, 40, .04);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search:focus-within {
+    border-color: rgba(59, 91, 255, .58);
+    box-shadow: 0 0 0 4px rgba(59, 91, 255, .10), 0 20px 46px -24px rgba(32, 48, 110, .34);
+  }
+  .search > .ico { width: 19px; height: 19px; color: #7a869a; }
+  .search input {
+    flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent;
+    font-size: 13.5px; color: var(--ink);
+  }
+  .search input::placeholder { color: #8c96a9; opacity: 1; }
+  .search kbd {
+    flex: none; font-family: var(--mono); font-size: 10px; color: #8f9aad;
+    background: #f5f7fb; border: 1px solid #e9edf4; border-radius: 7px; padding: 4px 7px;
+    box-shadow: 0 1px 0 rgba(16, 24, 40, .04);
+  }
+  .go {
+    flex: none; height: 46px; padding: 0 17px; border: 0; border-radius: 12px;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--grad); color: #fff; font-size: 13px; font-weight: 600;
+    box-shadow: 0 12px 24px -12px rgba(59, 91, 255, .72), inset 0 1px 0 rgba(255, 255, 255, .22);
+    transition: transform .18s var(--ease), box-shadow .18s;
+  }
+  .go .ico { width: 14px; height: 14px; }
+  .go:hover { transform: translateY(-1px); box-shadow: 0 16px 28px -12px rgba(59, 91, 255, .78), inset 0 1px 0 rgba(255, 255, 255, .22); }
+  .go:active { transform: translateY(0); }
+  .proof {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px;
+    margin-top: 22px; font-size: 11.5px; color: #5c677b;
+  }
+  .proof .item { display: inline-flex; align-items: baseline; gap: 6px; }
+  .proof b { color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .proof .sep { width: 1px; height: 15px; background: #dfe4ed; }
+  .proof .upd { margin-left: auto; color: #647086; white-space: nowrap; }
+
+  /* ---- hero product preview ---- */
+  .hero-stage { position: relative; z-index: 1; width: 100%; max-width: 540px; height: 462px; margin-left: auto; }
+  .stage-aura {
+    position: absolute; left: -12%; right: -12%; top: -8%; bottom: -8%;
+    background:
+      radial-gradient(closest-side at 60% 38%, rgba(112, 96, 255, .30), transparent 72%),
+      radial-gradient(closest-side at 16% 82%, rgba(59, 130, 246, .22), transparent 72%);
+    filter: blur(36px); opacity: .9; pointer-events: none;
+  }
+  .today {
+    position: absolute; left: 34px; right: 2px; top: 28px; z-index: 2;
+    padding: 22px 24px 18px;
+    background: rgba(255, 255, 255, .93);
+    border: 1px solid rgba(255, 255, 255, .96);
+    border-radius: 26px;
+    box-shadow: var(--shadow-lg);
+    -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2);
+  }
+  .t-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10.5px; color: #5f6b80; }
+  .t-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+  .t-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(59, 91, 255, .13); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 15px; }
+  .day {
+    height: 54px; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    font-size: 9.5px; color: #939daf;
+  }
+  .day b { font-size: 13px; font-weight: 600; color: #3c475b; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .day.on { background: var(--grad); box-shadow: 0 10px 20px -10px rgba(59, 91, 255, .7); color: rgba(255, 255, 255, .8); }
+  .day.on b { color: #fff; }
+  .t-hero { display: flex; align-items: flex-end; gap: 12px; margin-top: 15px; }
+  .t-big {
+    font-size: 80px; font-weight: 800; line-height: .9; letter-spacing: -.065em;
+    background: linear-gradient(118deg, #0b1220 8%, #2b46dc 58%, #7d5bff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-variant-numeric: tabular-nums; padding: 0 0 5px 0;
+  }
+  .t-cap { display: flex; flex-direction: column; gap: 3px; padding-bottom: 8px; }
+  .t-cap b { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .t-cap span { font-size: 11px; color: #5f6b80; }
+  .t-live {
+    margin-left: auto; align-self: flex-start; margin-top: 5px;
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 22px; padding: 0 8px; border-radius: 999px;
+    background: #ecfdf3; color: #067647; font-size: 8.5px; font-weight: 700; letter-spacing: .09em;
+  }
+  .t-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: pulse 2.4s infinite; }
+  .t-rule { height: 1px; margin: 15px 0 12px; background: linear-gradient(90deg, #e8ecf3 0%, #eef1f6 70%, rgba(238, 241, 246, .15) 100%); }
+  .t-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .t-stats > div { display: flex; flex-direction: column; gap: 1px; }
+  .t-stats > div + div { padding-left: 14px; border-left: 1px solid #eef1f6; }
+  .t-stats b { font-size: 20px; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .t-stats span { font-size: 9.5px; color: #5f6b80; }
+  .t-events { display: flex; flex-direction: column; margin-top: 13px; padding-top: 8px; border-top: 1px solid #eef1f6; gap: 0; }
+  .t-event { display: flex; align-items: center; gap: 9px; padding: 5px 0; min-width: 0; font-size: 11px; }
+  .te-time { flex: none; width: 36px; font-weight: 700; font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .te-title { min-width: 0; flex: 0 1 auto; font-weight: 500; color: #2c3850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .te-meta { flex: none; margin-left: auto; color: #647086; font-size: 9.5px; white-space: nowrap; }
+  .te-dot { flex: none; width: 4px; height: 4px; border-radius: 50%; background: #c9d1de; }
+  .t-foot {
+    display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid #eef1f6; font-size: 9.5px; color: #5f6b80;
+  }
+  .t-foot i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2.5px rgba(18, 183, 106, .13); }
+  .t-foot .spacer { flex: 1; }
+  .float-ny {
+    position: absolute; left: -8px; top: 10px; z-index: 4;
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 38px; padding: 0 12px 0 10px; border-radius: 12px;
+    background: var(--grad); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .01em;
+    box-shadow: 0 18px 30px -12px rgba(59, 91, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .25);
+    transform: rotate(-1.5deg);
+    transition: transform .25s var(--ease);
+  }
+  .float-ny:hover { transform: rotate(0) translateY(-1px); }
+  .float-ny .ico { width: 12px; height: 12px; opacity: .95; }
+  .float-ny b { font-size: 13px; font-weight: 700; margin-left: 2px; }
+  .float-ny .f-arrow { width: 12px; height: 12px; opacity: .8; margin-left: 1px; }
+  .float-ok {
+    position: absolute; right: -3px; bottom: 8px; z-index: 4;
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 38px; padding: 0 13px; border-radius: 12px;
+    background: rgba(255, 255, 255, .93); border: 1px solid rgba(255, 255, 255, .96);
+    box-shadow: 0 18px 38px -18px rgba(16, 24, 40, .32), 0 0 0 1px rgba(15, 23, 42, .035);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    font-size: 11px; font-weight: 600; color: #2d3950; transform: rotate(1.2deg);
+  }
+  .float-ok .ico { width: 13px; height: 13px; color: var(--blue); }
+  .float-ok b { font-size: 12px; font-weight: 700; color: var(--ink); }
+  .float-ok span { color: #7e899c; font-weight: 500; }
+
+  /* ---- workspace ---- */
+  .workspace {
+    position: relative; margin-top: 0; padding: 24px 26px 26px;
+    background: rgba(255, 255, 255, .84);
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 28px;
+    box-shadow: 0 40px 90px -46px rgba(30, 48, 110, .30), 0 10px 28px -16px rgba(16, 24, 40, .08), 0 0 0 1px rgba(15, 23, 42, .035);
+    -webkit-backdrop-filter: blur(28px) saturate(1.15); backdrop-filter: blur(28px) saturate(1.15);
+  }
+  .ws-bar { position: relative; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tabs {
+    display: inline-flex; align-items: center; gap: 2px; padding: 4px;
+    background: #f0f2f8; border: 1px solid rgba(15, 23, 42, .035); border-radius: 14px;
+  }
+  .tab {
+    height: 36px; padding: 0 15px; border: 0; border-radius: 10px; background: transparent;
+    font-size: 12.5px; font-weight: 600; color: #5a6579; white-space: nowrap;
+    transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(16, 24, 40, .07), 0 5px 12px -6px rgba(16, 24, 40, .16); }
+  .ws-actions { display: flex; align-items: center; gap: 8px; }
+  .ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 40px; padding: 0 13px; border-radius: 11px;
+    border: 1px solid var(--line-2); background: rgba(255, 255, 255, .8);
+    font-size: 12px; font-weight: 600; color: #3d4a60; white-space: nowrap;
+    transition: background .18s, border-color .18s, box-shadow .18s;
+  }
+  .ghost .ico { width: 15px; height: 15px; color: #5e6b81; }
+  .ghost:hover { background: #fff; border-color: #c7d1e2; box-shadow: 0 6px 14px -8px rgba(16, 24, 40, .18); }
+  .filter-wrap { position: relative; }
+  .filter-pop {
+    position: absolute; right: 0; top: calc(100% + 7px); z-index: 30; width: 256px;
+    padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 26px 60px -24px rgba(16, 24, 40, .34), 0 4px 12px rgba(16, 24, 40, .06);
+  }
+  .filter-pop[hidden] { display: none; }
+  .fp-title { font-size: 10px; font-weight: 600; letter-spacing: .08em; color: #647086; margin: 0 0 8px; }
+  .fp-title + .fp-opts { margin-bottom: 13px; }
+  .fp-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fp-opt {
+    height: 28px; padding: 0 11px; border: 1px solid #e4e8f0; border-radius: 8px;
+    background: #fff; font-size: 11px; font-weight: 500; color: #4d5a70;
+  }
+  .fp-opt:hover { border-color: #bcc9ff; color: var(--blue-ink); }
+  .fp-opt.on { background: #eef2ff; border-color: #bac7ff; color: var(--blue-ink); font-weight: 600; }
+  .fp-note { margin-top: 13px; padding-top: 10px; border-top: 1px solid #eff2f6; font-size: 10px; color: #929cb0; line-height: 1.5; }
+  .quick { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .quick-label { font-size: 10.5px; color: #929caf; letter-spacing: .05em; margin-right: 4px; white-space: nowrap; }
+  .chip {
+    height: 32px; padding: 0 13px; border: 1px solid #e4e9f1; border-radius: 999px;
+    background: rgba(255, 255, 255, .82); color: #47536a;
+    font-size: 11.5px; font-weight: 500; white-space: nowrap;
+    transition: all .18s var(--ease);
+  }
+  .chip:hover { border-color: #c3cee2; color: var(--ink); background: #fff; transform: translateY(-1px); }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; box-shadow: 0 6px 14px -8px rgba(11, 18, 32, .5); }
+  .services {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-top: 13px; padding: 13px 2px 13px; border-top: 1px solid #eef1f6;
+  }
+  .svc-label { flex: none; padding-top: 2px; font-size: 10px; font-weight: 500; letter-spacing: .05em; color: #687387; white-space: nowrap; }
+  .svc-links { display: flex; flex-direction: column; gap: 3px; }
+  .svc-row { display: flex; flex-wrap: wrap; gap: 3px 15px; }
+  .svc-links a { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: #5d697e; line-height: 1.6; transition: color .15s; white-space: nowrap; }
+  .svc-links a:hover { color: var(--blue); }
+  .svc-links i { font-style: normal; font-size: 9px; color: #a6b0c0; transform: translateY(-1px); }
+  .promo {
+    position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px;
+    padding: 18px 22px; border-radius: 20px; color: #fff;
+    background:
+      radial-gradient(90% 240% at 94% -50%, #3d5be0 0%, rgba(61, 91, 224, 0) 56%),
+      linear-gradient(108deg, #0b1220 0%, #111c40 52%, #18255f 100%);
+    box-shadow: 0 22px 44px -24px rgba(11, 18, 32, .55);
+  }
+  .promo::before {
+    content: ""; position: absolute; right: -16px; top: -98px; width: 340px; height: 300px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .09);
+    box-shadow: 0 0 0 38px rgba(255, 255, 255, .032), 0 0 0 88px rgba(255, 255, 255, .02);
+    pointer-events: none;
+  }
+  .promo-ico {
+    position: relative; z-index: 1; flex: none; width: 42px; height: 42px; border-radius: 13px;
+    display: grid; place-items: center; color: #fff;
+    background: rgba(255, 255, 255, .085); border: 1px solid rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .promo-ico .ico { width: 19px; height: 19px; }
+  .promo-copy { position: relative; z-index: 1; flex: 1; min-width: 0; }
+  .promo-kicker { font-size: 9px; font-weight: 600; letter-spacing: .12em; color: #9aa7d8; text-transform: uppercase; }
+  .promo h2 { margin: 3px 0 0; font-size: 22px; font-weight: 700; line-height: 1.28; letter-spacing: -.01em; }
+  .promo p { margin: 3px 0 0; font-size: 11.5px; line-height: 1.5; color: #a9b2d3; }
+  .promo-stat { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: baseline; gap: 6px; }
+  .promo-stat b {
+    font-size: 42px; font-weight: 700; line-height: 1; letter-spacing: -.045em;
+    background: linear-gradient(120deg, #ffffff 16%, #b8c6ff 62%, #cbb9ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .promo-stat span { font-size: 10.5px; color: #aab3d3; white-space: nowrap; }
+  .promo-stat .stat-short { display: none; }
+  .promo-go {
+    position: relative; z-index: 1; flex: none; height: 40px; padding: 0 15px;
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 0; border-radius: 11px; background: #fff; color: #0b1220;
+    font-size: 12px; font-weight: 600;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .55);
+    transition: transform .18s var(--ease), background .18s;
+  }
+  .promo-go .ico { width: 13px; height: 13px; }
+  .promo-go:hover { transform: translateY(-1px); background: #f4f6ff; }
+  .list-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; padding: 0 2px; }
+  .list-meta { font-size: 11px; color: #5f6b80; }
+  .list-meta b { color: #4c586d; font-weight: 600; }
+  .csv { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font-size: 11px; font-weight: 600; color: #3548ba; }
+  .csv .ico { width: 12px; height: 12px; }
+  .csv:hover { color: #1e32a8; }
+  .day-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
+    margin-top: 15px; padding: 0 2px 11px; border-bottom: 1px solid #e9edf3;
+  }
+  .day-kicker { margin-bottom: 4px; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .13em; color: #4452c4; text-transform: uppercase; }
+  .day-title { display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.025em; color: var(--ink); }
+  .day-wd { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #eef2ff; color: #3550d8; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; }
+  .day-count { display: inline-flex; align-items: baseline; gap: 4px; padding-bottom: 3px; font-size: 11px; color: #7e899c; white-space: nowrap; }
+  .day-count b { font-size: 16px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .ev {
+    position: relative; display: flex; flex-direction: column; min-width: 0;
+    padding: 20px 20px 18px; background: #fff;
+    border: 1px solid #e8ecf3; border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .03);
+    transition: transform .26s var(--ease), box-shadow .26s var(--ease), border-color .26s;
+  }
+  .ev:hover { transform: translateY(-3px); border-color: #d7deeb; box-shadow: 0 28px 54px -28px rgba(25, 40, 95, .32), 0 2px 8px rgba(16, 24, 40, .04); }
+  .ev-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px;
+    border-radius: 999px; font-size: 9.5px; font-weight: 600; line-height: 1; white-space: nowrap; letter-spacing: .01em;
+  }
+  .tag.cat { background: #eef3ff; color: #2848c7; border: 1px solid #dde7ff; }
+  .tag.cat.kids { background: #fff3eb; color: #b54708; border: 1px solid #ffe2d1; }
+  .tag.live { background: #ecfdf3; color: #067647; border: 1px solid #b7f0ce; }
+  .tag.live i { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 2.5px rgba(18, 183, 106, .16); }
+  .tag.trans { background: #f6f5ff; color: #5b4bc4; border: 1px solid #e8e4ff; }
+  .tag.trans .ico { width: 10px; height: 10px; stroke-width: 2; }
+  .ev-idx { margin-left: auto; font-family: var(--mono); font-size: 9px; letter-spacing: .05em; color: #687387; }
+  .ev-time { margin-top: 14px; font-size: 34px; font-weight: 700; line-height: 1.08; letter-spacing: -.035em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ev-title { margin: 5px 0 0; min-height: 57px; font-size: 20px; font-weight: 600; line-height: 1.42; letter-spacing: -.012em; color: var(--ink); }
+  .ev-loc { display: flex; flex-direction: column; gap: 3px; }
+  .ev-venue { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
+  .ev-venue .ico { width: 14px; height: 14px; margin-top: 2px; color: #6f7c94; stroke-width: 1.7; }
+  .ev-addr { padding-left: 20px; font-size: 11px; line-height: 1.55; color: #5f6b80; }
+  .ev-src { margin: 10px 0 12px; align-self: flex-start; display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; line-height: 1.5; color: #5c677b; transition: color .15s; }
+  .ev-src .ico { width: 10px; height: 10px; }
+  .ev-src:hover { color: var(--blue); }
+  .ev-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 13px; border-top: 1px solid #eef1f6; }
+  .price { display: inline-flex; align-items: baseline; gap: 4px; color: var(--ink); min-width: 0; }
+  .price b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .price .cur { font-size: 9px; font-weight: 600; letter-spacing: .04em; color: #5f6b80; }
+  .price.plain { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .price.plain .cur { color: #96a0b1; font-weight: 500; }
+  .add {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    height: 34px; min-width: 78px; padding: 0 11px; border-radius: 10px;
+    border: 1px solid #dde3ed; background: #fff; color: #2b3850;
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+    transition: all .18s var(--ease);
+  }
+  .add .ico { width: 12px; height: 12px; }
+  .add:hover { border-color: #b9c6ff; background: #f7f9ff; color: var(--blue); }
+  .add.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .add.on:hover { background: #1a2540; border-color: #1a2540; color: #fff; }
+  .more {
+    width: 100%; height: 46px; margin-top: 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: 1px solid #e2e8f1; border-radius: 14px; background: rgba(255, 255, 255, .72);
+    font-size: 11.5px; font-weight: 600; color: #34415a;
+    transition: all .2s var(--ease);
+  }
+  .more .ico { width: 13px; height: 13px; }
+  .more:hover { border-color: #c3cff5; background: #fff; color: var(--blue); box-shadow: 0 12px 26px -18px rgba(59, 91, 255, .45); }
+
+  /* ---- footer ---- */
+  .foot { margin-top: 42px; padding: 22px 0 36px; border-top: 1px solid #e6eaf1; }
+  .foot-in { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; font-size: 10.5px; line-height: 1.7; color: #647086; }
+  .foot-brand { display: inline-flex; align-items: center; gap: 8px; color: #5e6b80; font-weight: 600; }
+  .foot-mark { width: 20px; height: 20px; border-radius: 6px; background: var(--grad); display: grid; place-items: center; }
+  .foot-mark svg { width: 13px; height: 13px; }
+  .foot-note { max-width: 560px; }
+  .foot a.link { color: #55647c; font-weight: 600; }
+  .foot a.link:hover { color: var(--blue); }
+
+  /* ---- toast ---- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 80; transform: translate(-50%, 14px);
+    max-width: calc(100vw - 32px); padding: 10px 15px; border-radius: 12px;
+    background: rgba(11, 18, 32, .94); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.45;
+    box-shadow: 0 20px 44px -16px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06);
+    opacity: 0; pointer-events: none; transition: opacity .22s, transform .22s var(--ease);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---- entrance ---- */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(18, 183, 106, .4); } 50% { box-shadow: 0 0 0 4px rgba(18, 183, 106, 0); } }
+  .hero-copy > * { animation: rise .7s var(--ease) both; }
+  .hero-copy > :nth-child(1) { animation-delay: .02s; }
+  .hero-copy > :nth-child(2) { animation-delay: .07s; }
+  .hero-copy > :nth-child(3) { animation-delay: .12s; }
+  .hero-copy > :nth-child(4) { animation-delay: .16s; }
+  .hero-copy > :nth-child(5) { animation-delay: .20s; }
+  .hero-copy > :nth-child(6) { animation-delay: .25s; }
+  .today { animation: rise .8s .14s var(--ease) both; }
+  .float-ny { animation: rise .7s .38s var(--ease) both; }
+  .float-ok { animation: rise .7s .46s var(--ease) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1120px) {
+    .hero { gap: 36px; padding-top: 28px; }
+    .hero-stage { max-width: 500px; height: 510px; }
+    .today { left: 26px; padding: 20px 20px 16px; }
+    .t-big { font-size: 74px; }
+    .promo-stat b { font-size: 38px; }
+  }
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 22px; padding: 26px 0 18px; }
+    .hero-copy { max-width: 680px; }
+    .hero-stage { margin: 4px auto 0; height: 530px; max-width: 540px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ev:last-child { grid-column: 1 / -1; }
+    .ev:last-child .ev-title { min-height: 0; }
+    .foot { margin-top: 34px; }
+  }
+  @media (max-width: 820px) {
+    .wrap { width: calc(100% - 40px); }
+    .brand-tag { display: none; }
+    .status { display: none; }
+    .workspace { padding: 20px 18px 20px; border-radius: 24px; }
+    .promo { flex-wrap: wrap; gap: 12px 14px; padding: 18px 18px; }
+    .promo-copy { min-width: 170px; }
+    .promo-go { margin-left: auto; }
+  }
+  @media (max-width: 620px) {
+    .nav { height: 64px; }
+    .brand-mark { width: 31px; height: 31px; border-radius: 10px; }
+    .brand-word { font-size: 14px; }
+    .wrap { width: calc(100% - 32px); }
+    .hero { padding: 20px 0 14px; gap: 18px; }
+    .eyebrow { height: 28px; font-size: 10px; padding: 0 10px 0 9px; }
+    h1 { margin-top: 15px; font-size: clamp(31px, 9.9vw, 40px); letter-spacing: -.04em; }
+    .lead { margin-top: 15px; font-size: 14.5px; line-height: 1.72; }
+    .quote { margin-top: 11px; font-size: 11.5px; }
+    .search { height: 54px; margin-top: 18px; padding: 5px 5px 5px 13px; border-radius: 15px; gap: 7px; }
+    .search > .ico { width: 17px; height: 17px; }
+    .search input { font-size: 12px; }
+    .search kbd { display: none; }
+    .go { height: 42px; padding: 0 12px; font-size: 12px; border-radius: 11px; gap: 5px; }
+    .proof { margin-top: 17px; gap: 0 11px; font-size: 10px; }
+    .proof b { font-size: 16px; }
+    .proof .sep { height: 13px; }
+    .proof .upd { display: none; }
+    .hero-stage { height: auto; max-width: 100%; margin-top: 10px; padding-bottom: 22px; }
+    .stage-aura { inset: 0; filter: blur(28px); }
+    .today { position: relative; left: auto; right: auto; top: auto; margin-top: 16px; padding: 17px 15px 14px; border-radius: 22px; }
+    .t-head { font-size: 9.5px; }
+    .t-kicker { font-size: 10px; }
+    .week { margin-top: 12px; gap: 2px; }
+    .day { height: 48px; border-radius: 10px; font-size: 8.5px; }
+    .day b { font-size: 12px; }
+    .t-hero { margin-top: 12px; gap: 10px; }
+    .t-big { font-size: 68px; }
+    .t-cap b { font-size: 13.5px; }
+    .t-cap span { font-size: 10px; }
+    .t-rule { margin: 12px 0 10px; }
+    .t-stats b { font-size: 18px; }
+    .t-stats span { font-size: 9px; }
+    .t-events { margin-top: 11px; padding-top: 7px; }
+    .t-event { padding: 4.5px 0; font-size: 10px; gap: 7px; }
+    .te-time { width: 33px; font-size: 10px; }
+    .te-meta { display: none; }
+    .t-foot { margin-top: 8px; padding-top: 8px; font-size: 9px; }
+    .float-ny { left: 9px; top: 0; height: 34px; font-size: 10px; padding: 0 10px 0 9px; border-radius: 11px; }
+    .float-ny b { font-size: 12px; }
+    .float-ok { right: 6px; bottom: 2px; height: 34px; font-size: 10px; padding: 0 10px; border-radius: 11px; }
+    .workspace { padding: 16px 14px 18px; border-radius: 22px; margin-top: 0; }
+    .ws-bar { gap: 8px; }
+    .tabs { padding: 3px; border-radius: 12px; gap: 1px; }
+    .tab { height: 33px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
+    .ghost { width: 36px; height: 36px; padding: 0; border-radius: 10px; }
+    .ghost span { display: none; }
+    .filter-pop { width: 244px; padding: 14px; }
+    .quick { margin-top: 11px; gap: 6px; }
+    .quick-label { width: 100%; margin: 0 0 1px; }
+    .chip { height: 30px; padding: 0 11px; font-size: 10.5px; }
+    .services { flex-direction: column; gap: 6px; margin-top: 11px; padding: 11px 0 12px; }
+    .svc-label { padding-top: 0; }
+    .svc-links { gap: 4px 11px; }
+    .svc-links a { font-size: 10px; }
+    .promo { margin-top: 0; padding: 15px 14px; border-radius: 17px; gap: 10px 10px; }
+    .promo-ico { width: 36px; height: 36px; border-radius: 11px; }
+    .promo-copy { flex: 1 1 0; min-width: 0; }
+    .promo-kicker { font-size: 8px; }
+    .promo-kicker .en { display: none; }
+    .promo h2 { font-size: 19px; }
+    .promo p { font-size: 10.5px; }
+    .promo-stat b { font-size: 32px; }
+    .promo-stat span { font-size: 9.5px; }
+    .promo-stat .stat-long { display: none; }
+    .promo-stat .stat-short { display: inline; }
+  .promo-go { width: 100%; order: 9; height: 38px; justify-content: center; font-size: 11.5px; }
+    .list-top { margin-top: 13px; }
+    .list-meta { font-size: 10px; }
+    .csv { font-size: 10px; }
+    .day-head { margin-top: 12px; padding-bottom: 9px; }
+    .day-title { font-size: 21px; }
+    .day-kicker { font-size: 8.5px; }
+    .grid { grid-template-columns: 1fr; gap: 12px; margin-top: 13px; }
+    .ev { padding: 16px 15px 14px; border-radius: 18px; }
+    .ev:last-child { grid-column: auto; }
+    .ev-title { min-height: 0; font-size: 19px; }
+    .ev-time { margin-top: 11px; font-size: 31px; }
+    .ev:hover { transform: none; }
+    .more { height: 42px; margin-top: 12px; font-size: 11px; }
+    .foot { margin-top: 28px; padding: 18px 0 26px; }
+    .foot-in { font-size: 10px; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 31px; }
+    .t-big { font-size: 62px; }
+    .tab { padding: 0 8px; font-size: 11px; }
+    .day { height: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.2 2.6 7.4 7.5 8.5-4.9 1.1-6.8 3.3-7.5 8.5-.7-5.2-2.6-7.4-7.5-8.5 4.9-1.1 6.8-3.3 7.5-8.5Z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-trans" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c.4 3.4 2.3 6.3 5.4 8.2M11 6c-.7 3.7-3.1 6.7-7 8.5M14 19l3.5-9 3.5 9M15.2 16h4.6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></symbol>
+</svg>
+
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="BY EVENTS 白俄罗斯活动日历">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" fill="#fff"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#fff" fill-opacity=".55"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#fff" fill-opacity=".55"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#fff" fill-opacity=".9"/></svg>
+      </span>
+      <span class="brand-word">BY EVENTS</span>
+      <span class="brand-tag">白俄罗斯活动日历</span>
+    </a>
+    <div class="nav-right">
+      <span class="status"><i></i>37/38 来源在线</span>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="界面语言：中文">
+        <svg class="ico"><use href="#i-globe"/></svg>
+        <span>中文</span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hero" aria-labelledby="pageTitle">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i>实时更新 · 2026年12月20日 · 明斯克</div>
+      <h1 id="pageTitle">白俄罗斯<span class="grad">活动日历</span></h1>
+      <p class="lead">自动汇总场馆官网与 Telegram 公开频道的活动信息，把值得去的演出、展览与节庆放进同一个日历。</p>
+      <p class="quote">“把快乐安排进日程，也是一件重要的事。”</p>
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" name="q" type="search" aria-label="搜索活动、场馆、地址或城市" placeholder="搜索活动、场馆、地址或城市…（支持俄语/中文）">
+        <kbd aria-hidden="true">/</kbd>
+        <button class="go" type="submit">搜索<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <div class="proof" aria-label="数据概览">
+        <span class="item"><b>623</b><span>未来活动</span></span>
+        <i class="sep" aria-hidden="true"></i>
+        <span class="item"><b>623</b><span>收录总数</span></span>
+        <i class="sep" aria-hidden="true"></i>
+        <span class="item"><b>38</b><span>数据来源</span></span>
+        <span class="upd">更新于 18:18（明斯克时间）</span>
+      </div>
+    </div>
+
+    <div class="hero-stage" aria-label="今日活动预览">
+      <div class="stage-aura" aria-hidden="true"></div>
+      <a class="float-ny" href="#today" aria-label="查看新年与圣诞专题 104 个活动">
+        <svg class="ico solid" aria-hidden="true"><use href="#i-spark"/></svg>
+        <span>新年与圣诞</span><b>104</b>
+        <svg class="ico f-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
+      <div class="today">
+        <div class="t-head">
+          <span class="t-kicker"><i></i>今天</span>
+          <span>2026年12月 · 明斯克</span>
+        </div>
+        <div class="week" aria-label="2026年12月14日至20日">
+          <div class="day"><span>一</span><b>14</b></div>
+          <div class="day"><span>二</span><b>15</b></div>
+          <div class="day"><span>三</span><b>16</b></div>
+          <div class="day"><span>四</span><b>17</b></div>
+          <div class="day"><span>五</span><b>18</b></div>
+          <div class="day"><span>六</span><b>19</b></div>
+          <div class="day on" aria-current="date"><span>日</span><b>20</b></div>
+        </div>
+        <div class="t-hero">
+          <div class="t-big">83</div>
+          <div class="t-cap"><b>个活动</b><span>就在今天</span></div>
+          <span class="t-live"><i></i>LIVE</span>
+        </div>
+        <div class="t-rule"></div>
+        <div class="t-stats">
+          <div><b>623</b><span>未来活动</span></div>
+          <div><b>623</b><span>收录总数</span></div>
+          <div><b>38</b><span>数据来源</span></div>
+        </div>
+        <div class="t-events" aria-label="今日部分活动">
+          <div class="t-event"><span class="te-time">17:00</span><span class="te-title">雪女王</span><span class="te-meta">布列斯特 · 戏剧</span><i class="te-dot"></i></div>
+          <div class="t-event"><span class="te-time">18:00</span><span class="te-title">圣诞树旁的元旦表演和童话《十二个月》</span><span class="te-meta">格罗德诺 · 亲子</span><i class="te-dot"></i></div>
+          <div class="t-event"><span class="te-time">19:00</span><span class="te-title">新年混合鸡尾酒-2</span><span class="te-meta">布列斯特 · 戏剧</span><i class="te-dot"></i></div>
+        </div>
+        <div class="t-foot">
+          <i></i><span>37/38 来源在线</span>
+        </div>
+      </div>
+
+      <div class="float-ok"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><b>17</b><span>座城市 · 38 个来源</span></div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE -->
+  <section class="wrap workspace" aria-label="活动浏览与筛选">
+    <div class="ws-bar">
+      <div class="tabs" role="tablist" aria-label="内容栏目">
+        <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="events">活动</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="new">新活动</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="trip">我的行程</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="info">法律法规</button>
+      </div>
+      <div class="ws-actions">
+        <div class="filter-wrap">
+          <button class="ghost" id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPop">
+            <svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg><span>筛选</span>
+          </button>
+          <div class="filter-pop" id="filterPop" hidden>
+            <div class="fp-title">票价 / PRICE</div>
+            <div class="fp-opts" data-group="price">
+              <button class="fp-opt on" type="button">全部</button>
+              <button class="fp-opt" type="button">免费</button>
+              <button class="fp-opt" type="button">收费</button>
+            </div>
+            <div class="fp-title">类别 / CATEGORY</div>
+            <div class="fp-opts" data-group="cat">
+              <button class="fp-opt on" type="button">全部</button>
+              <button class="fp-opt" type="button">戏剧</button>
+              <button class="fp-opt" type="button">亲子</button>
+              <button class="fp-opt" type="button">音乐会</button>
+              <button class="fp-opt" type="button">展览</button>
+            </div>
+            <div class="fp-note">样稿演示 · 完整筛选项沿用现有站点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick" aria-label="快捷筛选">
+      <span class="quick-label">快速找</span>
+      <button class="chip on" type="button">新年</button>
+      <button class="chip" type="button">周末</button>
+      <button class="chip" type="button">今天</button>
+      <button class="chip" type="button">明天</button>
+      <button class="chip" type="button">免费</button>
+      <button class="chip" type="button">亲子</button>
+      <button class="chip" type="button">音乐会</button>
+      <button class="chip" type="button">戏剧</button>
+      <button class="chip" type="button">展览</button>
+      <button class="chip" type="button">节庆</button>
+    </div>
+
+    <nav class="services" aria-label="实用信息">
+      <span class="svc-label">实用信息 / SERVICES</span>
+      <div class="svc-links">
+        <div class="svc-row">
+          <a href="#">火车票 / 铁路 (pass.rw.by) <i>↗</i></a>
+          <a href="#">天气 (Ventusky) <i>↗</i></a>
+          <a href="#">货币汇率 (myfin.by) <i>↗</i></a>
+          <a href="#">长途汽车票 (atlasbus.by) <i>↗</i></a>
+          <a href="#">全球航班航线 <i>↗</i></a>
+        </div>
+        <div class="svc-row">
+          <a href="#">酒店、民宿预订 <i>↗</i></a>
+          <a href="#">青旅预订 <i>↗</i></a>
+          <a href="#">网吧（临时过夜） <i>↗</i></a>
+          <a href="#">白俄罗斯法律 (pravo.by) <i>↗</i></a>
+          <a href="#">肯德基 KFC (kfc.by) <i>↗</i></a>
+          <a href="#">意见反馈 <i>↗</i></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="promo" id="today">
+      <span class="promo-ico" aria-hidden="true"><svg class="ico solid"><use href="#i-spark"/></svg></span>
+      <div class="promo-copy">
+        <div class="promo-kicker">专题 · СПЕЦВЫПУСК<span class="en"> · SPECIAL ISSUE</span></div>
+        <h2>新年与圣诞</h2>
+        <p>圣诞树、演出、集市与音乐会，一次看全。</p>
+      </div>
+      <div class="promo-stat"><b>104</b><span class="stat-long">个活动现场</span><span class="stat-short">场</span></div>
+      <button class="promo-go" type="button" id="promoBtn">查看全部<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+
+    <div class="list-top">
+      <div class="list-meta">共 <b>623</b> 个活动 · 17 座城市 · 更新于 18:18</div>
+      <button class="csv" type="button" id="csvBtn">导出 CSV<svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button>
+    </div>
+
+    <div class="day-head">
+      <div>
+        <div class="day-kicker">TODAY · 今日精选</div>
+        <div class="day-title">12月20日 <span class="day-wd">周日</span></div>
+      </div>
+      <div class="day-count"><b>83</b> 场活动</div>
+    </div>
+
+    <div class="grid" id="eventGrid">
+      <!-- EVENT 01 -->
+      <article class="ev" data-cat="戏剧">
+        <div class="ev-top">
+          <span class="tag cat">戏剧</span>
+          <span class="tag live"><i></i>正在进行</span>
+          <span class="tag trans"><svg class="ico" aria-hidden="true"><use href="#i-trans"/></svg>机器翻译</span>
+          <span class="ev-idx">01</span>
+        </div>
+        <div class="ev-time">17:00</div>
+        <h3 class="ev-title">雪女王</h3>
+        <div class="ev-loc">
+          <div class="ev-venue"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Брестский академический театр драмы</span></div>
+          <div class="ev-addr">布列斯特 · ул. Ленина, 21</div>
+        </div>
+        <a class="ev-src" href="#">来源 · Брестский академический театр драмы<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <div class="ev-foot">
+          <div class="price"><b>20.00</b><span class="cur">BYN</span></div>
+          <button class="add" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>行程</span></button>
+        </div>
+      </article>
+
+      <!-- EVENT 02 -->
+      <article class="ev" data-cat="亲子">
+        <div class="ev-top">
+          <span class="tag cat kids">亲子</span>
+          <span class="tag live"><i></i>正在进行</span>
+          <span class="tag trans"><svg class="ico" aria-hidden="true"><use href="#i-trans"/></svg>机器翻译</span>
+          <span class="ev-idx">02</span>
+        </div>
+        <div class="ev-time">18:00</div>
+        <h3 class="ev-title">圣诞树旁的元旦表演<br>和童话《十二个月》</h3>
+        <div class="ev-loc">
+          <div class="ev-venue"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Гродненский областной драматический театр</span></div>
+          <div class="ev-addr">格罗德诺 · ул. Мостовая, 35</div>
+        </div>
+        <a class="ev-src" href="#">来源 · Гродненский областной драматический театр<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <div class="ev-foot">
+          <div class="price plain">收费</div>
+          <button class="add" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>行程</span></button>
+        </div>
+      </article>
+
+      <!-- EVENT 03 -->
+      <article class="ev" data-cat="戏剧">
+        <div class="ev-top">
+          <span class="tag cat">戏剧</span>
+          <span class="tag trans"><svg class="ico" aria-hidden="true"><use href="#i-trans"/></svg>机器翻译</span>
+          <span class="ev-idx">03</span>
+        </div>
+        <div class="ev-time">19:00</div>
+        <h3 class="ev-title">新年混合鸡尾酒-2</h3>
+        <div class="ev-loc">
+          <div class="ev-venue"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Брестский академический театр драмы</span></div>
+          <div class="ev-addr">布列斯特 · ул. Ленина, 21</div>
+        </div>
+        <a class="ev-src" href="#">来源 · Брестский академический театр драмы<svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <div class="ev-foot">
+          <div class="price"><b>50.00–55.00</b><span class="cur">BYN</span></div>
+          <button class="add" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>行程</span></button>
+        </div>
+      </article>
+    </div>
+
+    <button class="more" type="button" id="moreBtn">查看今日全部 83 场活动<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="foot-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" fill="#fff"/><rect x="13" y="4" width="7" height="7" rx="2" fill="#fff" fill-opacity=".55"/><rect x="4" y="13" width="7" height="7" rx="2" fill="#fff" fill-opacity=".55"/><rect x="13" y="13" width="7" height="7" rx="2" fill="#fff" fill-opacity=".9"/></svg></span>
+      <span>BY EVENTS · 白俄罗斯活动日历</span>
+    </div>
+    <div class="foot-note">P30 重做稿 · 现代极简产品官网方向 · 仅作视觉概念展示，数据为 2026-12-20 真实内容；正式接入将保留全部功能与 76 种语言。<a class="link" href="https://byhd1.github.io/e/" target="_blank" rel="noopener">现有站点 ↗</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, root) { return (root || document).querySelector(s); };
+  var $$ = function (s, root) { return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
+  var toastEl = $("#toast"), toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* tabs: visual state only (this is a single-screen concept) */
+  $$(".tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      $$(".tab").forEach(function (b) { b.classList.remove("on"); b.setAttribute("aria-selected", "false"); });
+      btn.classList.add("on"); btn.setAttribute("aria-selected", "true");
+      if (btn.dataset.tab !== "events") toast("视觉样稿：停留在「" + btn.textContent.trim() + "」栏目预览");
+    });
+  });
+
+  /* quick chips */
+  $$(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chip.classList.toggle("on");
+    });
+  });
+
+  /* add to trip */
+  $$(".add").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var on = btn.classList.toggle("on");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.innerHTML = on
+        ? '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>已加入</span>'
+        : '<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>行程</span>';
+      toast(on ? "已加入「我的行程」示例" : "已从示例行程移除");
+    });
+  });
+
+  /* search */
+  var form = $("#searchForm"), input = $("#q");
+  var mqPh = window.matchMedia("(max-width: 620px)");
+  function syncPlaceholder() {
+    input.placeholder = mqPh.matches
+      ? "搜索活动、场馆、地址或城市…"
+      : "搜索活动、场馆、地址或城市…（支持俄语/中文）";
+  }
+  if (mqPh.addEventListener) mqPh.addEventListener("change", syncPlaceholder);
+  else if (mqPh.addListener) mqPh.addListener(syncPlaceholder);
+  syncPlaceholder();
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = input.value.trim();
+    toast(v ? "视觉样稿：搜索「" + v + "」" : "输入活动、场馆、城市或地址开始搜索");
+  });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+    if (e.key === "/" && !typing) { e.preventDefault(); input.focus(); }
+    if (e.key === "Escape") {
+      if (document.activeElement === input) input.blur();
+      closeFilter();
+    }
+  });
+
+  /* filter popover (visual state) */
+  var filterBtn = $("#filterBtn"), filterPop = $("#filterPop");
+  function closeFilter() { filterPop.hidden = true; filterBtn.setAttribute("aria-expanded", "false"); }
+  filterBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var open = filterPop.hidden;
+    filterPop.hidden = !open;
+    filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $$(".fp-opt", filterPop).forEach(function (opt) {
+    opt.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var group = opt.parentNode;
+      $$(".fp-opt", group).forEach(function (o) { o.classList.remove("on"); });
+      opt.classList.add("on");
+    });
+  });
+  filterPop.addEventListener("click", function (e) { e.stopPropagation(); });
+  document.addEventListener("click", closeFilter);
+
+  /* secondary actions */
+  $("#langBtn").addEventListener("click", function () { toast("样稿以中文展示 · 正式接入沿用现有 76 种语言选择器"); });
+  $("#promoBtn").addEventListener("click", function () { toast("视觉样稿：查看全部 104 场「新年与圣诞」专题"); });
+  $("#csvBtn").addEventListener("click", function () { toast("视觉样稿：导出 CSV 沿用现有功能"); });
+  $("#moreBtn").addEventListener("click", function () { toast("视觉样稿：查看今日全部 83 场活动"); });
+  $$(".svc-links a, .ev-src").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); toast("视觉样稿：外部链接沿用现有站点"); });
+  });
+  var brand = $(".brand");
+  if (brand) brand.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  var fy = $(".float-ny");
+  if (fy) fy.addEventListener("click", function (e) { e.preventDefault(); document.getElementById("today").scrollIntoView({ behavior: "smooth", block: "center" }); });
+})();
+</script>
+</body>
+</html>
