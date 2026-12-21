@@ -4,6 +4,7 @@
 
 - ✅ 双击 `run.bat` 即可运行，不需要服务器、不需要账号、不需要付月费
 - ✅ **76 种语言**界面切换（中文 / Русский / English / Deutsch / 日本語 / العربية / हिन्दी …，覆盖全部欧洲国家、中亚、东南亚、日本与朝鲜语），搜索、筛选、行程、法规同步翻译
+- ✅ **自动深色模式**：跟随手机 / 电脑系统的外观设置，自动切换公共活动站配色（`prefers-color-scheme: dark`；不刷新页面即可生效，全部功能不变；详见 P32）
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -229,6 +230,18 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P32 公共活动站自动深色模式（2026-12-21）
+
+- 用户需求（m03802）：“活动网站页面跟随用户手机或电脑开启深色模式时转换网页页面颜色”。范围是公共活动站（`src/template.html` → `site/index.html` / `docs/index.html`）；自动跟随系统 `prefers-color-scheme: dark`，不加开关、不改功能/信息结构、不新增请求。owner 看板不在本次范围。
+- 实现：`src/template.html` 的 `<head>` 加 `<meta name="theme-color" content="#FBFAF7">`、`<meta name="theme-color" content="#0F141C" media="(prefers-color-scheme: dark)">`、`<meta name="color-scheme" content="light dark">`，并在 `</head>` 前加 `<style id="p32-dark">`（约 **7,083 字符**，全部包在 `@media (prefers-color-scheme: dark)` 中；浅色样式零改动）。为不重建数据/不触发跨日活动漂移，用 `p32_audit/tools/apply_to_site.py` 把同一块+meta 应用到已构建的 `site/index.html`，再同步 `docs/index.html`。
+- 深色设计：夜蓝画布 `#0F141C`、表面 `#161C27`、次级面 `#1C2431`、正文 `#F1F4F8`、次正文 `#CCD5E1`、muted `#9CA9BC`、线 `#2A3444`/`#3B475B`；品牌蓝改作 `blue #4F66DA`、`blue-strong #B8C6FF`、`blue-soft #1E2A47`、`accent #AFC0FF`；橙/绿/红分别为 `#F0A26B` / `#7FDDB8` / `#F49C90` 与暗底 soft 色。映射 p1 现有 tokens，使 hero、搜索、tabs、quick chips、实用链接、专题条、卡片、活动弹窗、语言面板、我的行程、法规、筛选、空态、CSV/页脚整套生效；另逐项覆写硬编码浅色（copy-btn、trip-add、输入 focus、`.qchip/.filter-toggle/.trip-add` 的 `#E5E1D8` 亮边→ `#3B475B`、语言代码对比度、选中态等）。
+- 地图：hero 地图 SVG `brightness(.68) saturate(.88) drop-shadow(...)`；底部小地图 `brightness(.72)`；保留地图辨识度但不再成为刺眼白块。
+- 切换行为：用 CDP `Emulation.setEmulatedMedia` 原地 light→dark（不刷新）：`html` 的 `color-scheme`/背景/正文/主卡片/统计数字/标题、chip/filter/trip 边框、地图亮度 filter 立即切换，`window.__p32Doc` 标记保持同一文档，JS 异常 0；再切回 light 恢复 `#FBFAF7/#202931`。浅色截图与改动前逐像素一致（1280/1440/390）。
+- 重要发现（content-visibility）：页面 `.day-group{content-visibility:auto}`。系统主题原地切换时，屏外日期组要滚入视口才重新计算为深色，期间 Chrome 的 `getComputedStyle` 会暂报旧浅色/过渡中间色；首屏/已滚动区域实际均为深色。因此 CDP 用例对原地切换验首屏关键色，整页“无亮块（面积>300 且亮度>.32）/无对比度<4.5 文字/无亮边（亮度>.36）”审计在**深色首次加载**的整页做（此时 0 亮块/0 低对比/0 亮边）。该特性已记录在报告，不是配色规则遗漏。
+- 验收：`tests/test_p32.py` **5/5**（模板/站点同步与浅色 guard、深色块位置与隔离、文本配色对比、meta+runtime、palette/组件覆盖）；`_cdp_p32_test.js` **24/24**（浅色基线、原地切暗、首屏、地图、弹窗/语言/行程/法规/筛选/空态审计、390 无横溢、ar RTL、ru 首次深色加载、整页审计、切回浅色、0 JS 错）；`dark_audit_states.mjs` 各状态 0 亮块/0 低对比（仅 `.lang-option .code` 之前 4.44，已修到 5.97）；`tests/test_classify.py` 已接入 P32；unit all **rc 0**；旧浅色 CDP 抽查 P1 26/26、P1b 41/41、P28 11/11、P31 17/17 全过。截图：`p12_audit/shots/p32_dark_zh_1280.png`、`p32_dark_zh_390.png`、`p32_dark_ru_1280.png`、`p32_dark_ar_390.png`、`p32_dark_modal_1280.png`、`p32_dark_lang_1280.png`、`p32_dark_trip_1280.png`、`p32_dark_info_1280.png`、`p32_dark_filter_1280.png`、`p32_dark_empty_1280.png` 等；对照 `p32_audit/shots/before_*`、`v3_*`。
+- 体积：`site/index.html` raw **4,239,711 B** / gzip **1,430,320 B**（改动前 4,238,323 / 1,428,576；+1,388 B raw，全部来自 meta+暗色块）；无新增图片/字体/JS 请求。回退备份：`p32_audit/backup/template.html`、`p32_audit/backup/site-index.html`。
+- 文件：`src/template.html`、`site/index.html`、`docs/index.html`、`tests/test_p32.py`、`tests/_cdp_p32_test.js`、`tests/test_classify.py`、`tools/github_setup.py`、`README.md`；工作/证据 `p32_audit/`（报告 [`p32_audit/P32-report.md`](p32_audit/P32-report.md)、工具、备份、截图）。仅改视觉；76 种语言、所有 Tab/搜索/筛选/行程/弹窗/数据均未变。
 
 ### P31 统计页：每日浏览量历史 + 归档可靠性修复（2026-12-21）
 
