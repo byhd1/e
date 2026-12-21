@@ -34,13 +34,14 @@ def test_p31_daily_section_markup_and_kpi():
     for i in ["dailyPvSum", "dailyAvg", "dailyPeak", "dailyPeakDate", "dailyUvSum",
               "dailyRangeNote", "dailyUpdated", "dailyRanges", "dailyBody", "dailyCsvBtn"]:
         assert f'id="{i}"' in s, i
-    for label in ["区间浏览合计（PV）", "日均浏览（PV）", "单日最高（PV）", "区间访客合计（UV）",
+    for label in ["区间页面打开（PV）", "日均页面打开（PV）", "单日最高（PV）", "区间访客合计（UV）",
                   "每日历史区间", "每日浏览历史明细", "每日浏览历史摘要"]:
         assert label in s, label
     # 表格同时展示：日期、浏览量 PV、访客 UV、浏览/访客、较前日
     thead = re.search(r'<table class="daily-table".*?</thead>', s, re.S)
     assert thead, "daily-table thead missing"
-    for th in ["日期", "浏览量（PV）", "访客（UV）", "浏览/访客", "较前日"]:
+    # P33 起主口径改为「页面打开」；旧会话数字只留在归档/CSV
+    for th in ["日期", "页面打开（PV）", "访客（UV）", "打开/访客", "较前日"]:
         assert f'<th scope="col">{th}</th>' in thead.group(0), th
     # 日区间：7 / 30 / 90 / 全部，默认全部；与趋势图（默认 30 天）相互独立
     dr = re.search(r'<div class="ranges" id="dailyRanges".*?</div>', s, re.S)
@@ -48,7 +49,8 @@ def test_p31_daily_section_markup_and_kpi():
     assert re.findall(r'data-days="([^"]+)"', dr.group(0)) == ["7", "30", "90", "all"]
     assert 'data-days="all" type="button" aria-pressed="true"' in dr.group(0)
     # 下载每日 CSV；说明口径完整
-    assert "下载每日 CSV" in s and "口径：浏览量（PV）按会话计" in s
+    assert "下载每日 CSV" in s and "口径：页面打开（PV）为每次可见页面加载计 1 次" in s
+    assert "页面打开自 2026-12-21 起统计" in s and "旧会话口径仅存档" in s
     assert "全部历史保留" in s and "逐日记录不自动删除" in s
 
 
@@ -70,9 +72,9 @@ def test_p31_daily_table_logic_and_csv():
     # 空态、今天徽标、本地化星期
     assert 'td0.textContent = "暂无每日归档数据"' in s
     assert "today-row" in s and "TODAY_WORD" in s and "WEEKDAYS" in s
-    # 旧 CSV 仍保留 PV/UV 全量逐日；新按钮复用同一个 csv()
+    # P33：CSV 同时保留新页面打开与旧会话、UV；新按钮复用同一个 csv()
     m = re.search(r"function csv\(\)\{(.*?)\n  \}", s, re.S)
-    assert m and '["date", "pv", "uv", "timezone", "note"]' in m.group(1)
+    assert m and '["date", "views", "sessions", "uv", "timezone", "note"]' in m.group(1)
     # 移动端：窄屏隐藏「浏览/访客」列与强度条，避免横向溢出
     assert "@media(max-width:620px){.daily-table{min-width:0}" in s
     assert "@media(max-width:480px){.daily-table .pbar{display:none}" in s

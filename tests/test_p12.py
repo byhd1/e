@@ -154,7 +154,9 @@ def test_p12_archive_retention_over_one_year_and_backfill():
         assert "2026-12-18" in dates  # 原档案缺的昨天自动补齐
         today = next(x for x in a1["days"] if x["date"] == "2026-12-19")
         assert today["pv"] == 7 and today["uv"] == 3
-        assert a1["totals"]["pv"] == 999 and a1["totals"]["uv"] == 321
+        # P33：累计浏览改为逐日相加；原始 pv-total 仅保留用于自检
+        assert a1["totals"]["pv"] == sum(x["pv"] for x in a1["days"])
+        assert a1["totals"]["raw_pv_total"] == 999 and a1["totals"]["uv"] == 321
         assert len(a1["snapshots"]) == 2 and a1["snapshots"][-1]["ts"].endswith("Z")
         assert a1["coverage"]["days"] == expected and "1 year" in a1["retention"]
         # 再跑一次：旧快照/旧日期还在，快照追加（不裁剪）

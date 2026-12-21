@@ -122,17 +122,18 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     <div class="hello">
       <p class="eyebrow">Owner-only · Page views</p>
       <h1>网页浏览量</h1>
-      <p>从 <b>2026-12-19</b> 起累计 · 明斯克时间 UTC+3 · 匿名、无 Cookie · 历史归档保留<b>全部记录（≥1 年，不自动删除）</b> · 只统计线上正式站的真实访问。</p>
+      <p>页面打开自 2026-12-21 起计数（每次可见加载计 1 次）；旧会话口径仅存档 · 明斯克时间 UTC+3 · 匿名、无 Cookie · 历史归档保留全部记录（≥1 年，不自动删除） · 只统计线上正式站的真实访问。</p>
     </div>
     <div class="errbar" id="errbar" hidden></div>
     <div class="note-ok" id="noteOk" hidden></div>
 
     <div class="stats" id="stats" aria-label="浏览统计摘要">
-      <div class="stat today"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-7M22 18V3"/></svg>今日浏览</div><div class="num" id="sToday">—</div><div class="sub">按会话计 · 刷新不重复</div></div>
+      <div class="stat today"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-7M22 18V3"/></svg>今日页面打开</div><div class="num" id="sToday">—</div><div class="sub">每次可见加载计 1 次（含刷新）</div></div>
       <div class="stat uv today"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.2 20c.6-4 3.3-6.2 6.8-6.2s6.2 2.2 6.8 6.2"/></svg>今日访客</div><div class="num" id="sTodayUv">—</div><div class="sub">同一浏览器同日去重（估算）</div></div>
-      <div class="stat"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 5-6"/></svg>累计浏览</div><div class="num" id="sTotal">—</div><div class="sub">P12 上线以来的会话数</div></div>
+      <div class="stat"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 2 5-6"/></svg>累计页面打开</div><div class="num" id="sTotal">—</div><div class="sub">自 2026-12-21 起逐日相加</div></div>
       <div class="stat uv"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2.6 19.5c.5-3.5 2.7-5.5 6.4-5.5 1.1 0 2.1.2 2.9.5M16.5 11.4a2.8 2.8 0 1 0 0-5.6M16 14.4c2.7.2 4.5 1.8 5 4.8"/></svg>累计访客</div><div class="num" id="sTotalUv">—</div><div class="sub">同一浏览器去重（估算）</div></div>
     </div>
+    <p class="small" id="metricAudit" aria-live="polite" style="margin:2px 2px 12px"></p>
 
     <section class="panel" aria-labelledby="chartTitle">
       <div class="ptop">
@@ -147,7 +148,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
         <button class="range" data-range="all" type="button" aria-pressed="false">全部</button>
       </div>
       <div class="chart-box">
-        <div class="chart-top"><span id="chartUnit">每日浏览（会话数）</span><span id="chartPeak"></span></div>
+        <div class="chart-top"><span id="chartUnit">每日浏览量（页面打开）</span><span id="chartPeak"></span></div>
         <div class="bars" id="bars" role="img" aria-label="浏览趋势柱状图"></div>
         <div class="xlabels" id="xlabels" aria-hidden="true"></div>
       </div>
@@ -155,12 +156,12 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
 
     <section class="panel" aria-labelledby="dailyTitle" id="dailyPanel">
       <div class="ptop">
-        <div><h2 id="dailyTitle">每日浏览历史</h2><div class="sub" id="dailySub">逐日记录浏览量（PV）与访客数（UV）· 按日期倒序 · 全部历史保留</div></div>
+        <div><h2 id="dailyTitle">每日浏览历史</h2><div class="sub" id="dailySub">逐日记录页面打开（PV，新口径自 2026-12-21 起）与访客数（UV）· 按日期倒序 · 全部历史保留</div></div>
         <div class="acts"><span class="stamp" id="dailyUpdated"></span><button class="btn" id="dailyCsvBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16"/></svg>下载每日 CSV</button></div>
       </div>
       <div class="cstats dstats" aria-label="每日浏览历史摘要">
-        <div class="cstat"><div class="l">区间浏览合计（PV）</div><div class="v" id="dailyPvSum">—</div><div class="s">所选区间内每日浏览之和</div></div>
-        <div class="cstat"><div class="l">日均浏览（PV）</div><div class="v" id="dailyAvg">—</div><div class="s">按有记录的天数平均</div></div>
+        <div class="cstat"><div class="l">区间页面打开（PV）</div><div class="v" id="dailyPvSum">—</div><div class="s">所选区间内每日页面打开之和</div></div>
+        <div class="cstat"><div class="l">日均页面打开（PV）</div><div class="v" id="dailyAvg">—</div><div class="s">按有页面打开记录的天数平均</div></div>
         <div class="cstat"><div class="l">单日最高（PV）</div><div class="v" id="dailyPeak">—</div><div class="s" id="dailyPeakDate">—</div></div>
         <div class="cstat"><div class="l">区间访客合计（UV）</div><div class="v" id="dailyUvSum">—</div><div class="s">每日访客数相加（约数）</div></div>
       </div>
@@ -175,11 +176,11 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       </div>
       <div class="daily-wrap">
         <table class="daily-table" aria-label="每日浏览历史明细">
-          <thead><tr><th scope="col">日期</th><th scope="col">浏览量（PV）</th><th scope="col">访客（UV）</th><th scope="col">浏览/访客</th><th scope="col">较前日</th></tr></thead>
+          <thead><tr><th scope="col">日期</th><th scope="col">页面打开（PV）</th><th scope="col">访客（UV）</th><th scope="col">打开/访客</th><th scope="col">较前日</th></tr></thead>
           <tbody id="dailyBody"></tbody>
         </table>
       </div>
-      <p class="small">口径：浏览量（PV）按会话计；访客（UV）为同一浏览器同日去重（近似）。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。</p>
+      <p class="small" id="dailyNote">口径：页面打开（PV）为每次可见页面加载计 1 次（含刷新、新标签；隐藏加载/预加载不计，爬虫与自动化不计）；访客（UV）为同一浏览器同日去重（近似）。页面打开自 2026-12-21 起统计；更早日期仅有旧会话口径，仍保留在归档 JSON 与 CSV 中。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。</p>
     </section>
 
     <section class="panel" aria-labelledby="geoTitle">
@@ -273,7 +274,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     <div class="twocol">
       <section class="panel" aria-labelledby="tblTitle">
         <h3 id="tblTitle">月度归档（全部历史）</h3>
-        <p class="small">按明斯克月份汇总 · 浏览=会话数 · 访客=每日访客之和（约数）</p>
+        <p class="small">按明斯克月份汇总 · 浏览=页面打开（自 2026-12-21 起） · 访客=每日访客之和（约数）</p>
         <div class="scroll">
           <table>
             <thead><tr><th scope="col">月份</th><th scope="col">浏览</th><th scope="col">访客·日合计</th><th scope="col">有浏览天数</th></tr></thead>
@@ -301,7 +302,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
 
     <div class="notebox">
       <b>怎么计数：</b>浏览=打开/进入网站一次算 1 次会话（同标签当日刷新不重复；关掉重开/新标签再计）；访客=同一浏览器同日只算 1 位（换设备/清数据重计，属近似值）。不统计本地预览、机器人、<code>navigator.webdriver</code> 环境、DNT 浏览器、<code>?nostats=1</code>。只统计页面浏览，不含活动点击/来源/设备/停留时长。<br>
-      <b>归档与实时：</b>历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（4 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：<b>未公开入口 + 口令 + noindex</b> 属于“不对外展示”，不是账户级加密；需要独立访客/来源/设备/登录后台请升级 GoatCounter/GA。<br>
+      <b>归档与实时：</b>历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（5 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：<b>未公开入口 + 口令 + noindex</b> 属于“不对外展示”，不是账户级加密；需要独立访客/来源/设备/登录后台请升级 GoatCounter/GA。<br>
       <b>隐私：</b>无 Cookie、无个人标识；仅用浏览器本地存储做去重。<b>换算说明：</b>明斯克时间 UTC+3；「访客·日合计」是每日访客数相加，不等于跨月独立访客。
     </div>
     <div class="foot"><span>BY EVENTS · 站长看板 · 非公开页面 · 数据：Abacus 匿名计数 + 每小时归档</span><span><a href="./">返回活动日历 →</a></span></div>
@@ -413,7 +414,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     "环境、DNT 浏览器、": "среда, DNT-браузеры, ",
     "。只统计页面浏览，不含活动点击/来源/设备/停留时长。": ". Только просмотры страниц; клики по событиям/источники/устройства/время на сайте не считаются.",
     "归档与实时：": "Архив и онлайн: ",
-    "历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（4 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：": "Тренд и таблица по месяцам — из архивного JSON (обновление каждый час); «сегодня/всего» сначала берутся из Abacus (4 счётчика только на чтение), при ошибке — из архива с предупреждением. Архив и исходники — в публичном репозитории: ",
+    "历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（5 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：": "Тренд и таблица по месяцам — из архивного JSON (обновление каждый час); «сегодня/всего» сначала берутся из Abacus (5 счётчиков только на чтение), при ошибке — из архива с предупреждением. Архив и исходники — в публичном репозитории: ",
     "未公开入口 + 口令 + noindex": "нетабличная ссылка + ключ + noindex",
     "属于“不对外展示”，不是账户级加密；需要独立访客/来源/设备/登录后台请升级 GoatCounter/GA。": " означает «не для публичного показа», а не шифрование аккаунта; для полноценной аналитики (уникальные посетители/источники/устройства/логин) нужен GoatCounter/GA.",
     "隐私：": "Приватность: ",
@@ -530,7 +531,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     "环境、DNT 浏览器、": "webdriver environments, DNT browsers, ",
     "。只统计页面浏览，不含活动点击/来源/设备/停留时长。": ". Page views only; event clicks/referrers/devices/time on site are not counted.",
     "归档与实时：": "Archive & live: ",
-    "历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（4 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：": "Trend and monthly table come from the archive JSON (updated hourly); \"today/total\" prefers live Abacus reads (4 read-only counters), falling back to the archive with a notice. Archive and source are in the public repo: ",
+    "历史趋势与月表来自归档 JSON（每小时更新）；「今日/累计」优先显示 Abacus 实时读数（5 个只读计数），读不到时回退归档值并提示。归档文件与源码都在公开仓库内：": "Trend and monthly table come from the archive JSON (updated hourly); \"today/total\" prefers live Abacus reads (5 read-only counters), falling back to the archive with a notice. Archive and source are in the public repo: ",
     "未公开入口 + 口令 + noindex": "unlisted URL + key + noindex",
     "属于“不对外展示”，不是账户级加密；需要独立访客/来源/设备/登录后台请升级 GoatCounter/GA。": " means \"not publicly listed\", not account-level encryption; for full analytics (unique visitors/referrers/devices/login) upgrade to GoatCounter/GA.",
     "隐私：": "Privacy: ",
@@ -634,7 +635,23 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     "较前日": ["К пред. дню", "vs prev. day"],
     "每日浏览历史明细": ["Детальная история просмотров по дням", "Detailed daily views history"],
     "暂无每日归档数据": ["Нет данных архива по дням", "No daily archive data yet"],
-    "口径：浏览量（PV）按会话计；访客（UV）为同一浏览器同日去重（近似）。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。": ["Методика: просмотры (PV) считаются по сессиям; посетители (UV) — уникальные браузеры за день (приближённо). Сегодня показываются онлайн-значения, история — из почасового архива; дневные записи не удаляются автоматически.", "Method: views (PV) are sessions; visitors (UV) are unique browsers per day (approx.). Today shows live values first, history comes from the hourly archive; daily records are never auto-deleted."]
+    "口径：浏览量（PV）按会话计；访客（UV）为同一浏览器同日去重（近似）。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。": ["Методика: просмотры (PV) считаются по сессиям; посетители (UV) — уникальные браузеры за день (приближённо). Сегодня показываются онлайн-значения, история — из почасового архива; дневные записи не удаляются автоматически.", "Method: views (PV) are sessions; visitors (UV) are unique browsers per day (approx.). Today shows live values first, history comes from the hourly archive; daily records are never auto-deleted."],
+    "页面打开自 2026-12-21 起计数（每次可见加载计 1 次）；旧会话口径仅存档 · 明斯克时间 UTC+3 · 匿名、无 Cookie · 历史归档保留全部记录（≥1 年，不自动删除） · 只统计线上正式站的真实访问。": ["Открытия страниц считаются с 2026-12-21 (каждая видимая загрузка = 1); старая метрика сессий только в архиве · время Минска UTC+3 · анонимно, без Cookie · архив хранит всю историю (≥ 1 года, не удаляется) · учитываются только реальные визиты на рабочий сайт.", "Page opens counted since 2026-12-21 (each visible load = 1); legacy session metric is archive-only · Minsk time UTC+3 · anonymous, no cookies · archive keeps all history (≥ 1 year, never auto-deleted) · live-site real visits only."],
+    "今日页面打开": ["Открытия страниц сегодня", "Page opens today"],
+    "每次可见加载计 1 次（含刷新）": ["1 за каждую видимую загрузку (включая обновление)", "1 per visible page load (incl. reloads)"],
+    "累计页面打开": ["Всего открытий страниц", "Total page opens"],
+    "自 2026-12-21 起逐日相加": ["Сумма по дням с 2026-12-21", "Daily sum since 2026-12-21"],
+    "每日浏览量（页面打开）": ["Просмотры по дням (открытия страниц)", "Daily page opens (PV)"],
+    "每月浏览量（页面打开）": ["Просмотры по месяцам (открытия страниц)", "Monthly page opens (PV)"],
+    "逐日记录页面打开（PV，新口径自 2026-12-21 起）与访客数（UV）· 按日期倒序 · 全部历史保留": ["Открытия страниц (PV, новая метрика с 2026-12-21) и посетители (UV) по дням · сначала новые · вся история сохраняется", "Daily page opens (PV, new metric since 2026-12-21) and visitors (UV) · newest first · full history retained"],
+    "区间页面打开（PV）": ["Открытия страниц за период (PV)", "Page opens in range (PV)"],
+    "所选区间内每日页面打开之和": ["Сумма дневных открытий страниц за выбранный период", "Sum of daily page opens in selected range"],
+    "日均页面打开（PV）": ["В среднем за день (PV)", "Avg page opens per day (PV)"],
+    "按有页面打开记录的天数平均": ["Среднее по дням с открытиями", "Average over days with page-open records"],
+    "页面打开（PV）": ["Открытия страниц (PV)", "Page opens (PV)"],
+    "打开/访客": ["Откр./посет.", "Opens/visitor"],
+    "口径：页面打开（PV）为每次可见页面加载计 1 次（含刷新、新标签；隐藏加载/预加载不计，爬虫与自动化不计）；访客（UV）为同一浏览器同日去重（近似）。页面打开自 2026-12-21 起统计；更早日期仅有旧会话口径，仍保留在归档 JSON 与 CSV 中。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。": ["Методика: открытие страницы (PV) = 1 за каждую видимую загрузку (включая обновление и новую вкладку; фоновые/предзагрузка, краулеры и автоматизация не считаются); посетители (UV) — уникальные браузеры за день (приближённо). Открытия страниц считаются с 2026-12-21; за более ранние даты есть только старая метрика сессий, она сохранена в архивном JSON и CSV. Сегодня показываются онлайн-значения, история — из почасового архива; дневные записи не удаляются автоматически.", "Method: a page open (PV) = 1 per visible page load (including reloads and new tabs; hidden loads/prerender, crawlers and automation not counted); visitors (UV) — unique browsers per day (approx.). Page opens are counted from 2026-12-21; earlier dates only have the legacy session metric, kept in the archive JSON and CSV. Today shows live values first, history comes from the hourly archive; daily records are never auto-deleted."],
+    "按明斯克月份汇总 · 浏览=页面打开（自 2026-12-21 起） · 访客=每日访客之和（约数）": ["Сводка по месяцам Минска · просмотры=открытия страниц (с 2026-12-21) · посетители=сумма дневных посетителей (прибл.)", "Grouped by Minsk month · views=page opens (since 2026-12-21) · visitors=sum of daily visitors (approx.)"]
   };
   Object.keys(EX2).forEach(function(k){
     if (P18.ru[k] == null) P18.ru[k] = EX2[k][0];
@@ -695,6 +712,8 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if ((m = k.match(/^质量更新 (.+)$/))) return (isRu ? "Качество обновлено " : "Quality updated ") + m[1];
     if ((m = k.match(/^账本更新 (.+)$/))) return (isRu ? "Реестр обновлён " : "Ledger updated ") + m[1];
     if ((m = k.match(/^归档更新 (.+)$/))) return (isRu ? "Архив обновлён " : "Archive updated ") + m[1];
+    if ((m = k.match(/^旧口径自检：逐日会话合计 (\d+) · 原始 pv-total (\d+) · 差 ([+-]?\d+)（累计改用逐日相加）· 页面打开自 (.+) 起统计$/)))
+      return isRu ? ("Самопроверка старой метрики: сумма сессий по дням " + m[1] + " · исходный pv-total " + m[2] + " · разница " + m[3] + " (итог считается по дням) · открытия страниц с " + m[4]) : ("Legacy check: daily sessions sum " + m[1] + " · raw pv-total " + m[2] + " · gap " + m[3] + " (totals now sum the days) · page opens since " + m[4]);
     if ((m = k.match(/^已记录 (\d+) 天（(.+) → (.+)）· 明细显示最近 14 天 · 历史全部保留$/))) return isRu ? ("Записей: " + m[1] + " дн. (" + m[2] + " → " + m[3] + ") · показаны последние 14 дней · вся история сохранена") : ("Recorded " + m[1] + " days (" + m[2] + " → " + m[3] + ") · showing last 14 days · full history retained");
     if ((m = k.match(/^累计（(\d+) 天）$/))) return m[1] + (isRu ? " дн. (всего)" : " days (total)");
     if ((m = k.match(/^日均 ¥([\d.]+)$/))) return (isRu ? "В среднем ¥" : "Avg ¥") + m[1];
@@ -852,6 +871,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
   var TODAY_WORD = { zh: "今天", ru: "сегодня", en: "today" }[P12L] || "today";
   var $ = function(id){ return document.getElementById(id); };
   var state = { timer: null, loading: false, lastFetch: 0, range: "30", dailyRange: "all", days: [], snapshots: 0, archive: null, live: null, error: "", note: "", geo: null, geoRegion: "", costs: null, quality: null, audit: null };
+  var VIEWS_SINCE = "2026-12-21";
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   // P24：人工审核区（本区文案按当前语言直接输出，不依赖 i18n 翻译层；活动标题/证据保留俄文原文）
   var AL = {
@@ -952,7 +972,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
         else if (i % (arr.length <= 30 ? 5 : 15) === 0) lab = d.date.slice(5).replace("-", "/");
         return { value: d.pv, label: lab, isToday: isToday, title: d.date + " · " + d.pv + " 次浏览 · " + d.uv + " 访客(近似)", zero: !d.pv };
       });
-      return { kind: "daily", cells: cells, max: max, unit: "每日浏览（会话数）", peak: "单日最高 " + (max === 1 && !arr.some(function(d){return d.pv>0;}) ? 0 : max) + " 次",
+      return { kind: "daily", cells: cells, max: max, unit: "每日浏览量（页面打开）", peak: "单日最高 " + (max === 1 && !arr.some(function(d){return d.pv>0;}) ? 0 : max) + " 次",
         sub: arr.length ? (range + " 天区间合计 " + sum + " 次 · 日均 " + (sum / Math.max(1, arr.length)).toFixed(1) + " 次 · 今日 " + (arr[arr.length - 1].pv || 0) + " 次") : "还没有归档数据",
         aria: arr.map(function(d){ return d.date.slice(5) + " " + d.pv + " 次"; }).join("；") };
     }
@@ -963,7 +983,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if (range === "365") mons = mons.slice(-12);
     // 补齐没有浏览的月份（仅范围从起始月到当前月）
     if (mons.length && state.archive) {
-      var first = state.archive.started.slice(0, 7), cur = todayStr().slice(0, 7), keys = [], k = first;
+      var first = (state.archive.views_since || state.archive.started).slice(0, 7), cur = todayStr().slice(0, 7), keys = [], k = first;
       var guard = 0;
       while (k <= cur && guard++ < 240) { keys.push(k); var yy = Number(k.slice(0, 4)), mm = Number(k.slice(5, 7)) + 1; if (mm > 12) { mm = 1; yy++; } k = yy + "-" + pad(mm); }
       if (range === "365") keys = keys.slice(-12);
@@ -975,8 +995,8 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       var isToday = i === mons.length - 1;
       return { value: x.pv, label: isToday && mons.length <= 1 ? "本月" : (Number(x.m.slice(5, 7)) + "月"), isToday: isToday, title: monthLabel(x.m) + " · " + x.pv + " 次浏览", zero: !x.pv };
     });
-    return { kind: "monthly", cells: cells2, max: max2, unit: range === "365" ? "每月浏览（近 12 个月）" : "每月浏览（全部历史）", peak: "单月最高 " + (max2 === 1 && !mons.some(function(x){return x.pv>0;}) ? 0 : max2) + " 次",
-      sub: (range === "365" ? "近 12 个月" : "全部") + "合计 " + sum2 + " 次 · 覆盖 " + mons.length + " 个月 · 起始 " + (state.archive ? state.archive.started : "—"),
+    return { kind: "monthly", cells: cells2, max: max2, unit: "每月浏览量（页面打开）", peak: "单月最高 " + (max2 === 1 && !mons.some(function(x){return x.pv>0;}) ? 0 : max2) + " 次",
+      sub: (range === "365" ? "近 12 个月" : "全部") + "合计 " + sum2 + " 次 · 覆盖 " + mons.length + " 个月 · 起始 " + (state.archive ? (state.archive.views_since || state.archive.started) : "—"),
       aria: mons.map(function(x){ return monthLabel(x.m) + " " + x.pv + " 次"; }).join("；") };
   }
   function drawChart(){
@@ -1454,11 +1474,25 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
 
   function render(){
     state.days.sort(function(a, b){ return a.date < b.date ? -1 : 1; });
-    var today = state.days[state.days.length - 1] || { pv: 0, uv: 0 };
-    var tot = { pv: (state.live && state.live.pvTotal != null) ? state.live.pvTotal : ((state.archive && state.archive.totals && state.archive.totals.pv) || 0),
-                uv: (state.live && state.live.uvTotal != null) ? state.live.uvTotal : ((state.archive && state.archive.totals && state.archive.totals.uv) || 0) };
+    var today = null;
+    (state.days || []).forEach(function(d){ if (d.date === todayStr()) today = d; });
+    if (!today) today = { pv: 0, uv: 0 };
+    var sumPv = 0;
+    (state.days || []).forEach(function(d){ sumPv += Number(d.pv) || 0; });
+    var a0 = state.archive || {};
+    var tot = { pv: sumPv,
+                uv: (state.live && state.live.uvTotal != null) ? state.live.uvTotal : ((a0.totals && a0.totals.uv) || 0) };
     $("sToday").textContent = fmtNum(today.pv || 0); $("sTodayUv").textContent = fmtNum(today.uv || 0);
     $("sTotal").textContent = fmtNum(tot.pv); $("sTotalUv").textContent = fmtNum(tot.uv);
+    var auditEl = $("metricAudit");
+    if (auditEl) {
+      var ig = (a0.metrics && a0.metrics.integrity) || {};
+      if (ig.pv_days_sum != null && ig.pv_total_raw != null) {
+        var gap = Number(ig.pv_gap || 0);
+        auditEl.textContent = "旧口径自检：逐日会话合计 " + ig.pv_days_sum + " · 原始 pv-total " + ig.pv_total_raw + " · 差 " + (gap > 0 ? "+" : "") + gap + "（累计改用逐日相加）· 页面打开自 " + (a0.views_since || VIEWS_SINCE) + " 起统计";
+        auditEl.hidden = false;
+      } else { auditEl.textContent = ""; auditEl.hidden = true; }
+    }
     drawChart(); monthsTable(); dailyTable(); drawGeo(); renderQuality(); auditRender(); renderCosts(); renderMeta();
     var e = $("errbar"), n = $("noteOk");
     if (state.error) { e.hidden = false; e.textContent = state.error; } else { e.hidden = true; }
@@ -1477,30 +1511,44 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     var costsP = fetch("./ops-costs.json?t=" + Date.now(), { cache: "no-store" }).then(function(r){ if (!r.ok) throw new Error("costs " + r.status); return r.json(); }).catch(function(){ return null; });
     var qualityP = fetch("./quality.json?t=" + Date.now(), { cache: "no-store" }).then(function(r){ if (!r.ok) throw new Error("quality " + r.status); return r.json(); }).catch(function(){ return null; });
     var auditP = fetch("./audit-review.json?t=" + Date.now(), { cache: "no-store" }).then(function(r){ if (!r.ok) throw new Error("audit " + r.status); return r.json(); }).catch(function(){ return null; });
-    var liveKeys = ["pv-total", "uv-total", "pv-" + today, "uv-" + today];
-    var liveP = Promise.all(liveKeys.map(function(k){ return getVal(k, 3); })).then(function(v){ return { pvTotal: v[0], uvTotal: v[1], pvToday: v[2], uvToday: v[3] }; });
+    var liveKeys = ["pv-total", "uv-total", "pv-" + today, "uv-" + today, "v2-pv-" + today];
+    var liveP = Promise.all(liveKeys.map(function(k){ return getVal(k, 3); })).then(function(v){ return { pvTotal: v[0], uvTotal: v[1], pvToday: v[2], uvToday: v[3], viewsToday: v[4] }; });
     var a = await archiveP; var live = await liveP; var costs = await costsP; var quality = await qualityP; var audit = await auditP;
     state.archive = a; state.live = live; state.geo = (a && a.geo) ? a.geo : null; state.costs = costs; state.quality = quality; state.audit = audit; state.error = ""; state.note = "";
     var liveOk = live && live.pvTotal != null && live.uvTotal != null && live.pvToday != null && live.uvToday != null;
     if (!a && !liveOk) { state.error = "归档与实时计数都暂时不可用，请稍后点“刷新”。"; state.days = []; state.loading = false; $("dash").classList.remove("loading"); $("reload").disabled = false; render(); return; }
     if (!a) { state.error = "历史归档暂不可用（只显示今日/累计实时值；请稍后刷新）。"; }
     if (!liveOk && a) { state.note = "实时计数暂时不可用，以下为最近一次归档值（" + (a.updated_at || "—") + "）。"; }
+    // P33：主视图只用新口径「页面打开」（v2-pv-*，自 views_since 起）；
+    // 旧会话数仍完整保留在 archive.days[].pv / CSV 中，但不与页面打开混成一条曲线。
     var daysMap = {};
-    if (a && Array.isArray(a.days)) a.days.forEach(function(d){ if (d && d.date) daysMap[d.date] = { date: d.date, pv: Number(d.pv) || 0, uv: Number(d.uv) || 0 }; });
-    if (liveOk) daysMap[today] = { date: today, pv: Number(live.pvToday) || 0, uv: Number(live.uvToday) || 0 };
-    if (!Object.keys(daysMap).length) daysMap[today] = { date: today, pv: 0, uv: 0 };
-    state.days = Object.keys(daysMap).sort().map(function(k){ return daysMap[k]; });
-    if (a) {
-      var t = state.days[state.days.length - 1];
-      if (liveOk) { state.days[state.days.length - 1] = { date: today, pv: Number(live.pvToday) || 0, uv: Number(live.uvToday) || 0 }; }
+    var since = (a && a.views_since) || VIEWS_SINCE;
+    if (a && Array.isArray(a.days)) a.days.forEach(function(d){
+      if (!d || !d.date || d.date < since || typeof d.views !== "number") return;
+      daysMap[d.date] = { date: d.date, pv: Number(d.views) || 0, uv: Number(d.uv) || 0 };
+    });
+    if (liveOk) {
+      if (live.viewsToday != null) {
+        daysMap[today] = { date: today, pv: Number(live.viewsToday) || 0, uv: Number(live.uvToday) || 0 };
+      } else if (daysMap[today]) {
+        daysMap[today].uv = Number(live.uvToday) || 0;
+      }
     }
+    if (!Object.keys(daysMap).length) daysMap[today] = { date: today, pv: 0, uv: Number((live && live.uvToday) || 0) || 0 };
+    state.days = Object.keys(daysMap).sort().map(function(k){ return daysMap[k]; });
     state.loading = false; state.lastFetch = Date.now();
     $("dash").classList.remove("loading"); $("reload").disabled = false;
     render();
   }
   function csv(){
-    var rows = [["date", "pv", "uv", "timezone", "note"]];
-    (state.days || []).forEach(function(d){ rows.push([d.date, d.pv || 0, d.uv || 0, "Europe/Minsk (UTC+3)", "pv=session views; uv=approx browser/day unique"]); });
+    var rows = [["date", "views", "sessions", "uv", "timezone", "note"]];
+    var a = state.archive || {}, vs = a.views_since || VIEWS_SINCE;
+    var src = (a.days && a.days.length) ? a.days : (state.days || []);
+    src.forEach(function(d){
+      var hasV = d.date >= vs && typeof d.views === "number";
+      rows.push([d.date, hasV ? d.views : "", d.pv || 0, d.uv || 0, "Europe/Minsk (UTC+3)",
+                 hasV ? "views=page opens; sessions=legacy tab/day; uv=approx browser/day unique" : "views=not collected before " + vs + "; sessions=legacy tab/day; uv=approx browser/day unique"]);
+    });
     var txt = rows.map(function(r){ return r.join(","); }).join("\r\n") + "\r\n";
     var blob = new Blob(["\ufeff" + txt], { type: "text/csv;charset=utf-8" });
     var u = URL.createObjectURL(blob), a = document.createElement("a");

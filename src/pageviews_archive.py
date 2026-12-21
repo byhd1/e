@@ -34,6 +34,8 @@ API = "https://abacus.jasoncameron.dev/get/" + NS + "/"
 START = "2026-12-19"
 TZ = timezone(timedelta(hours=3))  # 明斯克 UTC+3（无夏令时）
 SCHEMA = 1
+VIEWS_START = "2026-12-21"  # P33：页面打开（新口径 v2-pv-YYYY-MM-DD）从该日起采集
+METRICS_VERSION = 2
 RETENTION = "indefinite; no automatic pruning; >= 1 year (full history kept in Git too)"
 
 
@@ -268,11 +270,26 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     need = need[-max_fetch_days:]
     vals: dict[str, dict] = {}
     ok_any = False
+    views_since = a.get("views_since") or VIEWS_START
+    a["views_since"] = views_since
     for d in need:
         pv = get("pv-" + d)
         uv = get("uv-" + d)
-        if pv is not None and uv is not None:
-            vals[d] = {"date": d, "pv": int(pv), "uv": int(uv), "updated_at": _iso(now)}
+        rec = dict(old_days.get(d) or {"date": d, "pv": 0, "uv": 0})
+        got = False
+        if pv is not None:
+            rec["pv"] = int(pv); got = True
+        if uv is not None:
+            rec["uv"] = int(uv); got = True
+        # P33：页面打开（每次加载计 1 次，不做会话去重），独立 key v2-pv-YYYY-MM-DD。
+        # 2026-12-21 之前的历史没有该口径；不伪造、不回填。
+        if d >= views_since:
+            v2 = get("v2-pv-" + d)
+            if v2 is not None:
+                rec["views"] = int(v2); got = True
+        if got:
+            rec["updated_at"] = _iso(now)
+            vals[d] = rec
             ok_any = True
         if sleep_s:
             time.sleep(sleep_s)
@@ -281,8 +298,8 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     uv_total = get("uv-total")
     if sleep_s:
         time.sleep(sleep_s)
-    pv_today = get("pv-" + today) if today not in vals else vals[today]["pv"]
-    uv_today = get("uv-" + today) if today not in vals else vals[today]["uv"]
+    pv_today = get("pv-" + today) if (today not in vals or "pv" not in vals[today]) else vals[today]["pv"]
+    uv_today = get("uv-" + today) if (today not in vals or "uv" not in vals[today]) else vals[today]["uv"]
     if pv_total is None and not ok_any and not old_days:
         return a, False  # 没取到任何数据，且没有旧档案
     # 全部读取失败（网络/服务不可用）→ 保持旧档案原样，不追加快照、不动 updated_at
@@ -341,16 +358,48 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     days = [old_days[d] for d in sorted(old_days) if d]
     # 合计
     sum_pv = sum(int(x.get("pv", 0) or 0) for x in days)
-    if pv_total is None:
-        pv_total = sum_pv
-    if uv_total is None:
-        uv_total = int((a.get("totals") or {}).get("uv", 0) or 0)
+    # P33：原始 pv-total 与逐日会话合计会漂移；不再直接信任它做累计浏览。
+    # 主口径改为「逐日值相加」；原始值保留在 metrics.integrity 供自检。
+    prev_totals = a.get("totals") or {}
+    raw_pv_total = pv_total
+    raw_uv_total = uv_total
+    pv_total = sum_pv
+    max_uv_day = max([int(x.get("uv", 0) or 0) for x in days] + [0])
+    uv_candidates = [int(v) for v in (raw_uv_total, prev_totals.get("uv"), max_uv_day) if v is not None]
+    uv_total = max(uv_candidates or [0])
     if pv_today is None:
         pv_today = next((int(x.get("pv", 0) or 0) for x in days if x.get("date") == today), 0)
     if uv_today is None:
         uv_today = next((int(x.get("uv", 0) or 0) for x in days if x.get("date") == today), 0)
+    views_days = [x for x in days if x.get("date", "") >= views_since and isinstance(x.get("views"), (int, float))]
+    sum_views = sum(int(x.get("views", 0) or 0) for x in views_days)
+    tday = next((x for x in days if x.get("date") == today), None)
+    views_today = int(tday.get("views")) if tday is not None and isinstance(tday.get("views"), (int, float)) else None
     a["days"] = days
-    a["totals"] = {"pv": int(pv_total), "uv": int(uv_total), "pv_today": int(pv_today), "uv_today": int(uv_today)}
+    a["totals"] = {"pv": int(pv_total), "uv": int(uv_total), "pv_today": int(pv_today), "uv_today": int(uv_today),
+                   "views": int(sum_views), "views_today": views_today, "views_since": views_since,
+                   "raw_pv_total": (int(raw_pv_total) if raw_pv_total is not None else None),
+                   "raw_uv_total": (int(raw_uv_total) if raw_uv_total is not None else None)}
+    a["metrics"] = {
+        "version": METRICS_VERSION,
+        "views_since": views_since,
+        "views_key": "v2-pv-YYYY-MM-DD",
+        "definitions": {
+            "pv": "legacy session views: one per tab per Minsk day; retained for history only",
+            "views": "page opens: one per successful visible page load (v2-pv-YYYY-MM-DD); since views_since",
+            "uv": "approx unique browsers per day (localStorage day key)",
+        },
+        "integrity": {
+            "pv_days_sum": int(sum_pv),
+            "pv_total_raw": (int(raw_pv_total) if raw_pv_total is not None else None),
+            "pv_gap": (int(sum_pv - raw_pv_total) if raw_pv_total is not None else None),
+            "uv_max_day": int(max_uv_day),
+            "uv_total_raw": (int(raw_uv_total) if raw_uv_total is not None else None),
+            "uv_total_used": int(uv_total),
+            "views_days_sum": int(sum_views),
+            "views_known_days": len(views_days),
+        },
+    }
     a["updated_at"] = _iso(now)
     a["coverage"] = {"first": days[0]["date"] if days else started, "last": days[-1]["date"] if days else today,
                      "days": len(days), "span_days": (datetime.strptime(today, "%Y-%m-%d").date() - datetime.strptime(started, "%Y-%m-%d").date()).days + 1}
@@ -359,7 +408,8 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     if not isinstance(snaps, list):
         snaps = []
     snaps.append({"ts": _iso(now), "pv_total": int(pv_total), "uv_total": int(uv_total),
-                  "pv_today": int(pv_today), "uv_today": int(uv_today)})
+                  "pv_today": int(pv_today), "uv_today": int(uv_today),
+                  "views_total": int(sum_views), "views_today": views_today})
     a["snapshots"] = snaps
     if fetch_geo:
         try:

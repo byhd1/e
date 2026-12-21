@@ -5,6 +5,7 @@
 - ✅ 双击 `run.bat` 即可运行，不需要服务器、不需要账号、不需要付月费
 - ✅ **76 种语言**界面切换（中文 / Русский / English / Deutsch / 日本語 / العربية / हिन्दी …，覆盖全部欧洲国家、中亚、东南亚、日本与朝鲜语），搜索、筛选、行程、法规同步翻译
 - ✅ **自动深色模式**：跟随手机 / 电脑系统的外观设置，自动切换公共活动站配色（`prefers-color-scheme: dark`；不刷新页面即可生效，全部功能不变；详见 P32）
+- ✅ **更准确的统计口径**：站长看板新增「页面打开（PV）」新口径（每次可见加载计 1 次，含刷新/新标签，自 2026-12-21 起）；旧会话 PV 仅存档对照，累计改用逐日相加并自检差异；详见 P33
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -230,6 +231,19 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P33 统计采集口径修正：页面打开（PV）新口径 + 旧会话存档（2026-12-21）
+
+- 用户需求（m04393）：“将统计网页里的统计采集机制做得更准确一些，将数据做准确后，我们就能判断究竟多少用户使用和浏览情况如何”。
+- 旧口径的问题：看板所谓 PV 实际是**会话数**（同一标签页同一明斯克日只计 1 次，刷新/新开不算）；累计 `pv-total`（98）与逐日会话合计（99）已出现 **+1 漂移**；旧 `fetch` 无回执无重试；未过滤自动化/DNT/离线；归档里也没有真正的“每次加载”计数。
+- 新口径：公共站新增统一发送器 `window.__p33Send` 与 **`v2-pv-YYYY-MM-DD` 页面打开**计数（每次可见页面加载计 1 次，含刷新/新标签；`visibilitychange` 补计可见但未发送的加载；不写 localStorage/sessionStorage）。仅正式站同域发送，带 `webdriver`/bot/DNT/离线/可见性守卫，`keepalive` GET + 最多 2 次尝试（约 600ms 重试），只发送固定计数器键，不带 URL/UA/个人信息。旧会话 `pv-*`/`uv-*` 继续采集但**只作历史存档**；全部走同一发送器。
+- 归档 `src/pageviews_archive.py`：新增 `VIEWS_START="2026-12-21"`、`METRICS_VERSION=2`、逐日 `views`（更早日期为 `null`，不伪造历史）、`totals.views/views_today/views_since/raw_pv_total`、`metrics.definitions/integrity`；**累计 PV 改用逐日会话合计**（99，原始计数器 98，差 +1 写入自检）。当前归档 `updated_at 2026-12-21T12:18:32Z`：12-19 6/5、12-20 80/19、12-21 13/8，`views=0`（发布前新口径尚未上线）；`views_since=2026-12-21`，`views_known_days=1`。
+- 站长看板（`src/assets/owner-b159195d.html`，同步 `site/`、`docs/`）：顶部改「今日页面打开 / 今日访客 / 累计页面打开 / 累计访客」；5 个只读实时 key（含 `v2-pv-今日`）；主趋势图、每日浏览历史 KPI/表格/CSV 全部改用新口径 `views`（旧会话不再进主视图）；新增「旧口径自检」条；CSV 表头 `date,views,sessions,uv,timezone,note`（新旧两口径都保留）；三语补齐、390px 沿用 2×2 KPI 与隐藏比率列。旧日期的“来源/地区/质量/成本/审核/月度归档”等面板未改。
+- “更准确”的边界：页面打开 ≠ 真人；UV 仍是按浏览器/日去重的估算（多设备/清缓存会多计，同设备多人会少计）；无 JS、被拦截、DNT、bot、离线、重试耗尽仍会少计；2026-12-21 之前没有页面打开口径，不能回填；`views`（页面打开）与 `sessions`（旧会话）不可直接混比。建议同时看 `views` 与 `uv`，不要声称“xx 个真实用户”。
+- 验收：`tests/test_p33.py` **6/6**；`tests/test_p12.py`、`tests/test_p31.py` **5/5**、`tests/test_p32.py` **5/5** 已随新口径更新；`tests/test_classify.py` **81/81**；`unit_all` rc 0。看板 CDP `tests/_cdp_p31_test.js` **17/17**（新 KPI/图/每日表/CSV/三语/390）。采集器仿真 `tests/_cdp_p33_test.js`（隔离 Chrome 9333 + `byhd1.github.io` host mapping + 本地 mock + 清空 storage）**9/9**：首次加载 v2=1 次、旧键 5 个固定键；刷新 v2 再 +1、旧会话不重复；`?nostats=1` 0 请求；`maxTries` 重试；离线守卫；0 JS 异常（`p33_audit/tracker_sim.log`）。
+- 体积：`site/index.html` 4,248,542 B / gzip 1,431,551 B（+8,831 raw）；`src/template.html` 477,829 B；`src/pageviews_archive.py` 22,225 B；`owner` 175,742 B；`docs/pageviews-history.json` 10,122 B；`docs/ops-costs.json` 4,822 B；无新增依赖/图片/字体。截图预览：`p33_audit/shots/preview_zh_top_1280.png`、`preview_zh_1280.png`。报告 [`p33_audit/P33-report.md`](p33_audit/P33-report.md)。
+- **待手动应用**：`.github/workflows/update.yml`（P31 的 CI 修复，当前 token 无 workflows 写权限）；副本 [`p31_audit/update.yml`](p31_audit/update.yml)。应用前自动归档仍可能失败，可手动 `python run.py archive` 刷新 `views`。
+- 上线记录：待回填（首次发布、线上页面打开实测与归档提交后补充）。
 
 ### P32 公共活动站自动深色模式（2026-12-21）
 
