@@ -32,6 +32,7 @@ INCLUDE_FILES = [
     "README.md", ".gitignore", "requirements.txt", "run.py",
     "run.bat", "share.bat", "_python.bat", "发布到公网.md", "GitHub自动更新.md",
     "data/translations.json",
+    "data/opening_hours_i18n.json",
     "data/events.db",
     "tests/test_price.py",
     "tests/test_classify.py",
@@ -98,8 +99,10 @@ INCLUDE_FILES = [
     "tests/_cdp_p32_test.js",
     "tests/test_p33.py",
     "tests/_cdp_p33_test.js",
-    "tests/test_p35.py",
-    "tests/_cdp_p35_test.js",
+"tests/test_p35.py",
+"tests/_cdp_p35_test.js",
+"tests/test_p36.py",
+"tests/_cdp_p36_test.js",
 ]
 BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3", ".png"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",

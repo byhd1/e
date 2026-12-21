@@ -61,6 +61,25 @@ def _apply_filters(events, settings, extra_rejected=None):
     return kept, all_blocked
 
 
+def _load_opening_hours_i18n():
+    """P36: 7 个开放时间文案 × 76 语种的人工机翻表（缺失时静默回退到原俄文）。"""
+    try:
+        data = json.loads((util.DATA_DIR / "opening_hours_i18n.json").read_text(encoding="utf-8"))
+        strings = data.get("strings") or {}
+        return strings if isinstance(strings, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _merge_opening_hours_i18n(oh, existing, table=None):
+    """合并机翻表和人工覆盖；人工值优先级最高。"""
+    merged = dict((table if table is not None else _load_opening_hours_i18n()).get(oh) or {})
+    existing = existing or {}
+    if isinstance(existing, dict):
+        merged.update({k: v for k, v in existing.items() if isinstance(v, str) and v.strip()})
+    return merged
+
+
 def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
@@ -434,6 +453,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             featured.append({"id": s["id"], "name": s.get("name") or s["id"]})
 
     rows = []
+    opening_hours_i18n = _load_opening_hours_i18n()
     for e in events:
         cat = e.get("category") or "other"
         if cat not in CAT_LABELS:
@@ -462,6 +482,9 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
             "oh": e.get("opening_hours") or "",
             "ohi": e.get("opening_hours_i18n") or {},
         }
+        # P36：保留 P21 的人工覆盖优先，同时用 76 语种机翻表补齐此前会回退俄文的开放时间。
+        if row["oh"]:
+            row["ohi"] = _merge_opening_hours_i18n(row["oh"], row["ohi"], opening_hours_i18n)
         tl = {}
         for short in lang_map:
             v = (translated.get(short) or {}).get(title)

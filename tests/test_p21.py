@@ -2,7 +2,7 @@
 """P21：活动 62ca（剪纸图案/«Моя Беларусь»）人工核实展期与开放时间。
 - 展期：2026-12-17（发布日）→ 2027-01-31；免费；分类 exhibition 不变；
 - 开放时间：周二–周五 12:00–19:00，周六–周日 11:00–21:00，周一闭馆；
-- build 覆盖展示字段，卡片/弹窗显示日期区间 + 本地化开放时间（zh/en/ru，其它语言回退俄文）。
+- build 覆盖展示字段，卡片/弹窗显示日期区间 + 本地化开放时间（zh/en/ru 人工值；P36 起其它语言由机翻表补齐，人工值优先）。
 """
 import json
 import re
@@ -41,7 +41,7 @@ def test_p21_built_site_and_template():
         return
     h = p.read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 623
+    assert len(ev) == 597
     x = next(e for e in ev if e["id"] == EID)
     assert x["sd"] == "2026-12-17" and x["d"] == "2027-01-31" and x["e"] == "2027-01-31", (x["sd"], x["d"], x["e"])
     assert x["f"] == 1 and x["cat"] == "exhibition" and x["p"] == ""

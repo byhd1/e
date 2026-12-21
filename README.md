@@ -6,6 +6,7 @@
 - ✅ **76 种语言**界面切换（中文 / Русский / English / Deutsch / 日本語 / العربية / हिन्दी …，覆盖全部欧洲国家、中亚、东南亚、日本与朝鲜语），搜索、筛选、行程、法规同步翻译
 - ✅ **自动深色模式**：跟随手机 / 电脑系统的外观设置，自动切换公共活动站配色（`prefers-color-scheme: dark`；不刷新页面即可生效，全部功能不变；详见 P32）
 - ✅ **更准确的统计口径**：站长看板新增「页面打开（PV）」新口径（每次可见加载计 1 次，含刷新/新标签，自 2026-12-21 起）；旧会话 PV 仅存档对照，累计改用逐日相加并自检差异；详见 P33
+- ✅ **开放时间全语种本地化**：有营业时间的活动，其「周二至周日 11:00–19:00 · 周一休息」等开放时间在 76 种语言界面同步显示（7 条文案 × 76 语种机翻表；人工校准值仍优先）；详见 P36
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -231,6 +232,17 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P36 开放时间（营业时间）全语种本地化（2026-12-21）
+
+- 触发：用户截图反馈「这里的时间没有进行翻译」——活动 `5a1645761fdaeae37e34`（Витебская ратуша）的日期、分类已中文，但开放时间仍显示 `Вт–Вс 11:00–19:00 · Пн — выходной`。根因：`eventHours()` 只在 `e.ohi[LANG]` 存在时用本地化值，否则回退 `e.oh`（俄文）；而 `ohi` 此前只有 P21 人工校准的 `62ca…` 有 zh/en/ru 三种。
+- 数据：597 条底层数据中 9 条有 `opening_hours`，去重后 **7 条原文案**。`data/opening_hours_i18n.json` 保存 `_meta` + 7 条 × **76 语种**（含 ru 原文、其余 75 语种由 DeepSeek `deepseek-chat` 翻译，6 并发、每语 1 批 7 条）。首轮 75 calls / 23,355 prompt / 16,317 completion / 39,672 tokens；fa/fi/az 因 QA 误判标点/数字问题重跑 3 calls / 1,065 / 668 / 1,733 tokens；**合计 78 calls / 24,420 prompt / 16,985 completion / 41,405 tokens**，按账本口径 **¥0.0997**。已记入 `docs/ops-costs.json`（updated `2026-12-21T20:37:08Z`；今日 ¥0.0997 / 1.0%，本月 ¥4.1992 / 1.4%，未触发 80% 提醒）。
+- 质量校验：76 语种全部非空；`HH:MM` 时间段数量与顺序原样保留；日期数字不丢；非西里尔语种无西里尔字符；修正 fa 阿拉伯数字为拉丁、fi 日期点号、ja 全角波浪号；纯数字 `12:00–20:00` 除 ja 外保持原样。原文与译文抽样：`Пн–Пт 16:00–21:00 · Сб–Вс 12:00–22:00` → zh `周一至周五 16:00–21:00 · 周六至周日 12:00–22:00`、de `Mo–Fr 16:00–21:00 · Sa–So 12:00–22:00`；`Вт–Вс 11:00–19:00 · Пн — выходной` → zh `周二至周日 11:00–19:00 · 周一休息`、ja `火～日 11:00～19:00・月曜休み`、ar `الثلاثاء–الأحد 11:00–19:00 · الاثنين — يوم عطلة`。
+- 构建：`src/build_site.py` 新增 `_load_opening_hours_i18n()`、`_merge_opening_hours_i18n(oh, existing, table=None)`；在 row 构造后对 `oh` 非空者合并机翻表与现有 override（**人工值优先**）；保留 `"oh": e.get("opening_hours")` / `"ohi": e.get("opening_hours_i18n")` 行，缺表时自动回退原 `oh`。`src/template.html` **不改**（`eventHours()` 原已支持 `e.ohi[LANG]`，卡片、弹窗、日期组标题、.ics 共用）。
+- 对现有构建注入（避免跨日重建改变 597/596 数量）：`p36_audit/tools/inject_opening_i18n.py` 把 9 个 oh 事件各 **76 个 ohi** 写入 `site/index.html`（events-data）与 `site/data.json`，并同步 `docs/index.html`、`docs/data.json`；index 4,124,837 → **4,176,201 B**，data 2,963,753 → **3,021,294 B**。`62ca…` 的人工 override 生效（`周二至周五…周一闭馆` / `Tue–Fri…Mon closed` / `Вт–Пт…`）；P34 采纳后标题+营业时间更新的 `03441…` 也已本地化。备份在 `p36_audit/backup/`。
+- CDP 实测 **16/16**（`p36_audit/cdp_p36_report.json`）：5a16 中文弹窗与卡片均为 `…周二至周日 11:00–19:00 · 周一休息`；中文 9/9 个有开放时间的卡片全部译出；en/de/ja/ar/ky/ru 弹窗+卡片匹配各自 `ohi`；03441 的 zh/en/de/ja/ar 新营业时间已本地化；62ca 人工优先；深色与 390px 弹窗显示正常、无横向溢出、无 JS 错误；76 语种/596 卡片不变。截图：`p12_audit/shots/p36_zh_card_1280.png`、`p36_zh_modal_1280.png`、`p36_de_modal_1280.png`、`p36_ar_modal_1280.png`、`p36_zh_modal_dark_1280.png`、`p36_zh_modal_390.png`。
+- 代码位置：`src/build_site.py`、`data/opening_hours_i18n.json`、`site/index.html`、`site/data.json`、`docs/index.html`、`docs/data.json`、`tests/test_p36.py`、`tests/_cdp_p36_test.js`、`tests/test_p21.py`（仅更新 docstring：其它语言由 P36 补齐）、`tests/test_classify.py`、`README.md`；工具/原始译文/日志在 `p36_audit/`（`opening_hours_raw.json`、`translate_hours.py`、`retry_hours.py`、`inject_opening_i18n.py`、`probe_hours.mjs`、`translate_usage_total.json`）。
+- 验证：`tests/test_p36.py` **5/5**；`tests/test_classify.py` 全过；既有 CDP P21 **6/6**、P28 **11/11**、P2 **19/19**、P35 **18/18**；无模板/样式/交互改动，无新增 UI 翻译 key（仍 224）。回退点：P35 线上 `ef5a1ea…`。
 
 ### P35 公开活动站体验优化：首屏数字统一 + 吸顶日期导航（2026-12-21）
 
