@@ -16,12 +16,14 @@ def test_p23_f_type_and_buckets():
     assert rows[0]["is_free"] == 0 and isinstance(rows[0]["is_free"], int) and not isinstance(rows[0]["is_free"], bool)
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 623
+    assert len(ev) == 588
     bad = [e["id"] for e in ev if isinstance(e.get("f"), bool) or e.get("f") not in (0, 1, None)]
     assert not bad, bad[:5]
     from collections import Counter
     c = Counter(str(e.get("f")) for e in ev)
-    assert c["0"] == 589 and c["1"] == 21 and c["None"] == 13 and sum(c.values()) == 623, c
+    assert c["0"] == 556 and c["1"] == 19 and c["None"] == 13 and sum(c.values()) == 588, c
+    # P38：974a45 开幕日免费（唯一新增 free），其他 gck-by 不误标
+    assert next(e for e in ev if e["id"] == "974a45fde275b29cf64f")["f"] == 1
     x = next(e for e in ev if e["id"] == "52f853e465ebf2883a1d")
     assert x["f"] == 0 and isinstance(x["f"], int) and x["p"] == ""
     # 事件仍然存在（标题/展期未变）

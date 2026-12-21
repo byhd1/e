@@ -1,4 +1,4 @@
-// P10 票价更正回归：gck.by «Стеклянные браслеты Витебска» 不能显示“免费”；应是 3.00–5.00 BYN / 展览
+// P10/P38 票价回归：gck.by «Стеклянные браслеты Витебска» 2026-12-22 开幕当天免费、其他日期 3–5 BYN（P38 条件票价）
 import fs from "node:fs";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const targets = await (await fetch("http://127.0.0.1:9222/json")).json();
@@ -21,31 +21,31 @@ async function shot(n) { const r = await send("Page.captureScreenshot", { format
 const EID = "974a45fde275b29cf64f";
 await send("Page.bringToFront");
 
-// 1) 中文：搜索玻璃手镯 → 卡片为收费展览
+// 1) 中文：搜索玻璃手镯 → 卡片为开幕当天免费 + 条件说明，分类为展览
 await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("玻璃手镯"));
 const C = await ev(`(function(){var c=document.querySelector('.card[data-id="${EID}"]');if(!c)return {found:false,cards:document.querySelectorAll('#list .card').length};var pr=c.querySelector('.price');var cat=c.querySelector('.pill');return {found:true,cards:document.querySelectorAll('#list .card').length,title:c.querySelector('.card-title').textContent,price:pr?pr.textContent:'',freeStyle:pr?pr.classList.contains('free'):false,cat:cat?cat.textContent:'',catCls:cat?cat.className:'',desc:!!c.querySelector('.card-desc'),text:c.textContent.replace(/\\s+/g,' ').trim().slice(0,400),hasFree:/免费/.test(c.textContent)};})()`);
-check("P10 中文卡片：玻璃手镯存在，价格 = 3.00–5.00 BYN，不是“免费”", C.found && C.cards === 1 && /3\.00–5\.00 BYN/.test(C.price) && !C.freeStyle && !C.hasFree, JSON.stringify(C));
-check("P10 中文卡片：分类为“展览”（不再误标“音乐会”），且无“免费”说明文字", /展览/.test(C.cat) && /cat-exhibition/.test(C.catCls) && !C.desc && !/音乐会/.test(C.cat), JSON.stringify({cat: C.cat, cls: C.catCls, desc: C.desc}));
+check("P10/P38 中文卡片：玻璃手镯存在，开幕当天价格“免费”，附其他日期 3–5 BYN 说明", C.found && C.cards === 1 && C.price === "免费" && C.freeStyle && C.hasFree && /12月22日开幕当天免费；其他日期 3–5 BYN/.test(C.text), JSON.stringify(C));
+check("P10/P38 中文卡片：分类为“展览”（不再误标“音乐会”），且该场无活动描述", /展览/.test(C.cat) && /cat-exhibition/.test(C.catCls) && !C.desc && !/音乐会/.test(C.cat), JSON.stringify({cat: C.cat, cls: C.catCls, desc: C.desc}));
 await shot("p10_card_390_zh.png");
-// 2) 详情：价格与来源，无“免费”说明
+// 2) 详情：免费 + 条件说明 + 来源
 await ev(`(function(){document.querySelector('.card[data-id="${EID}"] .card-title').click();return true;})()`); await sleep(650);
 const D = await ev("(function(){var m=document.getElementById('evOverlay').querySelector('.ev-modal');var t=m.textContent.replace(/\\s+/g,' ').trim();return {open:!document.getElementById('evOverlay').hidden,title:document.getElementById('evTitle').textContent,desc:!!m.querySelector('.ev-desc'),hasPrice:/3\\.00–5\\.00 BYN/.test(t),hasFree:/免费/.test(t),hasSource:!!m.querySelector('a[href*=\"gck.by\"]'),text:t.slice(0,500)};})()");
-check("P10 详情：3.00–5.00 BYN 可见、无免费说明、来源链接在", D.open && /玻璃手镯/.test(D.title) && D.hasPrice && !D.hasFree && !D.desc && D.hasSource, JSON.stringify({title: D.title, hasPrice: D.hasPrice, hasFree: D.hasFree, hasSource: D.hasSource, desc: D.desc, text: D.text.slice(0, 220)}));
+check("P10/P38 详情：免费徽标 + 12月22日开幕当天免费/其他日期 3–5 BYN 说明 + 来源链接", D.open && /玻璃手镯/.test(D.title) && D.hasFree && /12月22日开幕当天免费；其他日期 3–5 BYN/.test(D.text) && !D.desc && D.hasSource, JSON.stringify({title: D.title, hasPrice: D.hasPrice, hasFree: D.hasFree, hasSource: D.hasSource, desc: D.desc, text: D.text.slice(0, 260)}));
 await shot("p10_detail_390_zh.png");
 await ev("document.getElementById('evClose').click(); true"); await sleep(450);
 
-// 3) 免费筛选不应包含它；收费筛选应包含它
+// 3) P38 语义：当天免费 → 免费筛选包含它；收费筛选不包含
 await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("玻璃手镯") + "&free=1");
 const F = await ev("({cards:document.querySelectorAll('#list .card').length,empty:!document.getElementById('empty').hidden,has:!!document.querySelector('.card[data-id=\"" + EID + "\"]')})");
-check("P10 “免费”筛选：玻璃手镯不再出现（0 张 + 空态）", F.cards === 0 && F.empty && !F.has, JSON.stringify(F));
+check("P10/P38 “免费”筛选：开幕当天免费的玻璃手镯出现（1 张）", F.cards === 1 && !F.empty && F.has, JSON.stringify(F));
 await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("玻璃手镯") + "&free=0");
 const P = await ev(`(function(){var c=document.querySelector('.card[data-id="${EID}"]');return {cards:document.querySelectorAll('#list .card').length,present:!!c,price:c?c.querySelector('.price').textContent:'',hasFree:c?/免费/.test(c.textContent):null};})()`);
-check("P10 “收费”筛选：玻璃手镯出现，价格 3.00–5.00 BYN，无“免费”字样", P.cards === 1 && P.present && /3\.00–5\.00 BYN/.test(P.price) && P.hasFree === false, JSON.stringify(P));
+check("P10/P38 “收费”筛选：玻璃手镯不出现（其他日期票价不改变 12-22 当天免费）", P.cards === 0 && !P.present, JSON.stringify(P));
 
-// 4) 英文界面：不应出现 Free / Concert
+// 4) 英文界面：Free + 条件说明 / Exhibition，不再误标 Concert
 await go(390, 844, true, "?lang=en&q=" + encodeURIComponent("glass bracelets"));
 const E = await ev(`(function(){var c=document.querySelector('.card[data-id="${EID}"]');if(!c)return {found:false};var pr=c.querySelector('.price');var cat=c.querySelector('.pill');return {found:true,price:pr?pr.textContent:'',freeStyle:pr?pr.classList.contains('free'):false,cat:cat?cat.textContent:'',hasFree:/\\bFree\\b/i.test(c.textContent),text:c.textContent.replace(/\\s+/g,' ').trim().slice(0,240)};})()`);
-check("P10 英文界面：3.00–5.00 BYN / Exhibition，无 Free / 不再误标 Concert", E.found && /3\.00–5\.00 BYN/.test(E.price) && !E.freeStyle && /Exhibition/i.test(E.cat) && !E.hasFree, JSON.stringify(E));
+check("P10/P38 英文界面：Free + “Free on 22 December (opening day); 3–5 BYN on other days” / Exhibition", E.found && E.price === "Free" && E.freeStyle && /Exhibition/i.test(E.cat) && /Free on 22 December \(opening day\); 3–5 BYN on other days/.test(E.text) && !/Concert/i.test(E.cat), JSON.stringify(E));
 
 check("P10 全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));
 const passed = results.filter(r => r.ok).length;

@@ -136,7 +136,7 @@ await ev("(function(){var q=document.getElementById('q');q.value='';q.dispatchEv
 await viewport(390, 844, true); await sleep(650);
 let mob = await pageState();
   mob.audit = await audit();
-check("P32 深色 390 手机：无横向溢出、背景深色、内容仍 597 张卡", mob.bg === "rgb(15, 20, 28)" && mob.iw === 390 && mob.docW <= 391 && mob.cards === dark.cards, JSON.stringify({ bg: mob.bg, iw: mob.iw, docW: mob.docW, cards: mob.cards }));
+check("P32 深色 390 手机：无横向溢出、背景深色、内容随当前数据（P38 重建）", mob.bg === "rgb(15, 20, 28)" && mob.iw === 390 && mob.docW <= 391 && mob.cards === dark.cards, JSON.stringify({ bg: mob.bg, iw: mob.iw, docW: mob.docW, cards: mob.cards }));
 check("P32 深色 390：快捷芯片/筛选描边为暗线色；小地图压暗至 .72", mob.chipBorder === "rgb(59, 71, 91)" && mob.filterBorder === "rgb(59, 71, 91)" && /brightness\(0\.72\)/.test(mob.miniFilter), JSON.stringify({ chip: mob.chipBorder, filter: mob.filterBorder, mini: mob.miniFilter }));
 check("P32 深色 390 首页：无亮块/无低对比文字/无亮边", mob.audit.lightN === 0 && mob.audit.textN === 0 && mob.audit.borderN === 0, JSON.stringify({ l: mob.audit.lightN, t: mob.audit.textN, b: mob.audit.borderN }));
 await shot("p32_dark_zh_390.png");

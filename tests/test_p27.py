@@ -25,7 +25,7 @@ def test_p27_decisions_and_built_site():
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     by = {e["id"]: e for e in ev}
-    assert len(ev) == 597 and not any(i in by for i in HIDDEN)
+    assert len(ev) == 588 and not any(i in by for i in HIDDEN)
     # approved 字段
     x = by["ad7126f46bb745bd53ae"]
     assert x["t"] == "Рождественская ярмарка «Каляды над Дзвиной»" and x["oh"].startswith("Пн–Пт 16:00–21:00") and x["tl"]["zh"]
@@ -35,7 +35,8 @@ def test_p27_decisions_and_built_site():
     assert x["t"] == "Дурак вашего мужа" and x["tl"]["zh"] == "您丈夫的傻瓜"
     assert by["0f1b05db128065a4cb9e"]["cat"] == "other"
     assert "8a73e9751de99f0f5855" not in by  # P34：原 approve 的 14:00 样本已随 12-21 跨日移除
-    x = by["e3d7299da01cf3118609"]; assert x["tm"] == "12:00" and x["a"] == "ул. Притыцкого, 146" and x["oh"] == "12:00–20:00"
+    # P38：e3d729…（原 14:00/12:00 样本）已随 12-22 跨日移出；不再作为当前列表样本
+    assert "e3d7299da01cf3118609" not in by
     for i, cat in [("dcf695b2e062b6fe6263", "concert"), ("8ee5fd5fce76727c8f7b", "concert"), ("1b37a70877ee78807bd7", "concert"),
                    ("8453ff1e846edefa2e9f", "concert"), ("88beb4d46a58ec0cb455", "theater"), ("e8847f3c71077fa48c90", "show"),
                    ("a081dbad91b201bb55e3", "theater"), ("c92458f0f8abba4433b1", "concert"), ("eb368cb8d08752b0ae40", "masterclass"),
@@ -49,13 +50,13 @@ def test_p27_decisions_and_built_site():
     # 拒绝保持原样
     assert by["0f1b05db128065a4cb9e"]["cat"] == "other"       # approve → other
     assert by["8a9bea26bd089f99fbd9"]["d"] == "2026-12-25"     # reject: 不改
-    # 计数：597 = 免费19 + 收费565 + 未标注13
+    # 计数：P38 后 588 = 免费19（含开幕日免费的 974a45） + 收费556 + 未标注13
     from collections import Counter
-    c = Counter(str(e.get("f")) for e in ev); assert c == {"0": 565, "1": 19, "None": 13}, c
+    c = Counter(str(e.get("f")) for e in ev); assert c == {"0": 556, "1": 19, "None": 13}, c
     # 质量指标同步
     q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 597 and q["coverage"]["time"]["n"] == 422 and q["coverage"]["price"]["n"] == 397
-    assert q["coverage"]["venue"]["n"] == 578 and q["coverage"]["address"]["n"] == 582
+    assert q["events"] == 588 and q["coverage"]["time"]["n"] == 414 and q["coverage"]["price"]["n"] == 392
+    assert q["coverage"]["venue"]["n"] == 571 and q["coverage"]["address"]["n"] == 573
     # 代码钩子
     eo = (ROOT / "src" / "event_overrides.py").read_text(encoding="utf-8")
     assert "audit_decisions.json" in eo and "HIDDEN_IDS" in eo and "DECISION_OVERRIDES" in eo
@@ -63,7 +64,7 @@ def test_p27_decisions_and_built_site():
     assert "人工审核移出活动" in pipe and "_hidden" in pipe
     # 审核区数据
     a = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
-    assert a["summary"]["events_now"] == 597 and a["summary"]["pending"] == 0 and a["summary"]["resolved"] == 39
+    assert a["summary"]["events_now"] == 588 and a["summary"]["pending"] == 0 and a["summary"]["resolved"] == 39
     assert a["summary"]["hidden_events"] == 7 and a["summary"]["decision_applied_events"] == 19
     assert {x["id"] for x in a["pending"]} == set(dec["unresolved_ids"])
     # 成本账本：P27 新增 21 次新标题翻译；P28 计入预热/探测 942 次后，今日总成本 ¥3.8495

@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
-"""P10 票价更正回归：gck.by «Стеклянные браслеты Витебска» 是“开幕日免费、其余日 3/5 BYN”的收费展览；
-列表页只写 “Вход бесплатный”，不能把整场活动标成免费。"""
+"""P10 票价更正回归：gck.by «Стеклянные браслеты Витебска» 是“开幕日免费、其余日 3/5 BYN”的收费展览。
+
+P10 曾要求不能把整场标成免费；P38 用户反馈后，对 974a45 这一个活动按“22.12 开幕当天免费、
+其他日期 3–5 BYN”展示：is_free=1 仅适用于 22 日当天，其余日期用 price_note 说明。
+其他 gck.by 活动仍不得误标免费；数据库原始抽取/分类规则（is_free=0）保持不变。"""
 import gzip
 import json
 import re
@@ -80,14 +83,20 @@ def test_p10_built_event_and_budget():
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     e = next((x for x in ev if x.get("id") == EID), None)
     assert e, "构建产物缺玻璃手镯活动"
-    assert e.get("f") == 0, "不能再标免费"
+    # P38：开幕日（2026-12-22）免费；is_free=1 仅对该场次当日有效，其他日期 3–5 BYN 由 pn/pni 说明
+    assert e.get("f") == 1, "P38：12-22 开幕当天免费"
     assert e.get("p") == "3.00–5.00 BYN", e.get("p")
+    assert e.get("pn") == "22 декабря — день открытия: вход бесплатный; в остальные дни 3–5 BYN", e.get("pn")
+    assert len(e.get("pni") or {}) == 76
+    assert "12月22日开幕当天免费" in e["pni"]["zh"] and "3–5 BYN" in e["pni"]["zh"]
+    assert "Free on 22 December" in e["pni"]["en"] and "3–5 BYN" in e["pni"]["en"]
     assert e.get("cat") == "exhibition", e.get("cat")
     assert not (e.get("ds") or ""), "卡片不再显示含“免费”的俄文说明"
     assert "免费" not in e.get("ds", "")
     assert (e.get("tl") or {}).get("zh") == "“维捷布斯克的玻璃手镯”"
-    assert not [x for x in ev if x.get("sid") == "gck-by" and x.get("f") == 1], "gck.by 不应有免费活动"
-    assert 600 <= len(ev) <= 700, len(ev)
+    free_gck = [x for x in ev if x.get("sid") == "gck-by" and x.get("f") == 1]
+    assert [x["id"] for x in free_gck] == [EID], [x["id"] for x in free_gck]
+    assert 580 <= len(ev) <= 700, len(ev)
     # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 4.50MB / 1.50MB
     assert len(raw) < 4_500_000, len(raw)
     assert len(gzip.compress(raw, 9)) < 1_500_000

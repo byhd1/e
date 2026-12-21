@@ -1757,6 +1757,13 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
 }
 @media (prefers-reduced-motion:reduce){.stay-pick-panel{animation:none}}
 </style>
+<style id="p38">
+  /* P38: conditional price note (e.g. free on opening day, paid on other days). */
+  .price-note{display:flex;align-items:flex-start;gap:6px;margin:8px 0 2px;padding:6px 9px;border:1px solid var(--orange-line);border-radius:9px;background:var(--orange-soft);color:var(--orange-ink);font-size:11px;line-height:1.5;font-weight:600;letter-spacing:.005em}
+  .price-note::before{content:"ⓘ";flex:0 0 auto;font-size:12px;line-height:1.35;opacity:.9}
+  .ev-price-note{display:flex;align-items:flex-start;gap:7px;margin:10px 0 4px;padding:8px 11px;border:1px solid var(--orange-line);border-radius:10px;background:var(--orange-soft);color:var(--orange-ink);font-size:12.5px;line-height:1.55;font-weight:600}
+  .ev-price-note::before{content:"ⓘ";flex:0 0 auto;font-size:13px;line-height:1.45;opacity:.9}
+</style>
 
 </head>
 <body data-gen="__GEN_TIME__">
@@ -4018,6 +4025,11 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
     }
     return p; // 无法解析的原文保留；未知/待定不写成免费
   }
+  function priceNote(e){
+    if(!e) return "";
+    var m = e.pni || {};
+    return m[LANG] || e.pn || "";
+  }
   function shortVenue(v, city){
     var s = String(v || "").trim();
     if(!s || !city) return s;
@@ -4068,6 +4080,8 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
     var tripIn = tripHasEvent(e.id);
     var tripBtn = '<button class="trip-add' + (tripIn ? ' added' : '') + '" type="button" data-eid="' + esc(e.id) + '" title="' + esc(tripIn ? t("tripRemoveTitle") : t("tripAddTitle")) + '">' + esc(tripIn ? t("tripAdded") : t("tripAdd")) + '</button>';
     var desc = e.ds ? '<p class="card-desc">'+esc(e.ds)+"</p>" : "";
+    var pnoteTxt = priceNote(e);
+    var pnote = pnoteTxt ? '<div class="price-note">'+esc(pnoteTxt)+"</div>" : "";
     var isFeat = FEATURED.some(function(f){
       return String(e.sid||"").split(",").indexOf(f.id)>=0;
     });
@@ -4088,6 +4102,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
       +   venue + addr
       + "</div>"
       + desc
+      + pnote
       + '<div class="card-foot"><span class="pill cat-'+esc(e.cat)+'">'+esc(catLabel(e.cat))+"</span>"
       + price
       + tripBtn
@@ -6269,6 +6284,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
     var place = [shortVenue(e.v, e.c), cityLabel(e.c)].filter(Boolean).join(" · ");
     var addr = e.a || "";
     var priceTxt = e.f === 1 ? t("free") : (e.p ? fmtPrice(e.p) : (e.f === 0 ? t("paid") : ""));
+    var pnoteTxt = priceNote(e);
     var q = addr ? (addr + (e.c ? ", " + e.c : "")) : [e.v, e.c].filter(Boolean).join(", ");
     var mapY = q ? "https://yandex.by/maps/?text=" + encodeURIComponent(q) : "";
     var mapG = q ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : "";
@@ -6287,6 +6303,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
        + (priceTxt ? '<span class="ev-price">' + esc(priceTxt) + '</span>' : '')
        + '<button type="button" class="ev-close" id="evClose" aria-label="' + esc(t("close")) + '">✕</button></div>';
     h += '<h2 class="ev-title" id="evTitle">' + esc(ttl) + '</h2>';
+    if(pnoteTxt) h += '<div class="ev-price-note">' + esc(pnoteTxt) + '</div>';
     var modalWhen = _eventWhen(e);
     if(modalWhen === "ongoing" || modalWhen === "ended"){
       h += '<div class="ev-status"><span class="when-badge ' + (modalWhen === "ongoing" ? "now" : "past") + '">'

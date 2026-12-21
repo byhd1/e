@@ -81,11 +81,13 @@ def test_p17_built_quality_dashboard_and_llm_state():
     if not qp.exists():
         return
     q = json.loads(qp.read_text(encoding="utf-8"))
-    assert q["events"] == 623
+    assert q["events"] >= 580
     cov = q["coverage"]
-    assert cov["time"]["n"] == 443 and cov["time"]["target"] == 90.0
-    assert cov["price"]["n"] == 413 and cov["price"]["target"] == 85.0
-    assert cov["venue"]["n"] == 601 and cov["address"]["n"] == 605
+    # P38：按当前活动池（588）取相对阈值，避免跨日自然到期后硬编码失效
+    qev = q["events"]
+    assert cov["time"]["n"] >= int(qev * 0.69) and cov["time"]["target"] == 90.0
+    assert cov["price"]["n"] >= int(qev * 0.65) and cov["price"]["target"] == 85.0
+    assert cov["venue"]["n"] >= int(qev * 0.96) and cov["address"]["n"] >= int(qev * 0.97)
     assert cov["venue"]["target"] == 97.0 and cov["address"]["target"] == 98.0
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37 and any(x["source_id"] == "mdrama-by" for x in q["sources"]["failed"])
     # 跨天/无 LLM 调用日：今日计数可以为 0；历史抽取成果仍必须保留

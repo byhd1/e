@@ -80,6 +80,25 @@ def _merge_opening_hours_i18n(oh, existing, table=None):
     return merged
 
 
+def _load_price_notes_i18n():
+    """P38: 条件价格说明（如开幕日免费、其他日期收费）的 76 语种表，按 event id 索引。"""
+    try:
+        data = json.loads((util.DATA_DIR / "price_notes_i18n.json").read_text(encoding="utf-8"))
+        notes = data.get("notes") or {}
+        return notes if isinstance(notes, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _merge_price_note_i18n(eid, existing, table=None):
+    """按 event id 合并价格说明机翻表与人工覆盖；人工值优先。"""
+    merged = dict((table if table is not None else _load_price_notes_i18n()).get(eid) or {})
+    existing = existing or {}
+    if isinstance(existing, dict):
+        merged.update({k: v for k, v in existing.items() if isinstance(v, str) and v.strip()})
+    return merged
+
+
 def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
@@ -454,6 +473,7 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
 
     rows = []
     opening_hours_i18n = _load_opening_hours_i18n()
+    price_notes_i18n = _load_price_notes_i18n()
     for e in events:
         cat = e.get("category") or "other"
         if cat not in CAT_LABELS:
@@ -485,6 +505,10 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
         # P36：保留 P21 的人工覆盖优先，同时用 76 语种机翻表补齐此前会回退俄文的开放时间。
         if row["oh"]:
             row["ohi"] = _merge_opening_hours_i18n(row["oh"], row["ohi"], opening_hours_i18n)
+        # P38：条件价格说明 —— 免费票（f=1）时随价格显示；76 语种来自 data/price_notes_i18n.json。
+        if e.get("price_note"):
+            row["pn"] = e.get("price_note") or ""
+            row["pni"] = _merge_price_note_i18n(row["id"], e.get("price_note_i18n") or {}, price_notes_i18n)
         tl = {}
         for short in lang_map:
             v = (translated.get(short) or {}).get(title)

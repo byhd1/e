@@ -101,13 +101,14 @@ def test_p11_budget_and_p10_preserved():
     assert 80_000 < len(svg) < 90_000, len(svg)
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     inf = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert 600 <= len(ev) <= 700, len(ev)
+    assert 580 <= len(ev) <= 700, len(ev)
     reviewed = [i for i in inf if i.get("checked")]
     assert len(reviewed) >= 16, len(reviewed)
     assert len(inf) >= 17
-    # P10：玻璃手镯仍是收费展览
+    # P10 原始分类：玻璃手镯是收费展览；P38 用户反馈后仅对 2026-12-22 开幕当天标免费，并附条件说明
     e = next((x for x in ev if x.get("id") == "974a45fde275b29cf64f"), None)
-    assert e and e.get("f") == 0 and e.get("p") == "3.00–5.00 BYN" and e.get("cat") == "exhibition"
+    assert e and e.get("f") == 1 and e.get("p") == "3.00–5.00 BYN" and e.get("cat") == "exhibition"
+    assert e.get("pn") and len(e.get("pni") or {}) == 76
     # P7 跨日：Снег 复盘不再复活；Orsha 复核仍在
     assert not [x for x in ev if x.get("id") == "2841d824c20e76cfe885" or "Снег! Лёд" in (x.get("t") or "")]
     assert any("official_orsha/35533" in (i.get("u") or "") for i in inf)
