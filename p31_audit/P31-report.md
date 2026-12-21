@@ -129,7 +129,13 @@ CDP P31 覆盖：面板在趋势后/地区前；旧 4 个 Abacus 只读请求（
 - 线上看板：<https://byhd1.github.io/e/owner-b159195d.html>（口令见 `p12_audit/owner_access.txt`，私密勿外传）。
 - 回退上一版：`ffa8d62d30a1750eac0956c0838a513d1711c9bb`。
 
-（发布 commit 与上线验证结果见下方「上线记录」；由发布/验证脚本回填。）
+### 5.1 上线记录（2026-12-21）
+
+- **功能提交**：`fb7bf126d166e0c8d3ba9c5e790a6885e173f791`（parent `ffa8d62d30a1750eac0956c0838a513d1711c9bb`），发布 2026-12-21T11:05:18Z；**14 个文件 / 535,186 B**；回执 `p31_audit/publish_receipt.json`，日志 `p31_audit/publish_p31.log`。
+- 远端校验（`p31_audit/verify_publish.py`，rc 0）：`main` = 上述 commit；parent→new 树差异 **恰为 14 个 receipt 路径**；`docs/index.html`、`docs/data.json`、`docs/events.csv`、`docs/quality.json`、`docs/audit-review.json`、`src/template.html`、`src/pipeline.py` 等生产文件 SHA 完全相同（未改动正式首页/活动数据）；14 个路径 raw 内容全部与本地 SHA-256 一致。`verify_publish.log` 可查。
+- 线上 Pages（发布后立即验证，无等待重试）：`https://byhd1.github.io/e/owner-b159195d.html` 200、168,098 B、与本地字节一致；`pageviews-history.json` 200、8,535 B、与本地字节一致；`ops-costs.json` 200、4,715 B、与本地字节一致；首页 `https://byhd1.github.io/e/` 仍 4,238,323 B（623 活动）。
+- 线上 CDP 实测（`p31_audit/live_check_p31.mjs`，**11/11 PASS**；截图 `p12_audit/shots_live/p31_live_daily_zh_1280.png`、`p31_live_daily_zh_390.png`，记录 `p12_audit/shots_live/p31_live_report.json`）：看板解锁并显示每日历史；面板位于趋势后/地区前；中文标题与表头正确；历史行 `2026-12-20 80/19`、`2026-12-19 6/5` 与归档一致；今日行实时（验证时为 `2026-12-21 6 PV / 6 UV`，高于归档里的 3/3，属正常实时覆盖；KPI 随之为 92 PV / 30 UV / 日均 30.7 / 单日最高 80（12-20））；归档戳 `2026-12-21 10:47:49 UTC`；4 个只读 Abacus `/get`、无 `/hit`；1280 无横溢；390 无横溢、KPI 2×2、隐藏「浏览/访客」、保留日期/PV/UV/较前日；0 JS 异常。
+- 注：本报告/README 的上线记录回填会形成一个只含文档的后续提交；功能代码与看板内容仍以 `fb7bf126d1` 为准。回退仍为 `ffa8d62d30`。
 
 ## 6. 边界与说明
 
