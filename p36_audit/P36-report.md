@@ -91,7 +91,11 @@ if row["oh"]:
 
 ## 6. 上线记录
 
-> 发布与线上验证后回填（功能提交、最终 main、live 校验、live 截图）。
+- 功能提交：`7509976bf77f76e5767977be08a3110032383f14`（父 `ef5a1ea93124703dea1d9aa4d8e5cc1e2b5b7a62`），13 文件 / 7,467,874 B，发布 `2026-12-21T20:49:10Z`；receipt：`p36_audit/publish_receipt.json`。
+- `verify_publish_p36.py`（`p36_audit/verify_publish.log`）：remote main = receipt commit；13 个变更路径与 receipt 一致（0 unexpected）；`docs/events.csv`、`docs/audit-review.json`、`docs/quality.json`、`docs/owner-b159195d.html`、`docs/pageviews-history.json` 未变；12 个 RAW 文件与本地逐字节一致；live `index.html` 4,176,201 B、`data.json` 3,021,294 B、`ops-costs.json` 与本地一致（attempts 0）。
+- 线上 CDP（`p36_audit/tools/live_check_p36.mjs`，`p36_audit/live_check.log` / `tools/live_check_report.json`）：**12/12 PASS**。zh/en/de/ja/ar/ky/ru 的 `5a1645761fdaeae37e34` 弹窗分别包含其 `ohi` 值；zh 卡片行显示「周二至周日 11:00–19:00 · 周一休息」；P34 合并条目 `ad7126` 的 03441 新营业时间已本地化；390 无横溢；深色正常；无 JS 运行时错误。
+- 线上截图：`p12_audit/shots_live/p36_live_zh_card_1280.png`、`p36_live_zh_modal_1280.png`、`p36_live_de_modal_1280.png`、`p36_live_ar_modal_1280.png`、`p36_live_zh_modal_390.png`、`p36_live_zh_modal_dark_1280.png`。
+- 回退：`ef5a1ea93124703dea1d9aa4d8e5cc1e2b5b7a62`（P35 最终 main）。本报告/README 上线记录为随后独立 docs 提交（仅这两文件 + `docs/.last-updated`）；最终 main 以 `p36_audit/publish_receipt.json` 的 `followup` 为准。
 
 ## 7. 改动文件
 
@@ -106,4 +110,4 @@ if row["oh"]:
 - 已翻译的是 `opening_hours` 的 7 条现有文案（9 个活动）。以后新增/修改 `opening_hours` 时，若不在表内则自动回退俄文 `oh`（不报错）；需要重新翻译并在 `data/opening_hours_i18n.json` 添加。
 - `event_overrides` 的人工值永远优先于机翻表；`62ca` 已验证。
 - 纯数字 `12:00–20:00` 在多数语种保持原样，ja 为 `12:00～20:00`（全角读法）；所有语种数字时间一致。
-- 回退点：P35 线上 `ef5a1ea9…`（完整 SHA 上线记录回填）；本轮不做重建，只看 `site/`/`docs/` 构建产物。
+- 回退点：P35 线上 `ef5a1ea93124703dea1d9aa4d8e5cc1e2b5b7a62`；本轮不做重建，只看 `site/`/`docs/` 构建产物。
