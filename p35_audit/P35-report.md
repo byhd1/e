@@ -2,7 +2,7 @@
 
 日期：2026-12-21（明斯克时间）
 线上：<https://byhd1.github.io/e/>
-回退点：`2a354e0d2eac438659807dc7e96a88edc1a6a0a7`（P34 最终 main）
+回退点：`2a354e5e6d46e86ee7b6843864110a26d5e81410`（P34 最终 main）
 
 ## 0. 任务与结论
 
@@ -107,9 +107,43 @@
 - 生产改动：`src/template.html`、`docs/index.html`（= `site/index.html`）。
 - 测试：新增 `tests/test_p35.py`、`tests/_cdp_p35_test.js`；适配 `tests/_cdp_p{2,3,5,8,9,11,12,13,14,17,19,22,23}_test.js` 及 `tests/_cdp_p8_test.js` 的日期弹窗选择器；`tests/test_p34.py` 未改（仍通过）。
 - 工具：`tools/github_setup.py` 追加 p35 测试；`p35_audit/tools/{apply_to_built,audit,preview,probe_nav}.mjs|py` 与 `p35_audit/shots/*`。
-- 回退：P34 最终 main `2a354e0d2eac438659807dc7e96a88edc1a6a0a7`；本轮仅加 CSS/markup/JS，可单文件回退。
+- 回退：P34 最终 main `2a354e5e6d46e86ee7b6843864110a26d5e81410`；本轮仅加 CSS/markup/JS，可单文件回退。
 - 备份：`p35_audit/backup/docs-index-pre-p35.html`、`p35_audit/backup/README-pre-p35.md`。
 
 ## 6. 上线记录（发布后补写）
 
-_待发布后填入 commit、发布时间、线上验证结果。_
+### 功能发布
+- 功能提交：`744314cca30201e31aee244b19785c06fa9a7dbd`（父 `2a354e5e6d46e86ee7b6843864110a26d5e81410`，P34 最终 main）
+- 发布时间：2026-12-21T19:55:33Z（GitHub API `git/commits` 时间；本机 22:55 明斯克）
+- 文件：22 个 / 4,907,715 B；范围：`src/template.html`、`docs/index.html`、`tests/test_p35.py`、`tests/_cdp_p35_test.js`、`tests/test_classify.py`、15 个适配的 CDP 测试、`tools/github_setup.py`、`p35_audit/P35-report.md`、`README.md`、`docs/.last-updated`。
+- 核验（`p35_audit/tools/verify_publish.py`、`p35_audit/verify_publish.log`、`p35_audit/live_check.log`）：
+  - GitHub main = 该提交；父→子的 22 个变更路径与发布清单完全一致，`unexpected=[]`；
+  - 生产数据未动：`docs/data.json`、`docs/events.csv`、`docs/audit-review.json`、`docs/quality.json`、`docs/owner-b159195d.html`、`docs/pageviews-history.json`、`docs/ops-costs.json` 的 blob SHA 与父提交完全相同；
+  - raw 文件与本地字节一致（第一次 verify 仅在 `p35_audit/P35-report.md` 上因本次后续“上线记录”补写而不同；docs 提交后会复核）；
+  - 线上 `https://byhd1.github.io/e/index.html` 在第 1 次轮询即与本地一致（4,124,837 B；SHA-256 `752cabd2106f5dde…`）。
+
+### 线上功能验证（CDP，`p35_audit/tools/live_check.mjs`）
+
+**15/15 通过**（`p35_audit/live_report.json`）：
+
+| 检查 | 结果 |
+|---|---|
+| 1440 加载、596 卡、hero `596/596/38` | PASS |
+| meta「共 596 个活动」与 hero 一致 | PASS |
+| 日期导航可见、`position:sticky`、85 选项、85 分组、计数合计 596 | PASS |
+| 1440 无横向溢出（1425 ≤ 1440） | PASS |
+| 点下一日：active=2026-12-22、标题在吸顶条下方 +8px（nav 8–58，head top 66） | PASS |
+| 点今天回到 2026-12-21 | PASS |
+| 深色模式：bg `rgb(15,20,28)`、hero 596 | PASS |
+| 深色下导航表面 `rgb(22,28,39)`、文字 `rgb(241,244,248)` | PASS |
+| 390：导航可见、箭头隐藏、无溢出 | PASS |
+| 390 下拉跳到 2026-12-24：标题在吸顶条下 +8px、无溢出 | PASS |
+| 390 导航 362×52px | PASS |
+| `ar` RTL 1440：导航可见、85 选项、无溢出 | PASS |
+| `ar` RTL 点下一日：标题不被遮挡、无溢出 | PASS |
+| 全程无 JS 运行时错误 | PASS |
+
+live 截图：`p12_audit/shots_live/p35_live_top_1440.png`、`p35_live_jump_1440.png`、`p35_live_dark_jump_1440.png`、`p35_live_jump_390.png`、`p35_live_ar_top_1440.png`、`p35_live_ar_jump_1440.png`。
+
+### 文档 / 记录提交
+- 本文件与 README 的上线记录作为独立 docs 提交追加；其 commit 见 `p35_audit/publish_receipt.json` 的 `followup` / 最终 main。

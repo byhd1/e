@@ -242,7 +242,8 @@
 - 改动文件：`src/template.html`（`<style id="p35">` + 导航 markup + JS）、`site/index.html` / `docs/index.html`（直接对构建产物套用同一片段，避免跨日重建改变数据）；测试：新增 `tests/test_p35.py`、`tests/_cdp_p35_test.js`，并同步更新受 596/5 个统计请求/P34 审核状态影响的既有回归（P2/P3/P5/P8/P9/P11/P12/P13/P14/P17/P19/P22/P23；P31/P32 首轮仍通过）；`tools/github_setup.py` 已收录 P35 测试。
 - 验证：`test_p35.py` **6/6**；`_cdp_p35_test.js` **18/18**（亮/暗、1440/390、RTL、键盘、跳转/前后/今天/下拉、隐藏与禁用、无 JS 错误、无横向溢出、85 个日期计数之和=596）；既有回归复测 P2 19/19、P3 6/6、P5 9/9、P8 14/14、P9 17/17、P11 12/12、P12 12/12、P13 8/8、P14 5/5、P17 6/6、P19 10/10、P22 4/4、P23 6/6；`unit_all` **rc 0**。
 - 优化后实测：1440 文档高 53,851px、DOM 13,999 节点、首屏 596/596/38、85 日期选项、日期导航 sticky 高 50px；`site/index.html` 4,124,837 B（gzip 1,383,807 B）；模板 `src/template.html` 487,578 B。已有 `.day-group{content-visibility:auto}` 保持不变（本轮不做分页，避免与现有卡片/计数测试冲突）。
-- 截图：`p35_audit/shots/p35_light_zh_1440_top.png`、`p35_light_zh_1440_jump.png`、`p35_dark_zh_1440_jump.png`、`p35_light_zh_390_jump.png`、`p35_dark_zh_390_jump.png`；完整报告 [`p35_audit/P35-report.md`](p35_audit/P35-report.md)。回退点：`2a354e0d2eac438659807dc7e96a88edc1a6a0a7`（P34）。
+- 截图：`p35_audit/shots/p35_light_zh_1440_top.png`、`p35_light_zh_1440_jump.png`、`p35_dark_zh_1440_jump.png`、`p35_light_zh_390_jump.png`、`p35_dark_zh_390_jump.png`；完整报告 [`p35_audit/P35-report.md`](p35_audit/P35-report.md)。回退点：`2a354e5e6d46e86ee7b6843864110a26d5e81410`（P34）。
+- 上线记录（2026-12-21 19:55 UTC）：功能提交 `744314cca30201e31aee244b19785c06fa9a7dbd`（父 `2a354e5e6d46e86ee7b6843864110a26d5e81410`，22 文件 4,907,715 B）；线上首页已匹配该提交（4,124,837 B）；P35 live 检查 **15/15**：hero `596/596/38`、85 选项、1440/390 跳转标题在吸顶条下（+8px）、深色、RTL、无 JS 错误；live 截图 `p12_audit/shots_live/p35_live_{top,jump}_1440.png`、`p35_live_jump_390.png`、`p35_live_dark_jump_1440.png`、`p35_live_ar_jump_1440.png`。本报告/上线记录为随后独立的 docs 提交。
 - 说明：本轮仅改公开站样式/交互，不动数据、活动数量、筛选/搜索语义、审核结果、统计口径、76 语种或站长看板；P34 的 3 条审核决定与 597 条底层数据保留（去重展示 596 卡）。
 
 ### P34 执行 2026-12-21 人工审核导出：3 条待定全部采纳（2026-12-21）
