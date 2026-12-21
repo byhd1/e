@@ -41,7 +41,7 @@ await ev("document.querySelector('#regionList tr.reg[data-rid=\"brest\"]').click
 const G3 = await ev("({title:document.getElementById('geoCityTitle').textContent,cities:Array.from(document.querySelectorAll('#cityList tr')).map(function(t){return t.textContent.replace(/\\s+/g,' ').trim();})})");
 check("P13 下钻布列斯特州：城市明细=布列斯特", G3.title.includes("布列斯特州") && G3.cities.some(x => x.includes("布列斯特") && /[0-9]/.test(x)), JSON.stringify(G3));
 await ev("document.querySelector('#geoTitle').scrollIntoView({block:'start'}); true"); await sleep(350); await shot("p13_geo_1280.png");
-check("P13 看板只读：4 个 Abacus /get + 同源归档；无 /hit", abHit() === 0 && abGet() === 4, `get=${abGet()} hit=${abHit()}`);
+check("P13 看板只读：5 个 Abacus /get + 同源归档；无 /hit", abHit() === 0 && abGet() === 5, `get=${abGet()} hit=${abHit()}`);
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 }); await sleep(600);
 const M = await ev("(function(){var rs=document.querySelectorAll('#regionList tr.reg').length;return {rs:rs,docW:document.documentElement.scrollWidth,innerW:innerWidth,geoW:Math.round(document.getElementById('geoSum').getBoundingClientRect().width)};})()");
 check("P13 看板 390：州表 8 行、无横向溢出", M.rs === 8 && M.docW <= M.innerW + 1, JSON.stringify(M));

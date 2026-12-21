@@ -37,7 +37,7 @@ check("P19 默认选中最高浏览州；城市行数值与归档一致；州内
 await ev("document.querySelector('#regionList tr.reg[data-rid=\"minsk\"]').click(); true"); await sleep(500);
 let D = await read(); const bCity = CMAP["borisov"] || { pv: 0 };
 check("P19 下钻明斯克州：城市行含鲍里索夫且 免费/收费/未细分 与归档一致", D.on === "minsk" && D.city.some(row => row[0].includes("鲍里索夫") && Number(row[1]) === bCity.pv && Number(row[2]) === (bCity.free || 0) && Number(row[3]) === (bCity.paid || 0) && Number(row[4]) === (bCity.unsplit ?? bCity.pv)), JSON.stringify(D.city));
-check("P19 看板只读：仍 4 个 Abacus /get + 0 /hit；无 JS 异常", abGet() === 4 && abHit() === 0 && errs.length === 0, `get=${abGet()} hit=${abHit()} errs=${errs.length}`);
+check("P19 看板只读：仍 5 个 Abacus /get + 0 /hit；无 JS 异常", abGet() === 5 && abHit() === 0 && errs.length === 0, `get=${abGet()} hit=${abHit()} errs=${errs.length}`);
 await ev("document.getElementById('geoTitle').scrollIntoView({block:'start'}); true"); await sleep(350); await shot("p19_geo_zh_1280.png");
 // ---------- RU ----------
 await ev("document.querySelector('#langSw button[data-lang=ru]').click(); true"); await waitLang("ru");

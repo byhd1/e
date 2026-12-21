@@ -232,6 +232,19 @@
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
 
+### P35 公开活动站体验优化：首屏数字统一 + 吸顶日期导航（2026-12-21）
+
+- 基线审计（优化前）：596 张卡片、85 个日期分组，1440px 页面高 **53,789px**、390px **58,070px**；首屏 hero 写 597/597，而列表 meta 是 596（`dedupeEvents` 去掉 1 条重复）——两处数字不一致；页面没有日期跳转，只能长滚动或靠筛选。
+- ① **首屏数字统一**：`renderAll()` 去重后把 `UPCOMING_TOTAL` 与唯一活动数同步写回 hero 前两项；现在 hero `596 未来活动 / 596 收录总数`、列表 `共 596 个活动`。`window.__p1Test.counts` 暴露 `{events, upcoming, total}` 供测试。
+- ② **吸顶日期导航 `#dayNav`**：`metaRow` 与列表之间新增轻量导航条——`上一日 / 日期下拉（85 项，含日期、星期、活动数）/ 下一日 / 今天`；桌面、390px 手机、浅色、深色、阿拉伯 RTL 均可用；随滚动自动高亮当前日期；非「活动」标签自动隐藏；所有事件/筛选/搜索均保持原样。
+  - 跳转后目标日期标题停在导航条下方（1440: 66px；390: 68px），不会被吸顶条挡住；当页没有更早/更新日期时对应按钮禁用；「今天」在已位于今日时禁用。
+  - 键盘：`/` 仍聚焦搜索；下拉可键盘操作；`aria-label` 使用「上一日/下一日/日期快速跳转」等固定无障碍文案；不调用 `t()`、**不新增 UI 翻译 key**（`strings` 仍 224；76 语种、`ui-data` 不变）。
+- 改动文件：`src/template.html`（`<style id="p35">` + 导航 markup + JS）、`site/index.html` / `docs/index.html`（直接对构建产物套用同一片段，避免跨日重建改变数据）；测试：新增 `tests/test_p35.py`、`tests/_cdp_p35_test.js`，并同步更新受 596/5 个统计请求/P34 审核状态影响的既有回归（P2/P3/P5/P8/P9/P11/P12/P13/P14/P17/P19/P22/P23；P31/P32 首轮仍通过）；`tools/github_setup.py` 已收录 P35 测试。
+- 验证：`test_p35.py` **6/6**；`_cdp_p35_test.js` **18/18**（亮/暗、1440/390、RTL、键盘、跳转/前后/今天/下拉、隐藏与禁用、无 JS 错误、无横向溢出、85 个日期计数之和=596）；既有回归复测 P2 19/19、P3 6/6、P5 9/9、P8 14/14、P9 17/17、P11 12/12、P12 12/12、P13 8/8、P14 5/5、P17 6/6、P19 10/10、P22 4/4、P23 6/6；`unit_all` **rc 0**。
+- 优化后实测：1440 文档高 53,851px、DOM 13,999 节点、首屏 596/596/38、85 日期选项、日期导航 sticky 高 50px；`site/index.html` 4,124,837 B（gzip 1,383,807 B）；模板 `src/template.html` 487,578 B。已有 `.day-group{content-visibility:auto}` 保持不变（本轮不做分页，避免与现有卡片/计数测试冲突）。
+- 截图：`p35_audit/shots/p35_light_zh_1440_top.png`、`p35_light_zh_1440_jump.png`、`p35_dark_zh_1440_jump.png`、`p35_light_zh_390_jump.png`、`p35_dark_zh_390_jump.png`；完整报告 [`p35_audit/P35-report.md`](p35_audit/P35-report.md)。回退点：`2a354e0d2eac438659807dc7e96a88edc1a6a0a7`（P34）。
+- 说明：本轮仅改公开站样式/交互，不动数据、活动数量、筛选/搜索语义、审核结果、统计口径、76 语种或站长看板；P34 的 3 条审核决定与 597 条底层数据保留（去重展示 596 卡）。
+
 ### P34 执行 2026-12-21 人工审核导出：3 条待定全部采纳（2026-12-21）
 
 - 用户导出 `byevents-audit-review-2026-12-21.json`（复制为 `p34_audit/decisions_export_2026-12-21.json`）：`decisions` 3 条（`03441…` duplicate、`34524…` conflict、`7e54…` lowconf）**全部 approve**，与 `docs/audit-review.json` 的 `pending` 逐 ID/字段/建议值一致。

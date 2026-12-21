@@ -38,7 +38,7 @@ const d = await ev(`(function(){
 check("P5 桌面 hero 天光渐变 + 标题高亮 + 光晕 art", d.heroBg.indexOf("gradient") >= 0 && d.hl && d.hlBg.indexOf("gradient") >= 0 && d.artDisplay !== "none" && d.artW > 150 && d.artBefore !== "none" && d.artBeforeW !== "0px", JSON.stringify({heroBg: d.heroBg, hl: d.hl, artW: d.artW, artBefore: d.artBefore}));
 check("P5 标题高亮不改变文本/76 语种", d.title === "Календарь событий Беларуси" && d.langs === 76, `${d.title} / langs=${d.langs}`);
 check("P5 日期胶囊 + 蓝色 CTA + 卡片纸张阴影", d.dhBg.indexOf("gradient") >= 0 && parseFloat(d.dhRadius) >= 8 && d.dhH >= 28 && d.nyBg === "rgb(76, 99, 210)" && d.nyColor === "rgb(255, 255, 255)" && d.cardShadow !== "none" && parseFloat(d.cardRadius) >= 14 && d.cardBefore === '""', JSON.stringify({dhBg: d.dhBg.slice(0, 30), dhH: d.dhH, nyBg: d.nyBg, nyColor: d.nyColor, cardRadius: d.cardRadius, cardShadow: d.cardShadow.slice(0, 60)}));
-    check("P5 桌面首屏仍有活动、无溢出、无外链/卡片 SVG", d.cardTop < 800 && d.docW <= d.innerW + 1 && d.cardSvg === 0 && d.imgs === 0 && d.ext === 0 && d.all < 15500, `cardTop=${d.cardTop}, docW=${d.docW}/${d.innerW}, svg=${d.cardSvg}, DOM=${d.all}`);
+    check("P5 桌面首屏仍有活动（<900；P35 日期条后）、无溢出、无外链/卡片 SVG", d.cardTop < 900 && d.docW <= d.innerW + 1 && d.cardSvg === 0 && d.imgs === 0 && d.ext === 0 && d.all < 15500, `cardTop=${d.cardTop}, docW=${d.docW}/${d.innerW}, svg=${d.cardSvg}, DOM=${d.all}`);
 
 // 2) Mobile 390 ru: art 隐藏、标题高亮、工具条 dock、日期胶囊、卡片仍首屏可见
 await go(390, 844, true, "?lang=ru");

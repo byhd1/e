@@ -1654,6 +1654,44 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
 }
 </style>
 
+<style id="p35">
+/* P35：粘性日期导航 + 长列表快速定位（不新增 UI 文案 key；沿用当前语言日期格式） */
+/* 旧 base 的 overflow-x:hidden 会生成滚动容器，导致 position:sticky 失效；clip 不建立滚动容器且仍裁切横向溢出 */
+html,body{overflow-x:clip}
+.day-nav{position:sticky;top:8px;z-index:36;display:flex;align-items:center;gap:6px;width:min(100%,450px);max-width:100%;margin:0 0 12px;padding:5px 7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 24px -18px rgba(24,29,36,.45),0 2px 6px rgba(24,29,36,.05)}
+.day-nav[hidden]{display:none!important}
+.day-nav-pick{position:relative;display:flex;align-items:center;flex:1 1 auto;min-width:0;border-radius:999px;background:var(--surface-2);border:1px solid transparent}
+.day-nav-pick:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.day-nav-pick .dn-cal{flex:0 0 auto;width:16px;height:16px;margin-inline-start:11px;color:var(--blue);pointer-events:none}
+.day-nav-pick select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:36px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;line-height:1.2;padding:0 27px 0 8px;border-radius:999px;cursor:pointer;text-overflow:ellipsis}
+html[dir="rtl"] .day-nav-pick select{padding:0 8px 0 27px}
+.day-nav-pick select:focus{outline:none}
+.day-nav-pick select option{color:var(--ink);background:var(--surface)}
+.day-nav-pick .dn-chev{position:absolute;inset-inline-end:10px;top:50%;width:11px;height:11px;margin-top:-5.5px;color:var(--muted);pointer-events:none}
+.day-nav-btn{flex:0 0 auto;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .1s ease}
+.day-nav-btn:hover{background:var(--surface-2);border-color:var(--line-strong)}
+.day-nav-btn:active{transform:translateY(1px)}
+.day-nav-btn:disabled{opacity:.3;cursor:default;transform:none}
+.day-nav-btn svg{width:16px;height:16px}
+html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
+.day-nav-today{flex:0 0 auto;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--blue-strong);font:inherit;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease}
+.day-nav-today:hover{background:var(--blue-soft);border-color:var(--blue-line)}
+.day-nav-today:disabled{opacity:.35;cursor:default;background:var(--surface);border-color:var(--line)}
+.day-nav-btn:focus-visible,.day-nav-today:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (max-width:520px){
+  .day-nav{width:100%;padding:5px 6px;gap:5px}
+  #dayPrev,#dayNext{display:none}
+  .day-nav-pick select{font-size:13px;height:38px;padding-inline-end:26px}
+  .day-nav-pick .dn-cal{margin-inline-start:10px}
+  .day-nav-today{height:38px;padding:0 13px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.day-nav-btn,.day-nav-today{transition:none}}
+@media (prefers-color-scheme: dark){
+  .day-nav{box-shadow:0 12px 30px -18px rgba(0,0,0,.8),0 2px 6px rgba(0,0,0,.25)}
+  .day-nav-pick{background:var(--surface-2)}
+  .day-nav-today:hover{background:var(--surface-2);border-color:var(--line-strong)}
+}
+</style>
 </head>
 <body data-gen="2026-12-21 15:50">
 
@@ -1972,8 +2010,23 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     </button>
   </div>
   <div class="meta-row" id="metaRow">
-    <div id="countLine"></div>
+    <div id="countLine" aria-live="polite" aria-atomic="true"></div>
     <a href="events.csv" download id="csvLink">Скачать CSV ↓</a>
+  </div>
+
+  <div class="day-nav" id="dayNav" role="group" hidden>
+    <button type="button" class="day-nav-btn" id="dayPrev" aria-label="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="day-nav-pick">
+      <svg class="dn-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>
+      <select id="dayJump"></select>
+      <svg class="dn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <button type="button" class="day-nav-btn" id="dayNext" aria-label="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button type="button" class="day-nav-today" id="dayToday"><span data-i18n="today">今天</span></button>
   </div>
 
   <div id="list"></div>
@@ -3587,6 +3640,14 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     e._future = e._end >= TODAY_ISO;
   });
   UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;
+  // P35：前端去重后同步首屏统计，避免 hero 与列表计数不一致（如 597 vs 596）
+  (function syncHeroStats(){
+    var bs = document.querySelectorAll(".hero-stats .stat b");
+    if(bs.length >= 2){
+      bs[0].textContent = UPCOMING_TOTAL;
+      bs[1].textContent = EV.length;
+    }
+  })();
 
   // P8：按明斯克当前时间给“今天”的活动加实时状态。只对单日、带明确开始时间的活动估算
   // 2 小时时长（若有 “10:00–12:00” 这类区间则用区间）；多日/无时间活动不判“已结束”。
@@ -4023,6 +4084,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     document.getElementById("eventFilters").style.display = isEvents ? "" : "none";
     document.getElementById("filterHead").style.display = isEvents ? "" : "none";
     document.getElementById("metaRow").style.display = isEvents ? "" : "none";
+    var _dn = document.getElementById("dayNav"); if(_dn) _dn.style.display = isEvents ? "" : "none";
     document.getElementById("list").style.display = isEvents ? "" : "none";
     document.getElementById("empty").style.display = isEvents ? "" : "none";
     document.getElementById("newSection").hidden = !isNew;
@@ -4482,6 +4544,95 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     });
   }
 
+  // P35：长列表快速定位——粘性日期导航条（选项文本用现有日期/计数格式，不新增翻译 key）
+  var P35_GROUPS = [];
+  var P35_CURRENT_DAY = "";
+  function p35Idx(d){
+    for(var i=0;i<P35_GROUPS.length;i++){ if(P35_GROUPS[i].d === d) return i; }
+    return -1;
+  }
+  function p35StepLabels(cur){
+    var i = p35Idx(cur);
+    var prev = document.getElementById("dayPrev"), next = document.getElementById("dayNext"), today = document.getElementById("dayToday");
+    if(prev){
+      prev.disabled = i <= 0;
+      var pl = (i > 0) ? fmtDate(P35_GROUPS[i-1].d) : "";
+      prev.setAttribute("aria-label", pl); prev.title = pl;
+    }
+    if(next){
+      next.disabled = i < 0 || i >= P35_GROUPS.length - 1;
+      var nl = (i >= 0 && i < P35_GROUPS.length - 1) ? fmtDate(P35_GROUPS[i+1].d) : "";
+      next.setAttribute("aria-label", nl); next.title = nl;
+    }
+    if(today){
+      var has = p35Idx(TODAY_ISO) >= 0;
+      today.hidden = !has;
+      today.disabled = !has || cur === TODAY_ISO;
+      today.setAttribute("aria-label", t("today"));
+    }
+  }
+  function p35ScrollToDay(d){
+    var g = document.querySelector('#list .day-group[data-date="' + d + '"]');
+    if(!g) return;
+    var nav = document.getElementById("dayNav");
+    var off = (nav && !nav.hidden ? nav.getBoundingClientRect().height : 44) + 16;
+    var y = g.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - off;
+    var reduce = false;
+    try{ reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
+    try{ window.scrollTo({top: Math.max(0, y), behavior: reduce ? "auto" : "smooth"}); }
+    catch(e){ window.scrollTo(0, Math.max(0, y)); }
+    var sel = document.getElementById("dayJump"); if(sel) sel.value = d;
+    P35_CURRENT_DAY = d; p35StepLabels(d);
+  }
+  function syncDayNav(){
+    if(state.tab !== "events") return;
+    var nav = document.getElementById("dayNav"); if(!nav || nav.hidden) return;
+    var sel = document.getElementById("dayJump"); if(!sel || !P35_GROUPS.length) return;
+    var th = Math.max(70, nav.getBoundingClientRect().bottom + 10);
+    var gs = document.querySelectorAll("#list .day-group");
+    var cur = P35_GROUPS[0].d;
+    for(var i=0;i<gs.length;i++){
+      if(gs[i].getBoundingClientRect().top <= th) cur = gs[i].getAttribute("data-date"); else break;
+    }
+    var se = window.scrollY || window.pageYOffset || 0;
+    if(se > 0 && window.innerHeight + se >= document.documentElement.scrollHeight - 4) cur = P35_GROUPS[P35_GROUPS.length-1].d;
+    if(cur !== P35_CURRENT_DAY || sel.value !== cur){
+      P35_CURRENT_DAY = cur; sel.value = cur; p35StepLabels(cur);
+    }
+  }
+  function renderDayNav(groups){
+    P35_GROUPS = groups || [];
+    var nav = document.getElementById("dayNav"), sel = document.getElementById("dayJump");
+    if(!nav || !sel) return;
+    var show = state.tab === "events" && P35_GROUPS.length > 0;
+    nav.hidden = !show;
+    if(!show){ sel.innerHTML = ""; P35_CURRENT_DAY = ""; return; }
+    sel.innerHTML = P35_GROUPS.map(function(g){
+      return '<option value="' + esc(g.d) + '">' + esc(fmtDate(g.d) + " · " + fmtWeekday(g.d) + " · " + DATA[LANG].unitDay(g.items.length)) + "</option>";
+    }).join("");
+    sel.setAttribute("aria-label", t("quickChipsLabel"));
+    nav.setAttribute("aria-label", t("quickChipsLabel"));
+    var cur = P35_CURRENT_DAY;
+    if(p35Idx(cur) < 0) cur = P35_GROUPS[0].d;
+    sel.value = cur; P35_CURRENT_DAY = cur; p35StepLabels(cur);
+    requestAnimationFrame(function(){ syncDayNav(); });
+  }
+  function bindDayNav(){
+    var sel = document.getElementById("dayJump");
+    if(!sel) return;
+    sel.addEventListener("change", function(){ p35ScrollToDay(sel.value); });
+    var prev = document.getElementById("dayPrev"), next = document.getElementById("dayNext"), today = document.getElementById("dayToday");
+    if(prev) prev.addEventListener("click", function(){ var i = p35Idx(P35_CURRENT_DAY); if(i > 0) p35ScrollToDay(P35_GROUPS[i-1].d); });
+    if(next) next.addEventListener("click", function(){ var i = p35Idx(P35_CURRENT_DAY); if(i >= 0 && i < P35_GROUPS.length - 1) p35ScrollToDay(P35_GROUPS[i+1].d); });
+    if(today) today.addEventListener("click", function(){ if(p35Idx(TODAY_ISO) >= 0) p35ScrollToDay(TODAY_ISO); });
+    var tick = false;
+    window.addEventListener("scroll", function(){
+      if(tick) return; tick = true;
+      requestAnimationFrame(function(){ tick = false; syncDayNav(); });
+    }, {passive:true});
+    window.addEventListener("resize", function(){ syncDayNav(); });
+  }
+
   function renderAll(){
     renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips(); renderSrcChips();
     applyStatic();
@@ -4549,6 +4700,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
     }).join("");
 
     document.getElementById("list").innerHTML = html;
+    renderDayNav(groups);
     applyMapDates();
     document.getElementById("list").style.minHeight = rows.length ? "" : "0px";
     var countLine = DATA[LANG].count(rows.length);
@@ -6286,6 +6438,7 @@ html[data-tab="trip"] .trip-toolbar{margin-top:10px}
   })();
   tripImportFromHash();
   try{ var _t0 = activeTrip(); if(_t0 && tripReconcile(_t0)) saveTrips(); }catch(e){}
+  bindDayNav();
   renderAll();
   if(window.__pendingEvent){
     var _pend = window.__pendingEvent; window.__pendingEvent = "";

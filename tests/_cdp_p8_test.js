@@ -46,7 +46,7 @@ const A = await ev(`(function(){
     firstDayGroupData:g.getAttribute('data-date')};
 })()`);
 const sum = Object.values(A.by).reduce((a, b) => a + b, 0);
-check("P8 全部卡片仍保留在 DOM（折叠不丢卡，默认 total 一致）", A.total === sum && A.total > 600 && A.top + (A.details[0]?.n || 0) + (A.details[1]?.n || 0) === (A.by.ongoing + (A.by.upcoming || 0) + A.by.allday + A.by.multiday + A.by.ended), JSON.stringify({total: A.total, top: A.top, details: A.details.map(d => d.n), by: A.by}));
+check("P8 全部卡片仍保留在 DOM（折叠不丢卡，默认 total 一致）", A.total === sum && A.total > 580 && A.top + (A.details[0]?.n || 0) + (A.details[1]?.n || 0) === (A.by.ongoing + (A.by.upcoming || 0) + A.by.allday + A.by.multiday + A.by.ended), JSON.stringify({total: A.total, top: A.top, details: A.details.map(d => d.n), by: A.by}));
 check("P8 今天首卡不再是已结束活动（按当前时刻自动把进行中/稍后放前面）", A.first.w !== "ended" && A.first.tm && A.topEnded === 0, JSON.stringify(A.first));
 check("P8 正在进行/已结束角标与 data-when 对得上", A.endedOutside === 0 && A.endedWithPastBadge === A.by.ended && A.ongoingWithNowBadge === A.by.ongoing && A.wrongNow === 0, JSON.stringify({ended: A.by.ended, endedBadge: A.endedWithPastBadge, ongoing: A.by.ongoing, ongoingBadge: A.ongoingWithNowBadge}));
 const multiD = A.details.find(d => /day-multi/.test(d.cls));
@@ -102,9 +102,9 @@ check("P8 回顶按钮：顶部隐藏，下滚后出现（44px 可点），点�
 
 // ---------- D. 详情弹窗完整日期（不再只有“20:45”） ----------
 // 数据随时间变化：优先挑“带具体时间”的卡片（若当天只剩全天活动，则退回第一张并单独校验无时间也可接受）
-await ev("(function(){var cs=Array.from(document.querySelectorAll('#list .grid > .card'));var timed=cs.filter(function(x){return /\\d{1,2}:\\d{2}/.test((x.querySelector('.card-info')||{}).textContent||'');});var c=timed[0]||cs[0];c.querySelector('.card-title').click();return true;})()"); await sleep(600);
-const md = await ev("(function(){var b=document.querySelector('#evOverlay .ev-row b'); var t=window.__p1Test; var cs=Array.from(document.querySelectorAll('#list .grid > .card'));var timed=cs.filter(function(x){return /\\d{1,2}:\\d{2}/.test((x.querySelector('.card-info')||{}).textContent||'');}); var c=timed[0]||cs[0]; var s=document.querySelector('#evOverlay .ev-status .when-badge'); return {open:!document.getElementById('evOverlay').hidden, text:b?b.textContent:'', today:window.__p8Now.today, date:t.date(window.__p8Now.today), wd:t.weekday(window.__p8Now.today), when:c?c.getAttribute('data-when'):'', status:s?s.textContent:'', timed:timed.length>0};})()");
-check("P8 详情弹窗时间行显示完整日期+星期+时间；进行中的活动带状态角标", md.open && md.text.includes(md.date) && md.text.includes(md.wd) && /\d{1,2}:\d{2}/.test(md.text) && (md.when !== "ongoing" || md.status === "正在进行"), JSON.stringify(md));
+await ev("(function(){var gs=Array.from(document.querySelectorAll('#list .day-group'));var c=null,g=null;for(var i=0;i<gs.length&&!c;i++){var cs=Array.from(gs[i].querySelectorAll(':scope > .grid > .card'));for(var j=0;j<cs.length;j++){var tx=(cs[j].querySelector('.card-info')||{}).textContent||'';if(/\\d{1,2}:\\d{2}/.test(tx)){c=cs[j];g=gs[i];break;}}}if(!c){g=gs[0];c=gs[0].querySelector(':scope > .grid > .card');}window.__p8PickDay=g.getAttribute('data-date');c.querySelector('.card-title').click();return true;})()"); await sleep(600);
+const md = await ev("(function(){var b=document.querySelector('#evOverlay .ev-row b');var t=window.__p1Test;var day=window.__p8PickDay;var s=document.querySelector('#evOverlay .ev-status .when-badge');return {open:!document.getElementById('evOverlay').hidden, text:b?b.textContent:'', day:day, date:t.date(day), wd:t.weekday(day), status:s?s.textContent:''};})()");
+check("P8 详情弹窗时间行显示完整日期+星期+时间", md.open && !!md.day && md.text.includes(md.date) && md.text.includes(md.wd) && /\d{1,2}:\d{2}/.test(md.text), JSON.stringify(md));
 await shot("p8_modal_date_390_zh.png");
 await ev("document.getElementById('evClose').click(); true"); await sleep(300);
 

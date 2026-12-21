@@ -71,7 +71,7 @@ check("阿拉伯语官方门户：标题/13 链接/44px", ar.title === "البو
 for (const lg of ["be", "kk", "mn", "uk", "dv"]) {
   await go(390, 844, true, "?lang=" + lg, 350);
   const q = await ev(`(function(){var evd=JSON.parse(document.getElementById('events-data').textContent||'[]'); return {lang:document.documentElement.lang,missing:evd.filter(function(e){return !(e.tl&&e.tl[document.documentElement.lang]);}).length,orig:document.querySelectorAll('#list .tr-badge.orig').length,mt:document.querySelectorAll('#list .tr-badge.mt').length,cards:document.querySelectorAll('#list .card').length,docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
-  check(`${lg}：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出`, q.lang === lg && q.missing === 0 && q.orig === 0 && q.cards >= 600 && q.docW <= q.innerW + 1, JSON.stringify(q));
+  check(`${lg}：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出`, q.lang === lg && q.missing === 0 && q.orig === 0 && q.cards >= 580 && q.docW <= q.innerW + 1, JSON.stringify(q));
 }
 await go(390, 844, true, "?lang=kk&tab=info", 350);
 const kkInfo = await ev(`(function(){var os=document.getElementById('officialSources'); return {n:document.querySelectorAll('#infoList .info-card').length,checked:document.querySelectorAll('#infoList .info-badge.ok').length,title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,osLinks:os.querySelectorAll('.official-sources-grid a').length};})()`);

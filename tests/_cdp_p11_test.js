@@ -43,7 +43,7 @@ check("P11 白模识别特征仍在：时钟/圆花饰、暖象牙穹顶、穹�
 check("P11 六个城市标签可见、互不重叠、全在画布内，且不被 MINSK 标签牌压住", D.texts.length === 6 && D.texts.every(x => x.r > x.l && x.b > x.tp) && !D.pairOverlap && !D.tagVsLabels && D.labelsInside && D.tag, JSON.stringify({pairOverlap: D.pairOverlap, tagVsLabels: D.tagVsLabels, inside: D.labelsInside, labels: D.texts.map(x => x.t + "@" + x.l + "," + x.tp)}));
 check("P11 MINSK 标签牌仍在（奶油底 + 橙星 + 深靛蓝 900 粗体）", !!D.tag && D.tag.t === "MINSK" && D.tag.r - D.tag.l > 24, JSON.stringify(D.tag));
 check("P11 日期仍动态为明斯克今天，非写死 18.12；手机徽章桌面隐藏", D.date === MD && MD !== "18.12" && D.mini === "none", JSON.stringify({date: D.date, want: MD, mini: D.mini}));
-check("P11 预算：hero SVG 约 800 节点，DOM < 15,200，首卡仍首屏（<800），无横溢", D.nodes >= 780 && D.nodes <= 900 && D.dom < 15200 && D.cardTop < 800 && D.docW <= D.innerW + 1 && D.heroBottom < 330, JSON.stringify({nodes: D.nodes, dom: D.dom, cardTop: D.cardTop, docW: D.docW, innerW: D.innerW, heroBottom: D.heroBottom}));
+check("P11 预算：hero SVG 约 800 节点，DOM < 15,200，首卡仍首屏（<900；P35 日期条约占 62px），无横溢", D.nodes >= 780 && D.nodes <= 900 && D.dom < 15200 && D.cardTop < 900 && D.docW <= D.innerW + 1 && D.heroBottom < 330, JSON.stringify({nodes: D.nodes, dom: D.dom, cardTop: D.cardTop, docW: D.docW, innerW: D.innerW, heroBottom: D.heroBottom}));
 await shot("p11_1280_zh_top.png");
 await ev("window.scrollTo(0, document.documentElement.scrollHeight - 900); true"); await sleep(400);
 const F = await ev("(function(){var c=document.getElementById('mapCredit');var r=c.getBoundingClientRect();return {vis:r.top<innerHeight&&r.bottom>0,h:Math.round(r.height),text:c.textContent.replace(/\\s+/g,' ').trim()};})()");
