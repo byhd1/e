@@ -88,7 +88,9 @@ def test_p17_built_quality_dashboard_and_llm_state():
     assert cov["venue"]["n"] == 601 and cov["address"]["n"] == 605
     assert cov["venue"]["target"] == 97.0 and cov["address"]["target"] == 98.0
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37 and any(x["source_id"] == "mdrama-by" for x in q["sources"]["failed"])
-    assert q["llm"]["calls_today"] >= 22 and q["llm"]["cost_cny_today"] > 0
+    # 跨天/无 LLM 调用日：今日计数可以为 0；历史抽取成果仍必须保留
+    assert q["llm"]["calls_today"] >= 0 and q["llm"]["cost_cny_today"] >= 0
+    assert q["llm"]["last_run"]["calls"] >= 1
     assert q["llm"]["applied_total"] >= 30 and q["llm"]["applied_by_field"].get("venue", 0) >= 14
     assert q["golden"]["count"] == 30
     assert q["feedback"]["email"] == "leimo724@gmail.com"
@@ -103,8 +105,9 @@ def test_p17_built_quality_dashboard_and_llm_state():
     oc = json.loads((ROOT / "docs" / "ops-costs.json").read_text(encoding="utf-8"))
     d20 = [d for d in oc["days"] if d["date"] == "2026-12-20"][0]
     assert d20["deepseek"]["calls"] >= 22 and d20["deepseek"]["total_tokens"] >= 55000
-    assert oc["budget_status"]["spent_today_cny"] > 0 and oc["budget_status"]["optional_llm_allowed"] is True
+    assert oc["budget_status"]["spent_today_cny"] >= 0 and oc["budget_status"]["optional_llm_allowed"] is True
     assert oc["budget_status"]["spent_today_cny"] <= 10.0
+    assert oc["totals"]["total_cny"] >= 4.0 and oc["budget_status"]["spent_month_cny"] >= 4.0
     # 看板质量面板 & 钩子
     dash = (ROOT / "src" / "assets" / "owner-b159195d.html").read_text(encoding="utf-8")
     for m in ["数据质量 · 采集器精准度", 'id="qualityBars"', "quality.json", "golden-sample.json", "LLM 二次抽取", "缺价 / 缺时来源 Top", "取消/改期提醒", "质量更新"]:

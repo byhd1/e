@@ -230,7 +230,19 @@
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
 
-### P30 视觉重做 · 现代极简产品官网方向（2026-12-20）
+### P31 统计页：每日浏览量历史 + 归档可靠性修复（2026-12-21）
+
+- 用户需求：统计页面除访客记录外，还要能看**每日浏览量（PV）的历史统计**。原有看板只有一条 30 天浏览趋势图 + 按月汇总，没有逐日的 PV 明细表；本次在「浏览趋势」与「地区浏览」之间新增 **每日浏览历史** 面板。
+- 面板内容：4 张区间 KPI（**区间浏览合计 PV / 日均浏览 PV / 单日最高 PV（含日期）/ 区间访客合计 UV**）；日期区间 **近 7 天 / 近 30 天 / 近 90 天 / 全部**（仅控制本表，不影响上方趋势图；选择记入 `localStorage["p12dailyRange"]`）；逐日明细表（**日期 + 星期 + 今日徽标、浏览量 PV + 强度条、访客 UV、浏览/访客比、较前日 ▲/▼/—**，最新日期在前）；口径说明（PV 按会话计；UV 为同一浏览器同日去重近似；今日优先实时值，历史来自每小时归档；逐日不自动删除）；`下载每日 CSV`（`date,pv,uv,timezone,note`，导出全部历史逐日记录）及归档更新时间。
+- 三语 + 响应式：新增 20 个中文/英文/俄文 UI key，动态日期/徽标/「N 天有记录」「归档更新 …」均本地化；`390px` 下 KPI 2×2、隐藏「浏览/访客」列（保留日期/PV/UV/较前日）、CSV 按钮在面板内，无横向溢出；`768px` 两列布局沿用；`1280/1440` 桌面完整表。面板文案见 `src/assets/owner-b159195d.html`（`#dailyPanel`）。
+- 数据刷新：`python run.py archive` 于 2026-12-21T10:47:49Z 刷新 `docs/pageviews-history.json`：**3 天**（12-19 6 PV / 5 UV、12-20 80 PV / 19 UV、12-21 3 PV / 3 UV），区间合计 **89 PV / 27 UV·日合计**；`snapshots` 7；`docs/ops-costs.json` 同步更新（10:49:24Z）。归档 schema 未改——原本逐日已同时保存 `pv` 与 `uv`；本次把每日 PV 历史明确呈现出来，并修复导致归档停更的 CI 问题。
+- 归档断更根因与修复：① 2026-12-19 19:50 起 remote main 缺 `src/geo_catalog.py`，CI 的 P12 报 `No module named 'geo_catalog'`（本次补传该文件）；② workflow 在 checkout 后直接跑回归测试，但 GitHub 仓库不提交 `site/`，P22+ 报缺 `site/index.html`；③ 跨日/上下架会让旧快照测试的硬编码计数漂移（本地试跑 `build` 后活动 623→597，P10/P11/P12/P15/P16/P17/P20–P23/P27/P28 等计数断言失败，非产品回归）。本地已把 workflow 修复准备好（测试前用已发布 `docs/` 生成 `site/` 基线；末尾加两个 `if: failure()` 兜底：`python run.py archive` + 仅提交 `docs/pageviews-history.json`、`docs/ops-costs.json`、`docs/.last-updated`），但**当前 GitHub 发布 token 没有 `workflows` 写权限**，GitHub API 对 workflow 文件返回 404（`POST /git/trees` / Contents API 均被拒），因此本次**无法推送 workflow 修改**；待应用副本见 [`p31_audit/update.yml`](p31_audit/update.yml)。请用 GitHub 网页把 `.github/workflows/update.yml` 替换为该文件内容（或给 token 加 `Workflows: Read and write` 后重跑发布脚本）。**应用到远端之前，CI 仍会失败、自动归档仍未恢复**；本次已手动把归档刷新到 2026-12-21。本次发布仍使用 623 基线（恢复建站前快照），未改正式站首页/活动数据。
+- 测试：`tests/test_p31.py` **5/5**（归档每日 PV+UV 完整性、CI geo_catalog 与 workflow 修复校验（未应用时给 NOTE 跳过 workflow 断言）、面板 HTML 与 KPI、表格逻辑与 CSV 语义、三语 i18n）；`tests/_cdp_p31_test.js` **17/17**（面板位置/顺序、今日行=实时 / 历史行=归档、KPI/比值/较前日/强度条、7/30/90/全部 与 localStorage、每日 CSV 内容、EN/RU 无中文残留、390 无横溢/2×2 KPI/隐藏列、0 JS 异常）；`tests/test_p17.py` 成本断言兼容复核成本为 0；`unit_all` rc 0。截图：`p12_audit/shots/p31_daily_zh_1280.png`、`p31_daily_en_1280.png`、`p31_daily_ru_1280.png`、`p31_daily_zh_390.png`。
+- 变更文件：`src/assets/owner-b159195d.html`（+ `site/owner-b159195d.html`/`docs/owner-b159195d.html` 同步）、`src/geo_catalog.py`、`tests/test_p31.py`、`tests/_cdp_p31_test.js`、`tests/test_classify.py`、`tests/test_p17.py`、`docs/pageviews-history.json`、`docs/ops-costs.json`、`README.md`；报告 [`p31_audit/P31-report.md`](p31_audit/P31-report.md)（本地原稿 `p31_audit/P31报告.md`）。**待手动应用**：`.github/workflows/update.yml`（本地已改、待发布副本 `p31_audit/update.yml`）。线上看板：`https://byhd1.github.io/e/owner-b159195d.html`（口令见 `p12_audit/owner_access.txt`）。回退上一版 `ffa8d62d30`。
+
+### P30 视觉重做 · 现代极简产品官网方向（2026-12-20 · 已归档，用户未采纳）
+
+> 2026-12-21 用户确认「都不用了，无需更改」：P30 不接入现网，正式站保持 P28（623 活动 / 76 语种）；以下 P30 内容仅为归档预览。
 
 - 用户看过 P29 后反馈「**都好难看**」，重新选择：**现代极简产品官网**；重做程度 = **全部丢掉，按参考重做**（没有给具体参考链接）；目标仍是「现有日历改版 / 品牌视觉升级与信任感」，并确认**只重做视觉、不改变现有功能与信息结构**。P29 的报纸、数据封面、周末杂志三案全部不再采用（下方保留记录）。
 - **新预览（独立路径，不改现网首页）**：<https://byhd1.github.io/e/p30/>。这个方向不再用纸张颗粒、报纸分栏、剪纸插画或报社刊头：浅色留白画布 + 蓝紫渐变记忆点；左侧讲价值与搜索，右侧是一张浮起的「今天」产品预览卡；下方是白色工作台（4 Tab、11 chips、实用信息、专题条、3 张真实活动卡）。

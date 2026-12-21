@@ -1,0 +1,87 @@
+name: 更新白俄罗斯活动日历
+
+on:
+  # 每天 09:00–21:00（明斯克时间）每小时自动更新一次，共 13 次
+  schedule:
+    # UTC 06:00–18:00 = 明斯克 09:00–21:00，每小时整点
+    - cron: "0 6-18 * * *"
+  # 也可以在 Actions 页手动点 Run workflow
+  workflow_dispatch:
+
+# 需要提交 docs/ 目录来更新 Pages，所以要有写权限
+permissions:
+  contents: write
+
+concurrency:
+  group: update-events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 准备回归基线（使用已发布的 docs 构建）
+        run: |
+          # 测试读取 site/ 作为构建基线；checkout 后没有 site（它不提交到仓库），
+          # 因此先把已发布的 docs 复制一份，避免 P22+ 测试因缺 site/index.html 失败。
+          rm -rf site
+          mkdir -p site
+          cp -a docs/. site/
+
+      - name: 运行回归测试（价格/分类）
+        run: python tests/test_price.py && python tests/test_classify.py && python tests/test_schedule.py
+
+      - name: 抓取活动并生成网站
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python run.py all
+
+      - name: 同步到 docs（GitHub Pages 发布目录）
+        run: |
+          mkdir -p docs
+          cp -f site/index.html docs/index.html
+          cp -f site/events.csv docs/events.csv
+          cp -f site/data.json docs/data.json
+          touch docs/.nojekyll
+
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 时间戳保证每天都有一条提交：既作为"最后运行时间"，也避免
+          # GitHub 因为 60 天没有提交而自动停用定时任务
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/.last-updated
+          git add docs
+          # 翻译缓存（跨天复用，避免重复调用翻译接口）
+          if [ -f data/translations.json ]; then git add data/translations.json; fi
+          # 数据库：保留历史活动，个别来源临时抓取失败时旧数据不丢
+          if [ -f data/events.db ]; then git add data/events.db; fi
+          git commit -m "auto: 更新活动数据 $(date -u +%Y-%m-%d)" || echo "没有变化，跳过提交"
+          git push
+
+      # 兜底：数据快照测试偶尔会因跨日/上下架（例如 623→597）失效，导致上面的抓取与提交被跳过。
+      # 每日浏览量历史不能因此断更，所以失败时仍单独归档 Abacus 的 PV/UV，并只提交统计相关文件。
+      - name: 归档每日浏览量（失败兜底）
+        if: failure()
+        run: python run.py archive
+
+      - name: 提交统计历史（失败兜底）
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/.last-updated
+          git add docs/pageviews-history.json docs/ops-costs.json docs/.last-updated
+          git commit -m "auto: 归档每日浏览量 $(date -u +%Y-%m-%d)" || echo "没有变化，跳过提交"
+          git push
