@@ -10,6 +10,7 @@
 - ✅ **住宿地址地图选点**：「我的行程」住宿输入旁新增「地图选住宿」：可按当天城市搜索酒店、民宿或街道（OSM 搜索结果自动填入并持久化），也可一键打开 Yandex 地图；9 条文案 × 76 语种独立本地化；详见 P37
 - ✅ **条件票价说明**：维捷布斯克「玻璃手镯」展 2026-12-22 开幕当天免费、其他日期 3–5 BYN；卡片/弹窗在「免费」旁显示 76 语种条件说明，并计入「免费」快捷筛选；详见 P38
 - ✅ **我的行程 · 花销预算与支出记账**：在我的行程里新增「行程安排 / 花销记账」切换——设置预算、随手记一笔花销（6 大分类、日期、备注、整数分计算），总金额/剩余/超支与百分比自动汇总，分类小计、8 秒撤销删除、localStorage 持久化，导出/导入/分享链接都带上预算与支出；39 条文案 × 76 语种独立翻译；详见 P39
+- ✅ **「出行与预订工具」前置醒目卡片**：从「我的行程」页底折叠条移到子标签下方的最前位置——渐变卡片 + 票券图标 + 眉题/粗标题/说明 + 全部 9 个工具链接胶囊（手机也换行全显）；默认展开、旧折叠状态不继承、可一键收起；空行程/非空行程都靠前，预算视图自动隐藏；2 条文案 × 76 语种独立翻译；详见 P40
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -235,6 +236,20 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P40 「我的行程」的“出行与预订工具”前置醒目卡片（2026-12-22）
+
+- 触发：用户（m08533）贴图反馈“在‘我的行程’当中‘出行与预订工具’位置并不明显，让用户难以察觉”。旧版是 `#tripHint` 之后的页底折叠条（普通浅底、默认收起状态还会记住），手机截图上先看到的是“展开 ▾”按钮，基本发现不了 9 个出行工具。
+- 改动（只动「我的行程」的工具入口，不改活动/审核/统计/公示结构、不改 76 语种原 UI 表）：
+  - 位置：`#tripLinksWrap` 从 `tripHint` 之后移到 `#tripSubnav` 之后、`#tripBudget`/`#tripPicker` 之前。空行程时用 `#tripSection.trip-is-empty > #tripLinksWrap{order:1}` 放在工具条之后、搜索/空态/引导之前；非空行程在行程列表之前；花销记账视图自动隐藏（`#tripSection.trip-view-budget > #tripLinksWrap{display:none!important}`）。
+  - 视觉：全新 `<style id="p40">`——蓝白渐变卡片（`linear-gradient(135deg,var(--blue-soft),var(--surface) 64%)`、`--blue-line` 边框、16px 圆角）、40×40 渐变票券图标（内联 SVG）、眉题「出发前先看」、16.5px 粗标题、说明文字、右上「收起 ▴ / 展开 ▾」描边按钮；9 个工具链接（火车票、天气、汇率、长途汽车、航班、酒店、青旅、网吧、KFC）改为 `var(--surface)` 胶囊、圆角 999、最小高度 36px；手机端 36px 图标、15.5px 标题、40px 按钮/链接。
+  - 重要修复：旧的全局 `.quick-links{flex-wrap:nowrap!important;overflow-x:auto}` 在手机把工具条变成横向滑动、只露 2 个；P40 以 `#tripLinks.quick-links.trip-links{flex-wrap:wrap!important;overflow-x:visible!important}` 覆盖，390px 下 9 个链接换成 5 行全部可见（卡片高约 333px），不再有“藏着”的链接。
+  - 交互与迁移：默认展开（`tripToolsCollapsed = false`）；不再继承旧折叠状态——初始化读新 key `be_trip_tools_collapsed_v2`，并 `removeItem("be_trip_tools_collapsed")` 清理旧 key；toggle 写 v2。保留 `aria-expanded`、`aria-controls="tripLinks"`、`role="region"`、`aria-labelledby="tripToolsTitle"`，链接与收起按钮触控高度 ≥40px（手机）。
+  - 本地化：新增 `data/p40_ui_i18n.json`（2 个新 key：`tripToolsKicker` 眉题、`tripToolsSub` 说明；en/ru/zh 人工，其余 73 语种 DeepSeek 翻译，共 76 语种）；`P40_UI` 独立块插在 `P39_UI` 之后并合并进 `DATA[code]`（只填缺省 key，不新增 `UI_STRINGS` 224 key）；`data-i18n` 自动套用；标题/收起按钮复用既有 76 语 `tripTools`/`tripToolsCollapse`/`tripToolsExpand`。翻译：73 calls / 11,709 prompt / 4,640 completion / 16,349 tokens，按账本口径 **¥0.0327**；已入账（今日 **¥0.3208**、累计 **¥4.52**，`docs/ops-costs.json` updated 2026-12-21T23:18:32Z）。
+  - 同步：`p40_audit/tools/sync_p40_to_site.py` 从 `src/template.html` 提取 P40 CSS/markup/P40_UI/JS 两行并幂等写入 `site/index.html` 与 `docs/index.html`（两者字节相同）；`site/index.html` **4,430,054 B**（gzip **1,485,190 B**），`src/template.html` 782,339 B，仍守 4.5MB / 1.5MB 上限；未重建活动/数据，仍为 588 活动。
+- 测试：`tests/test_p40.py` 4/4（i18n 表、模板/位置/迁移 CSS 契约、built site 同步/体积/记账、README/发布接线）；`tests/_cdp_p40_test.js` **20/20**（空行程工具卡在 picker 前且默认展开 9 链接、无障碍、渐变卡片、旧 key 迁移清理、收起/展开 v2 持久化、非空行程在前、预算视图隐藏并恢复、德语本地化、深色、390 全链接 wrap 无横溢/无裁切、40px 触控）；`tests/test_p6.py` 的顺序契约按 P40 更新（4/4）；`tests/test_p14.py` 的 Actions 历史计数阈值放宽到 `runs>=12`（GitHub run 列表滚动窗口；分钟仍>100）。
+- 回归：`p1_audit/tools/_run_unit_all.py` **rc 0**（`p40_audit/unit_all.log`）；CDP 共 35 套，首轮 **34/35**，唯一 `_cdp_p6_test.js` 3 条旧布局断言（工具条在引导之后、首日<430/520）与 P40 冲突——改为新顺序 `tools < picker < empty < guide`、390 首日<900（实测 851）、1280 首日<700（实测 618）后复跑 **14/14**，其余 34 套 rc0；最终 **35/35**（`p40_audit/cdp_regression.log`、`cdp_p6_rerun.log`、`cdp_regression_summary.txt`）。
+- 截图：`p12_audit/shots/p40_cdp_empty_1280.png`、`p40_cdp_collapsed_1280.png`、`p40_cdp_filled_1280.png`、`p40_cdp_de_1280.png`、`p40_cdp_dark_1280.png`、`p40_cdp_390_top.png`、`p40_cdp_390_collapsed.png`、`p40_cdp_390_links.png`（另有 probe：`p40_audit/shots/p40_*`）；报告 `p40_audit/P40报告.md`；发布脚本 `p40_audit/publish_p40.py`。
 
 ### P39「我的行程」花销预算 + 支出记账（2026-12-22）
 

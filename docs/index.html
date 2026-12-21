@@ -1940,6 +1940,51 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
   .bud-bar>span,.trip-subtab,.bud-btn,.bud-pick{transition:none!important}
 }
 </style>
+<style id="p40">
+/* P40: make "Travel & booking tools" a prominent, discoverable card ahead of the trip picker. */
+#tripSection > #tripLinksWrap{margin-top:12px}
+.trip-links-wrap{position:relative;margin-top:12px;padding:15px 16px 14px;background:linear-gradient(135deg,var(--blue-soft) 0%,var(--surface) 64%);border:1px solid var(--blue-line);border-radius:16px;box-shadow:0 1px 2px rgba(32,41,49,.03),0 14px 30px -28px rgba(32,41,49,.45)}
+.trip-links-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}
+.trip-links-title{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:0;color:var(--ink)}
+.trip-links-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#5C74E4,#4056C8);color:#fff;box-shadow:0 8px 16px -10px rgba(76,99,210,.8)}
+.trip-links-ico svg{width:22px;height:22px}
+.trip-links-tb{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trip-links-kicker{display:block;font-size:10px;font-weight:800;line-height:1.35;letter-spacing:.09em;text-transform:uppercase;color:var(--blue-strong);opacity:.86}
+.trip-links-head .trip-links-title{margin-bottom:0}
+.trip-links-name{display:block;font-size:16.5px;font-weight:800;line-height:1.28;letter-spacing:-.012em;color:var(--ink);overflow-wrap:anywhere}
+.trip-links-sub{display:block;font-size:11.5px;font-weight:600;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.trip-links-toggle{flex:0 0 auto;min-height:36px;border:1px solid var(--blue-line);background:var(--surface);color:var(--blue-strong);font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:0 9px;border-radius:8px;margin:0;white-space:nowrap}
+.trip-links-toggle:hover{background:var(--blue-soft);border-color:var(--blue)}
+.trip-links-toggle .chev{font-size:9px;line-height:1}
+.trip-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:0}
+.trip-links .qlink{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:650;line-height:1.25;text-decoration:none;white-space:nowrap}
+.trip-links .qlink:hover{border-color:var(--blue-line);background:var(--blue-soft);color:var(--blue-strong)}
+.trip-links .qlink .arrow{color:var(--blue-strong);opacity:.8;font-size:10px}
+/* Override the old horizontal-scroll strip (.quick-links !important) so every tool is visible on phones too. */
+#tripLinks.quick-links.trip-links{flex-wrap:wrap!important;overflow-x:visible!important;overflow-y:visible!important;scrollbar-width:auto;padding-bottom:0}
+.trip-links-wrap.collapsed{padding:12px 14px}
+.trip-links-wrap.collapsed .trip-links-head{margin-bottom:0}
+.trip-links-wrap.collapsed .trip-links-kicker,.trip-links-wrap.collapsed .trip-links-sub{display:none}
+.trip-links-wrap.collapsed .trip-links-ico{width:32px;height:32px;border-radius:10px}
+.trip-links-wrap.collapsed .trip-links-ico svg{width:18px;height:18px}
+.trip-links-wrap.collapsed .trip-links-name{font-size:14px}
+.trip-links-wrap.collapsed #tripLinks{display:none}
+#tripSection.trip-is-empty > #tripLinksWrap{order:1}
+#tripSection.trip-view-budget > #tripLinksWrap{display:none!important}
+@media (max-width:720px){
+  .trip-links-wrap{padding:13px 12px 12px}
+  .trip-links-head{gap:8px;margin-bottom:10px}
+  .trip-links-title{gap:9px}
+  .trip-links-ico{width:36px;height:36px;border-radius:11px}
+  .trip-links-ico svg{width:20px;height:20px}
+  .trip-links-name{font-size:15.5px}
+  .trip-links-sub{font-size:11px;line-height:1.4}
+  .trip-links-toggle{min-height:40px}
+  .trip-links .qlink{min-height:40px;padding:6px 12px;font-size:12px}
+  .trip-links-wrap.collapsed{padding:11px 12px}
+}
+@media (prefers-reduced-motion:reduce){.trip-links-toggle{transition:none}}
+</style>
 </head>
 <body data-gen="2026-12-22 00:35">
 
@@ -2333,6 +2378,21 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
       <button type="button" class="trip-subtab active" id="tripPlanTab" role="tab" aria-selected="true" data-tripview="plan"></button>
       <button type="button" class="trip-subtab" id="tripBudgetTab" role="tab" aria-selected="false" aria-controls="tripBudget" data-tripview="budget"><span id="tripBudgetTabLabel"></span><span class="trip-sub-amt" id="tripSubAmt" hidden></span></button>
     </div>
+    <!-- P40 trip tools: prominent card ahead of the picker -->
+    <div class="trip-links-wrap" id="tripLinksWrap" role="region" aria-labelledby="tripToolsTitle">
+      <div class="trip-links-head">
+        <div class="trip-links-title">
+          <span class="trip-links-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a1.8 1.8 0 0 0 0 3.6V14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.8a1.8 1.8 0 0 0 0-3.6Z"/><path d="M8.5 8v8M14.5 9.5h.01M14.5 13h.01"/></svg></span>
+          <span class="trip-links-tb">
+            <span class="trip-links-kicker" data-i18n="tripToolsKicker">出发前先看</span>
+            <span class="trip-links-name" id="tripToolsTitle" data-i18n="tripTools">出行与预订工具</span>
+            <span class="trip-links-sub" data-i18n="tripToolsSub">订票、住宿、天气、汇率，出发前常用的入口都在这里</span>
+          </span>
+        </div>
+        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true" aria-controls="tripLinks"><span id="tripToolsToggleLabel" data-i18n="tripToolsCollapse">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
+      </div>
+      <div id="tripLinks" class="quick-links trip-links"></div>
+    </div>
     <div id="tripBudget" role="tabpanel" aria-labelledby="tripBudgetTab" hidden></div>
     
     <div class="trip-picker" id="tripPicker">
@@ -2362,13 +2422,6 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
     </div>
     <div id="tripBody"></div>
     <div class="trip-hint" id="tripHint"></div>
-    <div class="trip-links-wrap" id="tripLinksWrap">
-      <div class="trip-links-head">
-        <div class="trip-links-title"><span data-i18n="tripTools">Транспорт и бронирование</span></div>
-        <button type="button" class="trip-links-toggle" id="tripToolsToggle" aria-expanded="true"><span id="tripToolsToggleLabel" data-i18n="tripToolsCollapse">收起</span><span class="chev" id="tripToolsChev">▴</span></button>
-      </div>
-      <div id="tripLinks" class="quick-links trip-links"></div>
-    </div>
   </div>
 
   <div id="infoSection" hidden>
@@ -3729,6 +3782,14 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
   Object.keys(DATA).forEach(function(code){
     var p39src = P39_UI[code] || P39_UI.en || {};
     for(var p39k in p39src){ if(!DATA[code][p39k]) DATA[code][p39k] = p39src[p39k]; }
+  });
+
+  /* P40_UI_START */
+  var P40_UI = {"ru":{"tripToolsKicker":"ПЕРЕД ПОЕЗДКОЙ","tripToolsSub":"Билеты, жильё, погода и курсы валют — всё, что нужно в поездке, в одном месте"},"be":{"tripToolsKicker":"ПЕРАД ТЫМ ЯК ВЫЙСЦІ","tripToolsSub":"Білеты, пражыванне, надвор'е і курсы валют — усё неабходнае для падарожжа ў адным месцы"},"en":{"tripToolsKicker":"BEFORE YOU GO","tripToolsSub":"Tickets, stays, weather and exchange rates — your travel essentials, all in one place"},"hi":{"tripToolsKicker":"जाने से पहले","tripToolsSub":"टिकट, ठहरने की जगह, मौसम और विनिमय दरें — आपकी यात्रा की सभी ज़रूरी जानकारी, एक ही जगह"},"zh":{"tripToolsKicker":"出发前先看","tripToolsSub":"订票、住宿、天气、汇率，出发前常用的入口都在这里"},"si":{"tripToolsKicker":"ඔබ පිටත් වීමට පෙර","tripToolsSub":"ටිකට්පත්, නවාතැන්, කාලගුණය සහ විනිමය අනුපාත — ඔබේ සංචාරක අත්‍යවශ්‍ය දේ, සියල්ල එකම තැනක"},"ta":{"tripToolsKicker":"நீங்கள் புறப்படும் முன்","tripToolsSub":"டிக்கெட்டுகள், தங்குமிடங்கள், வானிலை மற்றும் பரிமாற்ற விகிதங்கள் — உங்கள் பயண அத்தியாவசியங்கள் அனைத்தும் ஒரே இடத்தில்"},"bn":{"tripToolsKicker":"যাওয়ার আগে","tripToolsSub":"টিকিট, থাকার ব্যবস্থা, আবহাওয়া এবং বিনিময় হার — আপনার ভ্রমণের প্রয়োজনীয় সবকিছু, এক জায়গায়"},"ar":{"tripToolsKicker":"قبل أن تذهب","tripToolsSub":"التذاكر والإقامة والطقس وأسعار الصرف — أساسيات سفرك، كلها في مكان واحد"},"fr":{"tripToolsKicker":"AVANT DE PARTIR","tripToolsSub":"Billets, hébergements, météo et taux de change — l'essentiel pour votre voyage, réuni au même endroit"},"he":{"tripToolsKicker":"לפני שיוצאים לדרך","tripToolsSub":"כרטיסים, לינה, מזג אוויר ושערי חליפין — כל מה שצריך לנסיעה, במקום אחד"},"fa":{"tripToolsKicker":"قبل از رفتن","tripToolsSub":"بلیط‌ها، اقامت، آب‌وهوا و نرخ ارز — همه ملزومات سفر شما، یک‌جا"},"kk":{"tripToolsKicker":"ЖОЛҒА ШЫҒАР АЛДЫНДА","tripToolsSub":"Билеттер, тұру, ауа райы және валюта бағамдары — саяхатқа қажеттінің бәрі бір жерде"},"ko":{"tripToolsKicker":"출발 전에","tripToolsSub":"티켓, 숙소, 날씨, 환율 — 여행 필수 정보를 한곳에서"},"lt":{"tripToolsKicker":"PRIEŠ IŠVYKSTANT","tripToolsSub":"Bilietai, apgyvendinimas, orai ir valiutų kursai — visa, ko reikia kelionei, vienoje vietoje"},"dv":{"tripToolsKicker":"ތިޔަބޭފުޅާ ދަތުރުފުޅު ފެށުމުގެ ކުރިން","tripToolsSub":"ޓިކެޓްތައް، ތިޔަބޭފުޅާ މަޑުކުރާނެ ތަންތަން، މޫސުމާއި ފައިސާ ބަދަލުކުރާ ރޭޓް — ދަތުރުގެ މުހިންމު ހުރިހާ މަޢުލޫމާތެއް އެއްތަނެއްގައި"},"mn":{"tripToolsKicker":"ЯВАХЫН ӨМНӨ","tripToolsSub":"Тасалбар, байр, цаг агаар, валютын ханш — таны аяллын хамгийн чухал мэдээлэл нэг дор"},"ur":{"tripToolsKicker":"جانے سے پہلے","tripToolsSub":"ٹکٹیں، قیام، موسم اور زر مبادلہ کی شرحیں — آپ کے سفر کی تمام ضروری چیزیں، ایک ہی جگہ"},"tk":{"tripToolsKicker":"GITMEKÇI BOLMADAN ÖŇ","tripToolsSub":"Biletler, ýaşam jaýlary, howa we walýuta çalyşma kurslary — syýahat üçin zerur zatlaryňyz, hemmesi bir ýerde"},"tr":{"tripToolsKicker":"GİTMEDEN ÖNCE","tripToolsSub":"Biletler, konaklama, hava durumu ve döviz kurları — tüm seyahat ihtiyaçlarınız tek bir yerde"},"uz":{"tripToolsKicker":"YO'LGA CHIQISHDAN OLDIN","tripToolsSub":"Chiptalar, turar joy, ob-havo va valyuta kurslari — sayohat uchun zarur ma'lumotlar bir joyda"},"uk":{"tripToolsKicker":"ПЕРЕД ВІД'ЇЗДОМ","tripToolsSub":"Квитки, проживання, погода та курси валют — усе найважливіше для подорожі в одному місці"},"sq":{"tripToolsKicker":"PARA SE TË SHKOSH","tripToolsSub":"Biletat, akomodimi, moti dhe kurset e këmbimit — gjithçka thelbësore për udhëtimin tënd, në një vend"},"hy":{"tripToolsKicker":"ՄԻՆՉ ՄԵԿՆԵԼԸ","tripToolsSub":"Տոմսեր, կացարան, եղանակ և փոխարժեքներ՝ ձեր ճանապարհորդության անհրաժեշտ ամեն ինչը մեկ տեղում"},"az":{"tripToolsKicker":"GETMƏZDƏN ƏVVƏL","tripToolsSub":"Biletlər, qalma yerləri, hava proqnozu və valyuta məzənnələri — səyahət üçün vacib məlumatların hamısı bir yerdə"},"bs":{"tripToolsKicker":"PRIJE POLASKA","tripToolsSub":"Karte, smještaj, vremenska prognoza i kursne liste — sve što vam je potrebno za putovanje, na jednom mjestu"},"bg":{"tripToolsKicker":"ПРЕДИ ДА ТРЪГНЕТЕ","tripToolsSub":"Билети, настаняване, време и валутни курсове — всичко необходимо за пътуването ви, на едно място"},"ca":{"tripToolsKicker":"ABANS DE MARXAR","tripToolsSub":"Bitllets, allotjaments, el temps i tipus de canvi: tot l'essencial per al teu viatge, en un sol lloc"},"hr":{"tripToolsKicker":"PRIJE POLASKA","tripToolsSub":"Karte, smještaj, vrijeme i tečajevi — sve što vam treba za putovanje na jednom mjestu"},"cs":{"tripToolsKicker":"NEŽ ODJEDETE","tripToolsSub":"Vstupenky, ubytování, počasí a směnné kurzy — vaše cestovní nezbytnosti na jednom místě"},"da":{"tripToolsKicker":"FØR DU TAGER AF STED","tripToolsSub":"Billetter, ophold, vejr og valutakurser — dine rejseessentials samlet ét sted"},"nl":{"tripToolsKicker":"VOOR JE VERTREKT","tripToolsSub":"Tickets, verblijf, weer en wisselkoersen — je reisbenodigdheden, allemaal op één plek"},"et":{"tripToolsKicker":"ENNE REISI","tripToolsSub":"Piletid, majutus, ilm ja valuutakursid — kõik reisiks vajalik ühes kohas"},"fo":{"tripToolsKicker":"ÁÐREN TÚ FERT","tripToolsSub":"Billettir, uppihald, veður og gengi — tíni ferðanevnd, alt á einum stað"},"fi":{"tripToolsKicker":"ENNEN LÄHTÖÄ","tripToolsSub":"Liput, majoitus, sää ja valuuttakurssit — matkasi tärkeimmät tiedot yhdessä paikassa"},"gl":{"tripToolsKicker":"ANTES DE IR","tripToolsSub":"Entradas, aloxamento, tempo e tipos de cambio — os teus imprescindibles de viaxe, todo nun só lugar"},"ka":{"tripToolsKicker":"სანამ წახვალთ","tripToolsSub":"ბილეთები, განთავსება, ამინდი და ვალუტის კურსი — თქვენი სამოგზაურო აუცილებელი ინფორმაცია ერთ ადგილას"},"de":{"tripToolsKicker":"BEVOR SIE GEHEN","tripToolsSub":"Tickets, Unterkünfte, Wetter und Wechselkurse – alles Wichtige für Ihre Reise an einem Ort"},"el":{"tripToolsKicker":"ΠΡΙΝ ΦΥΓΕΤΕ","tripToolsSub":"Εισιτήρια, διαμονή, καιρός και ισοτιμίες — όλα τα ταξιδιωτικά σας απαραίτητα, σε ένα σημείο"},"kl":{"tripToolsKicker":"SIALIMMUT NAAQQUK","tripToolsSub":"Billetti, najugaqarfik, sila allallu akissutsit — angalanermut pisariaqartitat tamarmik ataatsimi"},"hu":{"tripToolsKicker":"MIELŐTT ELINDUL","tripToolsSub":"Jegyek, szállások, időjárás és árfolyamok — az utazási alapok, mind egy helyen"},"is":{"tripToolsKicker":"ÁÐUR EN ÞÚ FERÐ","tripToolsSub":"Miðar, gisting, veður og gengi — allt það helsta fyrir ferðina á einum stað"},"ga":{"tripToolsKicker":"SARAIT SIAR","tripToolsSub":"Ticéid, lóistín, aimsir agus rátaí malairte — do bhunriachtanais taistil, go léir in aon áit amháin"},"it":{"tripToolsKicker":"PRIMA DI PARTIRE","tripToolsSub":"Biglietti, alloggi, meteo e tassi di cambio — tutto l'essenziale per il tuo viaggio in un unico posto"},"lv":{"tripToolsKicker":"PIRMS DODATIES","tripToolsSub":"Biļetes, naktsmītnes, laikapstākļi un valūtas kursi — viss ceļojumam nepieciešamais vienuviet"},"lb":{"tripToolsKicker":"IERT DIR OP DE WEE GITT","tripToolsSub":"Billeten, Ënnerkünfte, Wieder a Wechselkursen — Är Reesessentials, alles op engem Plaz"},"mk":{"tripToolsKicker":"ПРЕД ДА ТРГНЕТЕ","tripToolsSub":"Билети, сместување, време и курсеви — вашите патни потреби, сè на едно место"},"mt":{"tripToolsKicker":"QABEL TITLAQ","tripToolsSub":"Biljetti, akkomodazzjoni, temp u rati tal-kambju — l-essenzjali tal-ivvjaġġar tiegħek, kollha f'post wieħed"},"cnr":{"tripToolsKicker":"PRIJE POLASKA","tripToolsSub":"Karte, smještaj, vremenska prognoza i kursne liste — sve što vam je potrebno za putovanje, na jednom mjestu"},"se":{"tripToolsKicker":"OVDAL MANA","tripToolsSub":"Billehat, orrumat, dálki ja valuhtakurssat — du mátkki dárbbašlaš áššit, buot ovtta sajis"},"no":{"tripToolsKicker":"FØR DU DRO","tripToolsSub":"Billetter, overnatting, vær og valutakurser – alt du trenger for reisen, samlet på ett sted"},"pl":{"tripToolsKicker":"ZANIM WYRUSZYSZ","tripToolsSub":"Bilety, noclegi, pogoda i kursy walut — wszystko, co niezbędne w podróży, w jednym miejscu"},"pt":{"tripToolsKicker":"ANTES DE IR","tripToolsSub":"Ingressos, hospedagem, clima e câmbio — seus essenciais de viagem, tudo em um só lugar"},"ro":{"tripToolsKicker":"ÎNAINTE SĂ PLECI","tripToolsSub":"Bilete, cazare, vreme și cursuri de schimb — esențialele tale de călătorie, toate într-un singur loc"},"rm":{"tripToolsKicker":"AVANT CHE TI PARTAS","tripToolsSub":"Bigliets, allogis, aura e curs da stgomi — tut il necessari per viagiar, en in sol lieu"},"gd":{"tripToolsKicker":"MUS TÈID THU","tripToolsSub":"Tiogaidean, àiteachan-fuirich, aimsir agus ìrean iomlaid — na rudan riatanach airson siubhal, uile ann an aon àite"},"sr":{"tripToolsKicker":"PRE POLASKA","tripToolsSub":"Karte, smeštaj, vreme i kursevi — sve što vam je potrebno za putovanje, na jednom mestu"},"sk":{"tripToolsKicker":"PRED ODCHODOM","tripToolsSub":"Lístky, ubytovanie, počasie a výmenné kurzy — všetko dôležité na cestu na jednom mieste"},"sl":{"tripToolsKicker":"PRED ODHODOM","tripToolsSub":"Vstopnice, nastanitve, vreme in menjalni tečaji — vse za vaše potovanje na enem mestu"},"es":{"tripToolsKicker":"ANTES DE IRTE","tripToolsSub":"Entradas, alojamiento, clima y tipos de cambio: todo lo esencial para tu viaje, en un solo lugar"},"sv":{"tripToolsKicker":"INNAN DU ÅKER","tripToolsSub":"Biljetter, boende, väder och växelkurser — allt du behöver för resan på ett ställe"},"cy":{"tripToolsKicker":"CYN I CHI FYND","tripToolsSub":"Tocynnau, llety, tywydd a chyfraddau cyfnewid — eich hanfodion teithio, i gyd mewn un lle"},"eu":{"tripToolsKicker":"JOAN AURRETIK","tripToolsSub":"Txartelak, ostatuak, eguraldia eta truke-tasak — zure bidaia-oinarrizkoak, leku bakarrean"},"ky":{"tripToolsKicker":"ЖОЛГО ЧЫГАРДЫН АЛДЫНДА","tripToolsSub":"Билеттер, турак жай, аба ырайы жана валюта курстары — саякатка керектүү нерселердин баары бир жерде"},"tg":{"tripToolsKicker":"ПЕШ АЗ РАФТАН","tripToolsSub":"Чиптаҳо, ҷойҳои иқомат, обуҳаво ва қурби асъор — ҳама чизҳои зарурии сафар дар як ҷо"},"kaa":{"tripToolsKicker":"JOLǴA SHIǴIWDIŃ ALDINDA","tripToolsSub":"Biletler, turar jaylar, hawa rayı hám valyuta kursları — sapar ushın zárúrli maǵlıwmatlar, barlıǵı bir jerde"},"ms":{"tripToolsKicker":"SEBELUM ANDA PERGI","tripToolsSub":"Tiket, penginapan, cuaca dan kadar pertukaran — keperluan perjalanan anda, semuanya di satu tempat"},"id":{"tripToolsKicker":"SEBELUM BERANGKAT","tripToolsSub":"Tiket, penginapan, cuaca, dan kurs — kebutuhan perjalanan Anda, semuanya di satu tempat"},"th":{"tripToolsKicker":"ก่อนออกเดินทาง","tripToolsSub":"ตั๋ว ที่พัก สภาพอากาศ และอัตราแลกเปลี่ยน — สิ่งจำเป็นสำหรับการเดินทางของคุณ ครบในที่เดียว"},"vi":{"tripToolsKicker":"TRƯỚC KHI ĐI","tripToolsSub":"Vé, chỗ ở, thời tiết và tỷ giá hối đoái — những thông tin thiết yếu cho chuyến đi của bạn, tất cả ở một nơi"},"km":{"tripToolsKicker":"មុនពេលអ្នកទៅ","tripToolsSub":"សំបុត្រ កន្លែងស្នាក់នៅ អាកាសធាតុ និងអត្រាប្តូរប្រាក់ — រឿងចាំបាច់សម្រាប់ការធ្វើដំណើររបស់អ្នក ទាំងអស់នៅកន្លែងតែមួយ"},"lo":{"tripToolsKicker":"ກ່ອນທີ່ທ່ານຈະໄປ","tripToolsSub":"ປີ້, ທີ່ພັກ, ສະພາບອາກາດ ແລະ ອັດຕາແລກປ່ຽນ — ສິ່ງຈຳເປັນສຳລັບການເດີນທາງຂອງທ່ານ, ທັງໝົດຢູ່ໃນບ່ອນດຽວ"},"my":{"tripToolsKicker":"မထွက်ခွာမီ","tripToolsSub":"လက်မှတ်များ၊ တည်းခိုရာနေရာများ၊ ရာသီဥတုနှင့် ငွေလဲလှယ်နှုန်းများ — သင့်ခရီးစဉ်အတွက် မရှိမဖြစ်လိုအပ်ချက်များ အားလုံးကို တစ်နေရာတည်းတွင်"},"fil":{"tripToolsKicker":"BAGO KA UMALIS","tripToolsSub":"Mga ticket, matutuluyan, panahon at palitan ng pera — ang mga kailangan mo sa paglalakbay, nasa isang lugar lang"},"tet":{"tripToolsKicker":"ANTES DE ITA BA","tripToolsSub":"Billete, fatin atu hela, tempu no kámbiu — ita-nia buat esensiál ba viajen, hotu iha fatin ida"},"ja":{"tripToolsKicker":"出発前に","tripToolsSub":"チケット、宿泊、天気、為替レート — 旅行に必要な情報をすべてここに"}};
+  /* P40_UI_END */
+  Object.keys(DATA).forEach(function(code){
+    var p40src = P40_UI[code] || P40_UI.en || {};
+    for(var p40k in p40src){ if(!DATA[code][p40k]) DATA[code][p40k] = p40src[p40k]; }
   });
 
   var CITY_I18N = JSON.parse(document.getElementById("cities-data").textContent || "{}");
@@ -5961,7 +6022,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
       + '</article>';
   }
   var tripToolsCollapsed = false;
-  try { tripToolsCollapsed = localStorage.getItem("be_trip_tools_collapsed") === "1"; } catch(e){}
+  try { tripToolsCollapsed = localStorage.getItem("be_trip_tools_collapsed_v2") === "1"; localStorage.removeItem("be_trip_tools_collapsed"); } catch(e){}
   function renderTripLinks(){
     var box = document.getElementById("tripLinks");
     var src = document.querySelector(".quick-links");
@@ -6231,7 +6292,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
     if(toolsToggle){
       toolsToggle.addEventListener("click", function(){
         tripToolsCollapsed = !tripToolsCollapsed;
-        try { localStorage.setItem("be_trip_tools_collapsed", tripToolsCollapsed ? "1" : "0"); }catch(e){}
+        try { localStorage.setItem("be_trip_tools_collapsed_v2", tripToolsCollapsed ? "1" : "0"); }catch(e){}
         renderTripLinks();
       });
     }

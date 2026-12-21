@@ -37,7 +37,8 @@ const e0 = await ev(`(function(){
     toolsTop:q('#tripLinksWrap').t,docW:document.documentElement.scrollWidth,innerW:innerWidth};
 })()`);
 check("P6 行程页紧凑 hero（≤180px）、隐藏大图/副标题", e0.dataTab === "trip" && e0.heroH <= 190 && e0.art === "none" && e0.sub === "none", JSON.stringify({heroH: e0.heroH, art: e0.art, sub: e0.sub}));
-check("P6 行程页隐藏首页法律/反馈工具条，搜索框/空态/引导顺序清楚", e0.mainQLDisplay === "none" && e0.pickerDisplay !== "none" && e0.emptyDisplay !== "none" && e0.guideDisplay !== "none" && e0.guideSteps === 3 && e0.pickerTop < e0.emptyTop && e0.emptyTop < e0.guideTop && e0.toolsTop > e0.guideTop, JSON.stringify({order: [e0.pickerTop, e0.emptyTop, e0.guideTop, e0.toolsTop]}));
+// P40：出行与预订工具卡固定放在 picker 之前（用户反馈旧版页底折叠条难发现）；首页法律/反馈工具条仍隐藏。
+check("P6 行程页隐藏首页法律/反馈工具条，工具卡/搜索框/空态/引导顺序清楚", e0.mainQLDisplay === "none" && e0.pickerDisplay !== "none" && e0.emptyDisplay !== "none" && e0.guideDisplay !== "none" && e0.guideSteps === 3 && e0.toolsTop < e0.pickerTop && e0.pickerTop < e0.emptyTop && e0.emptyTop < e0.guideTop, JSON.stringify({order: [e0.toolsTop, e0.pickerTop, e0.emptyTop, e0.guideTop]}));
 check("P6 搜索框有本地化 placeholder/aria/标题/提示", e0.placeholder.length > 5 && e0.aria === e0.placeholder && /添加活动/.test(e0.label) && e0.hint.length > 5 && /搜索/.test(e0.placeholder), JSON.stringify({ph: e0.placeholder, label: e0.label}));
 check("P6 空态无横向溢出、空态标题/按钮仍在", e0.docW <= e0.innerW + 1 && e0.emptyTitle.length > 10, `doc=${e0.docW}/${e0.innerW}`);
 
@@ -52,7 +53,8 @@ const afterAdd = await ev(`(function(){var d=JSON.parse(localStorage.getItem('be
     guide:getComputedStyle(document.querySelector('.trip-guide')).display,qVal:document.getElementById('tripSearch').value,qHidden:document.getElementById('tripPickResults').hidden,
     bodyTop:Math.round(body.getBoundingClientRect().top+scrollY),toolsTop:Math.round(tools.getBoundingClientRect().top+scrollY),firstDayTop:fd[0]||0,focus:document.activeElement.id,docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
 check("P6 点搜索结果即加入当前行程（自动建行程，默认名与标签一致）", afterAdd.trips === 1 && afterAdd.storedTitle === "" && afterAdd.items >= 1 && afterAdd.itemsDom >= 1 && afterAdd.sel === "我的行程" && afterAdd.tab.includes("(1)"), JSON.stringify({trips: afterAdd.trips, sel: afterAdd.sel, items: afterAdd.items}));
-check("P6 加入后引导隐藏、搜索清空、内容回到首屏附近", afterAdd.guide === "none" && afterAdd.emptyHidden === true && afterAdd.days >= 1 && afterAdd.qVal === "" && afterAdd.qHidden && afterAdd.bodyTop < 520 && afterAdd.firstDayTop < 520 && afterAdd.bodyTop < afterAdd.toolsTop && afterAdd.focus === "tripSearch", JSON.stringify({firstDayTop: afterAdd.firstDayTop, focus: afterAdd.focus, guide: afterAdd.guide, qVal: afterAdd.qVal}));
+// P40：顶部工具卡（390 默认展开 5 行≈333px）会把首日内容下移约 270px；仍须在 844 首屏附近（<900）且工具卡在内容之前。
+check("P6 加入后引导隐藏、搜索清空、内容回到首屏附近", afterAdd.guide === "none" && afterAdd.emptyHidden === true && afterAdd.days >= 1 && afterAdd.qVal === "" && afterAdd.qHidden && afterAdd.bodyTop < 900 && afterAdd.firstDayTop < 900 && afterAdd.toolsTop < afterAdd.bodyTop && afterAdd.focus === "tripSearch", JSON.stringify({bodyTop: afterAdd.bodyTop, firstDayTop: afterAdd.firstDayTop, toolsTop: afterAdd.toolsTop, focus: afterAdd.focus, guide: afterAdd.guide, qVal: afterAdd.qVal}));
 check("P6 加入后 390 无横向溢出", afterAdd.docW <= afterAdd.innerW + 1, `${afterAdd.docW}/${afterAdd.innerW}`);
 
 // 再次搜索：已加入的结果显示为禁用“✓ 已在行程”
@@ -79,7 +81,8 @@ await ev("document.querySelector('#tripPickResults .trip-pick-row:not([disabled]
 // 1280 zh populated（使用上一步两行程）
 await go(1280, 900, false, "?lang=zh&tab=trip");
 const d = await ev(`(function(){var body=document.getElementById('tripBody'),tools=document.getElementById('tripLinksWrap'),h=document.querySelector('.hero');return {docW:document.documentElement.scrollWidth,innerW:innerWidth,heroH:Math.round(h.getBoundingClientRect().height),art:getComputedStyle(document.querySelector('.hero-art')).display,guide:getComputedStyle(document.querySelector('.trip-guide')).display,bodyTop:Math.round(body.getBoundingClientRect().top+scrollY),toolsTop:Math.round(tools.getBoundingClientRect().top+scrollY),firstDayTop:Math.round(document.querySelector('#tripBody .trip-day').getBoundingClientRect().top+scrollY),picker:!!document.getElementById('tripSearch').offsetParent};})()`);
-check("P6 1280 行程页：hero 压缩、首日内容进入首屏（<500）", d.art === "none" && d.guide === "none" && d.heroH < 180 && d.bodyTop < 430 && d.firstDayTop < 430 && d.bodyTop < d.toolsTop && d.picker && d.docW <= d.innerW + 1, JSON.stringify(d));
+// P40：桌面端工具卡（≈178px）在 picker 与首日之前；618px 左右首日内容仍在 900 首屏内（<700）。
+check("P6 1280 行程页：hero 压缩、工具卡在前、首日内容仍在首屏附近（<700）", d.art === "none" && d.guide === "none" && d.heroH < 180 && d.bodyTop < 700 && d.firstDayTop < 700 && d.toolsTop < d.bodyTop && d.picker && d.docW <= d.innerW + 1, JSON.stringify(d));
 
 // 390 ar RTL：搜索/结果不溢出
 await go(390, 844, true, "?lang=ar&tab=trip");

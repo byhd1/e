@@ -32,8 +32,9 @@ def test_p6_style_and_markup():
     sec = _trip_section()
     for needle in ['id="tripPicker"', 'id="tripSearch"', 'id="tripPickResults"', 'aria-live="polite"', 'id="tripEmpty"', 'id="tripBody"', 'id="tripLinksWrap"']:
         assert needle in sec, needle
-    # P6 结构顺序：搜索 → 空态 → 引导 → 行程 → 提示 → 工具（空态时由 order 重排）
-    for a, b in [("tripPicker", "tripEmpty"), ("tripEmpty", 'class="trip-guide"'), ('class="trip-guide"', "tripBody"), ("tripBody", "tripHint"), ("tripHint", "tripLinksWrap")]:
+    # P40：工具卡移到子标签之后、搜索/行程之前（不再藏在底部）；其余顺序保持 P6 结构。
+    for a, b in [("tripSubnav", "tripLinksWrap"), ("tripLinksWrap", 'id="tripBudget" role'), ('id="tripBudget" role', "tripPicker"),
+                 ("tripPicker", "tripEmpty"), ("tripEmpty", 'class="trip-guide"'), ('class="trip-guide"', "tripBody"), ("tripBody", "tripHint")]:
         assert sec.index(a) < sec.index(b), (a, b)
 
 
