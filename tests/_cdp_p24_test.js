@@ -1,4 +1,4 @@
-// P24/P27 私密看板「人工审核 · 活动」：3 条待复核 + 36 条已复核 + 7 条移出活动；筛选/决定/导出/RU/EN/390
+// P24/P34 私密看板「人工审核 · 活动」：P34（12-21 导出）后 0 待定、39 已复核（28 采纳 / 11 保持）、36 自动应用、7 移出；三语 + 390
 import fs from "node:fs";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const ACC = JSON.parse(fs.readFileSync("p12_audit/owner_access.json", "utf-8"));
@@ -12,45 +12,37 @@ const ev = async (expr) => { const r = await send("Runtime.evaluate", { expressi
 await send("Page.enable"); await send("Runtime.enable"); await send("Network.enable"); await send("Network.setCacheDisabled", { cacheDisabled: true });
 const results = []; function check(name, ok, info) { results.push({ name, ok: !!ok }); console.log((ok ? "PASS " : "FAIL ") + name + (info !== undefined ? " | " + info : "")); }
 async function shot(n) { const r = await send("Page.captureScreenshot", { format: "png" }); fs.writeFileSync("p12_audit/shots/" + n, Buffer.from(r.result.data, "base64")); }
-async function waitReview() { for (let i = 0; i < 340; i++) { const ok = await ev("(function(){var d=document.getElementById('dash');return !!d&&!d.hidden&&!d.classList.contains('loading')&&document.querySelectorAll('.audit-item').length>0&&document.querySelectorAll('details.audit-resolved tbody tr').length>0;})()").catch(() => false); if (ok) return true; await sleep(100); } return false; }
-async function open(lang, tag) { await send("Page.navigate", { url: BASE + "?lang=" + lang + "&p24" + tag + "=" + Date.now() + "#k=" + encodeURIComponent(ACC.key) }); await sleep(1400); const ok = await waitReview(); await sleep(400); return ok; }
-const reviewText = () => ev("(function(){var t=document.getElementById('auditReviewTitle'),s=document.getElementById('auditReviewSub'),b=document.getElementById('auditReviewBody');return ((t&&t.textContent)||'')+'\\n'+((s&&s.textContent)||'')+'\\n'+((b&&b.innerText)||'');})()");
+async function waitReview(lang) {
+  for (let i = 0; i < 340; i++) {
+    const ok = await ev("(function(){var d=document.getElementById('dash');return (window.__P12LANG||'ru')==='" + lang + "'&&!!d&&!d.hidden&&!d.classList.contains('loading')&&document.querySelectorAll('#auditReviewBody .audit-stats').length>0&&document.querySelectorAll('tr[data-audit-resolved]').length>0&&document.querySelectorAll('details.audit-applied:not(.audit-resolved) tbody tr').length>0;})()").catch(() => false);
+    if (ok) return true; await sleep(100);
+  }
+  return false;
+}
+async function open(lang, tag) {
+  await send("Page.navigate", { url: BASE + "?lang=" + lang + "&p24" + tag + "=" + Date.now() + "#k=" + encodeURIComponent(ACC.key) });
+  await sleep(1400); const ok = await waitReview(lang); await sleep(350); return ok;
+}
 const cjkCount = (s) => (String(s).match(/[\u3400-\u9fff]/g) || []).length;
 await send("Storage.clearDataForOrigin", { origin: "http://127.0.0.1:8765", storageTypes: "local_storage" });
 await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false }); await send("Emulation.setTouchEmulationEnabled", { enabled: false });
-let ok = await open("zh", "a");
-const Z = await ev("(function(){return {title:(document.getElementById('auditReviewTitle')||{}).textContent||'',sub:((document.getElementById('auditReviewSub')||{}).textContent||'').slice(0,120),stats:Array.from(document.querySelectorAll('.audit-stat')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim();}),chips:Array.from(document.querySelectorAll('.audit-chip')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim();}),items:document.querySelectorAll('.audit-item').length,resolvedRows:document.querySelectorAll('details.audit-resolved tbody tr').length,autoAppliedRows:document.querySelectorAll('details.audit-applied:not(.audit-resolved) tbody tr').length,headers:Array.from(document.querySelectorAll('.audit-applied summary')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim().slice(0,55);}),firstItem:(document.querySelector('.audit-item .audit-title a')||{}).textContent||''};})()");
-check("P24 中文看板：630 审核 / 36 已复核（25 采纳·11 保持）/ 3 待复核 / 7 移出活动；3 卡片 + 36 已复核行 + 36 自动应用行", ok && Z.title === "人工审核 · 活动" && Z.stats[0].startsWith("630") && Z.stats[1].startsWith("36") && Z.stats[1].includes("25 采纳") && Z.stats[1].includes("11 保持") && Z.stats[2].startsWith("3") && Z.stats[3].startsWith("7") && Z.items === 3 && Z.resolvedRows === 36 && Z.autoAppliedRows === 36 && Z.chips.join("|") === "全部 3|重复条目 1|分类冲突 1|低置信建议 1" && Z.sub.includes("623 个活动") && Z.headers.length === 2, JSON.stringify(Z).slice(0, 1000));
+const Z = await (async () => {
+  const ok = await open("zh", "a");
+  const z = await ev("(function(){var box=document.getElementById('auditReviewBody');function row(id){var r=document.querySelector('tr[data-audit-resolved=\"'+id+'\"]');return r?(r.textContent||'').replace(/\\s+/g,' ').trim():'';}return {title:(document.getElementById('auditReviewTitle')||{}).textContent||'',sub:((document.getElementById('auditReviewSub')||{}).textContent||'').slice(0,160),stats:Array.from(document.querySelectorAll('.audit-stat')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim();}),chips:Array.from(document.querySelectorAll('#auditReviewBody .audit-chip')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim();}),items:document.querySelectorAll('.audit-item').length,resolvedRows:document.querySelectorAll('tr[data-audit-resolved]').length,autoRows:document.querySelectorAll('details.audit-applied:not(.audit-resolved) tbody tr').length,headers:Array.from(document.querySelectorAll('.audit-applied summary')).map(function(x){return x.textContent.replace(/\\s+/g,' ').trim().slice(0,70);}),pendingBtns:document.querySelectorAll('.audit-btn').length,rows:{a:row('03441c1979d6c521ed5a'),b:row('34524f59c69713a1e40c'),c:row('7e54d7d7eb4aec60bc77'),d:row('ad7126f46bb745bd53ae')}};})()");
+  return { ok, z };
+})();
+const z = Z.z;
+check("P24/P34 中文看板：630 审核 / 39 已复核（28 采纳·11 保持）/ 0 待复核 / 7 移出；0 待定卡 + 39 已复核行 + 36 自动行", Z.ok && z.title === "人工审核 · 活动" && z.stats[0].startsWith("630") && z.stats[1].startsWith("39") && z.stats[1].includes("28 采纳") && z.stats[1].includes("11 保持") && z.stats[2].startsWith("0") && z.stats[3].startsWith("7") && z.items === 0 && z.resolvedRows === 39 && z.autoRows === 36 && z.chips.join("|") === "全部 0" && z.sub.includes("597 个活动") && z.headers.length === 2, JSON.stringify(z).slice(0, 1000));
+check("P24/P34 中文已复核记录：三条 12-21 采纳均显示已应用字段（标题+开放时间 / 分类问答 / 场馆）", z.rows.a.includes("已应用字段") && z.rows.a.includes("圣诞集市") && z.rows.a.includes("开放时间") && z.rows.a.includes("周一至周五 16:00–21:00") && z.rows.b.includes("已应用字段") && z.rows.b.includes("分类: 问答") && z.rows.c.includes("已应用字段") && z.rows.c.includes("场馆") && z.rows.c.includes("别廖兹卡"), JSON.stringify(z.rows).slice(0, 700));
+check("P24/P34 待定清空后无待定操作按钮，已复核与自动应用两表正常", z.pendingBtns === 0 && z.autoRows === 36 && z.resolvedRows === 39, JSON.stringify({ pendingBtns: z.pendingBtns, autoRows: z.autoRows, resolvedRows: z.resolvedRows }));
 await ev("(function(){var t=document.getElementById('auditReviewTitle');if(t)t.scrollIntoView({block:'start'});window.scrollBy(0,-10);return true;})()"); await sleep(400); await shot("p24_review_zh_1280.png");
-// 分类筛选（重复条目）
-await ev("document.querySelector('.audit-chip[data-audit-filter=\"duplicate\"]').click(); true"); await sleep(400);
-const NF = await ev("({n:document.querySelectorAll('.audit-item').length,cats:Array.from(document.querySelectorAll('.audit-item')).map(function(x){return x.getAttribute('data-cat');}),on:(document.querySelector('.audit-chip.on')||{}).textContent||''})");
-check("P24 分类筛选「重复条目」：1 条且为 duplicate（03441 仍待用户决定）", NF.n === 1 && NF.cats[0] === "duplicate" && NF.on.indexOf("重复条目") === 0, JSON.stringify(NF));
-await ev("document.querySelector('.audit-chip[data-audit-filter=\"all\"]').click(); true"); await sleep(300);
-// 决定：采纳 / 保持 / 待定 + localStorage + 导出（3 待复核）
-const firstId = await ev("document.querySelector('.audit-item').getAttribute('data-audit-id')");
-await ev("document.querySelector('.audit-item .audit-btn[data-dec=\"approve\"]').click(); true"); await sleep(350);
-const D1 = await ev("({decided:(document.getElementById('auditDecided')||{}).textContent||'',stored:JSON.parse(localStorage.getItem('p12audit_decisions_v1')||'{}'),on:(document.querySelector('.audit-item .audit-btn.on')||{}).textContent||''})");
-let okDec = D1.decided.includes("1/3") && D1.stored[firstId] === "approve" && D1.on === "采纳建议";
-await ev("document.querySelector('.audit-item .audit-btn[data-dec=\"reject\"]').click(); true"); await sleep(300);
-const D2 = await ev("JSON.parse(localStorage.getItem('p12audit_decisions_v1')||'{}')"); okDec = okDec && D2[firstId] === "reject";
-await ev("window.__p24blob=null;window.__p24orig=URL.createObjectURL;URL.createObjectURL=function(b){window.__p24blob=b;return window.__p24orig.call(URL,b);};document.getElementById('auditExportJson').click();true"); await sleep(400);
-const EXP = await ev("(async function(){try{var b=window.__p24blob; if(!b)return {err:'no blob'}; var j=JSON.parse(await b.text()); return {n:j.decisions.length,first:j.decisions.filter(function(x){return x.id==='"+firstId+"';})[0],summary:j.summary.pending};}catch(e){return {err:String(e)};}})()");
-okDec = okDec && EXP.n === 3 && EXP.first && EXP.first.decision === "reject" && EXP.summary === 3;
-check("P24 决定交互：采纳→保持原样 写入 localStorage；导出 JSON 含 3 条待复核决定", okDec, JSON.stringify({ D1: { decided: D1.decided, on: D1.on }, D2: D2[firstId], EXP: EXP }).slice(0, 450));
-await ev("document.getElementById('auditClear').click(); true"); await sleep(350);
-const D3 = await ev("({store:localStorage.getItem('p12audit_decisions_v1'),decided:(document.getElementById('auditDecided')||{}).textContent||''})");
-check("P24 清除本机决定：localStorage 清空、已决定 0/3", !D3.store && D3.decided.includes("0/3"), JSON.stringify(D3));
-// RU / EN 无中文残留
-ok = await open("ru", "r"); const RT = await reviewText(); const RTitle = await ev("(document.getElementById('auditReviewTitle')||{}).textContent||''");
-check("P24 俄语审核区：标题/按钮俄语、正文无中文残留；已复核统计俄语", ok && RTitle === "Ручная проверка · события" && RT.includes("Проверено вручную") && RT.includes("Принять совет") && RT.includes("Ждут проверки") && RT.includes("Убрано из событий") && cjkCount(RT) === 0, JSON.stringify({ title: RTitle, cjk: cjkCount(RT), head: RT.slice(0, 150) }));
-ok = await open("en", "e"); const ET = await reviewText(); const ETitle = await ev("(document.getElementById('auditReviewTitle')||{}).textContent||''");
-check("P24 英语审核区：Manual review · events、英文按钮、无中文残留", ok && ETitle === "Manual review · events" && ET.includes("Reviewed") && ET.includes("Accept suggestion") && ET.includes("Pending review") && ET.includes("Removed from events") && cjkCount(ET) === 0, JSON.stringify({ title: ETitle, cjk: cjkCount(ET), head: ET.slice(0, 150) }));
-// 390 mobile zh
+const RT = await (async () => { const ok = await open("ru", "r"); const r = await ev("(function(){var b=document.getElementById('auditReviewBody');return {t:(document.getElementById('auditReviewTitle')||{}).textContent||'',body:b?b.innerText:'',all:b?b.textContent:''};})()"); return { ok, t: r.t, body: r.body, all: r.all }; })();
+check("P24/P34 俄语审核区：标题/统计/已复核表俄语、无中文残留", RT.ok && RT.t === "Ручная проверка · события" && RT.body.includes("Проверено вручную") && RT.body.includes("28 принято") && RT.all.includes("Поля применены") && RT.all.includes("Проверенные записи") && cjkCount(RT.body) === 0, JSON.stringify({ title: RT.t, cjk: cjkCount(RT.body), head: RT.body.slice(0, 150) }));
+const ET = await (async () => { const ok = await open("en", "e"); const r = await ev("(function(){var b=document.getElementById('auditReviewBody');return {t:(document.getElementById('auditReviewTitle')||{}).textContent||'',body:b?b.innerText:'',all:b?b.textContent:''};})()"); return { ok, t: r.t, body: r.body, all: r.all }; })();
+check("P24/P34 英语审核区：Manual review · events、28 accepted 英文、无中文残留", ET.ok && ET.t === "Manual review · events" && ET.body.includes("Reviewed") && ET.body.includes("28 accepted") && ET.all.includes("Fields applied") && ET.all.includes("Reviewed record") && cjkCount(ET.body) === 0, JSON.stringify({ title: ET.t, cjk: cjkCount(ET.body), head: ET.body.slice(0, 150) }));
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
-ok = await open("zh", "m"); await sleep(700);
-const M = await ev("({iw:innerWidth,docW:document.documentElement.scrollWidth,items:document.querySelectorAll('.audit-item').length,title:(document.getElementById('auditReviewTitle')||{}).textContent||''})");
-check("P24 390 手机：审核区可用（3 待复核）、无页面横向溢出", ok && M.iw === 390 && M.docW <= 390 && M.items === 3 && M.title === "人工审核 · 活动", JSON.stringify(M));
+const M = await (async () => { const ok = await open("zh", "m"); await sleep(500); return { ok, ...(await ev("({iw:innerWidth,docW:document.documentElement.scrollWidth,items:document.querySelectorAll('.audit-item').length,resolvedRows:document.querySelectorAll('tr[data-audit-resolved]').length,title:(document.getElementById('auditReviewTitle')||{}).textContent||''})")) }; })();
+check("P24/P34 390 手机：审核区 0 待定 / 39 已复核，无页面横向溢出", M.ok && M.iw === 390 && M.docW <= 390 && M.items === 0 && M.resolvedRows === 39 && M.title === "人工审核 · 活动", JSON.stringify(M));
 await ev("(function(){var t=document.getElementById('auditReviewTitle');if(t)t.scrollIntoView({block:'start'});window.scrollBy(0,-8);return true;})()"); await sleep(400); await shot("p24_review_zh_390.png");
-check("P24 全程无 JS 异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));
+check("P24/P34 全程无 JS 异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));
 const passed = results.filter(r => r.ok).length; console.log(`\n==== ${passed}/${results.length} 通过 ====`); if (passed !== results.length) process.exit(1); ws.close(); process.exit(0);

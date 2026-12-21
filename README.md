@@ -14,7 +14,7 @@
 - ✅ 生成的网页是纯静态单文件，可以直接发布到公网（见 [发布到公网.md](发布到公网.md)）
 - ✅ 内置回归测试与 GitHub Actions 自动抓取发布；**38 个来源全部可抓**，个别站点对云端 IP 不友好时自动切换 Ticketpro 场馆页兜底
 
-> 当前线上版本：https://byhd1.github.io/e/（623 场活动 / 17 条人工复核法规路况 + 1 条 trusted 自动路况 / 38 个来源，地址覆盖约 97%）
+> 当前线上版本：https://byhd1.github.io/e/（597 场活动 / 17 条人工复核法规路况 + 1 条 trusted 自动路况 / 38 个来源，地址覆盖约 97.5%；2026-12-21 人工审核导出已全部执行）
 
 ### 最新：P11 六州首府「真实最著名建筑」白模（2026-12-19）
 
@@ -231,6 +231,20 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P34 执行 2026-12-21 人工审核导出：3 条待定全部采纳（2026-12-21）
+
+- 用户导出 `byevents-audit-review-2026-12-21.json`（复制为 `p34_audit/decisions_export_2026-12-21.json`）：`decisions` 3 条（`03441…` duplicate、`34524…` conflict、`7e54…` lowconf）**全部 approve**，与 `docs/audit-review.json` 的 `pending` 逐 ID/字段/建议值一致。
+- 合并结果 `src/audit_decisions.json`：28 approve / 11 reject / 0 undecided / 0 hold；`unresolved_ids=[]`；`approved_overrides` 19 个活动 / 24 字段；`hidden_ids` 仍 7 条。
+  - `03441…`：标题 → `Рождественская ярмарка «Каляды над Дзвиной»`（中文「圣诞集市“卡利亚德在德维纳河畔”」），开放时间 → `Пн–Пт 16:00–21:00 · Сб–Вс 12:00–22:00`；
+  - `34524…`：分类 `concert` → **`quiz`**（中文「问答」）；
+  - `7e54…`：city 保持 `Лида`（建议值相同 noop），venue → `оздоровительный лагерь «Берёзка», д. Белогруда, Лидский р-н`。
+- `python run.py build`（DeepSeek 0 字符，缓存 65,993；界面 71 语种）→ **597 活动**（跨日自然到期 26 条，非决定造成）；免费/收费/未标注 = **19 / 565 / 13**；`data.json` 2,963,753 B、`events.csv` 247,730 B、`site/index.html` 4,114,936 B。
+- `python run.py quality`（updated `2026-12-21T12:50:56Z`）：时间 422/597（70.7%）、票价 397/597（66.5%）、场馆 578/597（96.8%）、地址 582/597（97.5%）、城市 597/597；来源 37/38 健康（`mdrama-by` 远端断连，同前）；LLM 今日额外成本 0。
+- 审核区（同步 `docs/audit-review.json`）：630 已审核 / **39 已复核（28 采纳 · 11 保持）** / **0 待定** / 7 已移出；自动应用仍 36 活动 / 59 字段；`decision_applied_events` 19；三条新采纳进入「已复核记录」（三语字段/标题本地化），待定区为空。
+- 测试：`unit_all` **rc 0**（`p34_audit/unit_all.log`）；`tests/test_p22.py`、`tests/test_p27.py` 按 597 与已移出样本更新，新增 3 条已应用值断言；`tests/test_classify.py` 全过。owner/公开站 CDP：**P18 13/13、P24 7/7、P25 3/3、P26 6/6、P27 4/4、P31 17/17、P32 24/24**（脚本已适配 5 个 Abacus `/get`、0 待定、39 已复核、0/39 计数；截图 `p12_audit/shots/p24_review_zh_1280.png`、`p24_review_zh_390.png`、`p26_review_zh_1280.png`、`p26_review_en_1280.png`、`p26_review_ru_1280.png`、`p26_review_zh_390.png`）。
+- 边界说明：`03441` 与 `ad7126` 同 URL/同日的两个条目现在都使用新标题，两条均仍在列表，未做额外去重；`03441` 与 `ad7126` 已复核行中都显示已应用字段。`03441` 的开放时间三语、`34524` 的 `quiz` 与 `7e54` 的新 venue 由构建时已有翻译/分类映射生成。
+- 文件：`src/audit_decisions.json`、`docs/audit-review.json`、`docs/index.html`、`docs/data.json`、`docs/events.csv`、`docs/quality.json`、测试 7 个、`README.md`；报告 [`p34_audit/P34-report.md`](p34_audit/P34-report.md)；回退 `1329d343a0`。本地上线前备份 `p34_audit/backup/`。未改 `src/audit_overrides.json`、`src/template.html`、owner 看板、`docs/pageviews-history.json`、`docs/ops-costs.json` 与 76 语种数据。
 
 ### P33 统计采集口径修正：页面打开（PV）新口径 + 旧会话存档（2026-12-21）
 

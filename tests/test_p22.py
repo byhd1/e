@@ -39,15 +39,15 @@ def test_p22_overrides_and_built_site():
     assert apply_overrides([{"id": "none"}]) == 0
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 623
+    assert len(ev) == 597
     by = {e["id"]: e for e in ev}
     # 关键修正示例
     x = by["52f853e465ebf2883a1d"]
     assert x["t"] == "В Художественном музее покажут новогодние игрушки и открытки из прошлого века"
     assert not x["f"] and x["p"] == ""           # 仅开幕日条件免费 → 不标全局免费（P22 审核）
-    x = by["f613ccc9bdf486c2cf04"]
-    assert x["d"] == "2027-01-07" and x["sd"] == "2027-01-07" and x["e"] == "2027-01-07"
-    assert x["oh"] == "10:00–19:00" and "взрослый" in x["p"] and "25 BYN" in x["p"]
+    # P34：f613…、3d3c…、9162… 已随 12-21 跨日/合并移出当前 597 条列表
+    for gone in ("f613ccc9bdf486c2cf04", "3d3cd7eebf46fb374018", "916254e419a0c4099660"):
+        assert gone not in by, gone
     x = by["33acedc96401b9f0fb24"]
     assert x["t"] == "Гарри Поттер в Доме Кино" and x["sd"] == "2026-11-19" and x["e"] == "2027-01-13" and x["p"] == "от 10 до 15 BYN"
     x = by["f91c88148c3039939adb"]; assert x["v"] == "сквер «Манифест»"
@@ -57,8 +57,6 @@ def test_p22_overrides_and_built_site():
     assert by["32f4366b3d0951dd602e"]["cat"] == "concert"
     assert by["9d3788d2351e8491cf82"]["cat"] == "show" and by["880ea79dce53a70e8c1d"]["cat"] == "show"
     assert by["f2a7ab964e8bf9ca6fda"]["tm"] == "17:30" and by["3338908c7d847ae282d4"]["tm"] == "17:30"
-    assert by["3d3cd7eebf46fb374018"]["sd"] == "2026-12-19" and by["3d3cd7eebf46fb374018"]["e"] == "2026-12-20"
-    assert by["916254e419a0c4099660"]["cat"] == "festival" and by["916254e419a0c4099660"]["v"] == "Театральный сквер"
     assert "Ежедневно 08:00–20:00" in by["f3114fd6fb1c211ac5e9"]["oh"]
     assert "Ежедневно 12:00–22:00" in by["573b869f9a8c3f865b59"]["oh"]
     assert by["17fd866d81e709e6e8b6"]["sd"] == "2026-12-19" and by["17fd866d81e709e6e8b6"]["e"] == "2027-01-18"

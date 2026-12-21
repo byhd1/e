@@ -43,7 +43,7 @@ reqs = [];
 await ev("document.getElementById('gateKey').value=" + JSON.stringify(ACC.key) + "; document.getElementById('gateBtn').click(); true"); await sleep(1900); await waitDash(); await sleep(500);
 let R = await geo();
 check("P18 俄语看板：RU 激活、标题/成本/预算/质量/地理均为俄语、无中文残留", R.lang === "ru" && R.title === "Статистика просмотров · Панель владельца" && R.h1 === "Просмотры страниц" && R.cost === "Расходы на работу сайта (ежедневные)" && R.btop.indexOf("Бюджет на сегодня") === 0 && R.llm.indexOf("Сегодня:") === 0 && R.left.length === 0 && R.attrs.length === 0 && R.sw[0].indexOf("RU:on") === 0, JSON.stringify({ left: R.left, attrs: R.attrs, sw: R.sw, h1: R.h1, cost: R.cost }));
-check("P18 俄语看板仍 4 个 Abacus /get、0 /hit，页面 390 前 1280 无横向溢出", abGet() === 4 && abHit() === 0 && R.docW <= R.iw + 1, `get=${abGet()} hit=${abHit()} docW=${R.docW}`);
+check("P18/P33 俄语看板 5 个 Abacus /get（新增今日页面打开）、0 /hit，页面 390 前 1280 无横向溢出", abGet() === 5 && abHit() === 0 && R.docW <= R.iw + 1, `get=${abGet()} hit=${abHit()} docW=${R.docW}`);
 await ev("document.getElementById('qualityTitle').scrollIntoView({block:'start'}); true"); await sleep(350); await shot("p18_ru_1280.png");
 // switch to EN via button
 await ev("document.querySelector('#langSw button[data-lang=en]').click(); true"); await sleep(1900); await waitDash(); await sleep(500);
