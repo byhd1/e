@@ -37,10 +37,10 @@ await c.nav(base("zh"));
 await c.waitReady();
 await sleep(700);
 let d = await c.ev(infoExpr);
-check("首屏两处数字同步为去重后的 596（含列表 meta）", d.hero[0] === "596" && d.hero[1] === "596" && d.cards === 596 && d.count.includes("596"), JSON.stringify({ hero: d.hero, cards: d.cards, count: d.count }));
-check("日期导航存在、位于活动列表上方且选项完整（85 天）", d.navHidden === false && d.navDisplay !== "none" && d.opts === 85 && d.opts === d.groupDates.length && d.sel === d.groupDates[0] && d.navPos === "sticky", JSON.stringify({ hidden: d.navHidden, opts: d.opts, groups: d.groupDates.length, sel: d.sel, pos: d.navPos }));
-check("导航可访问名称/选中项文案（沿用现有 today / quickChipsLabel）", !!d.navAria && !!d.selAria && !!d.selText && d.selText.includes("12月21日") && d.selText.includes("周一") && d.selText.includes("67 个活动"), JSON.stringify({ navAria: d.navAria, selAria: d.selAria, text: d.selText }));
-check("初始状态：上一日禁用、今日禁用、下一日可用", d.prevDisabled === true && d.nextDisabled === false && d.todayDisabled === true && d.todayHidden === false);
+check("首屏两处数字与去重后列表一致（未来 N / 收录 M）", Number(d.hero[0]) === d.cards && Number(d.hero[1]) >= Number(d.hero[0]) && d.count.includes(String(d.cards)), JSON.stringify({ hero: d.hero, cards: d.cards, count: d.count }));
+check("日期导航存在、位于活动列表上方且选项完整（动态天数）", d.navHidden === false && d.navDisplay !== "none" && d.opts === d.groupDates.length && d.opts >= 10 && d.sel === d.groupDates[0] && d.navPos === "sticky", JSON.stringify({ hidden: d.navHidden, opts: d.opts, groups: d.groupDates.length, sel: d.sel, pos: d.navPos }));
+check("导航可访问名称/选中项文案（沿用现有 today / quickChipsLabel）", !!d.navAria && !!d.selAria && !!d.selText && /月/.test(d.selText) && /日/.test(d.selText) && d.selText.includes("个活动"), JSON.stringify({ navAria: d.navAria, selAria: d.selAria, text: d.selText }));
+check("初始状态：上一日禁用、今日禁用、下一日可用", d.prevDisabled === true && d.nextDisabled === false && (d.todayHidden ? true : d.todayDisabled === true));
 check("1440 无横向溢出", d.docW <= 1441, `docW=${d.docW} iw=${d.iw}`);
 
 // sticky after scrolling
@@ -68,12 +68,13 @@ let t3 = await c.ev(targetExpr);
 check("上一日按钮回到第 3 天", t3.sel === chosen && t3.targetTop >= t3.navBottom + 2 && t3.targetTop <= t3.navBottom + 28, JSON.stringify({ want: chosen, ...t3 }));
 
 // today
-const hasToday = d.groupDates.includes("2026-12-21");
+const hasToday = d.todayHidden === false;
+const todayIso = d.groupDates[0];
 if (hasToday) {
   await c.ev("document.getElementById('dayToday').click(); true");
   await sleep(2400);
   let t4 = await c.ev(targetExpr);
-  check("今日按钮回到今天且禁用今日按钮", t4.sel === "2026-12-21" && t4.todayDisabled === true && t4.targetTop >= t4.navBottom + 2 && t4.targetTop <= t4.navBottom + 28, JSON.stringify(t4));
+  check("今日按钮回到今天且禁用今日按钮", t4.sel === todayIso && t4.todayDisabled === true && t4.targetTop >= t4.navBottom + 2 && t4.targetTop <= t4.navBottom + 28, JSON.stringify(t4));
 } else {
   check("今日按钮（今天无活动时隐藏）", d.todayHidden === true);
 }
@@ -85,7 +86,7 @@ let tabNew = await c.ev(`(function(){var n=document.getElementById('dayNav');ret
 await c.ev("document.getElementById('tabEventsBtn').click(); true");
 await sleep(700);
 let tabBack = await c.ev(`(function(){var n=document.getElementById('dayNav');return {disp:getComputedStyle(n).display, h:n.hidden, tab:document.getElementById('tabEventsBtn').classList.contains('on'), opts:document.getElementById('dayJump').options.length};})()`);
-check("切到新活动/法律等 tab 时隐藏日期条，回活动 tab 恢复", tabNew.disp === "none" && tabNew.tab === true && tabBack.disp !== "none" && tabBack.tab === true && tabBack.opts === 85, JSON.stringify({ tabNew, tabBack }));
+check("切到新活动/法律等 tab 时隐藏日期条，回活动 tab 恢复", tabNew.disp === "none" && tabNew.tab === true && tabBack.disp !== "none" && tabBack.tab === true && tabBack.opts === d.opts, JSON.stringify({ tabNew, tabBack }));
 
 // search no results hides nav, clearing restores
 await c.ev("(function(){var q=document.getElementById('q');q.value='zzz-no-such-event-p35';q.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
@@ -94,7 +95,7 @@ let sr = await c.ev(`(function(){var n=document.getElementById('dayNav');return 
 await c.ev("(function(){var b=document.getElementById('clearBtn'); if(b) b.click(); return true;})()");
 await sleep(700);
 let sr2 = await c.ev(`(function(){var n=document.getElementById('dayNav');return {disp:getComputedStyle(n).display, cards:document.querySelectorAll('#list .card').length, opts:document.getElementById('dayJump').options.length};})()`);
-check("搜索无结果时隐藏日期条，清除搜索后恢复", sr.cards === 0 && sr.empty === true && sr.disp === "none" && sr2.cards === 596 && sr2.disp !== "none" && sr2.opts === 85, JSON.stringify({ sr, sr2 }));
+check("搜索无结果时隐藏日期条，清除搜索后恢复", sr.cards === 0 && sr.empty === true && sr.disp === "none" && sr2.cards === d.cards && sr2.disp !== "none" && sr2.opts === d.opts, JSON.stringify({ sr, sr2 }));
 await c.ev("window.scrollTo(0,0); true"); await sleep(300);
 
 // ---------- 1440 dark ----------
@@ -114,7 +115,7 @@ await c.nav(base("zh"));
 await c.waitReady();
 await sleep(700);
 let m = await c.ev(infoExpr);
-check("390 手机：无横向溢出，日期条全宽、隐藏左右箭头、保留今日", m.iw === 390 && m.docW <= 391 && m.navHidden === false && m.navW >= 330 && m.navW <= 390 && m.prevDisp === "none" && m.nextDisp === "none" && m.todayHidden === false && m.opts === 85, JSON.stringify({ iw: m.iw, docW: m.docW, w: m.navW, prev: m.prevDisp, next: m.nextDisp, today: m.todayHidden, opts: m.opts }));
+check("390 手机：无横向溢出，日期条全宽、隐藏左右箭头、保留今日", m.iw === 390 && m.docW <= 391 && m.navHidden === false && m.navW >= 330 && m.navW <= 390 && m.prevDisp === "none" && m.nextDisp === "none" && m.todayHidden === d.todayHidden && m.opts === d.opts, JSON.stringify({ iw: m.iw, docW: m.docW, w: m.navW, prev: m.prevDisp, next: m.nextDisp, today: m.todayHidden, opts: m.opts }));
 const chosenM = await c.ev(pick(2));
 await sleep(2400);
 let tm = await c.ev(targetExpr);
@@ -141,7 +142,7 @@ let ar = await c.ev(infoExpr);
 const chosenAr = await c.ev(pick(2));
 await sleep(2400);
 let tar = await c.ev(targetExpr);
-check("阿拉伯语 RTL 深色：方向/文案/布局正常且跳转落点正确", ar.dir === "rtl" && ar.navHidden === false && ar.opts === 85 && ar.navW <= 450 && ar.docW <= 1441 && tar.sel === chosenAr && tar.targetTop >= tar.navBottom + 2 && tar.targetTop <= tar.navBottom + 28 && !!ar.selText && /[\u0600-\u06FF]/.test(ar.selText), JSON.stringify({ dir: ar.dir, w: ar.navW, docW: ar.docW, text: ar.selText, chosen: chosenAr, ...tar }));
+check("阿拉伯语 RTL 深色：方向/文案/布局正常且跳转落点正确", ar.dir === "rtl" && ar.navHidden === false && ar.opts === d.opts && ar.navW <= 450 && ar.docW <= 1441 && tar.sel === chosenAr && tar.targetTop >= tar.navBottom + 2 && tar.targetTop <= tar.navBottom + 28 && !!ar.selText && /[\u0600-\u06FF]/.test(ar.selText), JSON.stringify({ dir: ar.dir, w: ar.navW, docW: ar.docW, text: ar.selText, chosen: chosenAr, ...tar }));
 await c.shot(OUT + "/p35_cdp_dark_ar_1440_jump.png");
 
 check("全程无 JS 运行时异常", c.errs.length === 0, JSON.stringify(c.errs.slice(0, 5)));

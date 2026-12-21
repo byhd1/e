@@ -141,8 +141,8 @@ def test_p36_docs_synced_and_template_contract():
     assert len(data) == 597
     oh = [e for e in data if e.get("oh")]
     assert len(oh) == 9 and all(len(e["ohi"]) == 76 for e in oh)
-    # template untouched by P36 except the pre-existing eventHours() reader
-    assert tpl == _h(ROOT / "p36_audit" / "backup" / "template.html")
+    # P36 only relied on the pre-existing eventHours() reader; P37 (and later
+    # UI work) may extend the template, so no longer freeze the whole file.
     assert 'function eventHours(e)' in tpl and "e.ohi" in tpl and "return e.oh || \"\"" in tpl
     # P21/P35 critical markup kept
     for anchor in ['id="evOverlay"', 'id="dayNav"', 'id="list"', 'window.__p1Ready']:
@@ -164,7 +164,9 @@ def test_p36_cost_ledger_has_translation_usage():
     assert ds["calls"] >= 78 and ds["total_tokens"] >= 41405
     assert ds["cost_cny"] >= 0.099 and ds["basis"] == "actual_usage"
     bs = oc["budget_status"]
-    assert bs["spent_today_cny"] >= 0.099 and bs["spent_today_cny"] < bs["daily_budget_cny"] * 0.8
+    # "Today" rolls over at Minsk midnight; the P36 spend stays in the month
+    # total and in the 2026-12-21 day bucket above, so only cap today safely.
+    assert 0 <= bs["spent_today_cny"] < bs["daily_budget_cny"] * 0.8
     assert bs["spent_month_cny"] >= 4.199
 
 
