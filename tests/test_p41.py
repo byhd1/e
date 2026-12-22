@@ -143,7 +143,7 @@ def test_p41_built_site_sync():
 
 def test_p41_wiring_docs():
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p41" in tc and "test_p41.main()" in tc
+    assert '"test_p41"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p41.py" in gs and "tests/_cdp_p41_test.js" in gs
     rd = (ROOT / "README.md").read_text(encoding="utf-8")

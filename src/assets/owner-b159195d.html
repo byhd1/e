@@ -64,6 +64,7 @@ table{width:100%;border-collapse:collapse;margin-top:9px;font-size:12px}th{text-
 .daily-table .today-row .dow{color:#c08b5c}
 .daily-table .pvcell b{font-weight:800;color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums}
 .daily-table .today-row .pvcell b{color:#b5652f}
+.daily-table .oldnote{display:block;font-size:9.2px;line-height:1.25;color:#98a1af;font-weight:600;white-space:nowrap;margin-top:1px}
 .daily-table .pbar{display:inline-block;vertical-align:middle;width:64px;height:5px;margin-left:8px;border-radius:999px;background:#eef0f3;overflow:hidden}
 .daily-table .pbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#aebeed,#dfe7fb)}
 .daily-table .pbar i.todaybar{background:linear-gradient(90deg,#e3a064,#dd8a4e)}
@@ -217,7 +218,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
           <tbody id="dailyBody"></tbody>
         </table>
       </div>
-      <p class="small" id="dailyNote">口径：页面打开（PV）为每次可见页面加载计 1 次（含刷新、新标签；隐藏加载/预加载不计，爬虫与自动化不计）；访客（UV）为同一浏览器同日去重（近似）。页面打开自 2026-12-21 起统计；更早日期仅有旧会话口径，仍保留在归档 JSON 与 CSV 中。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。</p>
+      <p class="small" id="dailyNote">口径：页面打开（PV）为每次可见页面加载计 1 次（含刷新、新标签；隐藏加载/预加载不计，爬虫与自动化不计）；访客（UV）为同一浏览器同日去重（近似）。页面打开自 2026-12-21 起统计；更早日期没有页面打开数据：表中 PV 显示为 —，并列出旧会话数（旧口径），访客数（UV）与旧会话数仍按日展示并保留在归档 JSON 与 CSV 中。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。</p>
     </section>
 
     <section class="panel" aria-labelledby="geoTitle">
@@ -717,6 +718,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     "页面打开（PV）": ["Открытия страниц (PV)", "Page opens (PV)"],
     "打开/访客": ["Откр./посет.", "Opens/visitor"],
     "口径：页面打开（PV）为每次可见页面加载计 1 次（含刷新、新标签；隐藏加载/预加载不计，爬虫与自动化不计）；访客（UV）为同一浏览器同日去重（近似）。页面打开自 2026-12-21 起统计；更早日期仅有旧会话口径，仍保留在归档 JSON 与 CSV 中。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。": ["Методика: открытие страницы (PV) = 1 за каждую видимую загрузку (включая обновление и новую вкладку; фоновые/предзагрузка, краулеры и автоматизация не считаются); посетители (UV) — уникальные браузеры за день (приближённо). Открытия страниц считаются с 2026-12-21; за более ранние даты есть только старая метрика сессий, она сохранена в архивном JSON и CSV. Сегодня показываются онлайн-значения, история — из почасового архива; дневные записи не удаляются автоматически.", "Method: a page open (PV) = 1 per visible page load (including reloads and new tabs; hidden loads/prerender, crawlers and automation not counted); visitors (UV) — unique browsers per day (approx.). Page opens are counted from 2026-12-21; earlier dates only have the legacy session metric, kept in the archive JSON and CSV. Today shows live values first, history comes from the hourly archive; daily records are never auto-deleted."],
+    "口径：页面打开（PV）为每次可见页面加载计 1 次（含刷新、新标签；隐藏加载/预加载不计，爬虫与自动化不计）；访客（UV）为同一浏览器同日去重（近似）。页面打开自 2026-12-21 起统计；更早日期没有页面打开数据：表中 PV 显示为 —，并列出旧会话数（旧口径），访客数（UV）与旧会话数仍按日展示并保留在归档 JSON 与 CSV 中。今日优先显示实时读数，历史来自每小时归档；逐日记录不自动删除。": ["Методика: открытие страницы (PV) = 1 за каждую видимую загрузку (включая обновление и новую вкладку; фоновые/предзагрузка, краулеры и автоматизация не считаются); посетители (UV) — уникальные браузеры за день (приближённо). Открытия страниц считаются с 2026-12-21; за более ранние даты данных об открытиях нет: в таблице PV —, а старые сессии показаны отдельно; посетители (UV) и старые сессии по-прежнему показаны по дням и сохранены в архивном JSON и CSV. Сегодня показываются онлайн-значения, история — из почасового архива; дневные записи не удаляются автоматически.", "Method: a page open (PV) = 1 per visible page load (including reloads and new tabs; hidden loads/prerender, crawlers and automation not counted); visitors (UV) — unique browsers per day (approx.). Page opens are counted from 2026-12-21; earlier dates have no page-open data: the table shows PV as — and lists legacy sessions separately; visitors (UV) and legacy sessions are still shown per day and kept in the archive JSON and CSV. Today shows live values first, history comes from the hourly archive; daily records are never auto-deleted."],
     "按明斯克月份汇总 · 浏览=页面打开（自 2026-12-21 起） · 访客=每日访客之和（约数）": ["Сводка по месяцам Минска · просмотры=открытия страниц (с 2026-12-21) · посетители=сумма дневных посетителей (прибл.)", "Grouped by Minsk month · views=page opens (since 2026-12-21) · visitors=sum of daily visitors (approx.)"]
   };
   Object.keys(EX2).forEach(function(k){
@@ -763,6 +765,7 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if ((m = k.match(/^州内 (\d+) 次活动浏览$/))) return isRu ? ("Просмотров событий в области: " + m[1]) : ("Event views in region: " + m[1]);
     if ((m = k.match(/^(\d+) 天$/))) return m[1] + (isRu ? " дн." : " days");
     if ((m = k.match(/^(\d+) 天有记录$/))) return m[1] + (isRu ? " дн. с записями" : " days recorded");
+    if ((m = k.match(/^旧会话 (\d+)$/))) return isRu ? ("Старые сессии: " + m[1]) : ("Legacy sessions: " + m[1]);
     if ((m = k.match(/^(\d+) 条$/))) return m[1] + (isRu ? " шт." : " items");
     if ((m = k.match(/^(\d+) 分 · (\d+) 次$/))) return m[1] + (isRu ? " мин · " + m[2] + " раз" : " min · " + m[2] + " runs");
     if ((m = k.match(/^12\/20 今天$/))) return "12/20 " + (isRu ? "сегодня" : "today");
@@ -1150,8 +1153,28 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tr.appendChild(d); tb.appendChild(tr);
     });
   }
+  function dailyHistory(){
+    // P49：逐日表显示全部归档天。12-21 起有页面打开（PV=views）；更早的日期没有 PV 数据，
+    // 但仍展示访客（UV）与旧会话数（legacy sessions，旧口径），并保留在归档/CSV 中。
+    var a = state.archive || {}, since = a.views_since || VIEWS_SINCE, by = {};
+    function add(d){
+      if (!d || !d.date) return;
+      var hasV = d.date >= since && typeof d.views === "number";
+      by[d.date] = { date: d.date, pv: hasV ? (Number(d.views) || 0) : null, legacy: Number(d.pv) || 0, uv: Number(d.uv) || 0 };
+    }
+    if (a.days && a.days.length) a.days.forEach(add);
+    else (state.days || []).forEach(add);
+    var live = state.live || {}, today = todayStr();
+    if (live.viewsToday != null || live.uvToday != null || live.pvToday != null) {
+      var h = by[today] || { date: today, pv: null, legacy: 0, uv: 0 };
+      if (live.viewsToday != null) h.pv = Number(live.viewsToday) || 0;
+      if (live.uvToday != null) h.uv = Number(live.uvToday) || 0;
+      by[today] = h;
+    }
+    return Object.keys(by).sort().map(function(k){ return by[k]; });
+  }
   function dailyRows(){
-    var days = (state.days || []).slice().sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+    var days = dailyHistory();
     var r = state.dailyRange || "all";
     var rows = (r === "all") ? days : days.slice(-(Number(r) || 30));
     return { all: days, rows: rows };
@@ -1164,16 +1187,18 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       btns[k].classList.toggle("on", on); btns[k].setAttribute("aria-pressed", on ? "true" : "false");
     }
     var pick = dailyRows(), all = pick.all, rows = pick.rows;
+    var pvRows = rows.filter(function(d){ return d.pv != null; });
     var sumPv = 0, sumUv = 0, peak = { pv: 0, date: "" };
-    rows.forEach(function(d){
-      var pv = Number(d.pv) || 0, uv = Number(d.uv) || 0;
-      sumPv += pv; sumUv += uv;
+    rows.forEach(function(d){ sumUv += Number(d.uv) || 0; });
+    pvRows.forEach(function(d){
+      var pv = Number(d.pv) || 0;
+      sumPv += pv;
       if (!peak.date || pv > peak.pv) { peak.pv = pv; peak.date = d.date; }
     });
-    $("dailyPvSum").textContent = rows.length ? fmtNum(sumPv) : "—";
-    $("dailyAvg").textContent = rows.length ? (sumPv / rows.length).toFixed(1) : "—";
-    $("dailyPeak").textContent = rows.length ? fmtNum(peak.pv) : "—";
-    $("dailyPeakDate").textContent = rows.length ? peak.date : "—";
+    $("dailyPvSum").textContent = pvRows.length ? fmtNum(sumPv) : "—";
+    $("dailyAvg").textContent = pvRows.length ? (sumPv / pvRows.length).toFixed(1) : "—";
+    $("dailyPeak").textContent = pvRows.length ? fmtNum(peak.pv) : "—";
+    $("dailyPeakDate").textContent = pvRows.length ? peak.date : "—";
     $("dailyUvSum").textContent = rows.length ? fmtNum(sumUv) : "—";
     $("dailyRangeNote").textContent = rows.length ? rows.length + " 天有记录" : "";
     var a = state.archive;
@@ -1184,10 +1209,10 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       td0.colSpan = 5; td0.className = "daily-empty"; td0.textContent = "暂无每日归档数据"; tr0.appendChild(td0); tb.appendChild(tr0); return;
     }
     var prevPv = {};
-    for (var i = 1; i < all.length; i++) prevPv[all[i].date] = Number(all[i - 1].pv) || 0;
+    for (var i = 1; i < all.length; i++) if (all[i].pv != null && all[i - 1].pv != null) prevPv[all[i].date] = Number(all[i - 1].pv) || 0;
     var maxPv = peak.pv > 0 ? peak.pv : 1;
     for (var j = rows.length - 1; j >= 0; j--) {
-      var d = rows[j], pv = Number(d.pv) || 0, uv = Number(d.uv) || 0;
+      var d = rows[j], hasV = d.pv != null, pv = hasV ? (Number(d.pv) || 0) : 0, uv = Number(d.uv) || 0;
       var isToday = d.date === todayStr();
       var tr = document.createElement("tr"); if (isToday) tr.className = "today-row";
       var td = document.createElement("td"); td.className = "dname";
@@ -1197,17 +1222,19 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
       if (isToday) { var em = document.createElement("em"); em.textContent = TODAY_WORD; td.appendChild(em); }
       tr.appendChild(td);
       var tdp = document.createElement("td"); tdp.className = "pvcell";
-      var pb = document.createElement("b"); pb.textContent = fmtNum(pv); tdp.appendChild(pb);
-      if (pv > 0) {
+      var pb = document.createElement("b"); pb.textContent = hasV ? fmtNum(pv) : "—"; tdp.appendChild(pb);
+      if (hasV && pv > 0) {
         var bar = document.createElement("span"); bar.className = "pbar";
         var fill = document.createElement("i"); fill.style.width = Math.max(4, Math.round(pv / maxPv * 100)) + "%";
         if (isToday) fill.className = "todaybar";
         bar.appendChild(fill); tdp.appendChild(bar);
+      } else if (!hasV && d.legacy > 0) {
+        var oldn = document.createElement("span"); oldn.className = "oldnote"; oldn.textContent = "旧会话 " + fmtNum(d.legacy); tdp.appendChild(oldn);
       }
       tr.appendChild(tdp);
       var tdu = document.createElement("td"); tdu.className = "uvcell"; tdu.textContent = fmtNum(uv); tr.appendChild(tdu);
-      var tdr = document.createElement("td"); tdr.className = "ratiocell"; tdr.textContent = uv ? (pv / uv).toFixed(1) + "×" : "—"; tr.appendChild(tdr);
-      var tdd = document.createElement("td"); var dlt = Object.prototype.hasOwnProperty.call(prevPv, d.date) ? pv - prevPv[d.date] : null;
+      var tdr = document.createElement("td"); tdr.className = "ratiocell"; tdr.textContent = (hasV && uv) ? (pv / uv).toFixed(1) + "×" : "—"; tr.appendChild(tdr);
+      var tdd = document.createElement("td"); var dlt = (hasV && Object.prototype.hasOwnProperty.call(prevPv, d.date)) ? pv - prevPv[d.date] : null;
       var sp = document.createElement("span");
       if (dlt == null) { sp.className = "delta flat"; sp.textContent = "—"; }
       else if (dlt > 0) { sp.className = "delta up"; sp.textContent = "▲ +" + fmtNum(dlt); }

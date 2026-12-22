@@ -35,6 +35,7 @@ START = "2026-12-19"
 TZ = timezone(timedelta(hours=3))  # 明斯克 UTC+3（无夏令时）
 SCHEMA = 1
 VIEWS_START = "2026-12-21"  # P33：页面打开（新口径 v2-pv-YYYY-MM-DD）从该日起采集
+REFRESH_DAYS = 7  # P49：近 7 天每次都重新读取（Abacus 日计数在跨日后仍可能继续累计，如 12-21 的访客/页面打开）
 METRICS_VERSION = 2
 RETENTION = "indefinite; no automatic pruning; >= 1 year (full history kept in Git too)"
 
@@ -248,7 +249,8 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
 
     - 保留所有旧 days / snapshots（无裁剪）。
     - 每次补齐缺失日期（最多 max_fetch_days 天/次；未来运行继续补）。
-    - 今天/昨天总是刷新（捕获今天最终值）；其它已存在日期不改。
+    - 最近 REFRESH_DAYS 天（含今天/昨天）每次都重新读取，捕获跨日后才稳定的最终值；
+      更早的已存在日期不改（P49：此前只刷新 today/yesterday，导致 12-21 停在旧值）。
     - 每次成功运行追加一条快照（UTC 时间戳 + 累计/今日计数）。
     """
     get = fetch or _get
@@ -266,7 +268,8 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
     old_days = {d.get("date"): d for d in a.get("days", []) if isinstance(d, dict) and d.get("date")}
     all_dates = _date_range(started, today)
     yesterday = (datetime.strptime(today, "%Y-%m-%d").date() - timedelta(days=1)).isoformat()
-    need = [d for d in all_dates if d not in old_days or d in (today, yesterday)]
+    recent_from = (datetime.strptime(today, "%Y-%m-%d").date() - timedelta(days=max(1, REFRESH_DAYS) - 1)).isoformat()
+    need = [d for d in all_dates if d not in old_days or d in (today, yesterday) or d >= recent_from]
     need = need[-max_fetch_days:]
     vals: dict[str, dict] = {}
     ok_any = False
@@ -352,7 +355,7 @@ def build_archive(root: Path | None = None, fetch=None, now: datetime | None = N
                 geo_region_paid["other"] = get("g-rp-other")
                 if sleep_s:
                     time.sleep(sleep_s)
-    # merge: 旧日期全部保留；新取到的覆盖同日期（仅 today/yesterday 刷新）
+    # merge: 旧日期全部保留；新取到的覆盖同日期（近 REFRESH_DAYS 天 + 缺失日期刷新）
     for d, rec in vals.items():
         old_days[d] = rec
     days = [old_days[d] for d in sorted(old_days) if d]

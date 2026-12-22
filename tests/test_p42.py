@@ -129,7 +129,7 @@ def test_p42_regression_contracts_updated():
     assert "tripToolsExpand" in p35 and "multiDayGroup" in p35 and "nowOngoing" in p35
     # 测试接线
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p42" in tc and "test_p42.main()" in tc
+    assert '"test_p42"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p42.py" in gs and "tests/_cdp_p42_test.js" in gs
     # 流程/证据文件

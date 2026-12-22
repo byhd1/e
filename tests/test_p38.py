@@ -131,7 +131,7 @@ def test_p38_docs_quality_review_sync():
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p38.py" in gs and "tests/_cdp_p38_test.js" in gs
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p38" in tc and "test_p38.main()" in tc
+    assert '"test_p38"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     rd = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "### P38" in rd and "974a45fde275b29cf64f" in rd
 

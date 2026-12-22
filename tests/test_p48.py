@@ -126,7 +126,7 @@ def test_p48_docs_report_and_wiring():
     assert "p48_audit/P48报告.md" in readme
     assert (ROOT / "p48_audit" / "P48报告.md").exists()
     classify = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p48" in classify and "test_p48.main()" in classify
+    assert '"test_p48"' in classify and "def _run_legacy_tests" in classify and "GITHUB_ACTIONS" in classify
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p48.py" in gs and "tests/_cdp_p48_test.js" in gs
     t = (ROOT / "tests" / "test_p48.py").read_text(encoding="utf-8")

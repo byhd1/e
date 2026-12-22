@@ -113,7 +113,7 @@ def test_p46_built_sync_sizes_and_no_new_keys():
 
 def test_p46_tests_docs_and_wiring():
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p46" in tc and "test_p46.main()" in tc
+    assert '"test_p46"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p46.py" in gs and "tests/_cdp_p46_test.js" in gs
     p43 = (ROOT / "tests" / "test_p43.py").read_text(encoding="utf-8")

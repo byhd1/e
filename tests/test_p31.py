@@ -66,7 +66,11 @@ def test_p31_daily_table_logic_and_csv():
     assert '$("dailyCsvBtn").addEventListener("click", csv);' in s
     # PV 与 UV 同时呈现：PV 数字 + 强度条，UV 独立列，比率与较前日
     assert 'tdp.className = "pvcell"' in s and 'tdu.className = "uvcell"' in s
-    assert 'tdr.textContent = uv ? (pv / uv).toFixed(1) + "×" : "—"' in s
+    assert 'tdr.textContent = (hasV && uv) ? (pv / uv).toFixed(1) + "×" : "—"' in s
+    # P49：全部归档天都进每日历史（旧会话天 PV 显示 —，UV 保留；新口径天照旧）
+    assert "function dailyHistory()" in s and "var days = dailyHistory();" in s
+    assert 'pb.textContent = hasV ? fmtNum(pv) : "—"' in s and "旧会话 " in s
+    assert "pvRows" in s and "legacy" in s
     assert 'className = "delta up"' in s and 'className = "delta down"' in s
     assert "prevPv[all[i].date]" in s and "maxPv" in s
     # 空态、今天徽标、本地化星期

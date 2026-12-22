@@ -149,11 +149,12 @@ def test_p40_built_site_and_cost():
     assert len(ev) == 588, len(ev)
     # 记账：P39 73 + P40 73 calls；今日 ≥0.3208、累计 ≥4.52
     c = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
-    day = c["days"][-1]
-    assert day["date"] == "2026-12-22"
+    day = next(d for d in c["days"] if d["date"] == "2026-12-22")
     assert day["deepseek"]["calls"] >= 146, day["deepseek"]["calls"]
     bs = c["budget_status"]
-    assert bs["today"] == "2026-12-22" and bs["spent_today_cny"] >= 0.3208, bs
+    # P49 后账本跨日（today=账本最新一天）；12-22 的历史调用数保留可查
+    assert bs["today"] == c["days"][-1]["date"] and bs["today"] >= "2026-12-22", bs
+    assert bs["spent_today_cny"] >= 0 and c["totals"]["total_cny"] >= 0.3208, bs
     assert bs["spent_month_cny"] >= 4.52 and c["totals"]["total_cny"] >= 4.52, c["totals"]
     # 体积预算：raw < 4.5MB，gzip < 1.5MB
     data = (SITE / "index.html").read_bytes()
@@ -167,7 +168,7 @@ def test_p40_built_site_and_cost():
 
 def test_p40_wiring_docs():
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p40" in tc and "test_p40.main()" in tc
+    assert '"test_p40"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p40.py" in gs and "tests/_cdp_p40_test.js" in gs
     rd = (ROOT / "README.md").read_text(encoding="utf-8")

@@ -186,7 +186,7 @@ def test_p44_regression_contracts_and_docs():
     p44_cdp = ROOT / "tests" / "_cdp_p44_test.js"
     assert p44_cdp.is_file() and "P44" in p44_cdp.read_text(encoding="utf-8")
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p44" in tc and "test_p44.main()" in tc
+    assert '"test_p44"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p44.py" in gs and "tests/_cdp_p44_test.js" in gs
     for rel in [

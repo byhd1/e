@@ -4,6 +4,12 @@ import fs from "node:fs";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ACC = JSON.parse(fs.readFileSync("p12_audit/owner_access.json", "utf-8"));
 const OWNER = ACC.filename, KEY = ACC.key;
+// 账本逐日增长，年度块断言从 docs/ops-costs.json 动态取值（P49 后已 5 天，跨日还会增加）
+const COST = JSON.parse(fs.readFileSync("docs/ops-costs.json", "utf-8"));
+const NDAYS = COST.days.length;
+const FIRST = COST.days[0].date;
+const LAST = COST.days[NDAYS - 1].date;
+const NMONTHS = new Set(COST.days.map((d) => d.date.slice(0, 7))).size;
 const targets = await (await fetch("http://127.0.0.1:9222/json")).json();
 const page = targets.find((t) => t.type === "page");
 const ws = new WebSocket(page.webSocketDebuggerUrl);
@@ -86,9 +92,9 @@ check("P48 年度块位于成本区之后、人工审核之前", pos.after && po
 check("P48 默认：近 365 天（全部）/ 12 个月 / 4 个 KPI / 开始前月份占位",
   zh.sel === "all" && zh.optN === 13 && zh.monRows === 12 && zh.monNa === 11 && zh.statN === 4 &&
   /年度成本追溯/.test(zh.title || "") && /365 天窗口/.test(zh.hint || "") && /账本始于 2026-12-19/.test(zh.hint || "") &&
-  zh.kpis.length === 4 && zh.kpis.slice(0, 3).every((x) => /¥\d+\.\d\d/.test(x)) && /4 天/.test(zh.kpis[3] || "") && /^2026年12月/.test(zh.firstMon) && /—/.test(zh.lastMon),
+  zh.kpis.length === 4 && zh.kpis.slice(0, 3).every((x) => /¥\d+\.\d\d/.test(x)) && new RegExp(NDAYS + " 天").test(zh.kpis[3] || "") && /^2026年12月/.test(zh.firstMon) && /—/.test(zh.lastMon),
   JSON.stringify({ sel: zh.sel, optN: zh.optN, monRows: zh.monRows, monNa: zh.monNa, statN: zh.statN, title: zh.title, hint: zh.hint, firstMon: zh.firstMon, lastMon: zh.lastMon, kpis: zh.kpis }));
-check("P48 逐日明细默认含 4 天（12-22 首行）", zh.dayRows >= 4 && /^2026-12-22/.test(zh.firstDay || ""), JSON.stringify({ rows: zh.dayRows, first: zh.firstDay }));
+check("P48 逐日明细默认含全部有记录天（最新日首行）", zh.dayRows >= NDAYS && (zh.firstDay || "").startsWith(LAST), JSON.stringify({ rows: zh.dayRows, first: zh.firstDay, want: LAST }));
 
 await ev("(function(){var e=document.getElementById('costYear'); window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top+window.scrollY-18)); return true;})()");
 await sleep(250);
@@ -99,7 +105,7 @@ await ev("(function(){var s=document.getElementById('costYearMonth'); s.value='2
 await sleep(250);
 const dec = await ev(STATE);
 check("P48 选择 2026-12：月行高亮 / KPI 切为所选月份 / 标题与日表更新",
-  dec.sel === "2026-12" && dec.monSel === 1 && /所选月份合计/.test(dec.kpis[0] || "") && /2026年12月 · 每日记录/.test(dec.dayTitle || "") && dec.dayRows >= 4,
+  dec.sel === "2026-12" && dec.monSel === 1 && /所选月份合计/.test(dec.kpis[0] || "") && /2026年12月 · 每日记录/.test(dec.dayTitle || "") && dec.dayRows >= NDAYS,
   JSON.stringify({ sel: dec.sel, on: dec.monSel, title: dec.dayTitle }));
 await shot("p48_cdp_1280_zh_dec.png");
 
@@ -123,9 +129,9 @@ await ev("document.getElementById('costYearCsvBtn').click(); true");
 await sleep(300);
 const csv = await ev("(async function(){var t=window.__p48blob?await window.__p48blob.text():'';var ls=t.replace(/^\\ufeff/,'').trim().split(/\\r?\\n/);return {name:window.__p48name,lines:ls.length,head:ls[0],first:ls[1],last:ls[ls.length-1]};})()");
 const firstDate = (beforeCsv.firstDay || "").split(" ")[0];
-check("P48 近一年 CSV：只导 365 天窗口（表头+4 天）、文件名/表头/顺序正确",
+check("P48 近一年 CSV：只导 365 天窗口（表头+全部窗口天）、文件名/表头/顺序正确",
   csv.lines === beforeCsv.dayRows + 1 && /^byevents-ops-costs-year-\d{4}-\d\d-\d\d\.csv$/.test(csv.name || "") &&
-  /^date,total_cny,deepseek_cny/.test(csv.head || "") && (csv.first || "").startsWith("2026-12-19") && (csv.last || "").startsWith(firstDate),
+  /^date,total_cny,deepseek_cny/.test(csv.head || "") && (csv.first || "").startsWith(FIRST) && (csv.last || "").startsWith(firstDate),
   JSON.stringify({ name: csv.name, lines: csv.lines, first: csv.first, last: csv.last }));
 check("P48 桌面 1280 无横向溢出", zh.docW <= 1281, `docW=${zh.docW}`);
 
@@ -133,7 +139,7 @@ check("P48 桌面 1280 无横向溢出", zh.docW <= 1281, `docW=${zh.docW}`);
 await open("en");
 const en = await ev(STATE);
 check("P48 EN：标题/提示/表头/KPI 本地化且无中文残留",
-  /Annual cost history/.test(en.title || "") && /Last 365 days/.test(en.hint || "") && en.kpis.some((x) => /Months covered: 1/.test(x)) &&
+  /Annual cost history/.test(en.title || "") && /Last 365 days/.test(en.hint || "") && en.kpis.some((x) => new RegExp("Months covered: " + NMONTHS).test(x)) &&
   en.optN === 13 && en.monRows === 12 && !en.linkCJK && !en.hasCJK,
   JSON.stringify({ title: en.title, kpi: en.kpis[3], cjk: en.hasCJK }));
 await ev("(function(){var e=document.getElementById('costYear'); window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top+window.scrollY-18)); return true;})()");
@@ -143,7 +149,7 @@ await sleep(200); await shot("p48_cdp_1280_en.png");
 await open("ru");
 const ru = await ev(STATE);
 check("P48 RU：标题/提示/KPI 本地化且无中文残留",
-  /История расходов за год/.test(ru.title || "") && /Окно 365 дней/.test(ru.hint || "") && ru.kpis.some((x) => /Месяцев с записями: 1/.test(x)) &&
+  /История расходов за год/.test(ru.title || "") && /Окно 365 дней/.test(ru.hint || "") && ru.kpis.some((x) => new RegExp("Месяцев с записями: " + NMONTHS).test(x)) &&
   ru.optN === 13 && ru.monRows === 12 && !ru.linkCJK && !ru.hasCJK,
   JSON.stringify({ title: ru.title, kpi: ru.kpis[3], cjk: ru.hasCJK }));
 await ev("(function(){var e=document.getElementById('costYear'); window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top+window.scrollY-18)); return true;})()");
@@ -163,7 +169,7 @@ await sleep(250); await shot("p48_cdp_390_zh.png");
 await ev("(function(){var s=document.getElementById('costYearMonth'); s.value='2026-12'; s.dispatchEvent(new Event('change',{bubbles:true})); return true;})()");
 await sleep(250);
 const md = await ev(STATE);
-check("P48 390 选月可用且仍无横溢", md.sel === "2026-12" && md.monSel === 1 && md.dayRows >= 4 && md.docW <= 391, JSON.stringify({ sel: md.sel, rows: md.dayRows, docW: md.docW }));
+check("P48 390 选月可用且仍无横溢", md.sel === "2026-12" && md.monSel === 1 && md.dayRows >= NDAYS && md.docW <= 391, JSON.stringify({ sel: md.sel, rows: md.dayRows, docW: md.docW }));
 await ev("(function(){var e=document.getElementById('costYear'); window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top+window.scrollY-12)); return true;})()");
 await sleep(200); await shot("p48_cdp_390_zh_dec.png");
 

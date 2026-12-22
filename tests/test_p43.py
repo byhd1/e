@@ -120,7 +120,7 @@ def test_p43_regression_contracts_and_docs():
     assert "trip-links-wrap" in p40 and "tripLinksWrap" in p40
     # 测试接线
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p43" in tc and "test_p43.main()" in tc
+    assert '"test_p43"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p43.py" in gs and "tests/_cdp_p43_test.js" in gs
     # 流程/证据/文档

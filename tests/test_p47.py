@@ -96,7 +96,7 @@ def test_p47_built_sync_and_size():
 
 def test_p47_updated_p46_contract_and_wiring():
     tc = (ROOT / "tests" / "test_classify.py").read_text(encoding="utf-8")
-    assert "import test_p47" in tc and "test_p47.main()" in tc
+    assert '"test_p47"' in tc and "def _run_legacy_tests" in tc and "GITHUB_ACTIONS" in tc
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")
     assert "tests/test_p47.py" in gs and "tests/_cdp_p47_test.js" in gs
     # P46 回归用例已按 P47 新契约更新（旧“默认展开”断言不能残留）
