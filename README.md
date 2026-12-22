@@ -15,6 +15,7 @@
 - ✅ **「持续进行的多日活动」醒目横幅**：今日日期头下方由灰色小字折叠条改为琥珀色醒目卡片（日历图标 + 「正在进行 / 持续进行的多日活动 / 全天·多日 / N 个活动 / 展开」）；**筛选后 ≤4 条时默认自动展开**，未筛选大量多日活动仍默认收起（整行可点）；位于今日普通活动与多日卡之间，不改数据/不新增翻译 key；详见 P42
 - ✅ **手机端「出行与预订工具」完整卡片**：手机（≤720px）下顶部 11 个出行/天气/汇率/法律等跳转链接不再挤在需要横滑的窄条里而被裁切——改为带票券图标、眉题「出发前先看」、标题「出行与预订工具」和说明的渐变卡片，11 个链接胶囊换行**全部可见**（各自 ≥44px 点按高度）；桌面端保持原内联 2 行；「我的行程」页隐藏本卡（P40 行程工具卡仍在）；非行程标签、深浅色、RTL/76 语种均适配，零新增翻译 key；详见 P43
 - ✅ **手机快捷入口 · 站内悬浮记账卡片 + 主屏快捷方式**：花销记账预算下方新增「手机快捷入口」卡片（仅手机）；弹窗内可开启**底部常驻悬浮记账卡**（显示旅行花销、剩余/超支、强度条、「记一笔」直达金额输入、× 二次确认撤销），或**添加到主屏**（支持 beforeinstallprompt / 手动引导 / 复制 `?p44=budget` 直达链接 / manifest 快捷方式），撤销全部含二次确认并提示手机主屏图标需长按移除；`be_p44_float_v1`/`be_p44_pwa_v1` 本机持久化，EN/AR、深色、RTL 适配；32 条文案 × 76 语种独立翻译；详见 P44
+- ✅ **条件收费持续审核**：每次采集/构建自动检查两类条件收费——①活动存续期间是否既有免费期又有收费期；②入场免费但进入特定场地/房间/项目需收费。规则层 + DeepSeek 复核（按内容哈希缓存，只复核新增/改动活动，独立日预算 ¥2）；命中自动补条件说明，并写入 `docs/price-audit.json` 审核账本；2026-12-22 自检 588 个活动仅「玻璃手镯」1 条，其余无同类；详见 P45
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -240,6 +241,19 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P45 条件收费持续审核：当前自检 + 采集/构建时永久审核（2026-12-22）
+
+- 触发：用户 m11464–m11465 再贴「维捷布斯克玻璃手镯」条件票价截图（P38），要求自检是否还有同类活动，并让采集器以后保持两问审核：①**存续期间是否既有免费期、又有收费期**；②**入场免费，但进入某些特定场地/房间/项目是否收费**。
+- **当前自检结论：588 个活动中仅 `974a45fde275b29cf64f`（玻璃手镯展）有条件票价**（P38 已人工写 `price_note` + 76 语 `pni`；`is_free=1`，其余日期 3–5 BYN）。规则层扫全部 588、DeepSeek 复核全部 19 个含免费信号候选（33 条含历史缓存：19 当前 + 14 首轮探针）；另 18 候选均非条件收费（如 62ca「Моя Беларусь」只有免费停车、Dinamo/Lakeside/Lime 免费滑冰与租借、竞赛/奥林匹克免费参与、集市/展览免费入场等）；17fd 的“1 岁以下/生日免票”属人群类别优惠，按定义不算条件收费。历史库中 `518a4ab953cd888d81d3`（2026-12-02，已过期）「Вход свободный, а участие в мастер-классах — 5 рублей с человека」是第 2 类的真实例子（用于测试），说明规则/模型的判定边界。
+- **规则层** `src/price_conditions.py`（零成本、每次 build 必跑）：`detect(text, price="")` 识别 `period_split`（开场日/首日/其他日、工作日/周末等对比中同时出现免费与收费）与 `partial_paid`（`ADMISSION_FREE_RE` 入场免费 + 含金额/платн/по билетам 且含 `PARTIAL_TERM_RE` 的局部项目句）；只给 `price_note`（≤240 字原文证据）、`price_condition`、`price_condition_evidence`、`price_condition_source=rule`，**不改 is_free/price**；保留 P10 的 `classify_price` 旧契约（如「Вход свободный + мастер-класс 5 рублей」仍算免费；原 `бесплатно` 被 `платн` 误匹配的 bug 已修正）。
+- **LLM 复核层** `src/price_audit.py`：每次 build 在 `pipeline.build` 展示覆盖/隐藏之后、`build_site.render` 之前调用 `price_audit.run(events)`，只对「描述 ≥30 字且含免费信号」的候选做 DeepSeek 二问复核；`_ev_text`/`_hash` 按语义字段缓存（**以后每次只复核新增/改动活动**，当前 19 个候选二次 build 命中 19、调用 0）；证据须为原文真实片段（`_evidence_ok`，允许省略号截断），confidence ≥0.60 且 note 8–220 字无中文才自动应用；独立日额度 **¥2.0**、单次最多 140 条、每批 10 条；任何异常都不会阻断构建（记入 `errors`）。
+- **自动显示**：命中沿用 P38 的 `price_note → pn/pni` 展示（`build_site.render` 已有字段；`974a45` 的 76 语人工译文优先）；未翻译的新命中显示俄文原文 `pn`，无需手工改前端。当前 `pn` 仍只有 `974a45` 一条（`pni` 76 语）。
+- **账本** `docs/price-audit.json` + `site/price-audit.json`（两份相等，构建末尾 `sync_displayed` 收敛到实际展示活动集合）：`counts={events:588, audited_pre_filter:592, candidates:19, rule_hits:0, manual:1, llm_findings:0}`；`manual` 列出 974a45 条件说明与证据来源 `manual_override`；`cache` 33 条；`days=[{date:"2026-12-22", calls:4, prompt_tokens:11493, completion_tokens:2244, hit:1280, miss:10213, total:13737, cost_cny:0.0208, checked:33}]`；`runs` 3 条（首轮探针 2 批 14 + 首轮 build 2 批 19 + 第二次 build 0 调用缓存命中）；`errors=[]`。不改旧 `docs/llm-audit.json`（P22/P24 的 630/75/36/59 统计不受影响）。
+- **成本**：本段使用 DeepSeek 4 calls / 13,737 tokens / **¥0.0208**（按 `ops_cost` 记账）；今日 **¥0.9349**、累计 **¥5.1341**（余量充足，未触发 80%/预算闸门）。成本已计入 `docs/ops-costs.json`（`p45_audit/price_cost_*.json` 保留用量记录）。
+- **构建**：`588` 活动不变（`f=0:556 / f=1:19 / none:13`，展示 587 卡）；`site/index.html` = `docs/index.html` **4,689,105 B**（gzip 1,536,893 B；较 P44 少 2 字节仅为 CSS 标签间空行归一，已同步）；`data.json` 2,979,197 B、`events.csv` 242,820 B；`price-audit.json` 11,977 B；`src/template.html` 1,041,394 B（本轮不改公共 UI）；`.last-updated` 与成本更新时间已刷新。第二次 build 日志 `本次复核 0 · 调用 0`（缓存命中）。
+- **测试**：`tests/test_p45.py` **4/4**（①两类规则的 9 个正例 + 10 个反例/旧 `classify_price` 兼容；②当前 588 自检：仅 974a45 有 `pn`/`pni76`、规则 annotate 0 命中；③账本/缓存/成本：cache≥33、无 positive/rejected、`days` 4 calls/13,737 tokens/¥0.0208、ops-cost 今日 ≥0.93；④采集接线：`pipeline` 调用点、合成 new 事件自动 note 不改 is_free、无 LLM dry-run `rule_hits=2`、hash 兼容、docs/site 同步）；已接入 `tests/test_classify.py` 与 `tools/github_setup.py`；`p1_audit/tools/_run_unit_all.py` **rc 0**（`p45_audit/unit_all.log`）。本轮无公共 UI 改动 → 无新 CDP 套件；P44 的 37 套 CDP 回归为上一轮通过记录。
+- **发布**：**待发布**（`p45_audit/P45报告.md` §9 将回填 commit/receipt/verify/live）。回退点：P44 最终 main `60fe79e653f441997531ab020536f4c4d5a4a081`（代码 `db32ec3fe0d5a65ed387e54cfd759bff3640d6cf`）；本地备份 `p45_audit/backup/`（template/plugin 前文件、docs/site 指标、events.db 等）。
 
 ### P44 手机快捷入口：站内悬浮记账卡片 + 主屏快捷方式（2026-12-22）
 

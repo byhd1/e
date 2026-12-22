@@ -117,9 +117,10 @@ INCLUDE_FILES = [
 "tests/_cdp_p42_test.js",
 "tests/test_p43.py",
 "tests/_cdp_p43_test.js",
-"tests/test_p44.py",
-"tests/_cdp_p44_test.js",
-  ]
+    "tests/test_p44.py",
+    "tests/_cdp_p44_test.js",
+    "tests/test_p45.py",
+]
 BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3", ".png"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",
                   ".github/workflows/update.yml"]

@@ -1590,8 +1590,19 @@ def build(cfg):
             util.log(f"人工审核移出活动：{len(_hidden)} 条（P27；保留原始记录，可恢复）")
     except Exception as _e:  # noqa: BLE001
         util.log(f"展示覆盖跳过：{_e}")
+    # P45：条件收费审核（免费时段/局部收费）——规则每次必跑 + DeepSeek 复核（缓存/预算闸）
+    try:
+        from .price_audit import run as _price_audit_run
+        _price_audit_run(events)
+    except Exception as _e:  # noqa: BLE001
+        util.log(f"条件价格审核跳过：{_e}")
     out = build_site.render(cfg, events, st.sources_meta(), infos,
                          rule_rejected + price_fixes)
+    try:
+        from .price_audit import sync_displayed as _price_audit_sync
+        _price_audit_sync(out)
+    except Exception:  # noqa: BLE001
+        pass
     st.close()
     util.log(f"网站已生成：{out}")
     return out
