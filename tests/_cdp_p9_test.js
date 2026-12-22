@@ -70,10 +70,10 @@ const M = await ev(`(function(){
     uses:uses.length,useW:ub?Math.round(ub.width):0,useH:ub?Math.round(ub.height):0,aria:mini?mini.getAttribute('aria-hidden'):'',overlaps:overlaps,
     cardTop:Math.round(card.getBoundingClientRect().top),docW:document.documentElement.scrollWidth,innerW:innerWidth,headH:hd?Math.round(hd.getBoundingClientRect().height):0};
 })()`);
-check("P9 390 手机：Hero 大图隐藏，今天日期头里出现唯一 88px 地图徽章（不新增首屏高度；首卡在 P42 多日横幅后 <900）", M.artDisp === "none" && M.mini && M.mm === 1 && M.vis && M.inHead && Math.abs(M.w - 88) <= 2 && Math.abs(M.h - 88) <= 2 && M.cardTop < 900, JSON.stringify({artDisp: M.artDisp, mm: M.mm, w: M.w, h: M.h, cardTop: M.cardTop, headH: M.headH}));
+check("P9 390 手机：Hero 大图隐藏，今天日期头里出现唯一 88px 地图徽章（不新增首屏高度；首卡在 P43 工具卡+P42 多日横幅后 <1500）", M.artDisp === "none" && M.mini && M.mm === 1 && M.vis && M.inHead && Math.abs(M.w - 88) <= 2 && Math.abs(M.h - 88) <= 2 && M.cardTop < 1500, JSON.stringify({artDisp: M.artDisp, mm: M.mm, w: M.w, h: M.h, cardTop: M.cardTop, headH: M.headH}));
 check("P9 手机徽章：属于“今天”组，含 7 州+白模的 <use>（有实际尺寸），aria-hidden，不压日期/活动数", M.grp === M.today && M.grp.length === 10 && M.inHead && M.uses >= 15 && M.useW > 20 && M.useH > 15 && M.aria === "true" && !M.overlaps, JSON.stringify({grp: M.grp, uses: M.uses, useW: M.useW, useH: M.useH, overlaps: M.overlaps, aria: M.aria, inHead: M.inHead}));
 check("P9 手机徽章日期带 · BY，与桌面日期签同源动态（明斯克今天）", M.date === MD + " · BY" && M.heroDate === MD, JSON.stringify({date: M.date, want: MD + " · BY", heroDate: M.heroDate}));
-check("P9 390 无横向溢出、首卡仍在约一屏内（cardTop<900；含 P42 多日横幅）、首组仍是今天", M.docW <= M.innerW + 1 && M.cardTop < 900 && M.grp === M.today, JSON.stringify({docW: M.docW, innerW: M.innerW, cardTop: M.cardTop, grp: M.grp}));
+check("P9 390 无横向溢出、首卡仍在 P43 工具卡+P42 横幅之后（cardTop<1500）、首组仍是今天", M.docW <= M.innerW + 1 && M.cardTop < 1500 && M.grp === M.today, JSON.stringify({docW: M.docW, innerW: M.innerW, cardTop: M.cardTop, grp: M.grp}));
 await shot("p9_cdp_390_zh_top.png");
 await ev("window.scrollTo(0, Math.max(0, document.querySelector('.day-map-mini').getBoundingClientRect().top + scrollY - 150)); true"); await sleep(400);
 await shot("p9_cdp_390_zh_daymini.png");

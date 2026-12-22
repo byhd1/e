@@ -55,7 +55,7 @@ await go(390, 844, true, "?lang=zh");
 const M = await ev(`(function(){var art=document.querySelector('.hero-art'), mini=document.querySelector('.day-map-mini');var r=mini.getBoundingClientRect();var hd=mini.closest('.day-head');var overlaps=false;if(hd){var mr=mini.getBoundingClientRect();overlaps=Array.from(hd.children).filter(function(c){return c!==mini;}).some(function(c){var q=c.getBoundingClientRect();return !(q.right<=mr.left||q.left>=mr.right||q.bottom<=mr.top||q.top>=mr.bottom);});}
  return {art:getComputedStyle(art).display,n:document.querySelectorAll('.day-map-mini').length,w:Math.round(r.width),uses:mini.querySelectorAll('use').length,date:mini.querySelector('.map-date').textContent,overlaps:overlaps,cardTop:Math.round(document.querySelector('#list .card').getBoundingClientRect().top),docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
 check("P11 390 手机：大图收起，今天日期头唯一 88px 徽章（20 个 use 复用白模/纹样），不压字、日期=今天 · BY", M.art === "none" && M.n === 1 && M.w === 88 && M.uses === 20 && M.date === MD + " · BY" && !M.overlaps, JSON.stringify(M));
-    check("P11 390：无横溢、首卡 <900（含 P42 多日横幅）", M.docW <= M.innerW + 1 && M.cardTop < 900, JSON.stringify({cardTop: M.cardTop, docW: M.docW, innerW: M.innerW}));
+check("P11 390：无横溢、首卡 <1500（含 P43 移动端工具卡与 P42 多日横幅）", M.docW <= M.innerW + 1 && M.cardTop < 1500, JSON.stringify({cardTop: M.cardTop, docW: M.docW, innerW: M.innerW}));
 await shot("p11_390_zh_top.png");
 await ev("window.scrollTo(0, Math.max(0, document.querySelector('.day-map-mini').getBoundingClientRect().top + scrollY - 150)); true"); await sleep(350); await shot("p11_390_zh_daymini.png");
 

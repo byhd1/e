@@ -121,9 +121,9 @@ def test_p42_regression_contracts_updated():
     # P8 CDP 仍测试默认折叠与点击展开
     p8 = (ROOT / "tests" / "_cdp_p8_test.js").read_text(encoding="utf-8")
     assert "day-multi" in p8 and "multiFoldOk" in p8 and "multiOpen.open" in p8
-    # P9 首卡阈值已按 P42 横幅后布局更新（desktop 980 / mobile 900 / tablet 1020）
+    # P9 首卡阈值已按 P42 横幅及 P43 移动工具卡后布局更新（desktop 980 / mobile 1500 / tablet 1020）
     p9 = (ROOT / "tests" / "_cdp_p9_test.js").read_text(encoding="utf-8")
-    assert "P42" in p9 and "D.cardTop < 980" in p9 and "M.cardTop < 900" in p9 and "T.cardTop < 1020" in p9
+    assert "P42" in p9 and "P43" in p9 and "D.cardTop < 980" in p9 and "M.cardTop < 1500" in p9 and "T.cardTop < 1020" in p9
     # P35 JS 段 key 白名单包含 P42 复用的既有 key
     p35 = (ROOT / "tests" / "test_p35.py").read_text(encoding="utf-8")
     assert "tripToolsExpand" in p35 and "multiDayGroup" in p35 and "nowOngoing" in p35

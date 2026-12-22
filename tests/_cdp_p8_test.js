@@ -90,6 +90,8 @@ await ev("document.querySelector('#quickChips [data-qk=tomorrow]').click(); true
 const q2 = await ev("(function(){var g=document.querySelector('#list .day-group'); return {date:g?g.getAttribute('data-date'):'', cards:document.querySelectorAll('#list .card').length, on:document.querySelectorAll('#quickChips .qchip.on').length};})()");
 check("P8 再点「明日」恢复全部未来活动（不留在明日筛选）", q2.date === A.today && q2.cards === A.total && q2.on === 0, JSON.stringify(q2));
 await sleep(1300); // 等 scrollToListTop 的平滑滚动结束，避免和下面的滚动测量竞争
+await sleep(400); // 等取消「明日」后的 scrollToListTop 平滑滚动稳定
+await ev("window.scrollTo(0, 0); true"); await sleep(450); // P43 工具卡让列表顶部下移；回到页面顶部再验“顶部隐藏”
 
 // ---------- C. 回到顶部 ----------
 const top0 = await ev("({hidden:document.getElementById('toTop').hidden, y:Math.round(scrollY)})");

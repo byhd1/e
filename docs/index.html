@@ -2083,6 +2083,26 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
   .day-ended.day-multi[open]>summary{border-bottom-color:rgba(244,190,116,.25)}
 }
 </style>
+<style id="p43">
+/* P43: on phones the quick links used to be a clipped horizontal strip. Present them as a
+   clearly labelled card with every link wrapped and visible; desktop stays unchanged. */
+.svc-head{display:none}
+@media (max-width:720px){
+  .svc-box{margin-top:8px;padding:13px 12px 12px;background:linear-gradient(135deg,var(--blue-soft) 0%,var(--surface) 64%);border:1px solid var(--blue-line);border-radius:16px;box-shadow:0 1px 2px rgba(32,41,49,.03),0 14px 30px -28px rgba(32,41,49,.45)}
+  .svc-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .svc-head .trip-links-title{gap:9px;margin-bottom:0}
+  .svc-head .trip-links-ico{width:36px;height:36px;border-radius:11px}
+  .svc-head .trip-links-ico svg{width:20px;height:20px}
+  .svc-head .trip-links-name{font-size:15.5px}
+  .svc-head .trip-links-sub{font-size:11px;line-height:1.4}
+  .svc-box > .quick-links{display:flex!important;flex-wrap:wrap!important;overflow-x:visible!important;overflow-y:visible!important;white-space:normal;gap:7px;margin:0;padding:0;border:0!important;border-radius:0!important;background:transparent!important;scrollbar-width:auto}
+  .svc-box > .quick-links > *{flex:0 0 auto}
+  .svc-box > .quick-links .qlink{display:inline-flex!important;align-items:center;gap:5px;min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:650;line-height:1.25;text-decoration:none;white-space:nowrap}
+  .svc-box > .quick-links .qlink:hover{border-color:var(--blue-line);background:var(--blue-soft);color:var(--blue-strong)}
+  .svc-box > .quick-links .qlink .arrow{color:var(--blue-strong);opacity:.8;font-size:10px}
+  html[data-tab="trip"] .svc-box{display:none!important}
+}
+</style>
 </head>
 <body data-gen="2026-12-22 00:35">
 
@@ -2317,6 +2337,18 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
       <button class="tab" type="button" data-tab="info" id="tabInfoBtn">Законы и правила</button>
     </div>
     <div class="quick-chips events-only" id="quickChips" role="group"></div>
+    <!-- P43: mobile-discoverable quick-links card (desktop keeps the inline strip) -->
+    <div class="svc-box" id="svcBox" role="region" aria-labelledby="svcTitle">
+      <div class="svc-head">
+        <div class="trip-links-title">
+          <span class="trip-links-ico" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a1.8 1.8 0 0 0 0 3.6V14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.8a1.8 1.8 0 0 0 0-3.6Z"/><path d="M8.5 8v8M14.5 9.5h.01M14.5 13h.01"/></svg></span>
+          <span class="trip-links-tb">
+            <span class="trip-links-kicker" data-i18n="tripToolsKicker">出发前先看</span>
+            <span class="trip-links-name" id="svcTitle" data-i18n="tripTools">出行与预订工具</span>
+            <span class="trip-links-sub" data-i18n="tripToolsSub">订票、住宿、天气、汇率，出发前常用的入口都在这里</span>
+          </span>
+        </div>
+      </div>
     <div class="quick-links">
       <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
         <span data-i18n="trainTickets">Железнодорожные билеты</span>
@@ -2361,6 +2393,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
       <a class="qlink" href="mailto:leimo724@gmail.com">
         <span data-i18n="feedback">Обратная связь</span>
       </a>
+    </div>
     </div>
     <div class="filter-head" id="filterHead">
       <button class="filter-toggle" type="button" id="filterToggle" aria-controls="eventFilters" aria-expanded="false">
@@ -2480,7 +2513,7 @@ html[dir="rtl"] .day-nav-btn svg{transform:scaleX(-1)}
     <div class="trip-links-wrap" id="tripLinksWrap" role="region" aria-labelledby="tripToolsTitle">
       <div class="trip-links-head">
         <div class="trip-links-title">
-          <span class="trip-links-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a1.8 1.8 0 0 0 0 3.6V14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.8a1.8 1.8 0 0 0 0-3.6Z"/><path d="M8.5 8v8M14.5 9.5h.01M14.5 13h.01"/></svg></span>
+          <span class="trip-links-ico" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a1.8 1.8 0 0 0 0 3.6V14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.8a1.8 1.8 0 0 0 0-3.6Z"/><path d="M8.5 8v8M14.5 9.5h.01M14.5 13h.01"/></svg></span>
           <span class="trip-links-tb">
             <span class="trip-links-kicker" data-i18n="tripToolsKicker">出发前先看</span>
             <span class="trip-links-name" id="tripToolsTitle" data-i18n="tripTools">出行与预订工具</span>
