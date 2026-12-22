@@ -97,7 +97,11 @@ def test_p35_js_wiring_and_no_new_i18n_keys():
         assert fn in tpl, fn
     # renderDayNav is wired right after #list is rendered; bindDayNav before initial renderAll
     assert 'document.getElementById("list").innerHTML = html;\n    renderDayNav(groups);' in tpl
-    assert 'tripReconcile(_t0)) saveTrips(); }catch(e){}\n  bindDayNav();\n  renderAll();' in tpl
+    # P44 在初始化尾部加入了 ?p44=budget 深链引导（tripReconcile → P44 boot → bindDayNav → renderAll），
+    # 因此不再要求两行紧邻，只验证顺序仍是 tripReconcile 在前、bindDayNav+renderAll 在后。
+    _i_reconcile = tpl.index('tripReconcile(_t0)) saveTrips(); }catch(e){}')
+    _i_bind = tpl.index('bindDayNav();\n  renderAll();', _i_reconcile)
+    assert _i_bind > _i_reconcile
     # day nav hidden on other tabs (renderTabs) and aria labels from existing keys
     assert 'var _dn = document.getElementById("dayNav"); if(_dn) _dn.style.display = isEvents ? "" : "none";' in tpl
     # the only t() keys added by the p35 JS are existing ones
@@ -120,8 +124,8 @@ def test_p35_js_wiring_and_no_new_i18n_keys():
 def test_p35_size_budget_and_translations_unchanged():
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_500_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_500_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
     # existing 76 languages list remains untouched
     assert 'var LANG_LIST = [' in _h(TPL)
 

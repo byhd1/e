@@ -154,8 +154,8 @@ def test_p32_built_site_sync_and_light_regression_guard():
     # 大小预算（P32 只增约 7 KB CSS；浅色情况像素不变由 CDP 测试另行比对）
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_500_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_500_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
 
 
 def main():

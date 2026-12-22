@@ -14,6 +14,7 @@
 - ✅ **深色模式切换按钮显眼化 + 「交通」分类**：深色下「行程安排 / 花销记账」改成两个独立的描边大按钮（各自带日历 / 卡片图标，选中亮蓝底白字，未选中深色底浅字；390 宽等宽 177×48），切回「行程安排」一眼可见、一点即回；花销分类「出行」改名「交通」（仅中文文案变化，其余 75 语种原本就是 Transport / Транспорт 等）；详见 P41
 - ✅ **「持续进行的多日活动」醒目横幅**：今日日期头下方由灰色小字折叠条改为琥珀色醒目卡片（日历图标 + 「正在进行 / 持续进行的多日活动 / 全天·多日 / N 个活动 / 展开」）；**筛选后 ≤4 条时默认自动展开**，未筛选大量多日活动仍默认收起（整行可点）；位于今日普通活动与多日卡之间，不改数据/不新增翻译 key；详见 P42
 - ✅ **手机端「出行与预订工具」完整卡片**：手机（≤720px）下顶部 11 个出行/天气/汇率/法律等跳转链接不再挤在需要横滑的窄条里而被裁切——改为带票券图标、眉题「出发前先看」、标题「出行与预订工具」和说明的渐变卡片，11 个链接胶囊换行**全部可见**（各自 ≥44px 点按高度）；桌面端保持原内联 2 行；「我的行程」页隐藏本卡（P40 行程工具卡仍在）；非行程标签、深浅色、RTL/76 语种均适配，零新增翻译 key；详见 P43
+- ✅ **手机快捷入口 · 站内悬浮记账卡片 + 主屏快捷方式**：花销记账预算下方新增「手机快捷入口」卡片（仅手机）；弹窗内可开启**底部常驻悬浮记账卡**（显示旅行花销、剩余/超支、强度条、「记一笔」直达金额输入、× 二次确认撤销），或**添加到主屏**（支持 beforeinstallprompt / 手动引导 / 复制 `?p44=budget` 直达链接 / manifest 快捷方式），撤销全部含二次确认并提示手机主屏图标需长按移除；`be_p44_float_v1`/`be_p44_pwa_v1` 本机持久化，EN/AR、深色、RTL 适配；32 条文案 × 76 语种独立翻译；详见 P44
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -239,6 +240,21 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P44 手机快捷入口：站内悬浮记账卡片 + 主屏快捷方式（2026-12-22）
+
+- 触发：用户 m10539–m10541 贴出「灵动记账」小组件截图，要求手机端也能像桌面/主屏小组件一样 shortcut 记账。本机无 iOS WidgetKit / Android AppWidget 原生壳，说明能力边界后按用户选择落地为 **站内悬浮记账卡片 + 主屏快捷入口**（非系统通知栏/桌面小部件；主屏图标添加到系统桌面由浏览器“添加到主屏幕/安装应用”完成，iOS 卸载只能桌面长按手动移除）。
+- 入口：「我的行程 → 花销记账」预算 hero 下方新增 `#p44Entry`「手机快捷入口 / 悬浮记账卡片 · 主屏直达 / 设置」；只在 ≤720px 显示；点设置打开底部弹窗 `#p44Modal`（`#p44Dialog`；开关、主屏、手动引导、说明、撤销）。
+- 悬浮卡：`#p44Float`（`be_p44_float_v1=1`）全站移动端底部常驻，显示「旅行花销 · 总金额 · 剩余/超支/未设预算 · 强度条 · 记一笔 → · ×」；「记一笔」→ 我的行程 → 花销记账、滚到预算并聚焦 `#budAmount`；浮卡在预算页也显示（开启后立即有反馈）；滚动到底时「回到顶部」自动上移到浮卡上方；toast 同步避让。桌面（≥721px）/非移动端不显示。
+- 主屏：`manifest.webmanifest` 新增 1 条 `shortcuts: ./?p44=budget`（图标 192）；`beforeinstallprompt` 保存、点击「添加到主屏」调用 `prompt()`；接受/`appinstalled` → `be_p44_pwa_v1=1`「已添加」；不支持、被拒或 `prompt()` 抛错/拒绝时自动降级为**手动添加到主屏**引导（iPhone Safari / Android Chrome / 其他浏览器 + 复制直达链接 +「我已完成添加」）；`?p44=budget` 深链启动直接进花销记账（无行程自动建）。
+- 撤销：浮卡 × 或弹窗底部「撤销添加」→ `#p44Confirm` 二次确认（标题「是否确定撤销添加？」；默认焦点在「保留」；危险按钮 `#c24e35`）；浮卡模式清 `be_p44_float_v1` 并 toast；若有主屏记录则文案改为“站内悬浮卡片会被移除，并清除本机的主屏入口记录；手机主屏上的图标请在桌面长按手动移除。”，确定后同时清 `be_p44_pwa_v1`，toast 专用。
+- 实现：`<style id="p44">`（含弹窗/浮卡/开关/入口/暗色/RTL/动效减降；`body.p44-float-on .toast/.to-top`、`@media (min-width:721px){.p44-float{display:none!important}}`）；`#p44Float/#p44Modal/#p44Confirm` HTML；`/P44` JS（`p44ReadState/p44WriteState/p44SyncFloat/p44OpenPanel/p44OpenConfirm/p44ApplyUndo/p44DirectLink/p44ShowGuide/p44OpenBudget/p44Trap` + Escape/焦点恢复）；`renderBudget()` 内 `h += p44EntryHTML()`；deep-link 初始化 `p44=budget → state.tab=trip; p39.view=budget`。P39/P40/P43 真实逻辑未改。
+- 翻译：`data/p44_ui_i18n.json`（**32 key × 76 语种**，全部非空；`p44_audit/tools/translate_p44_ui.py`，DeepSeek 73 calls / 95,848 tokens / **¥0.1714**，3 处校验修复见 `p44_audit/tools/fix_validation.py`），模板注入 `P44_UI` 经 `p44FillUI()` 绑定；P28 `UI_STRINGS` 仍 **224 key × 71 语种**，无新增/删除旧 key。成本已入 `docs/ops-costs.json`（今日 ¥0.9141 / 累计 ¥5.1133；`p44_audit/translate_usage.json`）。
+- 体积：`src/template.html` 1,041,394 B；`site/index.html` = `docs/index.html` **4,689,107 B**（+253,298 B；gzip **1,536,896 B**）；`src/site/docs` 的 manifest 均 **1,267 B**（+392 B，shortcuts 1 条）；数据不变（588 活动 / 587 展示 / free 19 / paid 556 / none 13 / 38 来源）。旧体积阈值统一提到 **4.80 MB / 1.60 MB**（P44 起；16 个 `test_p*.py`）。
+- 修复（测试驱动）：① 原浮卡在预算页隐藏，开启后看不到 → `p44SyncFloat` 改为 `show = !!(s.float && p44IsMobile())`（去掉 inBudget）；② `beforeinstallprompt` 的 `prompt()` 在非用户手势下抛 `NotAllowedError` 时无引导 → try/catch + promise catch 降级 `p44ShowGuide()`，`userChoice` 未接受也降级；③ 阿拉伯语浮卡状态被 nowrap/ellipsis 截断 → `.p44-float-line` 改 `flex-wrap:wrap`（`b` nowrap），AR 浮卡 70→86px，状态完整换行，`docW=390`；④ 入口/浮卡/主屏/撤销全流程真实浏览器测试见下。
+- 测试：`tests/test_p44.py` **4/4**（模板 CSS/markup 真实 ID；模板/site/docs P44 块一致、76×32、224×71、manifest 三处一致+快捷方式、体积；功能契约 + prompt 降级 + 桌面隐藏；回归接线/证据/README）；`tests/_cdp_p44_test.js` **25/25**（`p44_audit/cdp_p44_3.log`，0 JS 错误：manifest shortcut、390 入口 362×64 y618、底部 sheet、开关/浮卡 370×70、记一笔→scrollY304+焦点 `budAmount`、toTop 688–732 vs 浮卡 764–834 不重叠、× 确认标题/说明/保留/确定撤销、保留留卡、确定撤销清空、引导 URL `?lang=zh&tab=trip&p44=budget` + 复制/完成、pwa=1 已添加、撤销全部（含主屏）专用文案、Escape 焦点回入口、深链 `?p44=budget`、活动页浮卡、深色、EN、AR 86px 换行、桌面 display:none）；unit 全量 **rc 0**（`p44_audit/unit_all.log`）；旧 CDP 全回归 **待回填**（P1–P43；含 P1b manifest theme、P6/P8/P9/P35/P36/P40/P41/P42/P43 尺寸阈值更新）。详见 `p44_audit/P44报告.md`。
+- 截图：本地/CDP `p12_audit/shots/p44_cdp_390_entry.png`、`p44_cdp_390_modal_off.png`、`p44_cdp_390_modal_on.png`、`p44_cdp_390_float_budget.png`、`p44_cdp_390_float_add.png`、`p44_cdp_390_bottom.png`、`p44_cdp_390_confirm_float.png`、`p44_cdp_390_float_removed.png`、`p44_cdp_390_guide.png`、`p44_cdp_390_undo_all.png`、`p44_cdp_390_deeplink.png`、`p44_cdp_390_home_float.png`、`p44_cdp_390_dark.png`、`p44_cdp_390_en.png`、`p44_cdp_390_ar.png`、`p44_cdp_1280_desktop.png`；probe `p44_audit/shots/p44d_390_ar_budget.png` 等。报告 `p44_audit/P44报告.md`。
+- 上线记录：**待回填**（发布后）。回退点 `4624bf81b1d29d55a50b2b9f7b2070321b25cc95`（P43 最终 main）。
 
 ### P43 手机端跳转链接显眼化：完整「出行与预订工具」卡片（2026-12-22）
 

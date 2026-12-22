@@ -87,8 +87,8 @@ def test_p43_built_sync_sizes_and_no_new_keys():
     assert h[h.index('    <div class="svc-box" id="svcBox"'):h.index('    <div class="filter-head"', h.index('id="svcBox"'))] == tpl[tpl.index('    <div class="svc-box" id="svcBox"'):tpl.index('    <div class="filter-head"', tpl.index('id="svcBox"'))]
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_500_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_500_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
     # 不新增翻译 key：复用 P40_UI 的 3 个 key（由 P39_UI 合并进 globalP40UI）
     assert "P43_UI" not in h and "P43_UI" not in tpl
     assert not list((ROOT / "data").glob("p43*"))

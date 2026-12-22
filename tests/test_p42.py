@@ -94,8 +94,8 @@ def test_p42_built_sync_and_existing_keys_only():
     assert "+ multiHTML + gridHTML + endedHTML +" in h
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_500_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_500_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
     # 不新增任何界面翻译 key：沿用 224-key UI_STRINGS + 现有翻译
     bs = (ROOT / "src" / "build_site.py").read_text(encoding="utf-8")
     m = re.search(r"UI_STRINGS\s*=\s*(\{.*?\n\s*\})\s*\n\s*UI_CATS", bs, re.S)

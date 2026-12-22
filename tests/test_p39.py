@@ -139,7 +139,7 @@ def test_p39_built_site_sync():
     assert bs["spent_month_cny"] >= 4.4873 and c["totals"]["total_cny"] >= 4.4873, c["totals"]
     # 体积预算（P28 4.5MB / 1.5MB；P39 后 raw ~4.40MB / gzip ~1.48MB）
     raw = (SITE / "index.html").stat().st_size
-    assert 4_300_000 < raw < 4_600_000, raw
+    assert 4_300_000 < raw < 4_800_000, raw
     # 旧看板/统计/公开站核心数据仍在
     for f in ["pageviews-history.json", "quality.json", "audit-review.json", "ops-costs.json"]:
         assert (DOCS / f).exists(), f

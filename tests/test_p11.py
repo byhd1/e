@@ -94,9 +94,9 @@ def test_p11_budget_and_p10_preserved():
         return
     raw = SITE.read_bytes()
     h = raw.decode("utf-8")
-    # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 4.50MB / 1.50MB
-    assert len(raw) < 4_500_000, len(raw)
-    assert len(gzip.compress(raw, 9)) < 1_500_000
+    # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 4.80MB / 1.60MB
+    assert len(raw) < 4_800_000, len(raw)
+    assert len(gzip.compress(raw, 9)) < 1_600_000
     svg = _hero(h)
     assert 80_000 < len(svg) < 90_000, len(svg)
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
