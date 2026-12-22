@@ -2193,7 +2193,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.p44-modal{animation:none}.p44-switch,.p44-switch i,.p44-float-bar i{transition:none}}
 </style>
 <style id="p46">
-/* P46: the mobile "travel & booking tools" card can collapse; it opens expanded on every load. */
+/* P46/P47: the mobile "travel & booking tools" card collapses by default on every load (P47 2026-12-22). */
 .svc-toggle{display:none}
 @media (max-width:720px){
   .svc-head .trip-links-title{flex:1 1 auto;min-width:0}
@@ -2440,7 +2440,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
     </div>
     <div class="quick-chips events-only" id="quickChips" role="group"></div>
     <!-- P43: mobile-discoverable quick-links card (desktop keeps the inline strip) -->
-    <div class="svc-box" id="svcBox" role="region" aria-labelledby="svcTitle">
+    <div class="svc-box svc-collapsed" id="svcBox" role="region" aria-labelledby="svcTitle">
       <div class="svc-head">
         <div class="trip-links-title">
           <span class="trip-links-ico" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.6V7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.6a1.8 1.8 0 0 0 0 3.6V14a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.8a1.8 1.8 0 0 0 0-3.6Z"/><path d="M8.5 8v8M14.5 9.5h.01M14.5 13h.01"/></svg></span>
@@ -2450,7 +2450,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
             <span class="trip-links-sub" data-i18n="tripToolsSub">订票、住宿、天气、汇率，出发前常用的入口都在这里</span>
           </span>
         </div>
-        <button type="button" class="svc-toggle" id="svcToggle" aria-expanded="true" aria-controls="svcLinks"><span id="svcToggleTxt">收起</span><span class="svc-chev" aria-hidden="true">▴</span></button>
+        <button type="button" class="svc-toggle" id="svcToggle" aria-expanded="false" aria-controls="svcLinks"><span id="svcToggleTxt">Развернуть</span><span class="svc-chev" aria-hidden="true">▴</span></button>
       </div>
     <div class="quick-links" id="svcLinks">
       <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
@@ -8014,8 +8014,8 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
     p44FillUI();
   })();
   /* ===== /P44 ===== */
-  /* ===== P46: collapse/expand for the mobile travel-tools card (always starts expanded) ===== */
-  var p46SvcCollapsed = false;
+  /* ===== P46/P47: collapse/expand for the mobile travel-tools card (collapsed by default on every load) ===== */
+  var p46SvcCollapsed = true;
   function p46SvcSync(){
     var box = document.getElementById("svcBox");
     var btn = document.getElementById("svcToggle");

@@ -16,7 +16,8 @@
 - ✅ **手机端「出行与预订工具」完整卡片**：手机（≤720px）下顶部 11 个出行/天气/汇率/法律等跳转链接不再挤在需要横滑的窄条里而被裁切——改为带票券图标、眉题「出发前先看」、标题「出行与预订工具」和说明的渐变卡片，11 个链接胶囊换行**全部可见**（各自 ≥44px 点按高度）；桌面端保持原内联 2 行；「我的行程」页隐藏本卡（P40 行程工具卡仍在）；非行程标签、深浅色、RTL/76 语种均适配，零新增翻译 key；详见 P43
 - ✅ **手机快捷入口 · 站内悬浮记账卡片 + 主屏快捷方式**：花销记账预算下方新增「手机快捷入口」卡片（仅手机）；弹窗内可开启**底部常驻悬浮记账卡**（显示旅行花销、剩余/超支、强度条、「记一笔」直达金额输入、× 二次确认撤销），或**添加到主屏**（支持 beforeinstallprompt / 手动引导 / 复制 `?p44=budget` 直达链接 / manifest 快捷方式），撤销全部含二次确认并提示手机主屏图标需长按移除；`be_p44_float_v1`/`be_p44_pwa_v1` 本机持久化，EN/AR、深色、RTL 适配；32 条文案 × 76 语种独立翻译；详见 P44
 - ✅ **条件收费持续审核**：每次采集/构建自动检查两类条件收费——①活动存续期间是否既有免费期又有收费期；②入场免费但进入特定场地/房间/项目需收费。规则层 + DeepSeek 复核（按内容哈希缓存，只复核新增/改动活动，独立日预算 ¥2）；命中自动补条件说明，并写入 `docs/price-audit.json` 审核账本；2026-12-22 自检 588 个活动仅「玻璃手镯」1 条，其余无同类；详见 P45
-- ✅ **手机端「出行与预订工具」可收放**：手机卡右上新增「收起 / 展开」按钮（40px 高，文案随 76 语种界面本地化，复用现有 `tripToolsCollapse/Expand`，无新增 key）；点收起后 11 个链接隐藏、卡高约 455→105px，按钮变「展开」；**每次打开网页仍默认展示全部 11 个链接**（不写 localStorage/sessionStorage、不记忆折叠态）；桌面隐藏按钮、原内联 2 行不变；深色、AR RTL、320 窄屏、新活动/法律法规页与行程隐藏均保持；详见 P46
+- ✅ **手机端「出行与预订工具」可收放**：手机卡右上新增「收起 / 展开」按钮（40px 高，文案随 76 语种界面本地化，复用现有 `tripToolsCollapse/Expand`，无新增 key）；点收起后 11 个链接隐藏、卡高约 455→105px，按钮变「展开」；（**P47 已改为每次打开/刷新默认收起**；仍不写 localStorage/sessionStorage、不记忆折叠态）；桌面隐藏按钮、原内联 2 行不变；深色、AR RTL、320 窄屏、新活动/法律法规页与行程隐藏均保持；详见 P46
+- ✅ **手机端「出行与预订工具」改为默认收起**：P46 后用户反馈刷新页面又展开「太烦人」；现改为**每次打开/刷新默认折叠**（静态 HTML 首屏即 `svc-collapsed`、`aria-expanded=false`，无先展开再收起闪烁），点「展开」仍可查看全部 11 个链接；不写任何本地记忆 key，展开后刷新仍回到折叠；P46 的按钮 40px、76 语种本地化、深色、AR RTL、320、桌面内联不变；补 `.svc-toggle:focus-visible` 键盘焦点环；无新增翻译 key、未改数据；详见 P47
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -242,6 +243,15 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P47 手机端「出行与预订工具」改为每次打开默认收起（2026-12-22）
+
+- 触发：用户 m12293——P46 刷新后仍自动展开「出行与预订工具」，“太烦人了，影响用户体验，因此取消打开网页默认展示”。
+- 实现（仅改 P46 默认态，无新 key/无数据变化）：`var p46SvcCollapsed = true`；静态首屏 HTML 即 `svc-box svc-collapsed`、`aria-expanded="false"`、默认 `Развернуть`（chevron 180°），**无先展开再收起闪烁**；点「展开」→ 11 链接全显、文案「收起」；点收起→回紧凑条；**不写 localStorage / sessionStorage**，每次打开/刷新从折叠开始（展开后刷新必回折叠）；`renderAll()` 的 `data-i18n` 重涂后继续同步按钮文案；补 `.svc-toggle:focus-visible` 焦点环。桌面隐藏按钮与 2 行内联、320、深色、AR RTL、新活动/法律法规页的收放、行程页整卡隐藏全部保持。
+- 同步/体积：`p47_audit/tools/sync_p47.py` 将 54 B 增量写入 site/docs（保 CRLF）；`site/index.html` = `docs/index.html` **4,691,262 B**（gzip **1,552,319 B**；P46 4,691,208 B → **+54 B**；模板 1,043,551 B）；未重建数据、未改翻译/成本。
+- 测试：`tests/test_p46.py` 改写为 P47 契约 **4/4**；`tests/test_p47.py` **3/3**；`tests/_cdp_p47_test.js` **26/26**；`tests/_cdp_p46_test.js` **22/22**（补 `.svc-toggle:focus-visible` 后；首轮仅键盘焦点 21/22）；`p47_audit/unit_all.log` 全量单测全过；全量 CDP 回归见下与 `p47_audit/cdp_regression.log`；`tests/test_classify.py`、`tools/github_setup.py` 已接 P47。
+- 截图：`p12_audit/shots/p47_cdp_390_zh_load1_collapsed.png`、`p47_cdp_390_zh_expanded.png`、`p47_cdp_390_zh_reload_collapsed.png`、`p47_cdp_390_ar_expanded.png`、`p47_cdp_390_zh_dark_collapsed.png`、`p47_cdp_390_zh_dark_expanded.png`、`p47_cdp_1280_zh_desktop.png`；报告 `p47_audit/P47报告.md`；发布脚本 `p47_audit/publish_p47.py`。
+- 上线：代码/数据提交、docs 验证提交与最终 main **待回填**（见 `p47_audit/publish_receipt.json`）；回退点 `1cff8a51bc38ae1da664a321dfcd320bac9df848`（P46 最终 main）；上线验证日志 `p47_audit/verify_final.out`、`p47_audit/live_check.log`、截图 `p12_audit/shots_live/p47_live_*.png`。
 
 ### P46 手机端「出行与预订工具」卡收放按钮（2026-12-22）
 

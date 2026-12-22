@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P46：手机端「出行与预订工具」卡加收放按钮，页面打开时默认展开。
+"""P46/P47：手机端「出行与预订工具」卡加收放按钮；P47 起页面打开时默认折叠（每次打开/刷新都折叠，不记忆）。
 静态/构建契约测试；浏览器交互见 tests/_cdp_p46_test.js。"""
 import gzip
 import json
@@ -22,13 +22,13 @@ def _p46(txt):
 
 
 def _block(txt):
-    a = txt.index('<div class="svc-box" id="svcBox" role="region" aria-labelledby="svcTitle">')
+    a = txt.index('<div class="svc-box svc-collapsed" id="svcBox" role="region" aria-labelledby="svcTitle">')
     b = txt.index('<div class="filter-head" id="filterHead">', a)
     return txt[a:b]
 
 
 def _jsblock(txt):
-    a = txt.index('  /* ===== P46: collapse/expand for the mobile travel-tools card (always starts expanded) ===== */')
+    a = txt.index('  /* ===== P46/P47: collapse/expand for the mobile travel-tools card (collapsed by default on every load) ===== */')
     b = txt.index('  /* ===== /P46 ===== */', a)
     return txt[a:b]
 
@@ -52,11 +52,11 @@ def test_p46_css_and_markup_contract():
         '.svc-head .trip-links-title{flex:1 1 auto;min-width:0}',
     ]:
         assert needle in p46, needle
-    # 按钮在头部内、紧跟在标题块后；默认展开；语义化 aria
+    # 按钮在头部内、紧跟在标题块后；P47 起默认折叠（初始 class/aria/文案均为折叠态）；语义化 aria
     block = _block(tpl)
     head = block.split('<div class="quick-links" id="svcLinks">', 1)[0]
-    assert 'class="svc-toggle" id="svcToggle" aria-expanded="true" aria-controls="svcLinks"' in head
-    assert '<span id="svcToggleTxt">收起</span>' in head and 'class="svc-chev"' in head
+    assert 'class="svc-toggle" id="svcToggle" aria-expanded="false" aria-controls="svcLinks"' in head
+    assert '<span id="svcToggleTxt">Развернуть</span>' in head and 'class="svc-chev"' in head
     assert head.index('class="trip-links-name"') < head.index('class="svc-toggle"') < head.index('id="svcToggle"')
     assert '<div class="quick-links" id="svcLinks">' in block
     assert len(re.findall(r'<a class="qlink[^"]*"', block)) == 11
@@ -65,15 +65,16 @@ def test_p46_css_and_markup_contract():
     assert '.svc-head{display:none}' in tpl.split('<style id="p43">', 1)[1].split('</style>', 1)[0]
 
 
-def test_p46_default_open_and_toggle_js_contract():
+def test_p46_default_collapsed_and_toggle_js_contract():
     tpl = _tpl()
     js = _jsblock(tpl)
-    assert 'var p46SvcCollapsed = false;' in js
+    assert 'var p46SvcCollapsed = true;' in js
+    assert 'var p46SvcCollapsed = false;' not in js
     assert 'box.classList.toggle("svc-collapsed", p46SvcCollapsed);' in js
     assert 'btn.setAttribute("aria-expanded", p46SvcCollapsed ? "false" : "true");' in js
     assert 'lb.textContent = t(p46SvcCollapsed ? "tripToolsExpand" : "tripToolsCollapse");' in js
     assert 'btn.addEventListener("click", function(){' in js and 'p46SvcCollapsed = !p46SvcCollapsed;' in js
-    assert 'localStorage' not in js and 'sessionStorage' not in js  # 不记忆折叠态，每次打开都默认展开
+    assert 'localStorage' not in js and 'sessionStorage' not in js  # 不记忆折叠态，每次打开/刷新都默认折叠
     # renderAll 的 data-i18n 重涂之后同步一次（语言切换时按钮文案也正确）
     assert '    try{ p46SvcSync(); }catch(e){}\n' in tpl
     pos = tpl.index('    try{ p46SvcSync(); }catch(e){}')
@@ -96,8 +97,8 @@ def test_p46_built_sync_sizes_and_no_new_keys():
     tpl = _tpl()
     assert SITE.read_bytes() == DOCS.read_bytes()
     assert _p46(h) == _p46(tpl) == _p46(d)
-    ha, hb = h.index('<div class="svc-box" id="svcBox"'), h.index('<div class="filter-head" id="filterHead"', h.index('id="svcBox"'))
-    ta, tb = tpl.index('<div class="svc-box" id="svcBox"'), tpl.index('<div class="filter-head" id="filterHead"', tpl.index('id="svcBox"'))
+    ha, hb = h.index('<div class="svc-box svc-collapsed" id="svcBox"'), h.index('<div class="filter-head" id="filterHead"', h.index('id="svcBox"'))
+    ta, tb = tpl.index('<div class="svc-box svc-collapsed" id="svcBox"'), tpl.index('<div class="filter-head" id="filterHead"', tpl.index('id="svcBox"'))
     assert h[ha:hb] == tpl[ta:tb]
     assert 'id="svcToggle"' in h and 'id="svcLinks"' in h and h.count('id="svcToggle"') == 1
     raw = SITE.read_bytes()
@@ -123,7 +124,7 @@ def test_p46_tests_docs_and_wiring():
         assert (ROOT / rel).is_file(), rel
 
 
-TESTS = [test_p46_css_and_markup_contract, test_p46_default_open_and_toggle_js_contract, test_p46_built_sync_sizes_and_no_new_keys, test_p46_tests_docs_and_wiring]
+TESTS = [test_p46_css_and_markup_contract, test_p46_default_collapsed_and_toggle_js_contract, test_p46_built_sync_sizes_and_no_new_keys, test_p46_tests_docs_and_wiring]
 
 
 def main():

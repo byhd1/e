@@ -52,7 +52,7 @@ def test_p43_template_css_contract():
 
 def test_p43_markup_and_links_contract():
     tpl = _tpl()
-    a = tpl.index('<div class="svc-box" id="svcBox" role="region" aria-labelledby="svcTitle">')
+    a = tpl.index('<div class="svc-box svc-collapsed" id="svcBox" role="region" aria-labelledby="svcTitle">')
     b = tpl.index('<div class="quick-links" id="svcLinks">', a)
     c = tpl.index('<div class="filter-head" id="filterHead">', b)
     block = tpl[a:c]
@@ -84,7 +84,7 @@ def test_p43_built_sync_sizes_and_no_new_keys():
     assert 'id="svcBox"' in h and 'id="svcTitle"' in h
     # 模板、site、docs 的 P43 CSS 与头块一致
     assert _p43(h) == _p43(tpl) == _p43(d)
-    assert h[h.index('    <div class="svc-box" id="svcBox"'):h.index('    <div class="filter-head"', h.index('id="svcBox"'))] == tpl[tpl.index('    <div class="svc-box" id="svcBox"'):tpl.index('    <div class="filter-head"', tpl.index('id="svcBox"'))]
+    assert h[h.index('    <div class="svc-box svc-collapsed" id="svcBox"'):h.index('    <div class="filter-head"', h.index('id="svcBox"'))] == tpl[tpl.index('    <div class="svc-box svc-collapsed" id="svcBox"'):tpl.index('    <div class="filter-head"', tpl.index('id="svcBox"'))]
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
     assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
