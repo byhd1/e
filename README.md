@@ -250,7 +250,7 @@
 - 构建同步：`p41_audit/tools/sync_p41.py`（只注入 P41 style 并改 zh 交通 + 构建页 P39_UI；未重建活动数据）。`src/template.html` 778,249 B；`site/index.html` = `docs/index.html` **4,425,963 B**（原 4,430,054；+gzip 观察）；P40 活动 588、free19/paid556/none13 等数据未动；224-key `UI_STRINGS` 未动。
 - 测试：`tests/test_p41.py` **4/4**（交通改名/模板 CSS 契约/构建同步/接线）；`tests/_cdp_p41_test.js` **16/16**（1280/390、深色/浅色、zh/en/de，两个按钮 / 描边 / active 颜色与对比度 / aria / 图标 / 键盘 ArrowRight / 切回行程 / 预算 badge / 交通分类）；回归：旧 unit 全过、P39 27/27、P40 20/20、P6 14/14；CDP 全套旧 35 套 + P41 共 **36/36** 通过（`p41_audit/cdp_regression.log`）；详见 `p41_audit/P41报告.md`。
 - 截图：本地 `p41_audit/shots/p41_dark_390_budget.png`、`p41_dark_390_plan.png`、`p41_dark_1280_budget.png`、`p41_dark_1280_plan.png`、`p41_light_1280_budget.png`、`p41_en_390_budget.png`；CDP `p12_audit/shots/p41_cdp_*.png`；线上 `p12_audit/shots_live/p41_live_*.png`。
-- 上线记录：**待发布后回填**；回退点 `8c63c716b432e8555814309a7238ee52bd23e8fe`（P40 最终 main）。
+- 上线记录：代码/数据提交 `2f9d5fe233674c27a4f3f96d1e4aa4485c4e08b4`（parent `8c63c716b432e8555814309a7238ee52bd23e8fe`；`published_at 2026-12-22T00:04:27Z`；10 files / 5,581,869 B）；docs 记录提交/最终 main 见 `p41_audit/publish_receipt.json` 的 `followup` / `commit`（本次文档提交）。线上 `live_check_p41.mjs` **13/13**（`p41_audit/live_check.log`；截图 `p12_audit/shots_live/p41_live_*.png`）：1280/390 深色两按钮（44/48 高、active 4.65:1、inactive 14.02:1）、390 nav 362+两按钮各 177×48、1,250.50 BYN 徽标完整、点「行程安排」回行程、再点回记账；1280 浅色、390 EN、1280 DE 均通过；交通 tiles/chips 无「出行」；0 JS 错。回退点 `8c63c716b432e8555814309a7238ee52bd23e8fe`（P40 最终 main）。
 
 ### P40 「我的行程」的“出行与预订工具”前置醒目卡片（2026-12-22）
 
