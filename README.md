@@ -18,6 +18,7 @@
 - ✅ **条件收费持续审核**：每次采集/构建自动检查两类条件收费——①活动存续期间是否既有免费期又有收费期；②入场免费但进入特定场地/房间/项目需收费。规则层 + DeepSeek 复核（按内容哈希缓存，只复核新增/改动活动，独立日预算 ¥2）；命中自动补条件说明，并写入 `docs/price-audit.json` 审核账本；2026-12-22 自检 588 个活动仅「玻璃手镯」1 条，其余无同类；详见 P45
 - ✅ **手机端「出行与预订工具」可收放**：手机卡右上新增「收起 / 展开」按钮（40px 高，文案随 76 语种界面本地化，复用现有 `tripToolsCollapse/Expand`，无新增 key）；点收起后 11 个链接隐藏、卡高约 455→105px，按钮变「展开」；（**P47 已改为每次打开/刷新默认收起**；仍不写 localStorage/sessionStorage、不记忆折叠态）；桌面隐藏按钮、原内联 2 行不变；深色、AR RTL、320 窄屏、新活动/法律法规页与行程隐藏均保持；详见 P46
 - ✅ **手机端「出行与预订工具」改为默认收起**：P46 后用户反馈刷新页面又展开「太烦人」；现改为**每次打开/刷新默认折叠**（静态 HTML 首屏即 `svc-collapsed`、`aria-expanded=false`，无先展开再收起闪烁），点「展开」仍可查看全部 11 个链接；不写任何本地记忆 key，展开后刷新仍回到折叠；P46 的按钮 40px、76 语种本地化、深色、AR RTL、320、桌面内联不变；补 `.svc-toggle:focus-visible` 键盘焦点环；无新增翻译 key、未改数据；详见 P47
+- ✅ **运营成本可追溯一年**：统计页成本区新增「年度成本追溯（近 365 天）」（放在成本构成与说明之间）——4 个年度 KPI（合计/日均/最高单日/有记录天数）、近 12 个自然月汇总（开始前月份显示「—」并禁用）、近 365 天逐日明细、月份下拉或点月表行切换、近一年 CSV（只导 365 天窗口内日）；旧 4 张成本卡 / 近 14 天明细 / 近 30 天构成 / 全量 CSV 原样保留；三语（中/EN/RU）本地化、390 两列 KPI、表内 4 列适配、320 无横溢；账本本身自 2026-12-19 起全程保留不裁剪（无数据/LLM 成本变化）；详见 P48
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -243,6 +244,18 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P48 运营成本可追溯一年（2026-12-22）
+
+- 触发：用户 m12659：“将统计页面里的运营成本设置成可追溯一年的数据记录”。账本 `docs/ops-costs.json` 自 2026-12-19 起逐日写入、保留全部历史且不自动删除（`src/ops_cost.py` 不裁剪），但 owner 成本区只看得到今日/近 7 天/近 30 天/累计与近 14 天明细；P48 不改账本，只补“按年回看”界面。
+- 新增 `#costYear`（owner 成本区 `#costBreak` 之后、`#costNotes` 之前）：`#costYearTitle`/`#costYearHint`；`#costYearMonth`（默认 `all` = 近 365 天全部，另有最近 12 个自然月）；`#costYearCsvBtn`；4 个 `.ystat`（近 365 天合计 / 日均 / 最高单日 / 有记录天数）；左表 `#costYearMonths`（12 行；早于 `started` 的月份 4 个 `—` 且 `.ym-btn` 禁用；当前选中行 `.on`）；右表 `#costYearDays`（逐日，日期降序；DeepSeek 列含金额、tok 或 `估`）；`#costYearNote`。
+- 口径：窗口 = `[today-364, today]`（365 天）；月份 = 当天所在月往前 12 个自然月；合计=`total_cny`；日均=有记录天 total 平均；最高单日=total 最大值；默认 `all`，选择某月后 KPI/日表/标题相应切换；不伪造 0（未开始月份显示 —）。
+- CSV：`costYearCsv()` 只导窗口内 `D.win`，15 列与旧 `costCsv` 相同、日期升序，文件名 `byevents-ops-costs-year-<today>.csv`；旧 `costCsv`（全部历史）不动。
+- 三语：第二段 JS 的 `CY = {zh,en,ru}` 直接按 `P12L` 输出全部新文案（无新增静态中文；EN/RU 无 CJK）；修正 `Months covered: {n}` / `Месяцев с записями: {n}` 单复数；≤820 变单列/2 列 KPI；≤620 月表与日表隐藏第 5 列并 `table-layout:fixed` + 百分比列宽 + `padding-right:8px`（月表 4 列 月份/合计/DeepSeek/记录天数；日表 4 列 日期/合计/DeepSeek/Actions）；320 无横溢。
+- 保留：旧 4 `.cstat`、`#costDays`（14 天）、`#costBreak`（30 天）、`#costCsvBtn`、`#costRangeHint`、`renderCosts()`；`src/ops_cost.py` 与 `docs/ops-costs.json` 未改；无新增 LLM 成本。当前账本 4 天、合计 **¥5.13**、日均 ¥1.28、最高单日 ¥3.85（12-20）、12 个月仅 2026-12 有记录。
+- 文件/体积：`src/assets/owner-b159195d.html` 175,742 → **196,017 B**（site/docs 三份同内容）；新增 `tests/test_p48.py`、`tests/_cdp_p48_test.js`、`p48_audit/tools/probe_p48.mjs`；改 `tests/test_classify.py`、`tools/github_setup.py`；未重建站点、未改 `site/index.html`（4,691,262 B）与数据。
+- 测试：`tests/_cdp_p48_test.js` **15/15**（`p48_audit/cdp_p48_3.log`）：旧面板保留 / 年度块位置 / 默认 all+13 选项+12 月+4 KPI / 默认 4 天 / 选 2026-12 / 禁用 2026-11 / 月表行点击 / CSV 5 行（表头+4 天，12-19 升序）/ 1280 无横溢 / EN、RU 本地化且无 CJK / 390 2 列 KPI+4 列月日表+无横溢 / 390 选月 / 320 / 0 JS 错；静态 `tests/test_p48.py` **4/4**；`_run_unit_all.py` **rc 0**（`p48_audit/unit_all.log`）；全量 CDP **42/42 套件通过**（41 套一次通过，`p48_audit/cdp_regression.log`；P33 首轮因 9333 隔离 Chrome 未启动 rc=1，启动后重跑 **9/9**，`p48_audit/cdp_p33_rerun.log`）；截图 `p48_audit/shots/p48_owner_*` / `p48_cdp_*`；报告 `p48_audit/P48报告.md`。
+- 上线：代码/数据提交、docs 验证提交与最终 main **待回填**；回退点 `28ac04650d0dd6c55b7ae5537c4542539fc799b2`（P47 最终 main）。
 
 ### P47 手机端「出行与预订工具」改为每次打开默认收起（2026-12-22）
 
