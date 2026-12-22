@@ -255,7 +255,7 @@
 - 保留：旧 4 `.cstat`、`#costDays`（14 天）、`#costBreak`（30 天）、`#costCsvBtn`、`#costRangeHint`、`renderCosts()`；`src/ops_cost.py` 与 `docs/ops-costs.json` 未改；无新增 LLM 成本。当前账本 4 天、合计 **¥5.13**、日均 ¥1.28、最高单日 ¥3.85（12-20）、12 个月仅 2026-12 有记录。
 - 文件/体积：`src/assets/owner-b159195d.html` 175,742 → **196,017 B**（site/docs 三份同内容）；新增 `tests/test_p48.py`、`tests/_cdp_p48_test.js`、`p48_audit/tools/probe_p48.mjs`；改 `tests/test_classify.py`、`tools/github_setup.py`；未重建站点、未改 `site/index.html`（4,691,262 B）与数据。
 - 测试：`tests/_cdp_p48_test.js` **15/15**（`p48_audit/cdp_p48_3.log`）：旧面板保留 / 年度块位置 / 默认 all+13 选项+12 月+4 KPI / 默认 4 天 / 选 2026-12 / 禁用 2026-11 / 月表行点击 / CSV 5 行（表头+4 天，12-19 升序）/ 1280 无横溢 / EN、RU 本地化且无 CJK / 390 2 列 KPI+4 列月日表+无横溢 / 390 选月 / 320 / 0 JS 错；静态 `tests/test_p48.py` **4/4**；`_run_unit_all.py` **rc 0**（`p48_audit/unit_all.log`）；全量 CDP **42/42 套件通过**（41 套一次通过，`p48_audit/cdp_regression.log`；P33 首轮因 9333 隔离 Chrome 未启动 rc=1，启动后重跑 **9/9**，`p48_audit/cdp_p33_rerun.log`）；截图 `p48_audit/shots/p48_owner_*` / `p48_cdp_*`；报告 `p48_audit/P48报告.md`。
-- 上线：代码/数据提交、docs 验证提交与最终 main **待回填**；回退点 `28ac04650d0dd6c55b7ae5537c4542539fc799b2`（P47 最终 main）。
+- 上线：代码/数据提交 `99f1d716c5a6fdeaa2a991944dbdd83a7d62dd4f`（parent `28ac04650d0dd6c55b7ae5537c4542539fc799b2`；2026-12-22T20:49:00Z；10 files / 643,008 B）；docs 验证提交与最终 main 见 `p48_audit/publish_receipt.json`；回退点 `28ac04650d0dd6c55b7ae5537c4542539fc799b2`（P47 最终 main）。线上 `live_check_p48.mjs` **13/13**（`p48_audit/live_check.log`；截图 `p12_audit/shots_live/p48_live_owner_*.png`）：真实 owner 页默认 all+13 选项、12 月月表+4 日、选 2026-12 切换、禁用 11 月无效、CSV 5 行 12-19→12-22、EN/RU 无 CJK、390/320 无横溢、0 JS 错。
 
 ### P47 手机端「出行与预订工具」改为每次打开默认收起（2026-12-22）
 
