@@ -38,7 +38,7 @@ const d = await ev(`(function(){
 check("P5 桌面 hero 天光渐变 + 标题高亮 + 光晕 art", d.heroBg.indexOf("gradient") >= 0 && d.hl && d.hlBg.indexOf("gradient") >= 0 && d.artDisplay !== "none" && d.artW > 150 && d.artBefore !== "none" && d.artBeforeW !== "0px", JSON.stringify({heroBg: d.heroBg, hl: d.hl, artW: d.artW, artBefore: d.artBefore}));
 check("P5 标题高亮不改变文本/76 语种", d.title === "Календарь событий Беларуси" && d.langs === 76, `${d.title} / langs=${d.langs}`);
 check("P5 日期胶囊 + 蓝色 CTA + 卡片纸张阴影", d.dhBg.indexOf("gradient") >= 0 && parseFloat(d.dhRadius) >= 8 && d.dhH >= 28 && d.nyBg === "rgb(76, 99, 210)" && d.nyColor === "rgb(255, 255, 255)" && d.cardShadow !== "none" && parseFloat(d.cardRadius) >= 14 && d.cardBefore === '""', JSON.stringify({dhBg: d.dhBg.slice(0, 30), dhH: d.dhH, nyBg: d.nyBg, nyColor: d.nyColor, cardRadius: d.cardRadius, cardShadow: d.cardShadow.slice(0, 60)}));
-    check("P5 桌面首屏仍有活动（<900；P35 日期条后）、无溢出、无外链/卡片 SVG", d.cardTop < 900 && d.docW <= d.innerW + 1 && d.cardSvg === 0 && d.imgs === 0 && d.ext === 0 && d.all < 15500, `cardTop=${d.cardTop}, docW=${d.docW}/${d.innerW}, svg=${d.cardSvg}, DOM=${d.all}`);
+    check("P5 桌面首屏仍有活动（<980；P35 日期条 + P42 多日横幅后）、无溢出、无外链/卡片 SVG", d.cardTop < 980 && d.docW <= d.innerW + 1 && d.cardSvg === 0 && d.imgs === 0 && d.ext === 0 && d.all < 15500, `cardTop=${d.cardTop}, docW=${d.docW}/${d.innerW}, svg=${d.cardSvg}, DOM=${d.all}`);
 
 // 2) Mobile 390 ru: art 隐藏、标题高亮、工具条 dock、日期胶囊、卡片仍首屏可见
 await go(390, 844, true, "?lang=ru");
@@ -52,12 +52,12 @@ const m = await ev(`(function(){
     dhBg:dcs.backgroundImage.slice(0,40),cardTop:Math.round(c.top),cardW:Math.round(c.width),all:document.querySelectorAll('*').length};
 })()`);
 check("P5 390 ru：art 隐藏、高亮存在、工具条 dock、无溢出", m.dir === "ltr" && m.art === "none" && m.hl && m.qBorder >= 1 && parseFloat(m.qRadius) >= 10 && m.qOverflow === "auto" && m.qH <= 56 && m.docW <= m.innerW + 1, JSON.stringify(m));
-    check("P5 390 ru：日期胶囊可读、卡片首屏可见、DOM 不膨胀", m.dhBg.indexOf("gradient") >= 0 && m.cardTop < 844 && m.cardW > 300 && m.all < 15500, `cardTop=${m.cardTop}, w=${m.cardW}, DOM=${m.all}`);
+    check("P5 390 ru：日期胶囊可读、卡片仍在首屏（<920；含 P42 多日横幅）、DOM 不膨胀", m.dhBg.indexOf("gradient") >= 0 && m.cardTop < 920 && m.cardW > 300 && m.all < 15500, `cardTop=${m.cardTop}, w=${m.cardW}, DOM=${m.all}`);
 
 // 3) Arabic RTL: 高亮标题/日期胶囊不破坏布局
 await go(390, 844, true, "?lang=ar");
 const a = await ev("({dir:document.documentElement.dir,docW:document.documentElement.scrollWidth,innerW:innerWidth,hl:!!document.querySelector('#siteTitle .title-hl'),dhBg:getComputedStyle(document.querySelector('.day-head .dh-date')).backgroundImage.slice(0,30),cardTop:Math.round(document.querySelector('#list .card').getBoundingClientRect().top)})");
-check("P5 390 ar RTL：高亮/日期胶囊正常、无溢出", a.dir === "rtl" && a.hl && a.dhBg.indexOf("gradient") >= 0 && a.docW <= a.innerW + 1 && a.cardTop < 844, JSON.stringify(a));
+    check("P5 390 ar RTL：高亮/日期胶囊正常、无溢出、首卡仍在首屏（<900；含 P42 多日横幅）", a.dir === "rtl" && a.hl && a.dhBg.indexOf("gradient") >= 0 && a.docW <= a.innerW + 1 && a.cardTop < 900, JSON.stringify(a));
 
 // 4) zh 法规页：视觉层不影响 P2 复核/官方门户
 await go(390, 844, true, "?lang=zh&tab=info");

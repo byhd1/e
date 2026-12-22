@@ -104,7 +104,9 @@ def test_p35_js_wiring_and_no_new_i18n_keys():
     p35 = tpl[tpl.index("// P35：长列表快速定位"):tpl.index('document.getElementById("list").innerHTML = html;', tpl.index("// P35：长列表快速定位"))]
     keys = set(re.findall(r't\("([a-zA-Z0-9_]+)"\)', p35))
     assert {"today", "quickChipsLabel"} <= keys, keys
-    assert keys <= {"today", "quickChipsLabel", "endedToday", "multiDayGroup"}, keys
+    # P42 的多日横幅与提示也落在同一段 renderAll 内，复用既有 key（不新增翻译）
+    assert keys <= {"today", "quickChipsLabel", "endedToday", "multiDayGroup",
+                    "nowOngoing", "multiDay", "tripToolsExpand", "tripToolsCollapse"}, keys
     for k in keys:
         assert (k + ':') in tpl or ('"' + k + '":') in tpl, k
     # reduced-motion + rAF-throttled scroll listener

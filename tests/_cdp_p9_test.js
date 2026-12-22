@@ -47,7 +47,8 @@ check("P9 1280 桌面：v4 地图 Hero 显示，内联 SVG（约 280px），无�
 check("P9 地图结构：7 州轮廓/7 绣纹 pattern/6 白色模型 use 全在，白色模型细线使用共享 .wb", D.ids && D.patterns === 7 && D.uses >= 20 && D.wb >= 150 && D.artVis, JSON.stringify({ids: D.ids, patterns: D.patterns, uses: D.uses, wb: D.wb}));
 check("P9 MINSK 标签牌：奶油底 #FFF9EE + 深靛蓝字 #263352 + 900 粗体（字号按比例约 9.3px）", D.tag === "MINSK" && D.tagWeight === "900" && D.tagFill === "#263352" && D.cream && D.tagW > 24, JSON.stringify({tag: D.tag, w: D.tagW, weight: D.tagWeight, fill: D.tagFill, cream: D.cream}));
 check("P9 动态日期（桌面）：日期签 = 明斯克今天 DD.MM，不是写死 18.12", D.date === MD && MD !== "18.12", JSON.stringify({date: D.date, want: MD}));
-check("P9 桌面隐藏手机徽章、不横溢、首卡仍在首屏（cardTop<900；P35 日期条后）", D.dayMini === "none" && D.docW <= D.innerW + 1 && D.cardTop < 900 && D.heroBottom < 330, JSON.stringify({dayMini: D.dayMini, docW: D.docW, innerW: D.innerW, cardTop: D.cardTop, heroBottom: D.heroBottom}));
+// P42：今日日期头下新增 87px 的「持续进行的多日活动」横幅（位于首卡之前），首卡随之约下移一个横幅高度
+check("P9 桌面隐藏手机徽章、不横溢、首卡仍在首屏（cardTop<980；P35 日期条+P42 多日横幅后）", D.dayMini === "none" && D.docW <= D.innerW + 1 && D.cardTop < 980 && D.heroBottom < 330, JSON.stringify({dayMini: D.dayMini, docW: D.docW, innerW: D.innerW, cardTop: D.cardTop, heroBottom: D.heroBottom}));
 check("P9 来源说明可见：非官方/非导航 + geoBoundaries（CC BY 4.0）+ 新标签链接安全", /示意地图/.test(D.credit) && /非官方/.test(D.credit) && /geoBoundaries/.test(D.credit) && /CC BY 4\.0/.test(D.credit) && D.creditHref === "https://www.geoboundaries.org/" && D.creditTarget === "_blank" && /noopener/.test(D.creditRel) && /noreferrer/.test(D.creditRel), JSON.stringify({credit: D.credit.slice(0, 120), href: D.creditHref, rel: D.creditRel}));
 await shot("p9_cdp_1280_zh_top.png");
 await ev("window.scrollTo(0, document.documentElement.scrollHeight - 900); true"); await sleep(400);
@@ -69,10 +70,10 @@ const M = await ev(`(function(){
     uses:uses.length,useW:ub?Math.round(ub.width):0,useH:ub?Math.round(ub.height):0,aria:mini?mini.getAttribute('aria-hidden'):'',overlaps:overlaps,
     cardTop:Math.round(card.getBoundingClientRect().top),docW:document.documentElement.scrollWidth,innerW:innerWidth,headH:hd?Math.round(hd.getBoundingClientRect().height):0};
 })()`);
-check("P9 390 手机：Hero 大图隐藏，今天日期头里出现唯一 88px 地图徽章（不新增首屏高度）", M.artDisp === "none" && M.mini && M.mm === 1 && M.vis && M.inHead && Math.abs(M.w - 88) <= 2 && Math.abs(M.h - 88) <= 2 && M.cardTop < 844, JSON.stringify({artDisp: M.artDisp, mm: M.mm, w: M.w, h: M.h, cardTop: M.cardTop, headH: M.headH}));
+check("P9 390 手机：Hero 大图隐藏，今天日期头里出现唯一 88px 地图徽章（不新增首屏高度；首卡在 P42 多日横幅后 <900）", M.artDisp === "none" && M.mini && M.mm === 1 && M.vis && M.inHead && Math.abs(M.w - 88) <= 2 && Math.abs(M.h - 88) <= 2 && M.cardTop < 900, JSON.stringify({artDisp: M.artDisp, mm: M.mm, w: M.w, h: M.h, cardTop: M.cardTop, headH: M.headH}));
 check("P9 手机徽章：属于“今天”组，含 7 州+白模的 <use>（有实际尺寸），aria-hidden，不压日期/活动数", M.grp === M.today && M.grp.length === 10 && M.inHead && M.uses >= 15 && M.useW > 20 && M.useH > 15 && M.aria === "true" && !M.overlaps, JSON.stringify({grp: M.grp, uses: M.uses, useW: M.useW, useH: M.useH, overlaps: M.overlaps, aria: M.aria, inHead: M.inHead}));
 check("P9 手机徽章日期带 · BY，与桌面日期签同源动态（明斯克今天）", M.date === MD + " · BY" && M.heroDate === MD, JSON.stringify({date: M.date, want: MD + " · BY", heroDate: M.heroDate}));
-check("P9 390 无横向溢出、首卡仍在首屏（cardTop<844）、首组仍是今天", M.docW <= M.innerW + 1 && M.cardTop < 844 && M.grp === M.today, JSON.stringify({docW: M.docW, innerW: M.innerW, cardTop: M.cardTop, grp: M.grp}));
+check("P9 390 无横向溢出、首卡仍在约一屏内（cardTop<900；含 P42 多日横幅）、首组仍是今天", M.docW <= M.innerW + 1 && M.cardTop < 900 && M.grp === M.today, JSON.stringify({docW: M.docW, innerW: M.innerW, cardTop: M.cardTop, grp: M.grp}));
 await shot("p9_cdp_390_zh_top.png");
 await ev("window.scrollTo(0, Math.max(0, document.querySelector('.day-map-mini').getBoundingClientRect().top + scrollY - 150)); true"); await sleep(400);
 await shot("p9_cdp_390_zh_daymini.png");
@@ -108,7 +109,7 @@ await shot("p9_cdp_320_ar_daymini.png");
 // ---------- E. 768 平板：大图 Hero 仍在、徽章隐藏、不溢出 ----------
 await go(768, 900, false, "?lang=zh", 650);
 const T = await ev("(function(){var a=document.querySelector('.hero-art');var s=a.querySelector('svg').getBoundingClientRect();var m=document.querySelector('.day-map-mini');return {art:getComputedStyle(a).display!=='none',sw:Math.round(s.width),mini:getComputedStyle(m).display,docW:document.documentElement.scrollWidth,innerW:innerWidth,cardTop:Math.round(document.querySelector('#list .card').getBoundingClientRect().top)};})()");
-check("P9 768 平板：大图 Hero 显示（约 280px）、手机徽章隐藏、不溢出（首卡 <940）", T.art && T.sw >= 260 && T.sw <= 300 && T.mini === "none" && T.docW <= T.innerW + 1 && T.cardTop < 940, JSON.stringify(T));
+check("P9 768 平板：大图 Hero 显示（约 280px）、手机徽章隐藏、不溢出（首卡 <1020；含 P42 多日横幅）", T.art && T.sw >= 260 && T.sw <= 300 && T.mini === "none" && T.docW <= T.innerW + 1 && T.cardTop < 1020, JSON.stringify(T));
 
 check("P9 全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs.slice(0, 4)));
 const passed = results.filter(r => r.ok).length;

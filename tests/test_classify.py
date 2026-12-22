@@ -422,6 +422,8 @@ import test_p40
 test_p40.main()
 import test_p41
 test_p41.main()
+import test_p42
+test_p42.main()
 print(f"分类测试通过：{len(INFO_CASES) + len(EVENT_CASES)} 个用例（含去重/场馆/采集规则/标题/SEO 10 组）")
 
 

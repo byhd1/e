@@ -37,6 +37,8 @@ const AUDIT = `function(rootSel){
   var lights=[], texts=[], borders=[];
   root.querySelectorAll('*').forEach(function(e){
     if(!vis(e))return;
+    // P42: 醒目的琥珀多日横幅 summary 是有意的高饱和点缀（浅/深色对比度由 _cdp_p42_test.js 单独校验）
+    if(e.closest && e.closest('.day-ended.day-multi > summary'))return;
     var tag=e.tagName.toLowerCase(); if(['script','style','svg','path','circle','rect','line','defs','g','img','picture','source'].indexOf(tag)>=0)return;
     var cs=getComputedStyle(e), r=e.getBoundingClientRect(), bg=rgb(cs.backgroundColor);
     if(bg && bg.a>0.08 && lum(bg)>0.32 && r.width*r.height>300) lights.push({tag:tag,id:e.id,cls:String(e.className).slice(0,40),bg:cs.backgroundColor,w:Math.round(r.width),h:Math.round(r.height)});
@@ -52,7 +54,7 @@ const AUDIT = `function(rootSel){
 const audit = (sel) => ev("(" + AUDIT + ")(" + JSON.stringify(sel || "") + ")");
 const pageState = () => ev(`(function(){
   var h=document.documentElement, b=getComputedStyle(document.body), hero=document.querySelector('.hero'), card=document.querySelector('#list .card');
-  var cs=getComputedStyle(h), q=document.querySelector('.qchip:not(.on):not([data-qk="ny"])'), ft=document.getElementById('filterToggle'), ta=document.querySelector('.trip-add');
+    var cs=getComputedStyle(h), q=document.querySelector('.qchip:not(.on):not([data-qk="ny"])'), ft=document.getElementById('filterToggle'), ta=Array.from(document.querySelectorAll('.trip-add')).filter(function(b){return b.offsetParent!==null && !b.closest('details.day-multi');})[0];
   var metas=Array.from(document.querySelectorAll('meta[name="theme-color"]')).map(function(m){return [m.content,m.getAttribute('media')||''];});
   return {lang:h.lang,dir:h.dir,iw:innerWidth,docW:h.scrollWidth,mediaDark:matchMedia('(prefers-color-scheme: dark)').matches,colorScheme:cs.colorScheme,
     bg:b.backgroundColor,color:b.color,heroBg:hero?getComputedStyle(hero).backgroundImage.slice(0,160):'',cardBg:card?getComputedStyle(card).backgroundImage.slice(0,120):'',

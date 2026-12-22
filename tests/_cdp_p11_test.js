@@ -43,7 +43,7 @@ check("P11 白模识别特征仍在：时钟/圆花饰、暖象牙穹顶、穹�
 check("P11 六个城市标签可见、互不重叠、全在画布内，且不被 MINSK 标签牌压住", D.texts.length === 6 && D.texts.every(x => x.r > x.l && x.b > x.tp) && !D.pairOverlap && !D.tagVsLabels && D.labelsInside && D.tag, JSON.stringify({pairOverlap: D.pairOverlap, tagVsLabels: D.tagVsLabels, inside: D.labelsInside, labels: D.texts.map(x => x.t + "@" + x.l + "," + x.tp)}));
 check("P11 MINSK 标签牌仍在（奶油底 + 橙星 + 深靛蓝 900 粗体）", !!D.tag && D.tag.t === "MINSK" && D.tag.r - D.tag.l > 24, JSON.stringify(D.tag));
 check("P11 日期仍动态为明斯克今天，非写死 18.12；手机徽章桌面隐藏", D.date === MD && MD !== "18.12" && D.mini === "none", JSON.stringify({date: D.date, want: MD, mini: D.mini}));
-check("P11 预算：hero SVG 约 800 节点，DOM < 15,200，首卡仍首屏（<900；P35 日期条约占 62px），无横溢", D.nodes >= 780 && D.nodes <= 900 && D.dom < 15200 && D.cardTop < 900 && D.docW <= D.innerW + 1 && D.heroBottom < 330, JSON.stringify({nodes: D.nodes, dom: D.dom, cardTop: D.cardTop, docW: D.docW, innerW: D.innerW, heroBottom: D.heroBottom}));
+    check("P11 预算：hero SVG 约 800 节点，DOM < 15,200，首卡仍在首屏（<980；P35 日期条 + P42 多日横幅约 149px），无横溢", D.nodes >= 780 && D.nodes <= 900 && D.dom < 15200 && D.cardTop < 980 && D.docW <= D.innerW + 1 && D.heroBottom < 330, JSON.stringify({nodes: D.nodes, dom: D.dom, cardTop: D.cardTop, docW: D.docW, innerW: D.innerW, heroBottom: D.heroBottom}));
 await shot("p11_1280_zh_top.png");
 await ev("window.scrollTo(0, document.documentElement.scrollHeight - 900); true"); await sleep(400);
 const F = await ev("(function(){var c=document.getElementById('mapCredit');var r=c.getBoundingClientRect();return {vis:r.top<innerHeight&&r.bottom>0,h:Math.round(r.height),text:c.textContent.replace(/\\s+/g,' ').trim()};})()");
@@ -55,7 +55,7 @@ await go(390, 844, true, "?lang=zh");
 const M = await ev(`(function(){var art=document.querySelector('.hero-art'), mini=document.querySelector('.day-map-mini');var r=mini.getBoundingClientRect();var hd=mini.closest('.day-head');var overlaps=false;if(hd){var mr=mini.getBoundingClientRect();overlaps=Array.from(hd.children).filter(function(c){return c!==mini;}).some(function(c){var q=c.getBoundingClientRect();return !(q.right<=mr.left||q.left>=mr.right||q.bottom<=mr.top||q.top>=mr.bottom);});}
  return {art:getComputedStyle(art).display,n:document.querySelectorAll('.day-map-mini').length,w:Math.round(r.width),uses:mini.querySelectorAll('use').length,date:mini.querySelector('.map-date').textContent,overlaps:overlaps,cardTop:Math.round(document.querySelector('#list .card').getBoundingClientRect().top),docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
 check("P11 390 手机：大图收起，今天日期头唯一 88px 徽章（20 个 use 复用白模/纹样），不压字、日期=今天 · BY", M.art === "none" && M.n === 1 && M.w === 88 && M.uses === 20 && M.date === MD + " · BY" && !M.overlaps, JSON.stringify(M));
-check("P11 390：无横溢、首卡 <844", M.docW <= M.innerW + 1 && M.cardTop < 844, JSON.stringify({cardTop: M.cardTop, docW: M.docW, innerW: M.innerW}));
+    check("P11 390：无横溢、首卡 <900（含 P42 多日横幅）", M.docW <= M.innerW + 1 && M.cardTop < 900, JSON.stringify({cardTop: M.cardTop, docW: M.docW, innerW: M.innerW}));
 await shot("p11_390_zh_top.png");
 await ev("window.scrollTo(0, Math.max(0, document.querySelector('.day-map-mini').getBoundingClientRect().top + scrollY - 150)); true"); await sleep(350); await shot("p11_390_zh_daymini.png");
 
