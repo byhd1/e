@@ -120,6 +120,8 @@ INCLUDE_FILES = [
     "tests/test_p44.py",
     "tests/_cdp_p44_test.js",
     "tests/test_p45.py",
+    "tests/test_p46.py",
+    "tests/_cdp_p46_test.js",
 ]
 BINARY_SUFFIX = {".db", ".sqlite", ".sqlite3", ".png"}
 REQUIRED_FILES = ["requirements.txt", "run.py", "config/config.json",

@@ -53,7 +53,7 @@ def test_p43_template_css_contract():
 def test_p43_markup_and_links_contract():
     tpl = _tpl()
     a = tpl.index('<div class="svc-box" id="svcBox" role="region" aria-labelledby="svcTitle">')
-    b = tpl.index('<div class="quick-links">', a)
+    b = tpl.index('<div class="quick-links" id="svcLinks">', a)
     c = tpl.index('<div class="filter-head" id="filterHead">', b)
     block = tpl[a:c]
     head = tpl[a:b]
@@ -71,7 +71,7 @@ def test_p43_markup_and_links_contract():
         assert href in block, href
     # svc-box 在 controls 内；包住 quick-links；filter-head 紧随其后；tripLinksWrap 仍是独立卡
     assert tpl.index('<section class="controls">') < a < b < c
-    assert block.count('<div class="quick-links">') == 1 and block.count('</div>') >= 2
+    assert block.count('<div class="quick-links" id="svcLinks">') == 1 and block.count('<div class="quick-links">') == 0 and block.count('</div>') >= 2
     assert 'id="tripLinksWrap"' in tpl and 'id="tripLinks" class="quick-links trip-links"' in tpl
 
 

@@ -2192,6 +2192,19 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media (min-width:721px){.p44-float{display:none!important}}
 @media (prefers-reduced-motion:reduce){.p44-modal{animation:none}.p44-switch,.p44-switch i,.p44-float-bar i{transition:none}}
 </style>
+<style id="p46">
+/* P46: the mobile "travel & booking tools" card can collapse; it opens expanded on every load. */
+.svc-toggle{display:none}
+@media (max-width:720px){
+  .svc-head .trip-links-title{flex:1 1 auto;min-width:0}
+  .svc-head .trip-links-tb{min-width:0}
+  .svc-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;margin-inline-start:auto;min-height:40px;min-width:64px;padding:0 12px;border:1px solid var(--blue-line);border-radius:999px;background:var(--surface);color:var(--blue-strong);font:750 12px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+  .svc-toggle:hover{background:var(--blue-soft);border-color:var(--blue)}
+  .svc-toggle .svc-chev{display:inline-block;font-size:10px;line-height:1;transition:transform .15s}
+  .svc-toggle[aria-expanded="false"] .svc-chev{transform:rotate(180deg)}
+  .svc-box.svc-collapsed > .quick-links{display:none!important}
+}
+</style>
 </head>
 <body data-gen="2026-12-22 13:47">
 
@@ -2437,8 +2450,9 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
             <span class="trip-links-sub" data-i18n="tripToolsSub">订票、住宿、天气、汇率，出发前常用的入口都在这里</span>
           </span>
         </div>
+        <button type="button" class="svc-toggle" id="svcToggle" aria-expanded="true" aria-controls="svcLinks"><span id="svcToggleTxt">收起</span><span class="svc-chev" aria-hidden="true">▴</span></button>
       </div>
-    <div class="quick-links">
+    <div class="quick-links" id="svcLinks">
       <a class="qlink transport-link" href="https://pass.rw.by/ru/" target="_blank" rel="noopener noreferrer">
         <span data-i18n="trainTickets">Железнодорожные билеты</span>
         <span class="arrow" aria-hidden="true">↗</span>
@@ -5423,6 +5437,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
       var k = el.getAttribute("data-i18n");
       if(k) el.textContent = t(k);
     });
+    try{ p46SvcSync(); }catch(e){}
     var sel = document.getElementById("langSel");
     if(sel){
       if(!sel.options.length){
@@ -7999,6 +8014,27 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
     p44FillUI();
   })();
   /* ===== /P44 ===== */
+  /* ===== P46: collapse/expand for the mobile travel-tools card (always starts expanded) ===== */
+  var p46SvcCollapsed = false;
+  function p46SvcSync(){
+    var box = document.getElementById("svcBox");
+    var btn = document.getElementById("svcToggle");
+    if(!box || !btn) return;
+    box.classList.toggle("svc-collapsed", p46SvcCollapsed);
+    btn.setAttribute("aria-expanded", p46SvcCollapsed ? "false" : "true");
+    var lb = document.getElementById("svcToggleTxt");
+    if(lb) lb.textContent = t(p46SvcCollapsed ? "tripToolsExpand" : "tripToolsCollapse");
+  }
+  (function(){
+    var btn = document.getElementById("svcToggle");
+    if(!btn) return;
+    btn.addEventListener("click", function(){
+      p46SvcCollapsed = !p46SvcCollapsed;
+      p46SvcSync();
+    });
+    p46SvcSync();
+  })();
+  /* ===== /P46 ===== */
   tripImportFromHash();
   try{ var _t0 = activeTrip(); if(_t0 && tripReconcile(_t0)) saveTrips(); }catch(e){}
   try{

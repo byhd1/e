@@ -72,10 +72,12 @@ await clickSummary();
 let zc = await state();
 check("P42 再点收起：恢复折叠、高度回落", zc.open === false && zc.r.h < 140 && zc.ctaOpen !== "none", JSON.stringify({ open: zc.open, h: zc.r.h }));
 
-// ---------- 2) filtered free + Minsk -> <=4 multi auto-open ----------
-await load("zh", `&free=1&city=${MINSK}`);
+// ---------- 2) filtered free -> <=4 multi auto-open ----------
+// P46 起：不再用 free + Минск（2026-12-22 下午该组合已无 live 单日活动，今日剩余全是多日 → collapseMulti=false，属时间敏感假设）；
+// free=1 单独筛选仍有 live 卡与 3 条多日卡，任何时刻都能覆盖“≤4 自动展开”。
+await load("zh", `&free=1`);
 const f = await state();
-check("P42 筛选后（免费·明斯克）≤4 条多日活动自动展开", f.open === true && f.multiCards > 0 && f.multiCards <= 4 && f.visibleMultiCards === f.multiCards && f.ctaClose !== "none" && f.gridCards >= 1, JSON.stringify({ open: f.open, multi: f.multiCards, grid: f.gridCards, total: f.total }));
+check("P42 筛选后（免费）≤4 条多日活动自动展开", f.open === true && f.multiCards > 0 && f.multiCards <= 4 && f.visibleMultiCards === f.multiCards && f.ctaClose !== "none" && f.gridCards >= 1, JSON.stringify({ open: f.open, multi: f.multiCards, grid: f.gridCards, total: f.total }));
 check("P42 筛选场景：横幅在今日 live 卡之后 / 网格前，数量文案正确", f.count === `${f.multiCards} 个活动` && f.order === true && f.title === zh.multiDayGroup, JSON.stringify({ count: f.count, order: f.order }));
 await c.shot(OUT + "/p42_cdp_filter_1280.png");
 await c.ev("window.scrollTo(0, Math.max(0, document.querySelector('#list details.day-multi').getBoundingClientRect().top + scrollY - 78)); true"); await sleep(250);
@@ -83,7 +85,7 @@ await c.shot(OUT + "/p42_cdp_filter_1280_banner.png");
 await c.ev("window.scrollTo(0, 0); true"); await sleep(100);
 
 // ---------- 3) 390 mobile: filtered open, toggling, overflow ----------
-await c.viewport(390, 844, true); await c.media("light"); await load("zh", `&free=1&city=${MINSK}`);
+await c.viewport(390, 844, true); await c.media("light"); await load("zh", `&free=1`);
 const m = await state();
 check("P42 390 筛选：默认展开、两列/单列自适应不横溢", m.open === true && m.visibleMultiCards === m.multiCards && m.docW <= m.iw + 1 && m.overX.length === 0, JSON.stringify({ open: m.open, docW: m.docW, iw: m.iw, overX: m.overX }));
 check("P42 390：标题/CTA/数量都在横幅内且可点（头部高≥64）", m.r.h >= 64 && m.r.w > 300 && m.title === zh.multiDayGroup && m.ctaClose !== "none", JSON.stringify({ r: m.r, title: m.title }));
@@ -99,7 +101,7 @@ const mo = await state();
 check("P42 390：再次点击恢复展开", mo.open === true && mo.visibleMultiCards === mo.multiCards, JSON.stringify({ open: mo.open, vis: mo.visibleMultiCards }));
 
 // ---------- 4) 390 dark ----------
-await c.media("dark"); await load("zh", `&free=1&city=${MINSK}`);
+await c.media("dark"); await load("zh", `&free=1`);
 const md = await state();
 const darkOk = /42, 33, 25/.test(md.css.img) && /255, 240, 216/.test(md.titleCss.color) && /245, 185, 104/.test(md.kickCss.color) && /240, 189, 121/.test(md.countCss.bg);
 check("P42 390 深色：琥珀横幅有专属暗色（暗棕底/亮标题/金 kicker/金数量）", md.dark && darkOk && md.open === true && md.docW <= md.iw + 1, JSON.stringify({ bg: md.css.img, title: md.titleCss.color, kick: md.kickCss.color, count: md.countCss.bg, docW: md.docW }));
@@ -118,11 +120,11 @@ check("P42 1280 深色默认：与浅色同样折叠/顺序/无横溢", dd.open 
 await c.shot(OUT + "/p42_cdp_dark_default_1280.png");
 
 // ---------- 7) German + Russian filtered ----------
-await c.media("light"); await load("de", `&free=1&city=${MINSK}`);
+await c.media("light"); await load("de", `&free=1`);
 const de = await state(); const ds = S("de");
 check("P42 德语筛选：标题/数量/CTA 全本地化且自动展开、不破坏布局", de.open === true && de.title === ds.multiDayGroup && de.count === `3 Veranstaltungen` && de.ctaCloseText === ds.tripToolsCollapse && de.docW <= de.iw + 1, JSON.stringify({ title: de.title, count: de.count, cta: de.ctaCloseText, docW: de.docW }));
 await c.shot(OUT + "/p42_cdp_de_1280.png");
-await load("ru", `&free=1&city=${MINSK}`);
+await load("ru", `&free=1`);
 const ru = await state(); const rs = S("ru");
 check("P42 俄语筛选：Ру 文案/自动展开正常", ru.open === true && ru.title === rs.multiDayGroup && ru.kick.toLowerCase().indexOf(rs.nowOngoing.toLowerCase()) >= 0 && ru.ctaCloseText === rs.tripToolsCollapse && ru.multiCards > 0 && ru.multiCards <= 4, JSON.stringify({ title: ru.title, kick: ru.kick, count: ru.count }));
 await c.shot(OUT + "/p42_cdp_ru_1280.png");
