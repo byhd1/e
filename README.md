@@ -11,6 +11,7 @@
 - ✅ **条件票价说明**：维捷布斯克「玻璃手镯」展 2026-12-22 开幕当天免费、其他日期 3–5 BYN；卡片/弹窗在「免费」旁显示 76 语种条件说明，并计入「免费」快捷筛选；详见 P38
 - ✅ **我的行程 · 花销预算与支出记账**：在我的行程里新增「行程安排 / 花销记账」切换——设置预算、随手记一笔花销（6 大分类、日期、备注、整数分计算），总金额/剩余/超支与百分比自动汇总，分类小计、8 秒撤销删除、localStorage 持久化，导出/导入/分享链接都带上预算与支出；39 条文案 × 76 语种独立翻译；详见 P39
 - ✅ **「出行与预订工具」前置醒目卡片**：从「我的行程」页底折叠条移到子标签下方的最前位置——渐变卡片 + 票券图标 + 眉题/粗标题/说明 + 全部 9 个工具链接胶囊（手机也换行全显）；默认展开、旧折叠状态不继承、可一键收起；空行程/非空行程都靠前，预算视图自动隐藏；2 条文案 × 76 语种独立翻译；详见 P40
+- ✅ **深色模式切换按钮显眼化 + 「交通」分类**：深色下「行程安排 / 花销记账」改成两个独立的描边大按钮（各自带日历 / 卡片图标，选中亮蓝底白字，未选中深色底浅字；390 宽等宽 177×48），切回「行程安排」一眼可见、一点即回；花销分类「出行」改名「交通」（仅中文文案变化，其余 75 语种原本就是 Transport / Транспорт 等）；详见 P41
 - ✅ 「活动 / 新活动 / 我的行程 / 法律法规」四个标签；行程可加入活动、填住宿与笔记、查看地图与公交/火车/天气/汇率/酒店等出行工具
 - ✅ 搜俄语或中文都行，可按「今天 / 明天 / 未来 7 天 / 未来 30 天」、类别、城市、来源、费用筛选；筛选默认收起、结果计数与一键清除
 - ✅ 发现入口：新年合集、本周末、今天、免费与分类快捷 chips；作品详情弹窗（描述、地图、来源、加入行程、.ics 日历、分享深链）
@@ -237,6 +238,20 @@
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
 
+### P41 深色模式切换按钮显眼化 + 「出行」改名「交通」（2026-12-22）
+
+- 触发：用户 m09028–m09030 贴出 390 宽深色截图反馈：“在用户开启‘深色模式’之后，‘行程安排’与‘花销记账’的切换按钮并不明显，导致用户不知道该如何切换回‘行程安排’；其次把‘花销记账’中的‘出行’改为‘交通’。”
+- 根因：P39 的 `.trip-subnav` 是浅底圆角 track + 白底 active；深色下 active（`--surface #161C27`）反而比 track（`#1C2431`）更暗，未选中的「行程安排」只剩灰色小字，没有按钮形状/边框/图标，难以发现可点。
+- 新样式 `<style id="p41">`（`src/template.html` 末尾、P40 `<style>` 之后）：`.trip-subnav` 去掉 track/border/padding，`gap:8px`；两个 `.trip-subtab` 成为独立 `min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px` 按钮；active 蓝底白字（`var(--blue)` / `#fff` + 轻阴影）；`#tripBudgetTab.active .trip-sub-amt` 徽标改半透明白底白字；hover / focus-visible 分别有蓝描边与 2px outline。
+- 图标：`#tripPlanTab::before`（日历）与 `#tripBudgetTab::before`（卡片）用内联 SVG mask + `currentColor`，桌面 17px、手机 15px；**不改 DOM、不占文字**，`textContent` 与 76 语种 P39_UI 表无需新增 key。
+- 深色模式：`@media (prefers-color-scheme: dark)` 覆写 `.trip-subtab{background:#1D2636;border-color:#566987;color:#F3F6FB}`（对比 ≈ 14.0:1）；active `#546AE0 / #A4B5FF / #fff`（白字对比 ≈ 4.65:1）；hover `#26344C`；focus `#B8C6FF`。明确的亮度区分 + 32px+ 按钮高度让未选中项也像「按钮」。
+- 手机 ≤640px：`.trip-subnav{display:flex;width:100%;gap:8px}`，两个按钮 `flex:1 1 0;min-height:48px;padding:0 8px;font-size:13px` → 390 宽实测各 **177×48**，金额徽标 `1,250.50 BYN` 完整不截断；长语言（如德语 Budget & Ausgaben）已在 390 实测可容纳。
+- 分类改名：仅中文 `budgetCatTransport` 由「出行」改为「交通」（P39_UI 表在 `data/p39_ui_i18n.json`、模板内嵌 `P39_UI`、`site/index.html`、`docs/index.html` 共 4 处）；其余 75 语种原本即 Transport / Транспорт / 交通 / 교통 等；`tripBudget` 的 `budgetCatTransport` / 记账 chips / 列表均随之显示「交通」，`P39_UI` 仍 39 key × 76 语种。
+- 构建同步：`p41_audit/tools/sync_p41.py`（只注入 P41 style 并改 zh 交通 + 构建页 P39_UI；未重建活动数据）。`src/template.html` 778,249 B；`site/index.html` = `docs/index.html` **4,425,963 B**（原 4,430,054；+gzip 观察）；P40 活动 588、free19/paid556/none13 等数据未动；224-key `UI_STRINGS` 未动。
+- 测试：`tests/test_p41.py` **4/4**（交通改名/模板 CSS 契约/构建同步/接线）；`tests/_cdp_p41_test.js` **16/16**（1280/390、深色/浅色、zh/en/de，两个按钮 / 描边 / active 颜色与对比度 / aria / 图标 / 键盘 ArrowRight / 切回行程 / 预算 badge / 交通分类）；回归：旧 unit 全过、P39 27/27、P40 20/20、P6 14/14；CDP 全套旧 35 套 + P41 共 **36/36** 通过（`p41_audit/cdp_regression.log`）；详见 `p41_audit/P41报告.md`。
+- 截图：本地 `p41_audit/shots/p41_dark_390_budget.png`、`p41_dark_390_plan.png`、`p41_dark_1280_budget.png`、`p41_dark_1280_plan.png`、`p41_light_1280_budget.png`、`p41_en_390_budget.png`；CDP `p12_audit/shots/p41_cdp_*.png`；线上 `p12_audit/shots_live/p41_live_*.png`。
+- 上线记录：**待发布后回填**；回退点 `8c63c716b432e8555814309a7238ee52bd23e8fe`（P40 最终 main）。
+
 ### P40 「我的行程」的“出行与预订工具”前置醒目卡片（2026-12-22）
 
 - 触发：用户（m08533）贴图反馈“在‘我的行程’当中‘出行与预订工具’位置并不明显，让用户难以察觉”。旧版是 `#tripHint` 之后的页底折叠条（普通浅底、默认收起状态还会记住），手机截图上先看到的是“展开 ▾”按钮，基本发现不了 9 个出行工具。
@@ -255,7 +270,7 @@
 ### P39「我的行程」花销预算 + 支出记账（2026-12-22）
 
 - 触发：用户（m07772）提出在「我的行程」里加一个用户选项：添加“花销预算和花销金额计算”的记账入口，而不只是排行程。当前线上版 `302939cdf80e1838ae92cf74230d048ac3ef2e95`（P38）；本次只动「我的行程」的行程视图，不改活动/审核/统计/公示结构、不改 76 语种原有 UI 表。
-- 交互：行程内新增 `#tripSubnav`（**行程安排 / 花销记账**，带当前已花金额徽标；无行程时隐藏）；`花销记账` 页由 `renderBudget(tp)` 渲染：**预算 hero**（总金额、预算、剩余/超支 + 进度条 + 百分比；超支时条变粉橙、显示「超支 · 112.5%」）/ **分类花销**（住宿、吃喝、出行、购物、门票娱乐、其他，各自小计）/ **记一笔花销**（金额、日期、分类 chips、备注、添加；空预算时也可先记账）/ **花销明细**（按日期最新在前、金额右对齐、× 删除 → 撤销条 8 秒 + 聚焦撤销按钮）。预算可编辑（留空或 0 = 不设预算）；非法预算/金额有就地校验 + `aria-invalid` + 焦点回到输入框；新行程自动回到计划视图；切行程/新建/删除时记账状态清理不串行程。
+- 交互：行程内新增 `#tripSubnav`（**行程安排 / 花销记账**，带当前已花金额徽标；无行程时隐藏）；`花销记账` 页由 `renderBudget(tp)` 渲染：**预算 hero**（总金额、预算、剩余/超支 + 进度条 + 百分比；超支时条变粉橙、显示「超支 · 112.5%」）/ **分类花销**（住宿、吃喝、交通、购物、门票娱乐、其他，各自小计）/ **记一笔花销**（金额、日期、分类 chips、备注、添加；空预算时也可先记账）/ **花销明细**（按日期最新在前、金额右对齐、× 删除 → 撤销条 8 秒 + 聚焦撤销按钮）。预算可编辑（留空或 0 = 不设预算）；非法预算/金额有就地校验 + `aria-invalid` + 焦点回到输入框；新行程自动回到计划视图；切行程/新建/删除时记账状态清理不串行程。
 - 数据模型：沿用 `localStorage["be_trips_v1"]`，每个 `trip` 增 `budget`（数字）与 `expenses:[{id,amt,cat,note,d,at}]`；`p39Ensure` 兼容旧行程默认预算 0 / 空数组；金额用**整数分**（`p39Cents`）运算避免浮点误差；所有展示用 `esc()` 或 `textContent`，无未转义 HTML。`downloadTrip` / `importTripObject` / `shareTrip` / `#trip=` 导入均自动带上预算与支出（旧导出/旧分享链接照常导入、默认 0/[]）。
 - 本地化：新增 `data/p39_ui_i18n.json`（`strings[lang][39 keys]`，en/ru/zh 人工、其余 73 语种 DeepSeek 翻译；`P39_UI` 独立注入，不新增 `UI_STRINGS` 224 key）；`p39_audit/tools/translate_p39_ui.py` 批量翻译+校验；`p39_audit/tools/inject_p39.py` 把 `<style id="p39">`、`#tripSubnav/#tripBudget`、`/* P39_UI_START */`、P39 JS 注入 `src/template.html` → `site/index.html` + `docs/index.html`（二者相同）；当前 `site/index.html` **4,409,729 B**（gzip 1,462,488 B），`src/template.html` 762,014 B，仍守 4.5MB / 1.5MB 观察上限。
 - 翻译成本：73 calls / 26,820 prompt / 35,257 completion / 62,077 tokens（cache hit 9,344 / miss 17,476），按账本口径 **¥0.1714**；已记入 `docs/ops-costs.json`（今日 ¥0.2881，累计 ¥4.4873）。
