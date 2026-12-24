@@ -63,7 +63,16 @@ def main():
     log(f"code commit: {code['commit']} parent: {code['parent']}")
     log(f"docs commit: {allrec['commit']} parent: {allrec['parent']}")
     assert code["parent"] == rollback, (code["parent"], rollback)
-    assert allrec["parent"] == code["commit"], (allrec["parent"], code["commit"])
+    # Docs may take more than one commit (e.g. README/report follow-up, verification script fix).
+    docs_chain = allrec.get("docs_commits") or [{"commit": allrec["commit"], "parent": allrec["parent"]}]
+    expect_parent = code["commit"]
+    for dc in docs_chain:
+        assert dc["parent"] == expect_parent, (dc.get("commit"), dc.get("parent"), expect_parent)
+        expect_parent = dc["commit"]
+    assert docs_chain[-1]["commit"] == allrec["commit"], (docs_chain[-1]["commit"], allrec["commit"])
+    assert allrec["parent"] == docs_chain[-1]["parent"], (allrec["parent"], docs_chain[-1]["parent"])
+    if len(docs_chain) > 1:
+        log("docs chain: " + " -> ".join(d["commit"] for d in docs_chain))
     log(f"rollback/parent main: {rollback}")
 
     def tree(sha):
