@@ -41,7 +41,7 @@ def test_p21_built_site_and_template():
         return
     h = p.read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 687  # P38
+    assert len(ev) == 702  # P53
     x = next(e for e in ev if e["id"] == EID)
     assert x["sd"] == "2026-12-17" and x["d"] == "2027-01-31" and x["e"] == "2027-01-31", (x["sd"], x["d"], x["e"])
     assert x["f"] == 1 and x["cat"] == "exhibition" and x["p"] == ""

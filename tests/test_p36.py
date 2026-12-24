@@ -98,7 +98,7 @@ def test_p36_build_helpers_prefer_manual_override():
 
 def test_p36_built_events_have_localized_hours():
     ev = _index_events()
-    assert len(ev) == 687  # P38
+    assert len(ev) == 702  # P53
     langs = [x["code"] for x in _catalog()]
     oh_events = [e for e in ev if e.get("oh")]
     assert len(oh_events) == 7  # P52：另有 1 条带开放时间的活动到期
@@ -138,7 +138,7 @@ def test_p36_docs_synced_and_template_contract():
     ddata = _h(ROOT / "docs" / "data.json")
     assert sdata == ddata, "docs/data.json must mirror site/data.json"
     data = json.loads(sdata)
-    assert len(data) == 687  # P38
+    assert len(data) == 702  # P53
     oh = [e for e in data if e.get("oh")]
     assert len(oh) == 7 and all(len(e["ohi"]) == 76 for e in oh)
     # P36 only relied on the pre-existing eventHours() reader; P37 (and later

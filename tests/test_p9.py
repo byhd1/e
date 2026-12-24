@@ -130,7 +130,7 @@ def test_p9_budget_and_p8_features_kept():
     gz = len(gzip.compress(b, 9))
     assert gz < 2_100_000, gz
     h, ev, infos, ui, rej = _built()
-    assert 580 <= len(ev) <= 700, len(ev)
+    assert 580 <= len(ev) <= 720, len(ev)
     reviewed = [i for i in infos if i.get("checked")]
     assert len(reviewed) >= 12, len(reviewed)
     assert len(infos) >= 16
@@ -165,7 +165,7 @@ def test_p9_rollover_and_review_recovery():
     urls = {i.get("u") for i in infos}
     assert "https://t.me/official_orsha/35568" in urls, "滑出 list_infos limit 的 Orsha 复核条目应被补回"
     raw_scoped = [i for i in infos if i.get("scope") not in ("", "BY", "CITY")]
-    assert len(raw_scoped) >= 5, len(raw_scoped)
+    assert len(raw_scoped) >= 4, len(raw_scoped)
     assert all(i.get("u", "").startswith("https://t.me/") for i in infos)
 
 

@@ -125,10 +125,10 @@ def test_p39_built_site_sync():
         if "function p39Totals" in mm.group(1):
             js += 1
     assert js == 1
-    # 站点仍为 687 活动 / 685 去重；未因注入损坏 events
+    # 站点仍为 702 活动 / 700 去重；未因注入损坏 events
     em = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
     ev = json.loads(em.group(1))
-    assert len(ev) == 687
+    assert len(ev) == 702
     # 记录成本：P39 翻译 73 calls，今日 ≥0.2881 / 月 ≥4.4873
     c = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
     day = next(d for d in c["days"] if d["date"] == "2026-12-22")

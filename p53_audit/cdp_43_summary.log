@@ -1,0 +1,24 @@
+﻿start 2026-12-25T02:28:28.6328608+03:00
+p1 rc= 12.2s | FAIL 切换语言保留搜索/筛选并记忆 | {"lang":"zh","search":"?lang=zh","q":"","cards":700,"saved":"zh","focus":""}
+p1b rc= 39.1s | 失败项: 22 语种日期自然顺序/变格（含 be снежня、uk грудня、fa 公历、dv 塔纳文）; 价格 от 本地化（ад/від/起价/من/от …）且货币 BYN 保留; 数字按语言（be/uk/kk/mn/tk/uz/fr/tr/lt 小数逗号；en/zh/ar/hi 点）; 城市名具体补译：be/uk 补 Gomel/Orsha/Barysaw，kk 用 Могилев，mn 本地
+p2 rc= 8.7s | PASS 全程无 JS 运行时异常 | [] | ==== 19/19 通过 ====
+p3 rc= 2.1s | PASS 全程无 JS 运行时异常 | [] | ==== 6/6 通过 ====
+p5 rc= 3.8s | PASS 全程无 JS 运行时异常 | [] | ==== 9/9 通过 ====
+p6 rc= 7.1s | PASS 全程无 JS 运行时异常 | [] | ==== 14/14 通过 ====
+p7 rc= 7.4s | PASS 全程无 JS 运行时异常 | [] | ==== 8/8 通过 ====
+p8 rc= 11.6s | PASS 全程无 JS 运行时异常 | [] | ==== 14/14 通过 ====
+p9 rc= 9.7s | PASS P9 全程无 JS 运行时异常 | [] | ==== 17/17 通过 ====
+p10 rc= 2.2s | PASS P10 到期路径全程无 JS 运行时异常 | [] | ==== 4/4 通过（到期路径） ====
+p11 rc= 6.3s | PASS P11 全程无 JS 运行时异常 | [] | ==== 12/12 通过 ====
+p12 rc= 17.6s | PASS P12 全程无 JS 运行时异常 | [] | ==== 12/12 通过 ====
+p13 rc= 7.1s | PASS P13 全程无 JS 异常 | [] | ==== 8/8 通过 ====
+p14 rc= 3.5s | PASS P14 全程无 JS 异常 | [] | ==== 5/5 通过 ====
+p17 rc= 3.4s | PASS P17 全程无 JS 异常 | [] | ==== 6/6 通过 ====
+p18 rc= 9.9s | PASS P18 门禁切英文：EN 激活、英文门禁、记忆 p12lang=en、无中文残留 | {"lang":"en","h2":"Private owner dashboard","btn":"Unlock stats","ph":"Paste or enter the access key","stored":"en"} | PASS P18 英语门禁错误提示已翻译 | Wrong access key. Please try again.
+p19 rc= 13.3s | PASS P19 全程无 JS 异常 | [] | ==== 10/10 通过 ====
+p20 rc= 6.8s | PASS P20 全程无 JS 异常 | [] | ==== 4/4 通过 ====
+p21 rc= 10.2s | PASS P21 全程无 JS 异常 | [] | ==== 6/6 通过 ====
+p22 rc= 6.2s | PASS P22 全程无 JS 异常 | [] | ==== 4/4 通过 ====
+p23 rc= 6.9s | PASS P23 全程无 JS 异常 | [] | ==== 6/6 通过 ====
+p24 rc= 8.8s | PASS P24/P34 全程无 JS 异常 | [] | ==== 7/7 通过 ====
+p25 rc= 2.8s | PASS P25 全程无 JS 异常 | [] | ==== 3/3 通过 ====

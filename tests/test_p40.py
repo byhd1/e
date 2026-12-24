@@ -143,10 +143,10 @@ def test_p40_built_site_and_cost():
     # 旧底部折叠条已删除
     assert 'id="tripHint"></div>\n    <div class="trip-links-wrap"' not in h
     assert 'getItem("be_trip_tools_collapsed")' not in h
-    # 仍为 687 条活动（不因注入改变数据）
+    # 仍为 702 条活动（不因注入改变数据）
     em = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
     ev = json.loads(em.group(1))
-    assert len(ev) == 687, len(ev)
+    assert len(ev) == 702, len(ev)
     # 记账：P39 73 + P40 73 calls；今日 ≥0.3208、累计 ≥4.52
     c = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
     day = next(d for d in c["days"] if d["date"] == "2026-12-22")

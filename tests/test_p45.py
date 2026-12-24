@@ -64,9 +64,9 @@ def test_p45_detector_two_condition_types_and_negatives():
 def test_p45_current_selfcheck_only_974a45_is_conditional():
     from src.price_conditions import annotate
     ev = _events()
-    assert len(ev) == 687, len(ev)
+    assert len(ev) == 702, len(ev)
     free = [x for x in ev if str(x.get("f")) == "1"]
-    assert len(free) == 30
+    assert len(free) == 38
     # 自检：当前活动除了 P38 的 974a45 之外，没有任何带有 pn（条件价格说明）的卡片。
     # P52：974a45（2026-12-22 开幕场）已过期退出当前池，以下按“若在场”校验。
     pn = [(e.get("id"), e.get("pn")) for e in ev if (e.get("pn") or "").strip()]
@@ -92,7 +92,7 @@ def test_p45_audit_ledger_cache_and_usage():
     assert a == b, "docs/site price-audit.json must be identical"
     assert a["schema"] == 1 and a["version"] == "p45.1" and a.get("updated_at")
     c = a["counts"]
-    assert c["events"] == 687 and c["audited_pre_filter"] == 694
+    assert c["events"] == 702 and c["audited_pre_filter"] == 707
     assert c["rule_hits"] == 0 and c["llm_findings"] == 0
     assert c["manual"] == 0 and c["candidates"] == 22, c
     assert len(a["rule_hits"]) == 0 and len(a["llm_findings"]) == 0
@@ -103,7 +103,8 @@ def test_p45_audit_ledger_cache_and_usage():
     from src.price_conditions import FREE_RE
     ev = _events()
     cand = [e for e in ev if len(_ev_text(e)) >= 30 and FREE_RE.search(_ev_text(e))]
-    assert len(cand) == 15 and len(a["cache"]) == 39
+    # P53：候选 15→16（斯大林防线等新免费文本进入条件审核），缓存 39→40
+    assert len(cand) == 16 and len(a["cache"]) == 40
     pos = [(k, v) for k, v in a["cache"].items() if v.get("period") or v.get("partial") or v.get("rejected")]
     assert pos == [], pos
     # LLM 用量：12-22 4 次（首轮 2 + 构建内 2），12-24 2 次（P52 重跑）；当日 ≤ 子额度 ¥2
@@ -121,7 +122,13 @@ def test_p45_audit_ledger_cache_and_usage():
             ds = d.get("deepseek") or {}
             today_cost = float(ds.get("cost_cny") or ds.get("cost") or 0)
             break
-    assert today_cost >= 1.11, (today, today_cost)
+    # P53：跨日到 12-25（今日仅 P53 翻译 ¥0.1366）；12-24 的 P52 成本仍应 >= 1.11
+    d24_cost = 0.0
+    for d in oc.get("days", []):
+        if d.get("date") == "2026-12-24":
+            ds = d.get("deepseek") or {}
+            d24_cost = float(ds.get("cost_cny") or ds.get("cost") or 0)
+    assert today_cost >= 0.13 and d24_cost >= 1.11, (today, today_cost, d24_cost)
 
 
 def test_p45_future_collection_wiring_and_auto_notes():

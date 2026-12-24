@@ -72,6 +72,18 @@
     "url": "https://t.me/pinskislove/8449"
   },
   {
+    "title": "«Фауст. Сделка с дьяволом»",
+    "reason": "规则：拍卖/出售/招标",
+    "source": "Русский драматический театр им. М. Горького",
+    "url": "https://www.rustheatre.by/repertuar/large_stage/faust-sdelka-s-dyavolom/?afisha=75222"
+  },
+  {
+    "title": "«Фауст. Сделка с дьяволом»",
+    "reason": "规则：拍卖/出售/招标",
+    "source": "Русский драматический театр им. М. Горького",
+    "url": "https://www.rustheatre.by/repertuar/large_stage/faust-sdelka-s-dyavolom/?afisha=75232"
+  },
+  {
     "title": "Прямиком к Персидскому заливу: «Белавиа» возобновляет чартеры из Минска в Доху!",
     "reason": "规则：广告/促销",
     "source": "Лида · городские новости",
@@ -234,18 +246,6 @@
     "url": "https://ticketpro.by/ru/event/vij-1"
   },
   {
-    "title": "24 декабря в Жемчужненском сельском доме культуры организовали праздник для особенных ребят Баранови…",
-    "reason": "分类复核：theater → festival",
-    "source": "Наш край · региональные новости",
-    "url": "https://t.me/nashkraj/107193"
-  },
-  {
-    "title": "«Девичник»",
-    "reason": "分类复核：other → theater",
-    "source": "Русский драматический театр им. М. Горького",
-    "url": "https://www.rustheatre.by/repertuar/large_stage/devichnik/?afisha=75177"
-  },
-  {
     "title": "Граф Люксембург",
     "reason": "分类复核：concert → theater",
     "source": "Ticketpro · 12 个主要场馆",
@@ -264,6 +264,12 @@
     "url": "https://t.me/minsk_gl/21094"
   },
   {
+    "title": "Рождественские ярмарки по факту уже начались, а на площади проходят программы для детей.",
+    "reason": "分类复核：concert → fair",
+    "source": "Слуцк · городские новости",
+    "url": "https://t.me/slutskgorodby/23198"
+  },
+  {
     "title": "Новогодняя сказка \"Новогодний детектив. Дело №2027.\"",
     "reason": "分类复核：other → kids",
     "source": "Ticketpro · 12 个主要场馆",
@@ -280,6 +286,12 @@
     "reason": "分类复核：concert → meeting",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21702"
+  },
+  {
+    "title": "Рыжий козлик Владик и встреча с Дедом Морозом",
+    "reason": "分类复核：concert → meeting",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21793"
   },
   {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
@@ -394,6 +406,12 @@
     "reason": "分类复核：theater → kids",
     "source": "Белорусский государственный молодежный театр",
     "url": "https://bgmteatr.by/staraya-volshebnaya-skazka/"
+  },
+  {
+    "title": "Рождественские ярмарки по факту уже начались, а на площади проходят программы для детей.",
+    "reason": "分类复核：concert → fair",
+    "source": "Слуцк · городские новости",
+    "url": "https://t.me/slutskgorodby/23198#2"
   },
   {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
@@ -882,10 +900,34 @@
     "url": "https://ticketpro.by/ru/event/novogodnyaya-muzykalnaya-skazka-fabrika-novogodnix-snov"
   },
   {
+    "title": "Главная Елка страны \"Лаборатория чудес\"",
+    "reason": "重复合并（长周期区间）",
+    "source": "Дворец Республики (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/bilety-na-glavnaya-elka-strany"
+  },
+  {
+    "title": "Главная Ёлочка Страны «Тайна Новогоднего чуда»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Дворец Республики (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/glavnaya-yolochka-strany-tajna-novogodnego-chuda"
+  },
+  {
+    "title": "Новогодняя акватория",
+    "reason": "重复合并（长周期区间）",
+    "source": "Белорусский государственный цирк (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/bilety-na-novogodnyaya-akvatoriya"
+  },
+  {
     "title": "Смешанные чувства",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
     "url": "https://tska.by/events/smeshannye-chuvstva"
+  },
+  {
+    "title": "Девчата",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-devchata"
   },
   {
     "title": "Дурак вашего мужа",
@@ -910,6 +952,12 @@
     "reason": "重复合并（长周期区间）",
     "source": "Ticketpro · 更多剧院与场馆",
     "url": "https://ticketpro.by/ru/event/shhelkunchik-4"
+  },
+  {
+    "title": "Как Морозик стал Морозом",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-kak-morozik-stal-morozom"
   },
   {
     "title": "Мышеловка",
@@ -1006,6 +1054,12 @@
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
     "url": "https://tska.by/events/13"
+  },
+  {
+    "title": "Вий",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/vij-1"
   },
   {
     "title": "Абсолютное счастье",
@@ -1302,10 +1356,10 @@
     "url": "https://mdrama.by/class/m-rt-kontakt-dostoevskij-igrok/"
   },
   {
-    "title": "Концерт творческих студий НЦМИ им.В.Г.им. Мулявина \"Новогодний калейдоскоп\"",
+    "title": "Рыжий козлик Владик и встреча с Дедом Морозом",
     "reason": "重复合并",
-    "source": "Ticketpro · 更多剧院与场馆",
-    "url": "https://ticketpro.by/ru/event/koncert-tvorcheskix-studij-ncmi-imvgim-mulyavina-novogodnij-kalejdoskop-24-dekabrya-2026"
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21793"
   },
   {
     "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
@@ -1326,10 +1380,16 @@
     "url": "https://t.me/vivabraslav_official/2306"
   },
   {
-    "title": "«Новогодний экспресс» пустят по Детской железной дороге 24 декабря",
+    "title": "В Пинске пройдет ярмарка Полесских мастеров.",
+    "reason": "日期复核：日期已过期",
+    "source": "Пинск · городские новости",
+    "url": "https://t.me/pinskislove/8636"
+  },
+  {
+    "title": "У Дворца спорта каждый вечер будут проходить концерты, а с 26 декабря минчан ждёт снежное шоу",
     "reason": "日期复核：日期已过期",
     "source": "Минск · городские новости (Telegram)",
-    "url": "https://t.me/minsk_gl/21293"
+    "url": "https://t.me/minsk_gl/21688"
   },
   {
     "title": "19 декабря стартует наш новогодний марафон!",
@@ -1390,16 +1450,6 @@
     "reason": "价格核查：免费→未标注",
     "source": "Браслав · городские новости",
     "url": "https://t.me/vivabraslav_official/2306"
-  },
-  {
-    "title": "24 декабря пройдёт бесплатное консультирование лиц предпенсионного возраста",
-    "reason": "关键词黑名单",
-    "source": "Жлобин · городские новости"
-  },
-  {
-    "title": "Личный прием граждан, в том числе индивидуальных предпринимателей, их",
-    "reason": "关键词黑名单",
-    "source": "Жлобин · городские новости"
   },
   {
     "title": "С 2027 года алименты будут считать иначе: что важно знать",

@@ -17,8 +17,14 @@ const BASE = "http://127.0.0.1:8765/index.html";
 async function go(w, h, mobile, qs, wait = 900) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: mobile ? 2 : 1, mobile: !!mobile });
   await send("Emulation.setTouchEmulationEnabled", { enabled: !!mobile, maxTouchPoints: 5 });
-  await send("Page.navigate", { url: BASE + qs + "&_=" + Date.now() });
-  for (let i = 0; i < 80; i++) { await sleep(80); try { if (await ev("!!window.__p1Ready")) break; } catch (e) {} }
+  // 等待本次导航真正提交后再看 __p1Ready，避免读到上一页（5MB 页面在冷缓存下 >350ms）。
+  // 用 performance.timeOrigin 判断换页：syncURL 会重写地址并去掉未知参数，不能用 URL token。
+let t0 = 0; try { t0 = await ev("performance.timeOrigin"); } catch (e) {}
+const _wm = /[?&]lang=([a-z]{2,3})/.exec(qs); const _wantLang = _wm ? _wm[1] : null;
+await send("Page.navigate", { url: BASE + qs + "&_=" + Date.now() });
+// __p1Ready 在 renderAll 里置位，早于脚本末尾的只读探针 __p1Test；两者都在才算可测。
+// 若上一套测试留有未完成的导航，仅凭 timeOrigin 变化可能命中中间页；带 lang 的导航再等页面语言到位。
+for (let i = 0; i < 160; i++) { await sleep(80); try { if (await ev(`performance.timeOrigin !== ${t0} && !!window.__p1Ready && !!window.__p1Test && (${JSON.stringify(_wantLang)} === null || window.__p1Test.lang === ${JSON.stringify(_wantLang)})`)) break; } catch (e) {} }
   await sleep(wait);
 }
 await send("Page.bringToFront");
@@ -41,6 +47,7 @@ const CITIES = ["Барановичи","Бобруйск","Борисов","Бр
 const probe = {};
 for (const lg of LANGS) {
   await go(390, 844, true, "?lang=" + lg, 350);
+  await sleep(150); // 让新页面的语言/日期渲染完全稳定，避免刚切页时的偶发旧值
   probe[lg] = await ev(`(function(){var t=window.__p1Test; return {lang:t.lang,d1:t.date('2026-12-18'),d2:t.date('2027-03-05'),w1:t.weekday('2026-12-18'),w2:t.weekday('2027-03-05'),pFrom:t.price('от 60'),pRange:t.price('3.00–5.00 BYN'),pFixed:t.price('8 BYN'),pUnknown:t.price('уточняется'),cities:${JSON.stringify(CITIES)}.map(function(c){return t.city(c);})};})()`);
 }
 const dateBad = [], priceBad = [], cityBad = [];
@@ -93,7 +100,7 @@ const infoZh = await ev(`(function(){
   var cards=Array.from(document.querySelectorAll('#infoList .info-card')); var rc=cards.filter(function(c){return c.querySelector('.info-badge.ok');})[0]||cards[0]; var d=rc.querySelector('.info-src'); var sum=d.querySelector('summary'); d.open=true;
   var links=Array.from(d.querySelectorAll('a')).map(function(a){return {t:a.textContent.trim(),h:a.getAttribute('href'),rel:a.rel,tgt:a.target};});
   return {n:cards.length,reviewed:cards.filter(function(c){return !!c.querySelector('.info-badge.ok');}).length,dt:Array.from(d.querySelectorAll('dt')).map(function(x){return x.textContent.trim();}),dd:Array.from(d.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),sumH:Math.round(sum.getBoundingClientRect().height),badges:Array.from(d.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),links:links,tgRel:links.every(function(l){return /noopener/.test(l.rel)&&l.tgt==='_blank';}),allBadged:cards.every(function(c){return !!c.querySelector('.info-badge')&&!!c.querySelector('.info-src');}),origTitle:(d.querySelector('[lang="ru"]')||{}).textContent||'',disc:(d.querySelector('.info-disclaimer')||{}).textContent||''};})()`);
-check("P2 复核后保留 14 条已复核法规/路况（含按 URL 补回的 Orsha），P52 另有 trusted 自动条目允许“未核对”；全部有折叠与徽标", infoZh.n >= 30 && infoZh.reviewed >= 14 && infoZh.allBadged, "n=" + infoZh.n + ", reviewed=" + infoZh.reviewed);
+check("P2 复核后留存 12 条已复核法规/路况（2 条 12-24 到期；含按 URL 补回的 Orsha），另有 17 条 trusted 自动条目允许“未核对”；全部有折叠与徽标", infoZh.n >= 29 && infoZh.reviewed >= 12 && infoZh.allBadged, "n=" + infoZh.n + ", reviewed=" + infoZh.reviewed);
 check("卡片显示 Telegram 城市/新闻频道 + 编辑已复核（不称官方）", infoZh.badges.includes("Telegram 城市/新闻频道") && infoZh.badges.includes("编辑已复核") && !infoZh.badges.includes("未核对"), infoZh.badges.join(" | "));
 check("详情字段：来源类型/来源链接/适用范围/核对日期/原文入口", ["来源类型","来源链接","适用范围","核对日期","原文入口"].every(x => infoZh.dt.includes(x)), infoZh.dt.join(","));
 check("P2 复核字段：适用范围=白俄罗斯、核对日期=2026-12-18（不再占位）", infoZh.dd.includes("白俄罗斯") && infoZh.dd.includes("2026-12-18") && !infoZh.dd.includes("未提供") && !infoZh.dd.includes("未核对"), infoZh.dd.slice(0, 7).join(" / "));

@@ -14,10 +14,20 @@ await send("Page.enable"); await send("Runtime.enable");
 const results = [];
 function check(name, cond, info) { results.push({ name, ok: !!cond }); console.log((cond ? "PASS " : "FAIL ") + name + (info !== undefined ? " | " + info : "")); }
 const BASE = "http://127.0.0.1:8765/index.html";
-async function go(w, h, mobile, qs, wait = 2300) {
+async function go(w, h, mobile, qs, wait = 250) {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: mobile ? 2 : 1, mobile: !!mobile });
   await send("Emulation.setTouchEmulationEnabled", { enabled: !!mobile, maxTouchPoints: 5 });
-  await send("Page.navigate", { url: BASE + qs + "&_=" + Date.now() }); await sleep(wait);
+  // 5.4MB 大页 + 76 语种懒加载在连续回归时冷加载可能超过 2.3s；等新文档真正 ready 再读，
+  // 避免读到上一套测试留下的旧页面（用 timeOrigin 判断换页；syncURL 会去掉未知参数，不能用 URL token）。
+  let t0 = 0; try { t0 = await ev("performance.timeOrigin"); } catch (e) {}
+  await send("Page.navigate", { url: BASE + qs + "&_=" + Date.now() });
+  for (let i = 0; i < 250; i++) {
+    await sleep(80);
+    try {
+      if (await ev(`performance.timeOrigin !== ${t0} && document.readyState === "complete" && !!window.__p1Ready && !!window.__p1Test && !document.documentElement.classList.contains("i18n-pending")`)) break;
+    } catch (e) {}
+  }
+  await sleep(wait);
 }
 await send("Page.bringToFront");
 await go(390, 844, true, "?lang=ru");
@@ -115,7 +125,18 @@ await ev("try{Object.defineProperty(navigator,'onLine',{get:function(){return tr
 // 8) 自动识别优先级
 let sid = null;
 async function override(arr) { if (sid) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: sid }); const r = await send("Page.addScriptToEvaluateOnNewDocument", { source: `try{Object.defineProperty(navigator,'languages',{get:function(){return ${JSON.stringify(arr)};},configurable:true}); Object.defineProperty(navigator,'language',{get:function(){return ${JSON.stringify(arr[0] || "ru")};},configurable:true});}catch(e){}` }); sid = r.result.identifier; }
-async function nav(qs) { await send("Page.navigate", { url: BASE + qs + "&_=" + Date.now() }); await sleep(2200); return await ev("({lang:document.documentElement.lang,saved:localStorage.getItem('be_lang_v2'),search:location.search})"); }
+async function nav(qs) {
+  let t0 = 0; try { t0 = await ev("performance.timeOrigin"); } catch (e) {}
+  await send("Page.navigate", { url: BASE + qs + "&_=" + Date.now() });
+  for (let i = 0; i < 250; i++) {
+    await sleep(80);
+    try {
+      if (await ev(`performance.timeOrigin !== ${t0} && document.readyState === "complete" && !!window.__p1Ready && !!window.__p1Test && !document.documentElement.classList.contains("i18n-pending")`)) break;
+    } catch (e) {}
+  }
+  await sleep(250);
+  return await ev("({lang:document.documentElement.lang,saved:localStorage.getItem('be_lang_v2'),search:location.search})");
+}
 await override(["fr-FR", "en"]);
 await go(390, 844, true, "?lang=ru"); await ev("try{localStorage.clear();}catch(e){}; true");
 const d1 = await nav("?x=1"); check("无记忆/无 URL → 浏览器语言 fr", d1.lang === "fr" && d1.saved === null && /lang=fr/.test(d1.search), JSON.stringify(d1));

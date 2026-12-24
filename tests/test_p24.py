@@ -15,7 +15,7 @@ def test_p24_review_data():
     s = a["summary"]
     assert s["audited"] == 630 and s["findings"] == 75 and s["applied_events"] == 36 and s["applied_fields"] == 59
     # P38：12-22 跨日重建后 687 个活动；3 条 pending 按 12-21 导出件 approve（39 条已复核不变）
-    assert s["events_now"] == 687 and s["resolved"] == 39 and s["pending"] == 0 and s["hidden_events"] == 7 and s["decision_applied_events"] == 19
+    assert s["events_now"] == 702 and s["resolved"] == 39 and s["pending"] == 0 and s["hidden_events"] == 7 and s["decision_applied_events"] == 19
     assert s["decisions"] == {"approve": 28, "reject": 11, "undecided": 0, "hold": 0}, s["decisions"]
     assert s["by_category"] == {"non_event": 0, "duplicate": 0, "episodes": 0, "conflict": 0, "roundup": 0, "noop": 0, "lowconf": 0}, s["by_category"]
     assert len(a["pending"]) == 0 and len(a["resolved"]) == 39 and len(a["applied"]) == 36

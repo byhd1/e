@@ -3,7 +3,8 @@
 
 用户 2026-12-24 反馈其他城市可能漏采：抓取 38 来源后，把 Telegram 地区频道里
 近期可核对的 11 条活动写入 `src/extra_events.json`，由 pipeline 在构建最后并入；
-同时把 Кобрин 加入地图住宿城市 bbox 表、更新 687/30/621/36 等快照与 P45 审核基线。
+同时把 Кобрин 加入地图住宿城市 bbox 表。P53 之后 extras 已扩大到 21 条、站点 702 活动；
+本文件只守 P52 的原始 11 条与既有契约（过期/被过滤的 2 条见 EXPECTED_MISSING）。
 """
 import csv
 import json
@@ -26,6 +27,8 @@ EXTRA_IDS = {
 # Гродно 12-31 «Новогодние гуляния…» 的原始描述含 «обращение Президента»，
 # 命中既有审核关键词黑名单（президент → 新闻/政治过滤），不展示；其余 10 条并入。
 EXPECTED_BLOCKED = {"f9e505a2a56e261a04ab"}
+# P53：5ed752…（12-24 Барановичи）跨日后被 pipeline 主动过滤；P52 其余 9 条仍在。
+EXPECTED_MISSING = EXPECTED_BLOCKED | {"5ed752a3ebd219f094ee"}
 
 
 def _site_events():
@@ -37,24 +40,26 @@ def _site_events():
 
 def test_p52_extra_events_source_shape_and_regions():
     data = json.loads(EXTRA.read_text(encoding="utf-8"))
-    assert isinstance(data, list) and len(data) == 11, len(data)
-    ids = [e["id"] for e in data]
-    assert len(set(ids)) == 11 and set(ids) == EXTRA_IDS
+    assert isinstance(data, list) and len(data) >= 11, len(data)
+    p52 = [e for e in data if e["id"] in EXTRA_IDS]
+    ids = [e["id"] for e in p52]
+    assert len(ids) == 11 and set(ids) == EXTRA_IDS
     cities = {}
-    for e in data:
+    for e in p52:
         cities[e["city"]] = cities.get(e["city"], 0) + 1
         assert e["title"].strip() and e["description"].strip() and e["venue"].strip()
         assert e["date"] >= "2026-12-24" and e["url"].startswith("https://t.me/")
         assert e["source_name"] and e["category"] and e["is_free"] == 1
     assert cities == {"Гомель": 4, "Гродно": 2, "Барановичи": 2, "Лида": 3}, cities
-    g = next(e for e in data if e["id"] == "5147884ae6abba3aa4ba")
+    g = next(e for e in p52 if e["id"] == "5147884ae6abba3aa4ba")
     assert "Танцуют все" in g["title"] and g["date"] == "2026-12-25" and g["time"] == "16:00–17:00"
     assert g["city"] == "Гомель" and g["url"] == "https://t.me/gomel/18345"
 
 
 def test_p52_pipeline_override_and_readme_wiring():
     from src import event_overrides
-    assert len(event_overrides.EXTRA_EVENTS) == 11
+    assert len(event_overrides.EXTRA_EVENTS) >= 11
+    assert EXTRA_IDS <= {e["id"] for e in event_overrides.EXTRA_EVENTS}
     pipe = (ROOT / "src" / "pipeline.py").read_text(encoding="utf-8")
     assert "from .event_overrides import EXTRA_EVENTS" in pipe
     assert "人工补充漏采活动（P52）" in pipe
@@ -69,10 +74,10 @@ def test_p52_pipeline_override_and_readme_wiring():
 
 def test_p52_built_events_counts_cities_and_csv():
     ev, h = _site_events()
-    assert len(ev) == 687, len(ev)
+    assert len(ev) == 702, len(ev)
     by = {e["id"]: e for e in ev}
-    assert EXTRA_IDS - EXPECTED_BLOCKED <= set(by), EXTRA_IDS - EXPECTED_BLOCKED - set(by)
-    assert (EXTRA_IDS - set(by)) == EXPECTED_BLOCKED, EXTRA_IDS - set(by)
+    assert EXTRA_IDS - EXPECTED_MISSING <= set(by), EXTRA_IDS - EXPECTED_MISSING - set(by)
+    assert (EXTRA_IDS - set(by)) == EXPECTED_MISSING, EXTRA_IDS - set(by)
     g = by["5147884ae6abba3aa4ba"]
     assert g["t"].startswith("«Танцуют все»") and g["d"] == "2026-12-25" and g["tm"] == "16:00–17:00"
     assert g["c"] == "Гомель" and g["v"].startswith("площадка перед Дворцом культуры") and g["a"] == "пр-т Космонавтов, 22"
@@ -83,19 +88,20 @@ def test_p52_built_events_counts_cities_and_csv():
     assert "452196969b3e03e25257" in by
     from collections import Counter
     cnt = Counter("free" if x.get("f") == 1 else ("paid" if x.get("f") == 0 else "none") for x in ev)
-    assert cnt == {"free": 30, "paid": 621, "none": 36}, cnt
+    assert cnt == {"free": 38, "paid": 630, "none": 34}, cnt
     # 所有 extra 都在 data.json / events.csv；Кобрин 进入住宿 bbox 表
     data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
-    assert len(data) == 687 and EXTRA_IDS - EXPECTED_BLOCKED <= {x["id"] for x in data}
+    assert len(data) == 702 and EXTRA_IDS - EXPECTED_MISSING <= {x["id"] for x in data}
     rows = list(csv.DictReader((SITE / "events.csv").open(encoding="utf-8", newline="")))
-    assert len(rows) == 687
+    assert len(rows) == 702
     csv_txt = (SITE / "events.csv").read_text(encoding="utf-8")
     assert "«Танцуют все»" in csv_txt and "площадка перед Дворцом культуры ОАО «Гомсельмаш»" in csv_txt
     assert "«Зажигаем по-лидски»" in csv_txt and "Фарном костёле" in csv_txt
     tpl = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
     assert '"Кобрин":[' in tpl and '"Городок":[' not in tpl
     cities = json.loads(re.search(r'<script id="cities-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(cities) == 17 and "Кобрин" in cities
+    # P53：导入最新远端数据后新增 Слуцк（2 场），城市 17→18
+    assert len(cities) == 18 and "Кобрин" in cities and "Слуцк" in cities
 
 
 def test_p52_docs_quality_audit_cost_sync():
@@ -103,18 +109,23 @@ def test_p52_docs_quality_audit_cost_sync():
               "price-audit.json", "ops-costs.json", "pageviews-history.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 687
-    assert {k: v["n"] for k, v in q["coverage"].items()} == {"time": 482, "price": 415, "venue": 636, "address": 636, "city": 687}
-    assert q["sources"] == {**q["sources"], "total": 38, "healthy": 38, "failed": []} or (q["sources"]["total"] == 38 and q["sources"]["healthy"] == 38)
+    assert q["events"] == 702
+    assert {k: v["n"] for k, v in q["coverage"].items()} == {"time": 503, "price": 409, "venue": 672, "address": 653, "city": 702}
+    # P53：mdrama-by 本轮临时断连 → 37/38 健康（38 个来源仍启用）
+    assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
-    assert ar["summary"]["events_now"] == 687 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 702 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = json.loads((DOCS / "price-audit.json").read_text(encoding="utf-8"))
-    assert pa["counts"]["events"] == 687 and pa["counts"]["manual"] == 0 and pa["counts"]["candidates"] == 22
-    assert len(pa["cache"]) == 39 and len(pa["runs"]) >= 9
+    assert pa["counts"]["events"] == 702 and pa["counts"]["manual"] == 0 and pa["counts"]["candidates"] == 22
+    # P53：条件审核缓存 39→40（多 1 条新文本），历史运行记录仍保留
+    assert len(pa["cache"]) >= 39 and len(pa["runs"]) >= 9
     oc = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
     bs = oc["budget_status"]
-    assert bs["spent_today_cny"] >= 1.11 and bs["spent_month_cny"] >= 6.25
-    # P52 没有修改 P45 的收费/免费交互：所有 extra 均免费（30 = 19+11）
+    # P53：今天（12-25）成本仅 75 次标题翻译 ¥0.1366；12-24 的 P52 成本仍保留 >= ¥1.11
+    assert bs["spent_today_cny"] >= 0.13 and bs["spent_month_cny"] >= 6.25
+    day24 = next(d for d in oc["days"] if d["date"] == "2026-12-24")
+    assert day24["total_cny"] >= 1.11
+    # P52 没有修改 P45 的收费/免费交互；P53 新增的 10 条中 9 条免费 + 1 条收费（斯大林防线）
     assert "function priceNote(e)" in (ROOT / "src" / "template.html").read_text(encoding="utf-8")
 
 

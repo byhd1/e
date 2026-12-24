@@ -32,7 +32,7 @@ if (!liveEv) {
   await go(390, 844, true, "?lang=en&q=" + encodeURIComponent("glass bracelets"));
   const ZE = await ev("({cards:document.querySelectorAll('#list .card').length,empty:!document.getElementById('empty').hidden})");
   check("P10/P38 到期：英文搜索不再出现旧卡", ZE.cards === 0 && ZE.empty, JSON.stringify(ZE));
-  check("P10 到期：数据源中不再包含 974a45（旧 P38 构建已跨日下线；静态守由 test_p38 承担）", !liveEv && liveData.length === 687, `events=${liveData.length}`);
+  check("P10 到期：数据源中不再包含 974a45（旧 P38 构建已跨日下线；静态守由 test_p38 承担）", !liveEv && liveData.length === 702, `events=${liveData.length}`);
   check("P10 到期路径全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));
   const n = results.filter(r => r.ok).length;
   console.log(`\n==== ${n}/${results.length} 通过（到期路径） ====`);

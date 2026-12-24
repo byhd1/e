@@ -778,6 +778,10 @@ html[lang="ru"] .rname small,html[lang="ru"] .cityname small{display:none}
     if ((m = k.match(/^（(.+)）· 缓存 (\d+) 条（相同文本不重复调用）。$/))) return isRu ? ("(" + m[1] + ") · кэш " + m[2] + " (одинаковый текст не вызывает LLM повторно).") : ("(" + m[1] + ") · cache " + m[2] + " (same text is not sent to the LLM again).");
     if ((m = k.match(/^置信 ([\d.]+) · ([\s\S]+)$/))) return (isRu ? "Уверенность " : "Confidence ") + m[1] + " · " + m[2];
     if ((m = k.match(/^取消\/改期提醒（(\d+)）：$/))) return isRu ? ("Оповещения об отмене/переносе (" + m[1] + "):") : ("Cancellation/reschedule alerts (" + m[1] + "):");
+    if ((m = k.match(/^· (可能取消|可能改期) · (.+)$/))) {
+      var wl = m[1] === "可能取消" ? (isRu ? "возможна отмена" : "possibly cancelled") : (isRu ? "возможен перенос" : "possibly rescheduled");
+      return "· " + wl + " · " + m[2];
+    }
     if ((m = k.match(/^质量更新 (.+)$/))) return (isRu ? "Качество обновлено " : "Quality updated ") + m[1];
     if ((m = k.match(/^账本更新 (.+)$/))) return (isRu ? "Реестр обновлён " : "Ledger updated ") + m[1];
     if ((m = k.match(/^归档更新 (.+)$/))) return (isRu ? "Архив обновлён " : "Archive updated ") + m[1];

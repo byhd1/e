@@ -63,7 +63,7 @@ if (T) {
   check("P7 同一旧行程同时含“保留活动 + 旧别名” → 自动合成 1 条，保留 done/计划字段", c.days.length === 1 && c.days[0] === T.d && c.items === 1 && c.it && c.it.eid === T.id && c.it.done === 1 && c.it.from === 'Вокзал' && c.it.line === '1路' && c.it.note === '带热茶' && c.domItems === 1, JSON.stringify(c));
 
   // D) 普通事件 + 自定义条目不受影响
-  const other = await ev(`(function(){var e=JSON.parse(document.getElementById('events-data').textContent||'[]').filter(function(x){return x.id!==${JSON.stringify(T.id)}&&x.d&&x.d!==${JSON.stringify(T.d)}&&x.tm&&(!x.sd||x.sd===x.d);})[0];return e?{id:e.id,t:e.t,tm:e.tm,d:e.d,c:e.c,u:e.u}:null;})()`);
+  const other = await ev(`(function(){var e=JSON.parse(document.getElementById('events-data').textContent||'[]').filter(function(x){return x.id!==${JSON.stringify(T.id)}&&x.d&&x.d!==${JSON.stringify(T.d)}&&x.d!==${JSON.stringify(oldDay)}&&x.tm&&(!x.sd||x.sd===x.d);})[0];return e?{id:e.id,t:e.t,tm:e.tm,d:e.d,c:e.c,u:e.u}:null;})()`);
   if (other) {
     const custom = {id:'c1',eid:'',custom:1,t:'买纪念品',tm:'',v:'',a:'',c:'',u:'',cat:'other',ds:'',d:oldDay,sd:'',ed:'',from:'',mode:'',line:'',note:'',booking:'',done:0};
     const oi = {id:'i-other',eid:other.id,custom:0,t:other.t,tm:other.tm,v:'',a:'',c:other.c||'',u:other.u,cat:'other',ds:'',d:other.d,sd:'',ed:'',from:'',mode:'',line:'',note:'',booking:'',done:0};

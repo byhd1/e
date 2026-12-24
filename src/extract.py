@@ -576,7 +576,11 @@ def is_likely_event(text, ref_dt, min_score=1):
     if URBAN_NEWS_RE.search(text):
         return False, None
     # 交通时刻表变更类新闻不算活动（除非有明显活动提示）
-    if TRANSPORT_SCHEDULE_RE.search(text) and not EVENT_HINT_RE.search(text):
+    # P53：教堂礼拜日程也会用 «расписание»，不能只凭这一个词误杀
+    # （minsk_gl/21788、vitebsk/18378、gomel/18316 等圣诞礼拜日程）。
+    _religious_sched = re.search(
+        r"(служб|богослуж|пастерк|месс|кост[её]л|храм|собор)", low)
+    if TRANSPORT_SCHEDULE_RE.search(text) and not EVENT_HINT_RE.search(text) and not _religious_sched:
         return False, None
     # 广告/促销/招聘不算活动（"билет"等弱词不算活动证据）
     if PROMO_NEWS_RE.search(text) and not STRONG_EVENT_HINT_RE.search(text):
@@ -672,7 +676,11 @@ def is_likely_event(text, ref_dt, min_score=1):
     if cat and score >= 2 and (has_time or has_date) and neg == 0:
         return True, cat
     # 有明确"活动动词 + 日期时间"
-    if re.search(r"(состоится|пройд[её]т|приглаша\w+|жд[её]м вас|билет\w+)", low) \
+    # P53：补宗教活动与 “откроется резиденция…” 两类提示（不用泛化的 «откроется»，
+    # 以免把 “откроется Fix Price / СПА-комплекс” 等商业开业新闻误收进来）。
+    if re.search(r"(состоится|пройд[её]т|приглаша\w+|жд[её]м вас|билет\w+|"
+                 r"богослуж\w*|пастерк\w*|"
+                 r"откро\w*[^.]{0,80}резиденц\w*)", low) \
             and (has_time or has_date) and neg == 0:
         return True, cat
     return False, cat

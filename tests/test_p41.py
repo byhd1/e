@@ -124,13 +124,13 @@ def test_p41_built_site_sync():
         ".trip-subtab{flex:1 1 0;min-height:48px;padding:0 8px;font-size:13px;gap:5px}",
     ]:
         assert needle in p41, needle
-    # 旧标记 / 新标签均在；数据仍为 687 活动
+    # 旧标记 / 新标签均在；数据仍为 702 活动
     for needle in ['id="tripSubnav"', 'id="tripPlanTab"', 'id="tripBudgetTab"', 'id="tripBudget" role',
                    '"budgetCatTransport":"交通"']:
         assert needle in h, needle
     em = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
     ev = json.loads(em.group(1))
-    assert len(ev) == 687, len(ev)
+    assert len(ev) == 702, len(ev)
     # 体积仍守 4.5MB / 1.5MB 观察上限
     data = (SITE / "index.html").read_bytes()
     assert 4_200_000 < len(data) < 6_000_000, len(data)

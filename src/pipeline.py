@@ -1578,16 +1578,37 @@ def build(cfg):
             util.log(f"法规复核补回：{len(_missing_review)} 条已复核但被自动规则/limit 漏掉的条目")
     except Exception:  # noqa: BLE001
         pass
-    # P52：人工补充近期区域漏采活动（src/extra_events.json；来源帖和字段已人工核对）
+    # P52/P53：人工补充近期区域漏采活动（src/extra_events.json；来源帖和字段已人工核对）
     try:
         from .event_overrides import EXTRA_EVENTS
-        _seen = {(e.get("url") or "", (e.get("date") or "")[:10], e.get("time") or "") for e in events}
+        # P53：补充条目在日期过滤之后追加，过期条目不能继续绕过“未来活动”过滤；
+        # 否则构建在跨日午夜后会多留 1 条昨日条目（首屏总数 701 vs 列表 700）。
+        _active_extras = [e for e in EXTRA_EVENTS
+                          if (e.get("end_date") or e.get("date") or "") >= today_iso]
+        _expired_extras = len(EXTRA_EVENTS) - len(_active_extras)
+        if _expired_extras:
+            util.log(f"人工补充漏采活动：跳过 {_expired_extras} 条已过期（P53）")
+        # P53：同一帖可能同时被修正后的提取器识别（例如圣诞礼拜/官邸帖）；
+        # 人工条目字段更完整，同帖的自动条目在合并前移除，避免同日重复展示。
+        _extra_urls = {(e.get("url") or "").split("#")[0].rstrip("/")
+                       for e in _active_extras if e.get("url")}
+        if _extra_urls:
+            _before_extra_urls = len(events)
+            events = [e for e in events
+                      if (e.get("url") or "").split("#")[0].rstrip("/") not in _extra_urls]
+            _dup_auto = _before_extra_urls - len(events)
+            if _dup_auto:
+                util.log(f"人工补充条目的同帖自动活动已替换：{_dup_auto} 条（P53）")
+        # 人工条目按 id 去重：同帖可拆成多场（如不同教堂）而同一天同一时段，
+        # 不能再按 (url, date, time) 吞掉另一场；同帖自动活动上面已整体替换。
+        _seen_ids = {e.get("id") for e in events if e.get("id")}
         _extra_added = []
-        for _e in EXTRA_EVENTS:
-            _k = (_e.get("url") or "", (_e.get("date") or "")[:10], _e.get("time") or "")
-            if _k in _seen:
+        for _e in _active_extras:
+            _eid = _e.get("id")
+            if _eid and _eid in _seen_ids:
                 continue
-            _seen.add(_k)
+            if _eid:
+                _seen_ids.add(_eid)
             _extra_added.append(dict(_e))
         if _extra_added:
             events.extend(_extra_added)
