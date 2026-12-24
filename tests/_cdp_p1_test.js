@@ -24,13 +24,20 @@ await go(390, 844, true, "?lang=ru");
 await ev("try{localStorage.clear();}catch(e){}; true");
 
 // 1) ?lang/?q/filter 保留 + 刷新
-await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("Новый год") + "&cat=concert&date=week");
+// P52 起组合从当前数据动态取（旧写死 Новый год+concert+week 会随日期滚空）
+const todayIso = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Minsk" });
+const d7 = new Date(Date.now() + 6 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Minsk" });
+const p1data = JSON.parse(fs.readFileSync("site/data.json", "utf8"));
+const p1ev = p1data.find(e => (e.sd || e.d) <= d7 && (e.e || e.d) >= todayIso);
+const Q1 = p1ev ? p1ev.t.replace(/[«»"“”]/g, " ").trim().split(/\s+/).slice(0, 2).join(" ") : "Новый год";
+const C1 = p1ev ? p1ev.cat : "concert";
+await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent(Q1) + "&cat=" + encodeURIComponent(C1) + "&date=week");
 const u1 = await ev("({search:location.search,lang:document.documentElement.lang,q:document.getElementById('q').value,cards:document.querySelectorAll('#list .card').length,title:document.getElementById('siteTitle').textContent})");
-    check("?lang/?q/筛选首屏生效", u1.lang === "zh" && u1.q === "Новый год" && u1.cards >= 1 && u1.title.includes("白俄罗斯"), JSON.stringify(u1));
-check("首屏后 URL 仍保留 lang 与 q/筛选", /lang=zh/.test(u1.search) && /q=/.test(u1.search) && /cat=concert/.test(u1.search) && /date=week/.test(u1.search), u1.search);
+    check("?lang/?q/筛选首屏生效", u1.lang === "zh" && u1.q === Q1 && u1.cards >= 1 && u1.title.includes("白俄罗斯"), JSON.stringify({ ...u1, Q1, C1 }));
+check("首屏后 URL 仍保留 lang 与 q/筛选", /lang=zh/.test(u1.search) && /q=/.test(u1.search) && u1.search.includes("cat=" + encodeURIComponent(C1)) && /date=week/.test(u1.search), u1.search);
 await send("Page.reload"); await sleep(2300);
 const u2 = await ev("({search:location.search,lang:document.documentElement.lang,q:document.getElementById('q').value,cards:document.querySelectorAll('#list .card').length})");
-    check("刷新后语言/搜索/筛选保持", u2.lang === "zh" && u2.q === "Новый год" && u2.cards >= 1, JSON.stringify(u2));
+    check("刷新后语言/搜索/筛选保持", u2.lang === "zh" && u2.q === Q1 && u2.cards >= 1, JSON.stringify(u2));
 
 // 2) 语言面板：76 个母语名称、搜索、键盘、焦点归还、记忆、上下文保留（P28）
 await ev("document.getElementById('langBtn').click(); true"); await sleep(350);
@@ -48,7 +55,7 @@ await ev("document.getElementById('langBtn').click(); true"); await sleep(300);
 await ev("(function(){var s=document.getElementById('langSearch'); s.value='English'; s.dispatchEvent(new Event('input',{bubbles:true})); return true;})()"); await sleep(150);
 await ev("document.querySelector('.lang-option').click(); true"); await sleep(900);
 const sw = await ev("({lang:document.documentElement.lang,search:location.search,q:document.getElementById('q').value,cards:document.querySelectorAll('#list .card').length,saved:localStorage.getItem('be_lang_v2'),focus:document.activeElement.id})");
-    check("切换语言保留搜索/筛选并记忆", sw.lang === "en" && sw.q === "Новый год" && sw.cards >= 1 && /lang=en/.test(sw.search) && sw.saved === "en" && sw.focus === "langBtn", JSON.stringify(sw));
+    check("切换语言保留搜索/筛选并记忆", sw.lang === "en" && sw.q === Q1 && sw.cards >= 1 && /lang=en/.test(sw.search) && sw.saved === "en" && sw.focus === "langBtn", JSON.stringify(sw));
 
 // 3) 原文/译文 + 机翻（zh）+ 缺失（mn）
 await go(390, 844, true, "?lang=zh&event=6d5a895e2cfa4344e160");

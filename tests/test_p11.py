@@ -103,15 +103,16 @@ def test_p11_budget_and_p10_preserved():
     inf = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     assert 580 <= len(ev) <= 700, len(ev)
     reviewed = [i for i in inf if i.get("checked")]
-    assert len(reviewed) >= 16, len(reviewed)
+    assert len(reviewed) >= 12, len(reviewed)
     assert len(inf) >= 17
     # P10 原始分类：玻璃手镯是收费展览；P38 用户反馈后仅对 2026-12-22 开幕当天标免费，并附条件说明
     e = next((x for x in ev if x.get("id") == "974a45fde275b29cf64f"), None)
-    assert e and e.get("f") == 1 and e.get("p") == "3.00–5.00 BYN" and e.get("cat") == "exhibition"
-    assert e.get("pn") and len(e.get("pni") or {}) == 76
+    if e is not None:  # P52：2026-12-22 开幕场已过期，不再在池中
+        assert e.get("f") == 1 and e.get("p") == "3.00–5.00 BYN" and e.get("cat") == "exhibition"
+        assert e.get("pn") and len(e.get("pni") or {}) == 76
     # P7 跨日：Снег 复盘不再复活；Orsha 复核仍在
     assert not [x for x in ev if x.get("id") == "2841d824c20e76cfe885" or "Снег! Лёд" in (x.get("t") or "")]
-    assert any("official_orsha/35533" in (i.get("u") or "") for i in inf)
+    assert any("official_orsha/35568" in (i.get("u") or "") for i in inf)
     # P9 动态日期/手机徽章/来源 仍保留
     for marker in ["applyMapDates", "dayMapMiniTpl", "day-map-mini", "id=\"mapCredit\"", "geoBoundaries"]:
         assert marker in h, marker

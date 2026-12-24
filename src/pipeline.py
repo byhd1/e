@@ -1578,6 +1578,22 @@ def build(cfg):
             util.log(f"法规复核补回：{len(_missing_review)} 条已复核但被自动规则/limit 漏掉的条目")
     except Exception:  # noqa: BLE001
         pass
+    # P52：人工补充近期区域漏采活动（src/extra_events.json；来源帖和字段已人工核对）
+    try:
+        from .event_overrides import EXTRA_EVENTS
+        _seen = {(e.get("url") or "", (e.get("date") or "")[:10], e.get("time") or "") for e in events}
+        _extra_added = []
+        for _e in EXTRA_EVENTS:
+            _k = (_e.get("url") or "", (_e.get("date") or "")[:10], _e.get("time") or "")
+            if _k in _seen:
+                continue
+            _seen.add(_k)
+            _extra_added.append(dict(_e))
+        if _extra_added:
+            events.extend(_extra_added)
+            util.log(f"人工补充漏采活动（P52）：{len(_extra_added)} 条")
+    except Exception as _e:  # noqa: BLE001
+        util.log(f"补充漏采活动跳过：{_e}")
     # P22：全量审核/人工核实覆盖在最终展示前再应用一次（不受日期复核、标题优化等中间步骤影响）
     try:
         from .event_overrides import apply_overrides as _apply_final

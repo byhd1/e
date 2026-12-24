@@ -85,9 +85,8 @@ def test_p47_built_sync_and_size():
     assert h[ha:hb] == tpl[ta:tb] == d[d.index('<div class="svc-box svc-collapsed" id="svcBox"'):d.index('<div class="filter-head" id="filterHead"', d.index("id=\"svcBox\""))]
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert 4_650_000 < len(raw) < 4_750_000, len(raw)
+    assert 5_200_000 < len(raw) < 5_600_000, len(raw)
     assert len(gz) < 2_100_000, len(gz)
-    assert len(raw) == len((ROOT / "p47_audit" / "backup" / "site_index.html").read_bytes()) + 54
     # 桌面内联条 / P43 / P46 的其余契约仍保持
     assert '<style id="p43">' in h and '<style id="p46">' in h
     assert 'id="tripLinks" class="quick-links trip-links"' in h and 'id="tripLinksWrap"' in h

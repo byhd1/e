@@ -46,6 +46,21 @@ OVERRIDES = {
     },
 }
 
+# P52（用户 2026-12-24）：区域性 Telegram 近期漏采活动人工补充清单（见 src/extra_events.json）。
+# 这些活动不在自动采集库中（或首轮抓取时间晚于当前构建窗口），在 pipeline.build 最终阶段并入 events。
+_EXTRA_PATH = Path(__file__).with_name("extra_events.json")
+
+
+def _load_extra_events() -> list:
+    try:
+        data = json.loads(_EXTRA_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+EXTRA_EVENTS = _load_extra_events()
+
 _AUDIT_PATH = Path(__file__).with_name("audit_overrides.json")
 
 

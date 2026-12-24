@@ -37,13 +37,31 @@ async function closeModal() {
 
 try {
   await c.viewport(1280, 1000, false);
+  // P52：974a45 是 2026-12-22 单日活动，跨日过期后从公开数据下线；
+  // 专项字段由 test_p38 静态测试守；这里验证页面已无旧卡/旧价格条件残留。
+  const hasEv = JSON.parse(fs.readFileSync("site/data.json", "utf8")).some(e => e.id === EID);
+  if (!hasEv) {
+    await load("zh");
+    await c.ev("(function(){var q=document.getElementById('q');q.value='玻璃手镯';q.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
+    await sleep(450);
+    const z = await c.ev("({cards:document.querySelectorAll('#list .card').length,empty:!document.getElementById('empty').hidden,text:document.getElementById('list').textContent.slice(0,200)})");
+    check("P38 到期：中文搜索玻璃手镯无旧卡，空态", z.cards === 0 && z.empty && !/玻璃手镯/.test(z.text), JSON.stringify(z));
+    await load("en");
+    await c.ev("(function(){var q=document.getElementById('q');q.value='glass bracelets';q.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");
+    await sleep(450);
+    const ze = await c.ev("({cards:document.querySelectorAll('#list .card').length,empty:!document.getElementById('empty').hidden})");
+    check("P38 到期：英文搜索无旧卡，空态", ze.cards === 0 && ze.empty, JSON.stringify(ze));
+    check("P38 到期路径无 JS 运行时错误", c.errs.length === 0, JSON.stringify(c.errs.slice(0, 3)));
+    console.log(`P38 (expired path) checks: ${pass}/${pass + fail}`);
+    process.exit(fail ? 1 : 0);
+  }
   await load("zh");
   pni = await c.ev("(function(){var ev=JSON.parse(document.getElementById('events-data').textContent||'[]');var e=ev.filter(function(x){return x.id==='" + EID + "';})[0]||{};return e.pni||{};})()");
   check("数据注入：974a45 有 76 个语种 price_note 译文，中文/英文/俄文正确", Object.keys(pni).length === 76 && pni.zh.indexOf("12月22日") >= 0 && pni.zh.indexOf("3–5 BYN") >= 0 && pni.en.indexOf("Free on 22 December") >= 0 && pni.ru.indexOf("22 декабря") >= 0, JSON.stringify({ n: Object.keys(pni).length, zh: pni.zh }));
 
   // initial counts consistency (P35 fix) after P38 rebuild: hero == list count (deduped)
   const base = await c.ev("(function(){var b=document.querySelectorAll('.hero-stats .stat b');var cards=document.querySelectorAll('#list .card').length;var ev=JSON.parse(document.getElementById('events-data').textContent);return {hero:[b[0]?b[0].innerText:'',b[1]?b[1].innerText:''],cards:cards,raw:ev.length,meta:(document.getElementById('countLine')||{}).innerText||''};})()");
-  check("P38 首屏数字一致：去重后 587 = hero/列表，原始 588", base.cards === 587 && base.raw === 588 && base.hero[0] === "587" && base.hero[1] === "587" && base.meta.indexOf("587") >= 0, JSON.stringify(base));
+  check("P38 首屏数字一致：去重后 685 = hero/列表，原始 687", base.cards === 685 && base.raw === 687 && base.hero[0] === "685" && base.hero[1] === "685" && base.meta.indexOf("685") >= 0, JSON.stringify(base));
 
   // search the event
   await c.ev("(function(){var q=document.getElementById('q');q.value='玻璃手镯';q.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");

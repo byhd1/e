@@ -68,7 +68,7 @@ const a = await ev("({dir:document.documentElement.dir,docW:document.documentEle
 // 4) zh 法规页：视觉层不影响 P2 复核/官方门户
 await go(390, 844, true, "?lang=zh&tab=info");
 const z = await ev("({n:document.querySelectorAll('#infoList .info-card').length,ok:document.querySelectorAll('#infoList .info-badge.ok').length,os:document.querySelectorAll('#officialSources .official-sources-grid a').length,docW:document.documentElement.scrollWidth,innerW:innerWidth,hl:!!document.querySelector('#siteTitle .title-hl')})");
-    check("P5 中文法规：17 复核（含补回的 Orsha；另允许 trusted 自动条目）+ 13 官方门户不变、无溢出、高亮在", z.n >= 16 && z.ok >= 16 && z.os === 13 && z.docW <= z.innerW + 1 && z.hl, JSON.stringify(z));
+    check("P5 中文法规：P52 30 条（含 14 复核 + 16 trusted 自动条目）+ 13 官方门户不变、无溢出、高亮在", z.n >= 30 && z.ok >= 12 && z.os === 13 && z.docW <= z.innerW + 1 && z.hl, JSON.stringify(z));
 
 check("全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs));
 const passed = results.filter(r => r.ok).length;

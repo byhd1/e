@@ -21,6 +21,25 @@ async function shot(n) { const r = await send("Page.captureScreenshot", { format
 const EID = "974a45fde275b29cf64f";
 await send("Page.bringToFront");
 
+// P52：974a45 是 2026-12-22 单日活动；跨日过期后，P38 票价场景由 test_p38 静态守卫。
+// 仍验证：搜索该标题在 zh/en 都不再出现旧卡或旧条件文案，页面无 JS 异常。
+const liveData = JSON.parse(fs.readFileSync("site/data.json", "utf8"));
+const liveEv = liveData.find(e => e.id === EID);
+if (!liveEv) {
+  await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("玻璃手镯"));
+  const Z = await ev("({cards:document.querySelectorAll('#list .card').length,empty:!document.getElementById('empty').hidden,text:document.getElementById('list').textContent.slice(0,200)})");
+  check("P10/P38 到期（2026-12-22 已过）：中文搜索不再出现玻璃手镯旧卡，显示空态", Z.cards === 0 && Z.empty && !/玻璃手镯/.test(Z.text), JSON.stringify(Z));
+  await go(390, 844, true, "?lang=en&q=" + encodeURIComponent("glass bracelets"));
+  const ZE = await ev("({cards:document.querySelectorAll('#list .card').length,empty:!document.getElementById('empty').hidden})");
+  check("P10/P38 到期：英文搜索不再出现旧卡", ZE.cards === 0 && ZE.empty, JSON.stringify(ZE));
+  check("P10 到期：数据源中不再包含 974a45（旧 P38 构建已跨日下线；静态守由 test_p38 承担）", !liveEv && liveData.length === 687, `events=${liveData.length}`);
+  check("P10 到期路径全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs.slice(0, 3)));
+  const n = results.filter(r => r.ok).length;
+  console.log(`\n==== ${n}/${results.length} 通过（到期路径） ====`);
+  if (n !== results.length) process.exit(1);
+  ws.close(); process.exit(0);
+}
+
 // 1) 中文：搜索玻璃手镯 → 卡片为开幕当天免费 + 条件说明，分类为展览
 await go(390, 844, true, "?lang=zh&q=" + encodeURIComponent("玻璃手镯"));
 const C = await ev(`(function(){var c=document.querySelector('.card[data-id="${EID}"]');if(!c)return {found:false,cards:document.querySelectorAll('#list .card').length};var pr=c.querySelector('.price');var cat=c.querySelector('.pill');return {found:true,cards:document.querySelectorAll('#list .card').length,title:c.querySelector('.card-title').textContent,price:pr?pr.textContent:'',freeStyle:pr?pr.classList.contains('free'):false,cat:cat?cat.textContent:'',catCls:cat?cat.className:'',desc:!!c.querySelector('.card-desc'),text:c.textContent.replace(/\\s+/g,' ').trim().slice(0,400),hasFree:/免费/.test(c.textContent)};})()`);

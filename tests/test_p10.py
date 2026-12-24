@@ -82,7 +82,14 @@ def test_p10_built_event_and_budget():
     h = raw.decode("utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     e = next((x for x in ev if x.get("id") == EID), None)
-    assert e, "构建产物缺玻璃手镯活动"
+    if e is None:
+        # 2026-12-22 开幕场已过期（P52 起跨日退出当前活动池）：只验证它没有复活
+        assert all(x.get("id") != EID for x in ev), "过期的玻璃手镯活动不应出现在当前池"
+        assert 580 <= len(ev) <= 700, len(ev)
+        assert len(raw) < 6_000_000, len(raw)
+        assert len(gzip.compress(raw, 9)) < 2_100_000
+        assert "verify_free_detail" in (ROOT / "config" / "config.json").read_text(encoding="utf-8")
+        return
     # P38：开幕日（2026-12-22）免费；is_free=1 仅对该场次当日有效，其他日期 3–5 BYN 由 pn/pni 说明
     assert e.get("f") == 1, "P38：12-22 开幕当天免费"
     assert e.get("p") == "3.00–5.00 BYN", e.get("p")

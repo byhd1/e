@@ -3,7 +3,7 @@
 
 覆盖：
   * 两类条件收费的规则识别（正例 + 反例，避免把真免费/儿童免票误判）；
-  * 当前 588 条自检结果：只有 P38 的 974a45 人工备注，无第二例；规则 0 命中、LLM 0 新发现；
+  * 当前 687 条自检结果：只有 P38 的 974a45 人工备注，无第二例；规则 0 命中、LLM 0 新发现；
   * 审核账本 docs/site price-audit.json、DeepSeek 复核缓存、用量记账；
   * 未来采集：pipeline.build 接入、规则自动标注、hash 对 DB/site 两种形态一致。
 """
@@ -64,21 +64,23 @@ def test_p45_detector_two_condition_types_and_negatives():
 def test_p45_current_selfcheck_only_974a45_is_conditional():
     from src.price_conditions import annotate
     ev = _events()
-    assert len(ev) == 588, len(ev)
-    assert sum(1 for e in ev if str(e.get("f")) == "1") == 19
-    # 自检：当前活动除了 P38 的 974a45 之外，没有任何带有 pn（条件价格说明）的卡片
+    assert len(ev) == 687, len(ev)
+    free = [x for x in ev if str(x.get("f")) == "1"]
+    assert len(free) == 30
+    # 自检：当前活动除了 P38 的 974a45 之外，没有任何带有 pn（条件价格说明）的卡片。
+    # P52：974a45（2026-12-22 开幕场）已过期退出当前池，以下按“若在场”校验。
     pn = [(e.get("id"), e.get("pn")) for e in ev if (e.get("pn") or "").strip()]
-    assert pn == [(EID, WANT_PN)], pn
-    # 规则扫描（site 行形态）也不再额外命中（避免把真免费活动误标）
     hits = annotate([dict(e) for e in ev])
     assert hits == [], [(e.get("id"), info["kinds"]) for e, info in hits]
-    # 974a45：免费徽标 + 条件备注 + 76 语种译文都保留
-    e = next(x for x in ev if x.get("id") == EID)
-    assert str(e.get("f")) == "1" and e.get("pn") == WANT_PN
-    assert len(e.get("pni") or {}) == 76 and e["pni"]["zh"] == "12月22日开幕当天免费；其他日期 3–5 BYN"
-    # 全站只有这一张卡片在“免费”筛选里带条件票价备注
-    free = [x for x in ev if str(x.get("f")) == "1"]
-    assert len(free) == 19 and [x["id"] for x in free if x.get("pn")] == [EID]
+    if any(x.get("id") == EID for x in ev):
+        assert pn == [(EID, WANT_PN)], pn
+        e = next(x for x in ev if x.get("id") == EID)
+        assert str(e.get("f")) == "1" and e.get("pn") == WANT_PN
+        assert len(e.get("pni") or {}) == 76 and e["pni"]["zh"] == "12月22日开幕当天免费；其他日期 3–5 BYN"
+        assert [x["id"] for x in free if x.get("pn")] == [EID]
+    else:
+        assert pn == [], pn
+        assert [x["id"] for x in free if x.get("pn")] == []
     # 价格筛选语义不变
     paid_ids = {x["id"] for x in ev if str(x.get("f")) == "0"}
     assert EID not in paid_ids
@@ -90,29 +92,27 @@ def test_p45_audit_ledger_cache_and_usage():
     assert a == b, "docs/site price-audit.json must be identical"
     assert a["schema"] == 1 and a["version"] == "p45.1" and a.get("updated_at")
     c = a["counts"]
-    assert c["events"] == 588 and c["audited_pre_filter"] == 592
+    assert c["events"] == 687 and c["audited_pre_filter"] == 694
     assert c["rule_hits"] == 0 and c["llm_findings"] == 0
-    assert c["manual"] == 1 and c["candidates"] >= 14, c
+    assert c["manual"] == 0 and c["candidates"] == 22, c
     assert len(a["rule_hits"]) == 0 and len(a["llm_findings"]) == 0
     man = a["manual"]
-    assert len(man) == 1 and man[0]["id"] == EID and man[0]["source"] == "manual_override"
-    assert man[0]["kinds"] == ["period_split"] and man[0]["note"] == WANT_PN
-    # 当前候选全部经过复核并写入缓存（pipeline 用原始完整描述，site 行只保留截断描述，
-    # 所以 site 候选 14 条 ⊆ pipeline 候选 19 条；缓存按 pipeline 原始内容 hash 保存，
-    # 下一轮 build 才能 100% 命中）；无 period/partial 命中，无被拒的高置信发现
+    # P52：974a45 已过期；manual 为空；全部候选经 LLM 复核（cache 39 条）。
+    assert man == [], man
     from src.price_audit import _hash, _ev_text
     from src.price_conditions import FREE_RE
     ev = _events()
     cand = [e for e in ev if len(_ev_text(e)) >= 30 and FREE_RE.search(_ev_text(e))]
-    assert len(cand) == 14 and c["candidates"] == 19 and len(a["cache"]) >= 33
+    assert len(cand) == 15 and len(a["cache"]) == 39
     pos = [(k, v) for k, v in a["cache"].items() if v.get("period") or v.get("partial") or v.get("rejected")]
     assert pos == [], pos
-    # LLM 用量：今天 4 次调用（首轮 2 + 构建内 2）、账本有天数与成本；当日 ≤ 子额度 ¥2
+    # LLM 用量：12-22 4 次（首轮 2 + 构建内 2），12-24 2 次（P52 重跑）；当日 ≤ 子额度 ¥2
     days = {d["date"]: d for d in a["days"]}
+    d22 = days["2026-12-22"]; d24 = days["2026-12-24"]
+    assert d22["calls"] == 4 and d22["total_tokens"] == 13737
+    assert d22["checked"] == 33 and 0.01 <= d22["cost_cny"] <= 0.10
+    assert d24["calls"] >= 1 and d24["checked"] >= 1 and d24["total_tokens"] >= 1000
     today = max(days)
-    dd = days[today]
-    assert dd["calls"] == 4 and dd["total_tokens"] == 13737
-    assert dd["checked"] == 33 and 0.01 <= dd["cost_cny"] <= 0.10
     # ops-cost 入账：今日 >= 0.93（两轮 4 次调用 + P44 前序），累计 >= 5.13
     oc = json.loads((ROOT / "docs" / "ops-costs.json").read_text(encoding="utf-8"))
     today_cost = 0
@@ -121,7 +121,7 @@ def test_p45_audit_ledger_cache_and_usage():
             ds = d.get("deepseek") or {}
             today_cost = float(ds.get("cost_cny") or ds.get("cost") or 0)
             break
-    assert today_cost >= 0.93, (today, today_cost)
+    assert today_cost >= 1.11, (today, today_cost)
 
 
 def test_p45_future_collection_wiring_and_auto_notes():

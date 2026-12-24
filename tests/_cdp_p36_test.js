@@ -73,8 +73,8 @@ for (const e of ohEvents) {
   const t = norm(await c.ev(`(function(){var c=document.querySelector('#list .card[data-id="${cid}"]'); return c ? c.querySelector('.card-info').textContent : '';})()`));
   if (t.includes(e.ohi.zh)) cardOk++; else cardBad.push(e.id);
 }
-check("P36 zh：8 个有开放时间的活动卡片全部显示各自中文译文", ohEvents.length === 8 && cardOk === 8, JSON.stringify({ cardOk, bad: cardBad }));
-check("P36 背景数据：8 个 oh 活动均含 76 语种 ohi", ohEvents.length === 8 && ohEvents.every((e) => Object.keys(e.ohi || {}).length === 76));
+check("P36 zh：7 个有开放时间的活动卡片全部显示各自中文译文（P52 687 数据）", ohEvents.length === 7 && cardOk === 7, JSON.stringify({ cardOk, bad: cardBad }));
+check("P36 背景数据：7 个 oh 活动均含 76 语种 ohi", ohEvents.length === 7 && ohEvents.every((e) => Object.keys(e.ohi || {}).length === 76));
 
 // ---------- 3. other languages (modal + card) ----------
 const expect = {
@@ -132,7 +132,7 @@ await closeModal();
 
 // ---------- 8. errors / baseline intact ----------
 const base = await c.ev("({langs:(window.__p1Test&&window.__p1Test.langs||[]).length,cards:document.querySelectorAll('#list .card').length})");
-check("P36 无 JS 运行时错误；76 语种/587 卡片未回退", c.errs.length === 0 && base.langs === 76 && base.cards === 587, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
+check("P36 无 JS 运行时错误；76 语种/685 卡片未回退", c.errs.length === 0 && base.langs === 76 && base.cards === 685, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
 
 const passed = results.filter((r) => r.ok).length;
 fs.writeFileSync("p36_audit/cdp_p36_report.json", JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results, errors: c.errs.slice(0, 5) }, null, 2) + "\n");

@@ -89,27 +89,32 @@ def test_p38_build_helpers_and_template_contract():
 
 def test_p38_built_event_price_and_counts():
     ev, h = _site_events()
-    assert len(ev) == 588, len(ev)
-    e = next(x for x in ev if x.get("id") == EID)
-    assert e["f"] == 1 and e["p"] == "3.00–5.00 BYN", (e.get("f"), e.get("p"))
-    assert e["cat"] == "exhibition"
-    assert "22 декабря — день открытия" in e["pn"] and "3–5 BYN" in e["pn"]
-    pni = e["pni"]
-    assert len(pni) == 76 and all((v or "").strip() for v in pni.values())
-    assert "12月22日" in pni["zh"] and "3–5 BYN" in pni["zh"]
-    assert "Free on 22 December" in pni["en"] and "3–5 BYN" in pni["en"]
-    assert "22 декабря" in pni["ru"]
-    # 免费语义仅给这一场 gck.by 活动（P10 的老约束仍保护其他活动）。
-    gck_free = [x["id"] for x in ev if x.get("sid") == "gck-by" and x.get("f") == 1]
-    assert gck_free == [EID], gck_free
+    assert len(ev) == 687, len(ev)
+    e = next((x for x in ev if x.get("id") == EID), None)
+    # P52：2026-12-22 开幕场已过期；仅在仍于当前池时验证其展示事实。
+    if e is not None:
+        assert e["f"] == 1 and e["p"] == "3.00–5.00 BYN", (e.get("f"), e.get("p"))
+        assert e["cat"] == "exhibition"
+        assert "22 декабря — день открытия" in e["pn"] and "3–5 BYN" in e["pn"]
+        pni = e["pni"]
+        assert len(pni) == 76 and all((v or "").strip() for v in pni.values())
+        assert "12月22日" in pni["zh"] and "3–5 BYN" in pni["zh"]
+        assert "Free on 22 December" in pni["en"] and "3–5 BYN" in pni["en"]
+        assert "22 декабря" in pni["ru"]
+        # 免费语义仅给这一场 gck.by 活动（P10 的老约束仍保护其他活动）。
+        gck_free = [x["id"] for x in ev if x.get("sid") == "gck-by" and x.get("f") == 1]
+        assert gck_free == [EID], gck_free
+    else:
+        assert all(x.get("id") != EID for x in ev), "过期的 974a45 不应出现在当前池"
     from collections import Counter
     cnt = Counter("free" if x.get("f") == 1 else ("paid" if x.get("f") == 0 else "none") for x in ev)
-    assert cnt == {"free": 19, "paid": 556, "none": 13}, cnt
+    assert cnt == {"free": 30, "paid": 621, "none": 36}, cnt
     data = _data_events()
-    assert len(data) == 588
-    d = next(x for x in data if x["id"] == EID)
-    assert d["pni"] == pni and d["pn"] == e["pn"] and d["f"] == 1
-    assert "«СТЕКЛЯННЫЕ БРАСЛЕТЫ ВИТЕБСКА»" in (SITE / "events.csv").read_text(encoding="utf-8")
+    assert len(data) == 687
+    d = next((x for x in data if x["id"] == EID), None)
+    if d is not None:
+        assert d["pni"] == pni and d["pn"] == e["pn"] and d["f"] == 1
+        assert "«СТЕКЛЯННЫЕ БРАСЛЕТЫ ВИТЕБСКА»" in (SITE / "events.csv").read_text(encoding="utf-8")
     # 76 语种文案与 P37 的 UI 数据不互相影响
     assert h.count("/* P37_UI_START */") == 1 and h.count("var P37_UI =") == 1
 
@@ -119,13 +124,13 @@ def test_p38_docs_quality_review_sync():
     assert (SITE / "data.json").read_bytes() == (DOCS / "data.json").read_bytes()
     assert (SITE / "events.csv").read_bytes() == (DOCS / "events.csv").read_bytes()
     q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 588, q.get("events")
-    assert q["coverage"]["time"]["n"] == 414 and q["coverage"]["price"]["n"] == 392
-    assert q["coverage"]["venue"]["n"] == 571 and q["coverage"]["address"]["n"] == 573
-    assert q["sources"]["healthy"] == 37 and q["sources"]["total"] == 38
+    assert q["events"] == 687, q.get("events")
+    assert q["coverage"]["time"]["n"] == 482 and q["coverage"]["price"]["n"] == 415
+    assert q["coverage"]["venue"]["n"] == 636 and q["coverage"]["address"]["n"] == 636
+    assert q["sources"]["healthy"] == 38 and q["sources"]["total"] == 38
     a = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
     s = a["summary"]
-    assert s["events_now"] == 588 and s["resolved"] == 39 and s["pending"] == 0
+    assert s["events_now"] == 687 and s["resolved"] == 39 and s["pending"] == 0
     assert s["hidden_events"] == 7 and s["decision_applied_events"] == 19
     # 文档与测试接线
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")

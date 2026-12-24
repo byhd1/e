@@ -33,7 +33,7 @@ def test_p20_built_title_time_category_and_translations():
         return
     h = p.read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 588  # P38：12-22 跨日 + 玻璃手镯票价修正后重建
+    assert len(ev) == 687  # P38：12-22 跨日 + 玻璃手镯票价修正后重建
     x = next(e for e in ev if e["id"] == "52f853e465ebf2883a1d")
     # 标题换成官方新闻标题；时间/分类未动；免费标记按 P22 全量审核修正（仅开幕日条件免费→不全局免费）
     assert x["t"] == OFFICIAL, x["t"]

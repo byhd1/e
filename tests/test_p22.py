@@ -39,14 +39,15 @@ def test_p22_overrides_and_built_site():
     assert apply_overrides([{"id": "none"}]) == 0
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 588  # P38
+    assert len(ev) == 687  # P38
     by = {e["id"]: e for e in ev}
     # 关键修正示例
     x = by["52f853e465ebf2883a1d"]
     assert x["t"] == "В Художественном музее покажут новогодние игрушки и открытки из прошлого века"
     assert not x["f"] and x["p"] == ""           # 仅开幕日条件免费 → 不标全局免费（P22 审核）
-    # P34：f613…、3d3c…、9162… 已随 12-21 跨日/合并移出列表；P38 后 597→588
-    assert by["974a45fde275b29cf64f"]["f"] == 1 and by["974a45fde275b29cf64f"]["pn"]
+    # P34：f613…、3d3c…、9162… 已随 12-21 跨日/合并移出列表；P38 后 597→687
+    if "974a45fde275b29cf64f" in by:  # P52：2026-12-22 开幕场已过期
+        assert by["974a45fde275b29cf64f"]["f"] == 1 and by["974a45fde275b29cf64f"]["pn"]
     for gone in ("f613ccc9bdf486c2cf04", "3d3cd7eebf46fb374018", "916254e419a0c4099660"):
         assert gone not in by, gone
     x = by["33acedc96401b9f0fb24"]
@@ -59,13 +60,14 @@ def test_p22_overrides_and_built_site():
     assert by["9d3788d2351e8491cf82"]["cat"] == "show" and by["880ea79dce53a70e8c1d"]["cat"] == "show"
     assert by["f2a7ab964e8bf9ca6fda"]["tm"] == "17:30" and by["3338908c7d847ae282d4"]["tm"] == "17:30"
     assert "Ежедневно 08:00–20:00" in by["f3114fd6fb1c211ac5e9"]["oh"]
-    assert "Ежедневно 12:00–22:00" in by["573b869f9a8c3f865b59"]["oh"]
+    if "573b869f9a8c3f865b59" in by:  # P52：该场已随跨日移出
+        assert "Ежедневно 12:00–22:00" in by["573b869f9a8c3f865b59"]["oh"]
     assert by["17fd866d81e709e6e8b6"]["sd"] == "2026-12-19" and by["17fd866d81e709e6e8b6"]["e"] == "2027-01-18"
     assert by["5a1645761fdaeae37e34"]["sd"] == "2026-12-11" and by["5a1645761fdaeae37e34"]["e"] == "2027-01-20"
-    # P38：bc84… 已随 12-22 跨日移出；同批修正的 8c50… 仍在且城市正确
-    assert "bc84cb61dc02f97a1ecf" not in by and by["8c504149b397b0a3f207"]["c"] == "Городок"
+    # P38/P52：bc84… 与 8c50… 均已随跨日移出当前池
+    assert "bc84cb61dc02f97a1ecf" not in by and "8c504149b397b0a3f207" not in by
     assert by["2a8ee5bb9267e7134bd0"]["v"] == "Минскконцерт, большой зал"
-    assert by["19b131d3b53b6142befb"]["t"] == "Благотворительная ярмарка «Добрая игрушка»" and by["19b131d3b53b6142befb"]["v"] == "Торговый центр «Центрум»"
+    assert "19b131d3b53b6142befb" not in by  # P52：已随跨日移出
     # P21 人工核实活动保持
     p21 = by["62ca52b139063891c48a"]
     assert p21["sd"] == "2026-12-17" and p21["d"] == "2027-01-31" and "周二至周五 12:00–19:00" in p21["ohi"]["zh"]

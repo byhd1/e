@@ -105,7 +105,7 @@ def test_p46_built_sync_sizes_and_no_new_keys():
     gz = gzip.compress(raw, 9)
     assert len(raw) < 6_000_000, f"raw too large: {len(raw)}"
     assert len(gz) < 2_100_000, f"gzip too large: {len(gz)}"
-    assert 4_650_000 < len(raw) < 4_750_000, len(raw)
+    assert 5_200_000 < len(raw) < 5_600_000, len(raw)
     # 原 P43 卡片/头部/链接与桌面内联条保持；只增加开关与折叠态
     assert '<style id="p43">' in h and h.count('<style id="p43">') == 1
     assert 'id="tripLinks" class="quick-links trip-links"' in h and 'id="tripLinksWrap"' in h

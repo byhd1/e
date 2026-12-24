@@ -372,7 +372,7 @@ def _run_legacy_tests():
     """P8–P49 的版本快照回归（活动条数、质量覆盖率、成本账本日期等）。
 
     本地/手工运行：失败立即抛错（严格）。
-    GitHub Actions 预检：站点每小时会随时间自然下架活动（如 588→更少），
+    GitHub Actions 预检：站点每小时会随时间自然下架活动（如 687→更少），
     这些快照断言会过期并阻断 `run.py all` 与每日浏览量归档。CI 下把它们
     作为 WARN 记录并继续，让随后的抓取/重建/提交把基线刷新；分类逻辑
     用例（main()）与 P1–P7 结构测试仍保持严格。
@@ -387,7 +387,7 @@ def _run_legacy_tests():
         "test_p26", "test_p27", "test_p28", "test_p31", "test_p32", "test_p33",
         "test_p35", "test_p36", "test_p37", "test_p38", "test_p39", "test_p40",
         "test_p41", "test_p42", "test_p43", "test_p44", "test_p45", "test_p46",
-        "test_p47", "test_p48", "test_p49",
+        "test_p47", "test_p48", "test_p49", "test_p52",
     ]
     ci = os.environ.get("GITHUB_ACTIONS") == "true"
     drift = []
