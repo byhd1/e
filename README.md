@@ -263,7 +263,7 @@
 - 测试：新增 `tests/test_p53.py`（6 项：10 条补录来源/字段、规则正负例、pipeline 跨日/同帖/去重接线、702/700/87 数据、README/报告）；旧快照按 702/503/409/672/653/38/630/34/49/120/18/37-of-38 等更新（P3/P4/P7/P9/P10/P11/P12/P17/P18/P19/P20/P22/P23/P26/P27/P33–P39/P42–P44/P46/P47/P49/P52）；`_cdp_p53_test.js` **11/11**（首页 700、Рождественские 13 条含 9 场新礼拜、Сталина 官邸弹窗 T-50/11:00/票价、de 标题、390、深色、0 JS 错）；unit 53 文件与 43 套旧 CDP 回归结果见下。
 - 回归结果：`python tests/test_classify.py` **rc 0 / 81 用例**（含 `test_p53` 6/6，`p53_audit/unit_final2.log`）；CDP **43 套（旧 42 + P53）在干净串行/隔离条件下全部通过**：p2 19/19、p3 6/6、p5 9/9、p6 14/14、p7 8/8、p8 14/14、p9 17/17、p10 4/4、p11 12/12、p12 12/12、p13 8/8、p14 5/5、p17 6/6、p18 10/10、p19 10/10、p20 4/4、p21 6/6、p22 4/4、p23 6/6、p24 7/7、p25 3/3、p26 6/6、p36 16/16、p42 20/20、p44 25/25、p46 22/22、p47 26/26、p53 11/11、p33 9/9；P1 26/26 与 P1b 41/41 在重启 Chrome 清掉旧注入脚本后全绿（`p53_audit/clean_summary.log`、`clean2_summary.log`、`cdp_43_summary.log`、`postfix_summary.log`）。没有单一一次 43 连跑的全绿日志；P1/P1b 曾因测试环境残留/并发假失败，串行重启后通过，非产品问题。
 - 截图：`p12_audit/shots/p53_zh_home_1280.png`、`p53_zh_search_church_1280.png`、`p53_zh_search_stalin_1280.png`、`p53_zh_modal_stalin_1280.png`、`p53_zh_modal_church_1280.png`、`p53_zh_390_search.png`、`p53_zh_390_modal.png`、`p53_zh_modal_church_dark_1280.png`；报告 [`p53_audit/P53报告.md`](p53_audit/P53报告.md)。
-- 上线：**（待回填）**；回退点 P53 前 main `f0738874612a…`。
+- 上线：代码/数据提交 **`59b640342638528c8e6a4a7a0ae538adb4117a8d`**（parent `f0738874612a…`；81 文件 / 20,952,960 B；2026-12-24 23:44:27 UTC）；docs 验证提交与最终 main 见 `p53_audit/publish_receipt.json`、`p53_audit/verify_final.log`；线上实检 **15/15**（`p53_audit/live_check.log`，截图 `p12_audit/shots_live/p53_live_*`）；回退点 P53 前 main `f0738874612a…`。
 
 ### P52 区域漏采补充 · 11 条 + 跨日 687 基线（2026-12-24 17:45）
 
