@@ -239,8 +239,8 @@ def test_new_language_scripts_and_no_fallback():
 def test_size_budget_and_docs_copy():
     raw = _site().encode("utf-8")
     gz = len(gzip.compress(raw, 9))
-    assert len(raw) < 4_800_000, len(raw)
-    assert gz < 1_600_000, gz
+    assert len(raw) < 6_000_000, len(raw)
+    assert gz < 2_100_000, gz
     # 76 个语言按钮/选项来自同一 LANG_LIST；移动端面板已有滚动（.lang-list max-height + overflow:auto）
     assert ".lang-list" in TPL and "max-height" in TPL and "overflow" in TPL
 

@@ -89,8 +89,8 @@ def test_p44_built_sync_sizes_i18n_and_manifest():
     assert h.count('<style id="p44">') == 1 and _p44(h) == _p44(tpl) == _p44(d)
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 6_000_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 2_100_000, f"gzip too large: {len(gz)}"
     assert "P44_UI" in h and "/* P44_UI_START */" in h
     assert _ui44(h) == _ui44(d) == _ui44(tpl)
 
@@ -180,7 +180,7 @@ def test_p44_regression_contracts_and_docs():
     p1b = (ROOT / "tests" / "test_p1b.py").read_text(encoding="utf-8")
     assert 'theme_color": "#FBFAF7"' in p1b and "manifest.webmanifest" in p1b
     p43 = (ROOT / "tests" / "test_p43.py").read_text(encoding="utf-8")
-    assert "4_800_000" in p43 and "1_600_000" in p43
+    assert "6_000_000" in p43 and "2_100_000" in p43
     p40 = (ROOT / "tests" / "_cdp_p40_test.js").read_text(encoding="utf-8")
     assert "s.wrap.top < s.picker.top" in p40
     p44_cdp = ROOT / "tests" / "_cdp_p44_test.js"

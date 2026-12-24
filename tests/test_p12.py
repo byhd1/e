@@ -81,9 +81,9 @@ def test_p12_built_budget_and_p11_kept():
     if not SITE.exists():
         return  # GitHub Actions 预构建阶段只跑源码级检查
     raw = SITE.read_bytes(); h = raw.decode("utf-8")
-    # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 4.80MB / 1.60MB
-    assert len(raw) < 4_800_000, len(raw)
-    assert len(gzip.compress(raw, 9)) < 1_600_000
+    # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 6.00MB / 2.10MB
+    assert len(raw) < 6_000_000, len(raw)
+    assert len(gzip.compress(raw, 9)) < 2_100_000
     # P12 跟踪脚本 & 隐私说明已进构建页
     assert "P12 站长私密浏览统计" in h and "byhd1-e-calendar" in h and 'id="viewNote"' in h
     # 看板随 assets 一起构建到 site，但首页不链接

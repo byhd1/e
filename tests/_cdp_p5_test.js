@@ -42,6 +42,8 @@ check("P5 日期胶囊 + 蓝色 CTA + 卡片纸张阴影", d.dhBg.indexOf("gradi
 
 // 2) Mobile 390 ru: art 隐藏、标题高亮、工具条 dock、日期胶囊、卡片仍首屏可见
 await go(390, 844, true, "?lang=ru");
+// P47：手机端工具卡默认折叠；先点开再检查 P43 完整卡片契约
+await ev("document.getElementById('svcToggle').click(); true"); await sleep(300);
 const m = await ev(`(function(){
   var art=document.querySelector('.hero-art'), hl=document.querySelector('#siteTitle .title-hl');
   var q=document.querySelector('.quick-links:not(.trip-links)'), qcs=getComputedStyle(q), qr=q.getBoundingClientRect();

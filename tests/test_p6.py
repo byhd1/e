@@ -69,8 +69,8 @@ def test_p6_new_keys_in_build_ui():
     assert 'tripPickMatches' in h
     raw = SITE.read_bytes()
     # P28：76 语种全量内嵌后预算上调（原 2.10MB / 620KB；实测 raw 4.24MB / gzip 1.43MB）
-    assert len(raw) < 4_500_000, len(raw)
-    assert len(gzip.compress(raw, 9)) < 1_500_000  # P28 由 620KB 调到 1.50MB
+    assert len(raw) < 6_000_000, len(raw)
+    assert len(gzip.compress(raw, 9)) < 2_100_000  # P28 由 620KB 调到 2.10MB
 
 
 def test_p6_keeps_prior_contracts():

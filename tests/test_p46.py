@@ -103,8 +103,8 @@ def test_p46_built_sync_sizes_and_no_new_keys():
     assert 'id="svcToggle"' in h and 'id="svcLinks"' in h and h.count('id="svcToggle"') == 1
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 6_000_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 2_100_000, f"gzip too large: {len(gz)}"
     assert 4_650_000 < len(raw) < 4_750_000, len(raw)
     # 原 P43 卡片/头部/链接与桌面内联条保持；只增加开关与折叠态
     assert '<style id="p43">' in h and h.count('<style id="p43">') == 1

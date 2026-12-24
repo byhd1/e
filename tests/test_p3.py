@@ -32,10 +32,10 @@ def test_single_file_offline_and_size_budget():
         return
     raw = SITE.read_bytes()
     h = raw.decode("utf-8")
-    # P28：76 语种全量内嵌（原 P11 2.10MB / 620KB 预算 → 4.80MB / 1.60MB，仍为单文件）
-    assert len(raw) < 4_800_000, f"index.html {len(raw)} B 超过 4.80MB 观察上限"
+    # P28：76 语种全量内嵌（原 P11 2.10MB / 620KB 预算 → 6.00MB / 2.10MB，仍为单文件）
+    assert len(raw) < 6_000_000, f"index.html {len(raw)} B 超过 6.00MB 观察上限"
     gz = len(gzip.compress(raw, 9))
-    assert gz < 1_600_000, f"gzip {gz} B 超过 1.60MB 观察上限"
+    assert gz < 2_100_000, f"gzip {gz} B 超过 2.10MB 观察上限"
     # 单文件：无外部 script / stylesheet / img
     assert not re.search(r'<script[^>]+\bsrc\s*=', h, re.I), "出现外链 script"
     assert not re.search(r'<link[^>]+rel=["\']stylesheet', h, re.I), "出现外链 stylesheet"

@@ -17,6 +17,10 @@ const stamp = Date.now();
 const url = (q) => `${BASE}?${q}&nostats=1&p43t=${stamp}`;
 const MINSK = encodeURIComponent("Минск");
 async function load(lang, extra = "") { await c.nav(url(`lang=${lang}${extra}`)); await c.waitReady(); await sleep(420); }
+async function expandSvc() {
+  await c.ev("var b=document.getElementById('svcToggle'); if(b && b.getAttribute('aria-expanded')==='false') b.click(); true");
+  await sleep(280);
+}
 async function state(lang) {
   return await c.ev(`(function(){
     var box=document.getElementById('svcBox'), head=box?box.querySelector('.svc-head'):null;
@@ -58,6 +62,7 @@ await c.shot(OUT + "/p43_cdp_1280_zh_desktop.png");
 
 // 1) 390 zh events 默认
 await c.viewport(390, 844, true); await load("zh");
+await expandSvc(); // P47：默认折叠；展开后再核对 P43 完整卡片/11 链接
 const m = await state("zh");
 const exp1 = { kicker: P40.zh.tripToolsKicker, title: await titleExp("zh"), sub: P40.zh.tripToolsSub };
 check("P43 390：卡片+头部出现，位于筛选条之前（首屏内）", m.has && m.boxVis && m.head.disp === "flex" && m.box.img.indexOf("gradient") >= 0 && m.box.bw === "1px" && m.lrBefore === true && m.rr.y + m.rr.h <= 1000, JSON.stringify({ y: m.rr.y, h: m.rr.h, head: m.head.disp }));
@@ -70,6 +75,7 @@ await c.shot(OUT + "/p43_cdp_390_zh_card.png");
 // 2) 390 其他语言（含 RTL）
 for (const lang of ["en", "ru", "de", "ar"]) {
   await c.viewport(390, 844, true); await load(lang);
+  await expandSvc();
   const s = await state(lang); const t = await titleExp(lang);
   check(`P43 390 ${lang}：标题/说明本地化、11 链接、无横溢`, s.boxVis && s.kick === P40[lang].tripToolsKicker && s.sub === P40[lang].tripToolsSub && s.title === t && s.n === 11 && s.over.length === 0 && s.docW <= s.iw + 1, JSON.stringify({ title: s.title, kick: s.kick, n: s.n, dir: s.dir, docW: s.docW }));
   if (lang === "ar") check("P43 390 ar：RTL 下布局正确（dir rtl、标题阿拉伯文、仍 11 链接）", s.dir === "rtl" && /[\u0600-\u06ff]/.test(s.title) && s.n === 11, JSON.stringify({ dir: s.dir, title: s.title }));
@@ -79,6 +85,7 @@ for (const lang of ["en", "ru", "de", "ar"]) {
 // 3) info tab：非 trip 仍显示卡片（links 全可见）；trip tab：卡片隐藏，P40 trip 卡仍在
 await c.viewport(390, 844, true); await load("zh");
 await c.ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(350);
+await expandSvc();
 let i = await state("zh");
 check("P43 390 法律法规：工具卡仍可见且 11 链接全可见，无横溢", i.boxVis && i.head.disp === "flex" && i.n === 11 && i.over.length === 0 && i.docW <= i.iw + 1 && i.tab === "info", JSON.stringify({ tab: i.tab, h: i.rr.h, n: i.n, over: i.over }));
 await c.shot(OUT + "/p43_cdp_390_zh_info.png");
@@ -95,6 +102,7 @@ await c.shot(OUT + "/p43_cdp_768_zh.png");
 
 // 5) 390 dark
 await c.viewport(390, 844, true); await c.media("dark"); await load("zh");
+await expandSvc();
 const k = await state("zh");
 check("P43 390 深色：卡片深色渐变/浅字/11 链接可见/无横溢", k.boxVis && k.box.img.indexOf("gradient") >= 0 && k.box.border !== "rgb(196, 208, 243)" && k.links.every(l => l.h >= 44) && k.n === 11 && k.over.length === 0 && k.docW <= k.iw + 1, JSON.stringify({ img: k.box.img.slice(0, 90), border: k.box.border, title: k.head.t.slice(0, 22) }));
 await c.ev("window.scrollTo(0, document.getElementById('svcBox').getBoundingClientRect().top + scrollY - 8); true"); await sleep(250);

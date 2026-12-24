@@ -16,7 +16,7 @@ def test_p26_i18n_data():
     i18n = json.loads((ROOT / "src" / "audit_review_i18n.json").read_text(encoding="utf-8"))
     allitems = a["pending"] + a["resolved"]
     assert a.get("i18n_langs") == ["zh", "en"]
-    assert len(a["pending"]) == 3 and len(a["resolved"]) == 36 and len(a["applied"]) == 36
+    assert len(a["pending"]) == 0 and len(a["resolved"]) == 39 and len(a["applied"]) == 36
     assert len(allitems) == 39 and sum(1 for x in allitems if "i18n" in x) == 39 and sum(1 for x in a["applied"] if "i18n" in x) == 36
     assert len(i18n["pending"]) == 39 and len(i18n["applied"]) == 36
     nonempty_text = ("title", "opening_hours", "price", "venue", "address", "city")
@@ -59,8 +59,8 @@ def test_p26_i18n_data():
     assert "圣诞集市" in d["zh"]["suggested"]["title"] and "christmas fair" in d["en"]["suggested"]["title"].lower()
     h = by["6d69a7a3867c7a2a407d"]["i18n"]
     assert "past match" in h["en"]["what"] and "已结束" in h["zh"]["what"] and "比赛" in h["zh"]["what"]
-    # 待定首条（03441）三语
-    p = a["pending"][0]
+    # P34 已采纳的首条（03441）三语（原 P26 待定，现解析入 resolved）
+    p = next(x for x in a["resolved"] if x["id"] == "03441c1979d6c521ed5a")
     assert p["id"] == "03441c1979d6c521ed5a"
     assert "圣诞集市" in p["i18n"]["zh"]["title"] and "Christmas fair" in p["i18n"]["en"]["title"]
     # 成本已记入今日账本（审核/翻译/新标题/审计 + P28 翻译预热/探测 942 次）

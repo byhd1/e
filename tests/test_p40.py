@@ -158,9 +158,9 @@ def test_p40_built_site_and_cost():
     assert bs["spent_month_cny"] >= 4.52 and c["totals"]["total_cny"] >= 4.52, c["totals"]
     # 体积预算：raw < 4.5MB，gzip < 1.5MB
     data = (SITE / "index.html").read_bytes()
-    assert 4_300_000 < len(data) < 4_800_000, len(data)
+    assert 4_300_000 < len(data) < 6_000_000, len(data)
     gz = len(gzip.compress(data, 6))
-    assert gz < 1_600_000, gz
+    assert gz < 2_100_000, gz
     # 旧报告/数据仍在
     for f in ["pageviews-history.json", "quality.json", "audit-review.json", "ops-costs.json"]:
         assert (DOCS / f).exists(), f

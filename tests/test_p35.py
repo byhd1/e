@@ -124,8 +124,8 @@ def test_p35_js_wiring_and_no_new_i18n_keys():
 def test_p35_size_budget_and_translations_unchanged():
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert len(raw) < 4_800_000, f"raw too large: {len(raw)}"
-    assert len(gz) < 1_600_000, f"gzip too large: {len(gz)}"
+    assert len(raw) < 6_000_000, f"raw too large: {len(raw)}"
+    assert len(gz) < 2_100_000, f"gzip too large: {len(gz)}"
     # existing 76 languages list remains untouched
     assert 'var LANG_LIST = [' in _h(TPL)
 

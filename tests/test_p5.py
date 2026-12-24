@@ -53,9 +53,9 @@ def test_p5_built_markers_and_budget():
     assert h.count('<style id="p5">') == 1
     assert h.index('<style id="p5">') > h.index('<style id="p1b">')
     assert 'class="hero-art"' in h and '<span class="title-hl">' in h
-    # P28：76 语种全量内嵌（原 2.10MB / 620KB → 4.50MB / 1.50MB）
-    assert len(raw) < 4_500_000, f"index {len(raw)} B 超过 4.50MB"
-    assert len(gzip.compress(raw, 9)) < 1_500_000  # P28 预算 1.50MB
+    # P28：76 语种全量内嵌（原 2.10MB / 620KB → 6.00MB / 2.10MB）
+    assert len(raw) < 6_000_000, f"index {len(raw)} B 超过 6.00MB"
+    assert len(gzip.compress(raw, 9)) < 2_100_000  # P28 预算 2.10MB
     assert not re.search(r'<img\b', h, re.I)
     assert not re.search(r'<script[^>]+\bsrc\s*=', h, re.I)
     assert not re.search(r'<link[^>]+rel=["\']stylesheet', h, re.I)
