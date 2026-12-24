@@ -2625,7 +2625,8 @@
       "6c9e66bd7e33abdac2cf",
       "8652b3f636e47a155b91",
       "be9f3f826c6422664b43",
-      "c4d6b498f1beaa2b11aa"
+      "c4d6b498f1beaa2b11aa",
+      "fe72a825832e901c1bbf"
     ]
   },
   {
@@ -5380,7 +5381,8 @@
       "ja": "国のメインツリー「新年の奇跡の秘密」"
     },
     "al": [
-      "ac9650d3ca720768d2c6"
+      "ac9650d3ca720768d2c6",
+      "cc3cf95910cf2155cce1"
     ]
   },
   {
@@ -6611,7 +6613,8 @@
       "ja": "全国メインのクリスマスツリー「奇跡の研究所」"
     },
     "al": [
-      "d195df04456d558abbc3"
+      "d195df04456d558abbc3",
+      "e72a25b45b2bd7b22bdf"
     ]
   },
   {
@@ -13398,6 +13401,106 @@
       "fil": "Musikal na kuwentong pambata na \"Ang Tunay na si Karlson at ang Bata\"",
       "tet": "Istória múzika labarik nian \"Karlson no Labarik ki'ik\"",
       "ja": "子ども向けミュージカル童話『あのカールソンと少年』"
+    }
+  },
+  {
+    "id": "2c3c94b7e03136c9782b",
+    "fs": "2026-12-24",
+    "pd": "2026-12-24",
+    "t": "Детская музыкальная сказка \"Котовасия и Песостория\"",
+    "d": "2027-03-23",
+    "sd": "2027-02-14",
+    "e": "2027-03-23",
+    "tm": "",
+    "v": "Молодёжный театр эстрады",
+    "a": "ул. Московская, 18а",
+    "c": "Минск",
+    "cat": "kids",
+    "p": "от 18,50",
+    "f": 0,
+    "u": "https://ticketpro.by/ru/event/kotovasiya-i-pyosostoriya",
+    "s": "Ticketpro · 更多剧院与场馆",
+    "sid": "ticketpro-more",
+    "ds": "",
+    "wd": "周二",
+    "oh": "",
+    "ohi": {},
+    "tl": {
+      "be": "Дзіцячая музычная казка \"Катавасія і Песасторыя\"",
+      "en": "Children's musical fairy tale \"Kotovasiya and Pesostoriya\"",
+      "hi": "बच्चों की संगीतमय परीकथा \"कोतोवासिया और पेसोस्तोरिया\"",
+      "zh": "儿童音乐童话剧《猫咪大乱斗与沙沙传奇》",
+      "si": "ළමා සංගීත කතාව \"කොටෝවාසියා සහ පෙසොස්තෝරියා\"",
+      "ta": "குழந்தைகளுக்கான இசைக் கதை \"கொட்டோவாசியா மற்றும் பெசோஸ்தோரியா\"",
+      "bn": "শিশুদের সংগীতময় রূপকথা \"কোটোভাসিয়া ও পেসোস্তোরিয়া\"",
+      "ar": "حكاية موسيقية للأطفال \"كوتوفاسيا وبيسوستوريا\"",
+      "fr": "Conte musical pour enfants « Котовасия и Песостория »",
+      "he": "אגדת מוזיקה לילדים \"חתולגן וחולולוגיה\"",
+      "fa": "قصه موزیکال کودکانه «کوتوواسیا و پسوستوریا»",
+      "kk": "Балаларға арналған \"Котовасия және Песостория\" музыкалық ертегісі",
+      "ko": "어린이 음악 동화 \"고양이 소동과 모래 이야기\"",
+      "lt": "Vaikų muzikinė pasaka „Kotovasija ir Pesoistorija“",
+      "dv": "ކުޑަކުދިންގެ މިއުޒިކް ފަންވަތުގެ ވާހަކަ \"ކަޓޯވާސިޔާ އަދި ޕެސޯސްތޯރިޔާ\"",
+      "mn": "Хүүхдийн хөгжмийн үлгэр \"Котовасия ба Песостория\"",
+      "ur": "بچوں کی موسیقی کی پریوں کی کہانی \"کوتواسیا اور پیسوستوریا\"",
+      "tk": "Çagalar üçin aýdym-saz erteki \"Kotowasiýa we Pesostoriýa\"",
+      "tr": "Çocuk müzikli masalı \"Kotovasiya ve Pesostoriya\"",
+      "uz": "Bolalar uchun \"Kotovasiya va Pesostoriya\" musiqali ertagi",
+      "uk": "Дитяча музична казка \"Котовасія і Песосторія\"",
+      "sq": "Përrallë muzikore për fëmijë \"Kotovasia dhe Pesostoria\"",
+      "hy": "Մանկական երաժշտական հեքիաթ «Կոտովասիա և Պեսոստորիա»",
+      "az": "Uşaq musiqili nağılı \"Kotovasiya və Pesostoriya\"",
+      "bs": "Dječija muzička bajka \"Kotovasija i Pjesostorija\"",
+      "bg": "Детска музикална приказка \"Котовасия и Песостория\"",
+      "ca": "Conte musical infantil \"Kotovasia i Pesostòria\"",
+      "hr": "Dječja glazbena bajka \"Kotovasija i Pjesostorija\"",
+      "cs": "Dětská hudební pohádka \"Kotovásie a Písománie\"",
+      "da": "Børnemusikalsk eventyr \"Kotovasia og Pesostoria\"",
+      "nl": "Kindermuzieksprookje \"Kotovasia en Pesostoria\"",
+      "et": "Laste muusikaline muinasjutt \"Kotovaasia ja Pesostooria\"",
+      "fo": "Barna tónleikaævintýr \"Kottavasi og Sandstóri\"",
+      "fi": "Lasten musiikkisatu \"Kotovaasia ja Pesostooria\"",
+      "gl": "Conto musical infantil \"Kotovasia e Pesostoria\"",
+      "ka": "საბავშვო მუსიკალური ზღაპარი \"კოტოვასია და პესოსტორია\"",
+      "de": "Kindermusikmärchen \"Kotovassija und Pesostorija\"",
+      "el": "Παιδικό μουσικό παραμύθι «Κοτοβασία και Πεσοστορία»",
+      "kl": "Nukappiaraq niviarsiaq-llu nipilersornermik oqaluttuaq \"Kotovasia aamma Pesostoria\"",
+      "hu": "Gyerekmese \"Kotovászia és Pesztória\"",
+      "is": "Barnasöngsaga \"Kattavæla og Hundasaga\"",
+      "ga": "Síscéal ceolmhar do pháistí \"Kotovasiya agus Pesostoriya\"",
+      "it": "Fiaba musicale per bambini \"Kotovasia e Pesostoria\"",
+      "lv": "Bērnu muzikālā pasaka \"Kaķu jūklis un Smilšu stāsts\"",
+      "lb": "Kanner-Museksmäerchen \"Kotovasia a Pesostoria\"",
+      "mk": "Детска музичка бајка \"Котовасија и Песосторија\"",
+      "mt": "Ħrafa mużikali tat-tfal \"Kotovasija u Pesostorija\"",
+      "cnr": "Dječija muzička bajka \"Kotovasija i Pjesostorija\"",
+      "se": "Mánáid musihkalaš máinnas \"Kotovaasia ja Pesostoria\"",
+      "no": "Barnemusikkeventyr \"Kottovasia og Pesostoria\"",
+      "pl": "Dziecięca bajka muzyczna \"Kotowacja i Piasohistoria\"",
+      "pt": "Conto musical infantil \"Gatástrofe e Cãostória\"",
+      "ro": "Poveste muzicală pentru copii „Cătănia și Nisipia”",
+      "rm": "Illa paraula musicala per uffants \"Kotovasia e Pesostoria\"",
+      "gd": "Sgeulachd chiùil chloinne \"Kotovasiya agus Pesostoriya\"",
+      "sr": "Дечја музичка бајка \"Котовасија и Песосторија\"",
+      "sk": "Detská hudobná rozprávka \"Kotovasia a Pieskovia\"",
+      "sl": "Otroška glasbena pravljica \"Kotovasija in Pesostorija\"",
+      "es": "Cuento musical infantil \"Kotovasia y Pesostoria\"",
+      "sv": "Barnmusiksaga \"Kattastrof och Sandhistoria\"",
+      "cy": "Chwedl gerddorol i blant \"Cathod a Chŵn\"",
+      "eu": "Haurrentzako musika-ipuina \"Kotovasia eta Pesostoria\"",
+      "ky": "Балдар үчүн музыкалык жомок \"Котовасия жана Песостория\"",
+      "tg": "Афсонаи мусиқии кӯдакона \"Котовасия ва Песостория\"",
+      "kaa": "Balalar ushın muzıkalıq ertegi \"Kotovasiya hám Pesostoriya\"",
+      "ms": "Cerita dongeng muzik kanak-kanak \"Kotovasia dan Pesostoria\"",
+      "id": "Dongeng musikal anak \"Kotovasia dan Pesostoria\"",
+      "th": "นิทานดนตรีสำหรับเด็ก \"คอโตวาซียาและเปโซสโตเรีย\"",
+      "vi": "Truyện cổ tích âm nhạc thiếu nhi \"Kotovasia và Pesostoria\"",
+      "km": "រឿងនិទានតន្ត្រីកុមារ \"កូតូវ៉ាស៊ី និង ពេសូស្តូរីយ៉ា\"",
+      "lo": "ນິທານດົນຕີສຳລັບເດັກ \"ເມົາວະສັນ ແລະ ໝາວະສັນ\"",
+      "my": "ကလေးဂီတပုံပြင် \"ကိုတိုဗာစီယာနှင့် ပီဆိုစတိုရီယာ\"",
+      "fil": "Pambatang musikal na kuwentong-bayan na \"Kotovasiya at Pesostoriya\"",
+      "tet": "Istória muzikál labarik \"Kotovasia no Pesostória\"",
+      "ja": "子ども向け音楽おとぎ話「コトヴァシアとペソストリア」"
     }
   },
   {
