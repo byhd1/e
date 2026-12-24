@@ -1,0 +1,11 @@
+PASS P5 桌面 hero 天光渐变 + 标题高亮 + 光晕 art | {"heroBg":"radial-gradient(660px 320px at 92% -10%, rgba(76, 99, 210, 0.15), rgba(76, 99, 210, 0) 70%","hl":true,"artW":288,"artBefore":"\"\""}
+PASS P5 标题高亮不改变文本/76 语种 | Календарь событий Беларуси / langs=76
+PASS P5 日期胶囊 + 蓝色 CTA + 卡片纸张阴影 | {"dhBg":"linear-gradient(rgb(244, 246, ","dhH":30,"nyBg":"rgb(76, 99, 210)","nyColor":"rgb(255, 255, 255)","cardRadius":"14px","cardShadow":"rgba(32, 41, 49, 0.03) 0px 1px 2px 0px, rgba(32, 41, 49, 0.3"}
+PASS P5 桌面首屏仍有活动（<980；P35 日期条 + P42 多日横幅后）、无溢出、无外链/卡片 SVG | cardTop=939, docW=1265/1280, svg=0, DOM=15254
+PASS P5 390 ru：art 隐藏、高亮存在、P43 出行与预订工具卡完整可见、无溢出 | {"dir":"ltr","docW":390,"innerW":390,"art":"none","hl":true,"qOverflow":"visible","qH":503,"qW":336,"svcBorder":1,"svcBg":"linear-gradient(135deg, rgb(238, 242, 25","svcHead":"flex","svcTitle":"Транспорт и бронирование","svcVis":11,"dhBg":"linear-gradient(rgb(244, 246, 255) 0%, r","cardTop":1482,"cardW":340,"all":15254}
+PASS P5 390 ru：日期胶囊可读、卡片仍在 P43 工具卡与 P42 横幅之后（<1500）、DOM 不膨胀 | cardTop=1482, w=340, DOM=15254
+PASS P5 390 ar RTL：高亮/日期胶囊正常、无溢出、首卡仍在 P43 工具卡与 P42 横幅之后（<1500） | {"dir":"rtl","docW":390,"innerW":390,"hl":true,"dhBg":"linear-gradient(rgb(244, 246, ","cardTop":915}
+PASS P5 中文法规：P53 29 条（含 12 复核 + 16 trusted 自动条目）+ 13 官方门户不变、无溢出、高亮在 | {"n":29,"ok":12,"os":13,"docW":390,"innerW":390,"hl":true}
+PASS 全程无 JS 运行时异常 | []
+
+==== 9/9 通过 ====

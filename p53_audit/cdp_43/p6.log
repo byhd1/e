@@ -1,0 +1,16 @@
+PASS P6 行程页紧凑 hero（≤180px）、隐藏大图/副标题 | {"heroH":154,"art":"none","sub":"none"}
+PASS P6 行程页隐藏首页法律/反馈工具条，工具卡/搜索框/空态/引导顺序清楚 | {"order":[320,665,793,1058]}
+PASS P6 搜索框有本地化 placeholder/aria/标题/提示 | {"ph":"搜索活动名称、场馆或城市…","label":"添加活动到行程"}
+PASS P6 空态无横向溢出、空态标题/按钮仍在 | doc=390/390
+PASS P6 搜索显示 1–6 个活动结果、行高≥44、有标题/日期/地点 | {"hidden":false,"n":6,"first":"新年互动剧《爱丽丝太空历险记：新年任务》12月25日 · 明斯克 · Минскконцерт, большой зал＋ 行程","firstH":75,"docW":390,"innerW":390,"disabled":0}
+PASS P6 点搜索结果即加入当前行程（自动建行程，默认名与标签一致） | {"trips":1,"sel":"我的行程","items":1}
+PASS P6 加入后引导隐藏、搜索清空、内容回到首屏附近 | {"bodyTop":851,"firstDayTop":851,"toolsTop":382,"focus":"tripSearch","guide":"none","qVal":""}
+PASS P6 加入后 390 无横向溢出 | 390/390
+PASS P6 再次搜索：已加入的结果标为“✓ 已在行程”且不可重复加入 | {"n":6,"disabled":1,"addedTxt":"✓ 已在行程"}
+PASS P6 无匹配时给出本地化提示、不显示空结果框 | {"hidden":false,"none":true,"text":"没有找到匹配的活动，换个关键词试试","rows":0}
+PASS P6 新建空行程：与标签同名的下拉 + 统一空行程卡 + 搜索仍可用 | {"selOpts":["我的行程","周末"],"sel":"周末","emptyHidden":true,"emptyDays":1,"msg":"这个行程还是空的。搜索上面的活动直接加入，或去活动页慢慢挑。","guide":"flex","picker":true,"q":""}
+PASS P6 1280 行程页：hero 压缩、工具卡在前、首日内容仍在首屏附近（<700） | {"docW":1265,"innerW":1280,"heroH":173,"art":"none","guide":"none","bodyTop":616,"toolsTop":347,"firstDayTop":616,"picker":true}
+PASS P6 390 ar RTL：紧凑 hero / 搜索 / 结果无溢出 | {"dir":"rtl","docW":390,"innerW":390,"hl":true,"picker":true,"ph":"ابحث عن فعالية أو مكان أو مدينة…","n":6,"resW":336,"heights":[75,57,57,57,57,57],"art":"none"}
+PASS 全程无 JS 运行时异常 | []
+
+==== 14/14 通过 ====

@@ -1,0 +1,50 @@
+P53 final CDP regression — 43 suites serial, fresh Chrome 9222 (2026-12-25 02:38–02:53 MSK)
+method: restart fresh headless Chrome 9222; run suites serially in batches; final per-suite logs in p53_audit/cdp_43/<suite>.log
+reset notes: P1/P1b passed individually after fresh Chrome; P26 passed after fresh Chrome; prior log truncated in p18 was rerun 13/13
+
+p1   26/26  PASS
+p1b  41/41  PASS
+p2   19/19  PASS
+p3    6/ 6  PASS
+p5    9/ 9  PASS
+p6   14/14  PASS
+p7    8/ 8  PASS
+p8   14/14  PASS
+p9   17/17  PASS
+p10   4/ 4  PASS
+p11  12/12  PASS
+p12  12/12  PASS
+p13   8/ 8  PASS
+p14   5/ 5  PASS
+p17   6/ 6  PASS
+p18  13/13  PASS
+p19  10/10  PASS
+p20   4/ 4  PASS
+p21   6/ 6  PASS
+p22   4/ 4  PASS
+p23   6/ 6  PASS
+p24   7/ 7  PASS
+p25   3/ 3  PASS
+p26   6/ 6  PASS
+p27   4/ 4  PASS
+p28  11/11  PASS
+p31  18/18  PASS
+p32  24/24  PASS
+p33   9/ 9  PASS
+p35  18/18  PASS
+p36  16/16  PASS
+p37  22/22  PASS
+p38   3/ 3  PASS
+p39  27/27  PASS
+p40  20/20  PASS
+p41  16/16  PASS
+p42  20/20  PASS
+p43  16/16  PASS
+p44  25/25  PASS
+p46  22/22  PASS
+p47  26/26  PASS
+p48  15/15  PASS
+p53  11/11  PASS
+
+TOTAL 583 assertions across 43 suites; all_passed=True
+bad=[]

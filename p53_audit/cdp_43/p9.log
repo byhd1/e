@@ -1,0 +1,19 @@
+PASS P9 1280 桌面：v4 地图 Hero 显示，内联 SVG（约 280px），无位图/外链，装饰 aria-hidden | {"artVis":true,"sw":281,"sh":207,"vb":"0 0 260 190","imgs":0,"aria":"true"}
+PASS P9 地图结构：7 州轮廓/7 绣纹 pattern/6 白色模型 use 全在，白色模型细线使用共享 .wb | {"ids":true,"patterns":7,"uses":27,"wb":310}
+PASS P9 MINSK 标签牌：奶油底 #FFF9EE + 深靛蓝字 #263352 + 900 粗体（字号按比例约 9.3px） | {"tag":"MINSK","w":34,"weight":"900","fill":"#263352","cream":true}
+PASS P9 动态日期（桌面）：日期签 = 明斯克今天 DD.MM，不是写死 18.12 | {"date":"25.12","want":"25.12"}
+PASS P9 桌面隐藏手机徽章、不横溢、首卡仍在首屏（cardTop<980；P35 日期条+P42 多日横幅后） | {"dayMini":"none","docW":1265,"innerW":1280,"cardTop":940,"heroBottom":309}
+PASS P9 来源说明可见：非官方/非导航 + geoBoundaries（CC BY 4.0）+ 新标签链接安全 | {"credit":"示意地图，非官方、非导航用途。轮廓来源： geoBoundaries (CC BY 4.0).","href":"https://www.geoboundaries.org/","rel":"noopener noreferrer"}
+PASS P9 页面底部来源署名实际可见（含 geoBoundaries/CC BY 4.0） | {"top":809,"h":20,"vis":true,"text":"示意地图，非官方、非导航用途。轮廓来源： geoBoundaries (CC BY 4.0)."}
+PASS P9 390 手机：Hero 大图隐藏，今天日期头里出现唯一 88px 地图徽章（不新增首屏高度；首卡在 P43 工具卡+P42 多日横幅后 <1500） | {"artDisp":"none","mm":1,"w":88,"h":88,"cardTop":915,"headH":88}
+PASS P9 手机徽章：属于“今天”组，含 7 州+白模的 <use>（有实际尺寸），aria-hidden，不压日期/活动数 | {"grp":"2026-12-25","uses":20,"useW":29,"useH":21,"overlaps":false,"aria":"true","inHead":true}
+PASS P9 手机徽章日期带 · BY，与桌面日期签同源动态（明斯克今天） | {"date":"25.12 · BY","want":"25.12 · BY","heroDate":"25.12"}
+PASS P9 390 无横向溢出、首卡仍在 P43 工具卡+P42 横幅之后（cardTop<1500）、首组仍是今天 | {"docW":390,"innerW":390,"cardTop":915,"grp":"2026-12-25"}
+PASS P9 今天筛选重渲染：仍恰好 1 个徽章，位于今天组，日期=今天 · BY | {"n":1,"grp":"2026-12-25","date":"25.12 · BY","cards":120}
+PASS P9 搜索无结果时不残留地图徽章（列表重渲染干净） | {"cards":0,"mini":0,"empty":true}
+PASS P9 清空搜索后徽章恢复（今天组、日期仍动态） | {"n":1,"grp":"2026-12-25","date":"25.12 · BY","cards":700}
+PASS P9 320 阿拉伯语 RTL：56px 徽章可见、无横向溢出、不压字、日期仍 DD.MM · BY | {"dir":"rtl","lang":"ar","n":1,"w":56,"h":56,"overlaps":false,"useW":18,"date":"25.12 · BY","docW":320,"innerW":320,"cardTop":934,"artDisp":"none"}
+PASS P9 768 平板：大图 Hero 显示（约 280px）、手机徽章隐藏、不溢出（首卡 <1020；含 P42 多日横幅） | {"art":true,"sw":281,"mini":"none","docW":753,"innerW":768,"cardTop":969}
+PASS P9 全程无 JS 运行时异常 | []
+
+==== 17/17 通过 ====

@@ -1,0 +1,8 @@
+PASS P3 DOM 瘦身：首页全 DOM < 17,000（P12 后；P52 687 活动后 15,679） | DOM=15254, cards=700, cardNodes=18
+PASS P3 卡片无内联 SVG；只剩页面装饰/控制图标 SVG < 100 | cardSvg=0, allSvg=26
+PASS P3 4 类 CSS mask 图标可见（14px/12px）、mask 生效（去重后 685 卡（P38 重建）） | {"clockN":700,"venueN":700,"pinN":651,"copyN":651,"clock":{"w":14,"h":14},"copy":{"w":12,"h":12},"mask":"url(\"data:image/svg+xml,%3Cs"}
+PASS P3 单文件：无 img、无外链 script/stylesheet、无横向溢出 | img=0, ext=[], docW=1265/1280
+PASS P3 390 ar RTL：DOM < 17,000、无卡片 SVG、无溢出、图标 14px | {"all":15952,"cardSvg":0,"docW":390,"innerW":390,"clock":14}
+PASS 全程无 JS 运行时异常 | []
+
+==== 6/6 通过 ====

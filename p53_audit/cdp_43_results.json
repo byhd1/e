@@ -1,0 +1,309 @@
+{
+  "generated_at": "2026-12-25T02:58:00+03:00",
+  "suites": 43,
+  "assertions": 583,
+  "all_passed": true,
+  "rows": [
+    {
+      "suite": "p1",
+      "passed": 26,
+      "expected": 26,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p1b",
+      "passed": 41,
+      "expected": 41,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p2",
+      "passed": 19,
+      "expected": 19,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p3",
+      "passed": 6,
+      "expected": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p5",
+      "passed": 9,
+      "expected": 9,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p6",
+      "passed": 14,
+      "expected": 14,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p7",
+      "passed": 8,
+      "expected": 8,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p8",
+      "passed": 14,
+      "expected": 14,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p9",
+      "passed": 17,
+      "expected": 17,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p10",
+      "passed": 4,
+      "expected": 4,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p11",
+      "passed": 12,
+      "expected": 12,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p12",
+      "passed": 12,
+      "expected": 12,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p13",
+      "passed": 8,
+      "expected": 8,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p14",
+      "passed": 5,
+      "expected": 5,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p17",
+      "passed": 6,
+      "expected": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p18",
+      "passed": 13,
+      "expected": 13,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p19",
+      "passed": 10,
+      "expected": 10,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p20",
+      "passed": 4,
+      "expected": 4,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p21",
+      "passed": 6,
+      "expected": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p22",
+      "passed": 4,
+      "expected": 4,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p23",
+      "passed": 6,
+      "expected": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p24",
+      "passed": 7,
+      "expected": 7,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p25",
+      "passed": 3,
+      "expected": 3,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p26",
+      "passed": 6,
+      "expected": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p27",
+      "passed": 4,
+      "expected": 4,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p28",
+      "passed": 11,
+      "expected": 11,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p31",
+      "passed": 18,
+      "expected": 18,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p32",
+      "passed": 24,
+      "expected": 24,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p33",
+      "passed": 9,
+      "expected": 9,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p35",
+      "passed": 18,
+      "expected": 18,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p36",
+      "passed": 16,
+      "expected": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p37",
+      "passed": 22,
+      "expected": 22,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p38",
+      "passed": 3,
+      "expected": 3,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p39",
+      "passed": 27,
+      "expected": 27,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p40",
+      "passed": 20,
+      "expected": 20,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p41",
+      "passed": 16,
+      "expected": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p42",
+      "passed": 20,
+      "expected": 20,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p43",
+      "passed": 16,
+      "expected": 16,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p44",
+      "passed": 25,
+      "expected": 25,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p46",
+      "passed": 22,
+      "expected": 22,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p47",
+      "passed": 26,
+      "expected": 26,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p48",
+      "passed": 15,
+      "expected": 15,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "p53",
+      "passed": 11,
+      "expected": 11,
+      "failed": 0,
+      "ok": true
+    }
+  ]
+}

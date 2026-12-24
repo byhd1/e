@@ -1,0 +1,6 @@
+PASS P20 中文弹窗：标题=官方新闻标题中译，不再出现“明天17:00”；日期区间/分类未动；条件免费已改非免费 | {"title":"艺术博物馆将展出上世纪的新年玩具和贺卡","overlay":"展览 收费 ✕ 艺术博物馆将展出上世纪的新年玩具和贺卡 译文 原文 机器翻译，仅供参考；请以原文为准 11月26日 – 12月27日 · 全天/多日 Художественном музее · 明斯克 проспекте Независимости, 47 Яндекс Карты Google Maps OpenStreetMap 2ГИС 场馆、地址和简介保留原文。 来源 Минск · г","d":"2026-12-27","sd":"2026-11-26","tm":"","cat":"exhibition","f":0,"p":""}
+PASS P20 俄语弹窗：显示官方俄语标题，无“Завтра в 17:00”；时间/分类保持；不显示 Бесплатно | {"title":"В Художественном музее покажут новогодние игрушки и открытки из прошлого века","overlay":"Выставка Платно ✕ В Художественном музее покажут новогодние игрушки и открытки из прошлого века 26 ноября – 27 декабря · Весь день / несколько дней Художественном музее ·"}
+PASS P20 英语弹窗：标题=官方标题英译，不再是 Tomorrow at 17:00；不显示 Free | {"title":"The Art Museum will display New Year toys and postcards from the past century","en":"The Art Museum will display New Year toys and postcards from the past century","overlay":"Exhibition Paid ✕ The Art Museum will display New Year toys and postcards from the past century Translation Original Machine translation — for referen"}
+PASS P20 全程无 JS 异常 | []
+
+==== 4/4 通过 ====

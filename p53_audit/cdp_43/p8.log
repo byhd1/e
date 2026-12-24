@@ -1,0 +1,16 @@
+PASS P8 全部卡片仍保留在 DOM（折叠不丢卡，默认 total 一致） | {"total":700,"top":43,"details":[77],"by":{"multiday":77,"upcoming":41,"allday":2,"future":580,"ongoing":0,"ended":0}}
+PASS P8 今天首卡不再是已结束活动（按当前时刻自动把进行中/稍后放前面） | {"t":"普列汉诺夫街施洗约翰教堂的圣诞礼拜","w":"upcoming","tm":"08:00–12:00"}
+PASS P8 正在进行/已结束角标与 data-when 对得上 | {"ended":0,"endedBadge":0,"ongoing":0,"ongoingBadge":0}
+PASS P8 多日活动收入「持续进行」折叠、已结束（若有）收入「今天已结束」折叠，默认收起 | {"by":{"multiday":77,"upcoming":41,"allday":2,"future":580,"ongoing":0,"ended":0},"details":[{"cls":"day-ended day-multi","open":false,"sum":"正在进行持续进行的多日活动全天/多日77 个活动展开收起","n":77}]}
+PASS P8 首屏可见卡=今日活跃（进行中/即将开始/无时间），折叠后下一日紧接其后 | {"top":43,"today":"2026-12-25","now":{"today":"2026-12-25","nowMin":149}}
+PASS P8 当前时段没有已结束活动 → 不生成「今天已结束」折叠（正确） | {"multiday":77,"upcoming":41,"allday":2,"future":580,"ongoing":0,"ended":0}
+PASS P8 「持续进行的多日活动」点击展开：多日卡可见且不误标已结束/正在进行 | {"open":true,"hidden":false,"when":"multiday","badge":false,"h":299}
+PASS P8 新增「明天」快捷 chip（共 10 个；点击后直接滚到明天组，包含进行中多日活动） | {"q0":{"n":10,"has":true,"label":"明天"},"q1":{"date":"2026-12-25","cards":109,"on":["tomorrow"],"hasTomorrow":true,"tomorrowCards":32,"tomorrowTop":12,"first":"“斯大林防线”的严寒老人官邸","firstWhen":"multiday"},"tomorrow":"2026-12-26"}
+PASS P8 再点「明日」恢复全部未来活动（不留在明日筛选） | {"date":"2026-12-25","cards":700,"on":0}
+PASS P8 回顶按钮：顶部隐藏，下滚后出现（44px 可点），点击回到顶部并再次隐藏 | {"top0":{"hidden":true,"y":0},"top1":{"hidden":false,"y":3600,"h":44,"w":91,"txt":"↑回到顶部","title":"回到顶部"},"top2":{"y":0,"hidden":true}}
+PASS P8 详情弹窗时间行显示完整日期+星期+时间 | {"open":true,"text":"12月25日 · 周五 · 08:00–12:00","day":"2026-12-25","date":"12月25日","wd":"周五","status":""}
+PASS P8 1280 桌面无横向溢出、今日折叠与首卡一致 | {"docW":1265,"innerW":1280,"today":"2026-12-25","firstWhen":"multiday","firstTm":"10:00–17:00","topCards":43,"details":1,"cards":700}
+PASS P8 桌面回顶按钮同样出现 | {"hidden":false}
+PASS 全程无 JS 运行时异常 | []
+
+==== 14/14 通过 ====

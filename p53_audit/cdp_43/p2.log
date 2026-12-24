@@ -1,0 +1,21 @@
+PASS P2 中文法规：29 条（12 复核 + 17 trusted 自动条目；2 条复核 12-24 到期），全部带徽标 | n=29, ok=12, warn=17, count=共 29 条重要信息
+PASS P2 复核卡片：Telegram 城市/新闻频道 + 编辑已复核 + 机器翻译；来源/官方声明保留 | Telegram 城市/新闻频道 | 编辑已复核 | 机器翻译，仅供参考
+PASS P2 复核字段：适用范围=白俄罗斯、核对日期=2026-12-18；不再显示未提供/未核对 | Telegram 城市/新闻频道 / 打开来源页面 ↗ / 白俄罗斯 / 2026-12-18 / 原文 ↗ / Можно ли вешать гирлянды на машину к Новому году? Ответили в ГАИ
+PASS 官方门户折叠块存在、默认收起、摘要 ≥44px、计数 13 | sumH=44, title=官方来源
+PASS 官方门户说明明确“不是官方公告”并指向官方门户；检查日期 2026-12-18 | 本页卡片来自城市与新闻 Telegram 频道，不是官方公告。涉及法律、边境、交通和安全时，请以下方
+PASS 官方门户展开：13 个 HTTPS 链接、全部新标签 noopener noreferrer、触控 ≥44px | n=13, minH=46, rel=true
+PASS 官方门户覆盖 13 个已核对官方域名（旅游/边境/签证/海关/内务/交通/紧急/法律/气象/铁路/公交/央行） | belarustourism.by,belarus.travel,gpk.gov.by,mfa.gov.by,customs.gov.by,mvd.gov.by,mintrans.gov.by,mchs.gov.by,pravo.by,belgidromet.by,rw.by,minsktrans.by,nbrb.by
+PASS 中文信息页 390 无横向溢出 | doc=390/390; os=390/390
+PASS 俄语法规：已复核卡片显示 Проверено редакцией / Беларусь / 2026-12-18，无机器翻译徽标；允许 trusted 自动条目未核对 | Telegram · городской/новостной канал | Проверено редакцией
+PASS 俄语官方门户标题本地化 | Официальные порталы
+PASS 阿拉伯语 RTL 法规：本地化复核徽标/范围/日期，无横向溢出 | {"dir":"rtl","docW":390,"innerW":390,"badges":["قناة مدينة/أخبار على تيليغرام","تمت مراجعته تحريريًا","ترجمة آلية — للاطلاع فقط"]}
+PASS 阿拉伯语官方门户：标题/13 链接/44px | n=13, minH=46
+PASS be：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出 | {"lang":"be","missing":0,"orig":0,"mt":700,"cards":700,"docW":390,"innerW":390}
+PASS kk：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出 | {"lang":"kk","missing":0,"orig":0,"mt":700,"cards":700,"docW":390,"innerW":390}
+PASS mn：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出 | {"lang":"mn","missing":0,"orig":0,"mt":700,"cards":700,"docW":390,"innerW":390}
+PASS uk：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出 | {"lang":"uk","missing":0,"orig":0,"mt":700,"cards":700,"docW":390,"innerW":390}
+PASS dv：全部活动标题翻译覆盖、无“原文”缺失徽标、无溢出 | {"lang":"dv","missing":0,"orig":0,"mt":700,"cards":700,"docW":390,"innerW":390}
+PASS 哈萨克语信息页：29 条（12 复核 + trusted 自动条目）、官方门户 13 条 | {"n":29,"checked":12,"title":"Ресми порталдар","osLinks":13}
+PASS 全程无 JS 运行时异常 | []
+
+==== 19/19 通过 ====

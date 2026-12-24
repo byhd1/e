@@ -1,0 +1,14 @@
+PASS P11 1280 桌面：Hero 地图显示（约 280px 内联 SVG，无位图），6 个真实地标元数据全在 | {"sw":281,"nodes":802,"lm":["wm-vitebsk","wm-grodno","wm-mogilev","wm-minsk","wm-gomel","wm-brest"]}
+PASS P11 白模识别特征仍在：时钟/圆花饰、暖象牙穹顶、穹顶十字、共享 .wb 细线 | {"clock":9,"domes":16,"crosses":20,"wb":310}
+PASS P11 六个城市标签可见、互不重叠、全在画布内，且不被 MINSK 标签牌压住 | {"pairOverlap":false,"tagVsLabels":false,"inside":true,"labels":["BREST@898,256","GRODNO@893,197","VITEBSK@1071,108","MOGILEV@1076,171","GOMEL@1054,241","MINSK@943,165"]}
+PASS P11 MINSK 标签牌仍在（奶油底 + 橙星 + 深靛蓝 900 粗体） | {"t":"MINSK","l":943,"r":977,"tp":165,"b":179}
+PASS P11 日期仍动态为明斯克今天，非写死 18.12；手机徽章桌面隐藏 | {"date":"25.12","want":"25.12","mini":"none"}
+PASS P11 预算：hero SVG 约 800 节点，DOM < 17,000（P52 687 活动），首卡仍在首屏（<980；P35 日期条 + P42 多日横幅约 149px），无横溢 | {"nodes":802,"dom":15954,"cardTop":940,"docW":1265,"innerW":1280,"heroBottom":309}
+PASS P11 来源署名仍可见（geoBoundaries CC BY 4.0） | {"vis":true,"h":20,"text":"示意地图，非官方、非导航用途。轮廓来源： geoBoundaries (CC BY 4.0)."}
+PASS P11 390 手机：大图收起，今天日期头唯一 88px 徽章（20 个 use 复用白模/纹样），不压字、日期=今天 · BY | {"art":"none","n":1,"w":88,"uses":20,"date":"25.12 · BY","overlaps":false,"cardTop":915,"docW":390,"innerW":390}
+PASS P11 390：无横溢、首卡 <1500（含 P43 移动端工具卡与 P42 多日横幅） | {"cardTop":915,"docW":390,"innerW":390}
+PASS P11 320 ar RTL：56px 徽章、无横溢、日期 今天 · BY | {"dir":"rtl","n":1,"w":56,"date":"25.12 · BY","docW":320,"innerW":320,"cardTop":934}
+PASS P11 768 平板：大图 281px、徽章隐藏、无横溢 | {"art":true,"sw":281,"mini":"none","docW":753,"innerW":768,"cardTop":969}
+PASS P11 全程无 JS 运行时异常 | []
+
+==== 12/12 通过 ====

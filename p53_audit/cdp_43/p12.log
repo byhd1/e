@@ -1,0 +1,14 @@
+PASS P12 本地首页：P11 真实地标仍在；页脚匿名计数说明可见；不显示数字、不含看板门禁、不链接看板 | {"p11":true,"vn":"匿名浏览计数（无 Cookie，仅站长可见）· Анонимный счётчик без cookie (виден только владельцу) · Anonymous, cookie-free page count (owner-only).","vnVis":true,"links":0,"gate":false,"dash":false,"scripts":15,"docW":1265,"innerW":1280}
+PASS P12 本地预览不计数（hostname 守卫）：无任何 abacus /hit 请求 | hits=0 all=0
+PASS P12 看板未公开入口：无口令只显示门禁，不拉计数、无图片/外链资源、noindex | {"gate":true,"dash":false,"title":"浏览统计 · 站长看板","rob":"noindex,nofollow,noarchive,nosnippet","imgs":0,"ext":0,"err":""}
+PASS P12 看板错口令：提示“口令不对”，仍停在门禁、不拉计数 | {"gate":true,"err":"口令不对，请再试一次。"}
+PASS P12.1 正确口令（链接 #k=）解锁：看板显示归档趋势（≥1 根柱）+ 月度归档 + 四项数字 + 5 个区间 + 留存信息/CSV/JSON/Git 链接 | {"gate":false,"dash":true,"bars":5,"rows":1,"nums":["11","4","132","55"],"errHidden":true,"err":"","lockVis":true,"hash":"","stored":true,"docW":1265,"innerW":1280,"sub":"30 天区间合计 132 次 · 日均 26.4 次 · 今日 11 次","peak":"单日最高 56 次","meta":"noindex,nofollow,noarchive,nosnippet","ranges":5,"unit":"每日浏览量（页面打开）","arch":"覆盖范围2026-12-19 → 2026-12-24 已归档天数6 天 最新归档2026-12-24 18:36:45 UTC 归档快照15 条 留存策略不自动删除 · 全部历史 · ≥1 年","aRange":"2026-12-19 → 2026-12-24","csv":true,"json":"./pageviews-history.json","git":"https://github.com/byhd1/e/commits/main/docs/pageviews-history.json"}
+PASS P12.1 看板只读：仅 5 个 Abacus /get（累计/今日）+ 同源归档 JSON；无 /hit、无其他外链 | all=5 hits=0
+PASS P12.1 刷新按钮：点击后归档趋势/数字仍正常（5 秒节流内复用当前数据） | {"bars":5,"txt":"132"}
+PASS P12 锁定：清除本地口令并回到门禁 | {"gate":true,"dash":false,"ls":null}
+PASS P12 门禁输入口令 + 回车也能解锁 | {"gate":false,"dash":true,"bars":5}
+PASS P12.1 看板 390 手机：已登录直接显示；归档趋势 + 月度表；无横向溢出 | {"gate":false,"dash":true,"bars":5,"rows":1,"docW":390,"innerW":390,"top":280}
+PASS P12 看板 390 门禁：无横向溢出 | {"gate":true,"docW":390,"innerW":390}
+PASS P12 全程无 JS 运行时异常 | []
+
+==== 12/12 通过 ====
