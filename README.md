@@ -256,8 +256,8 @@
 - 成本：今日 **¥1.1229**（本月 ¥6.2570；含 P52 翻译 0.0878 + 价格审计 0.0034）；`docs/ops-costs.json` 与 `site/` 同步。
 - 测试：新增 `tests/test_p52.py`（4 组：11 条来源/字段、pipeline/README 接线、687/30/621/36/Кобрин/CSV、docs/quality/audit/cost 同步）；旧快照按当前池适配（974a45 过期条件化、P45 manual/cache/candidates、P9/P17/P22/P27/P36/P38 等）；`trace_fails4.log` 空；`_run_unit_all.py` **rc 0**（`p52_audit/unit_all_2.log`，81 用例）。本地搜索 `Танцуют все` → 1 活动（Гомель 12-25 16:00–17:00）；`Рождеству` → 2。
 - 全量 CDP 回归 **42/42 套通过**：首轮 31/42（11 失败：p1,p10,p11,p17,p1b,p2,p23,p3,p36,p38,p5），逐项适配后单独复跑转绿（p1 26/26、p10 4/4、p11 12/12、p17 6/6、p1b 41/41、p2 19/19、p23 6/6、p3 6/6、p36 16/16、p38 3/3、p5 9/9）；日志 `p52_audit/cdp_regression.log`、`cdp_rerun1.log`、`cdp_p10_final.log`。
-- 截图/证据：`p52_audit/shots/p52_local_gomel_search_1280.png`；脚本与日志见 `p52_audit/`；报告 `p52_audit/P52报告.md`；回退点 `03c2f3e768431f2abcf6eeaa70782c7d7c338c7e`。
-- 上线：代码/数据提交、docs 验证提交与最终 main **待回填**（见 `p52_audit/publish_receipt.json`）；上线后补 `p52_audit/live_check_*` 与截图。
+- 截图/证据：`p52_audit/shots/p52_local_gomel_search_1280.png`、`p12_audit/shots_live/p52_live_{search,modal,en_modal}_1280.png`、`p52_live_modal_390.png`；脚本与日志见 `p52_audit/`；报告 `p52_audit/P52报告.md`；回退点 `db3ba1e71845bfb359b04a499dae6c070c9ceca3`（P52 前 main；更早 P51 最终 `03c2f3e7…`）。
+- 上线：代码/数据提交 `a0b51f097dd61c60fd76ecb28a345d3f8141e423`（147 文件，19,001,183 B；parent `db3ba1e7…`）；线上实检 **11/11**（687 数据 / 685 卡，搜索 Танцуют все→1 条补录，zh/en/390 深链弹窗本地化，无 JS 错误）；docs 验证提交与最终 main 见 `p52_audit/publish_receipt.json`、`p52_audit/verify_final.log`。
 
 ### P51 自动更新恢复 · 维捷布斯克 12-25 圣诞活动补录（2026-12-24）
 
