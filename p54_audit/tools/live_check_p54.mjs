@@ -1,0 +1,37 @@
+﻿import { connect, sleep } from "../../p32_audit/tools/cdp_lib.mjs";
+import fs from "node:fs";
+const OUT="p12_audit/shots_live"; fs.mkdirSync(OUT,{recursive:true});
+const BASE="https://byhd1.github.io/e/";
+const EVT="2f0235cc5cfbacee2aba", CH="e5ce26b9b778c5ba8dc8";
+const c=await connect(); let pass=0, fail=0; const fails=[];
+const check=(n,ok,x="")=>{ if(ok){pass++;console.log("PASS",n,x);} else {fail++;fails.push(n);console.log("FAIL",n,x);} };
+const norm=s=>String(s||"").replace(/\s+/g," ").trim();
+async function search(term){ await c.ev("(function(){var q=document.getElementById('q'); q.value="+JSON.stringify(term)+"; q.dispatchEvent(new Event('input',{bubbles:true})); return true;})()"); await sleep(650); return c.ev("(function(){var cs=[...document.querySelectorAll('#list .card')]; return {n:cs.length, ids:cs.map(x=>x.getAttribute('data-id')), titles:cs.map(x=>(x.querySelector('.card-title')||{}).innerText||''), count:(document.getElementById('countLine')||{}).innerText||''};})()"); }
+await c.viewport(1280,1000,false); await c.media("light");
+await c.nav(BASE+"?lang=zh&nostats=1&p54="+Date.now()); await c.waitReady(); await sleep(900);
+const base=await c.ev(`(function(){var ev=JSON.parse(document.getElementById('events-data').textContent); var hs=[...document.querySelectorAll('.hero-stats .stat b')].map(e=>e.textContent.trim()); var dm=[...document.querySelectorAll('#list .day-multi')].map(d=>(d.querySelector('.de-count')||{}).innerText||''); return {ev:ev.length,cards:document.querySelectorAll('#list .card').length,hs:hs,sub:document.getElementById('subLine').innerText,live:document.getElementById('liveClock')?1:0, first:(document.querySelector('#list .day-head')||{}).innerText||'', dm:dm, urls:ev.map(e=>e.u||e.url||''), ids:ev.map(e=>e.id), rendered:Array.from(document.querySelectorAll('#list .card')).length};})()`);
+check("P54 live raw 724 / cards 722 / hero 722,722,38", base.ev===724 && base.cards===722 && JSON.stringify(base.hs)===JSON.stringify(["722","722","38"]), JSON.stringify({ev:base.ev,cards:base.cards,hs:base.hs}));
+check("P54 live 12-25 head 130 / multi 78", /12月25日/.test(base.first) && /130/.test(base.first) && base.dm.some(x=>/78/.test(x)), base.first+" | "+base.dm.join(","));
+check("P54 live restored events present", base.ids.includes(EVT) && base.ids.includes(CH) && base.urls.some(u=>u.includes('bobruysk/5232')), JSON.stringify({evt:base.ids.includes(EVT),ch:base.ids.includes(CH)}));
+check("P54 live removed lida events absent", !base.urls.some(u=>/lida_vesti\/(20952|21010)/.test(u)) && !base.ids.some(i=>/^f9e505a2/.test(i)));
+check("P54 live header time: UTC+3 + live Minsk HH:MM", /UTC\+3/.test(base.sub) && /明斯克时间 \d{2}:\d{2}/.test(base.sub), base.sub);
+const m=base.sub.match(/明斯克时间 (\d{2}):(\d{2})$/); const md=new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Minsk",hour:"2-digit",minute:"2-digit"}).format(new Date()); const shown=m?m[1]+":"+m[2]:""; const dmin=(a,b)=>{const x=a.split(':').map(Number),y=b.split(':').map(Number); let v=Math.abs(x[0]*60+x[1]-(y[0]*60+y[1])); return Math.min(v,1440-v);}; check("P54 live Minsk clock matches real time (±3 min)", !!m && dmin(shown,md)<=3, shown+" vs "+md);
+await c.shot(`${OUT}/p54_live_home_1280.png`);
+const sr=await search("Бобруйск");
+check("P54 live search Бобруйск includes restored arena event", sr.ids.includes(EVT), JSON.stringify({n:sr.n,has:sr.ids.includes(EVT)}));
+await c.shot(`${OUT}/p54_live_search_bobruysk_1280.png`);
+await c.nav(BASE+"?lang=zh&event="+EVT+"&nostats=1&p54="+Date.now()); await c.waitReady(); await sleep(800);
+const modal=await c.ev("(function(){var o=document.getElementById('evOverlay'); var mm=o?o.querySelector('.ev-modal')||o:null; return {open:!!(o&&!o.hidden), title:(document.getElementById('evTitle')||{}).innerText||'', text:mm?mm.innerText.replace(/\\s+/g,' ').trim():''};})()");
+check("P54 live arena modal localized: title/11:30/Бобруйск", modal.open && /博布鲁伊斯克竞技场的新年大众滑冰活动/.test(modal.title) && /11:30/.test(modal.text) && /Бобруйск/.test(modal.text), modal.title+" || "+modal.text.slice(0,120));
+await c.shot(`${OUT}/p54_live_modal_arena_1280.png`);
+await c.nav(BASE+"?lang=de&nostats=1&p54="+Date.now()); await c.waitReady(); await sleep(700);
+const de=await c.ev("document.getElementById('subLine').innerText"); console.log("DE sub:",de); check("P54 live DE header contains Minsk time & UTC+3", /Minsker Zeit, UTC\+3/.test(de) && /Minsker Zeit \d{2}:\d{2}/.test(de), de);
+await c.viewport(390,844,true); await c.media("light");
+await c.nav(BASE+"?lang=zh&nostats=1&p54="+Date.now()); await c.waitReady(); await sleep(800);
+const mob=await c.ev("(function(){return {cards:document.querySelectorAll('#list .card').length, docW:document.documentElement.scrollWidth, iw:innerWidth, sub:document.getElementById('subLine').innerText};})()");
+check("P54 live 390: 722 cards, no overflow, time badge", mob.cards===722 && mob.docW<=mob.iw+1 && /UTC\+3/.test(mob.sub), JSON.stringify(mob).slice(0,220));
+await c.shot(`${OUT}/p54_live_home_390.png`);
+check("P54 live no JS errors", c.errs.length===0, JSON.stringify(c.errs.slice(0,3)));
+console.log(`P54 LIVE: ${pass}/${pass+fail} pass`+(fails.length?` fails: ${fails.join(" | ")}`:""));
+await c.ws.close(); process.exit(fail?1:0);
+
