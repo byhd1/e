@@ -101,7 +101,7 @@ def test_p11_budget_and_p10_preserved():
     assert 80_000 < len(svg) < 90_000, len(svg)
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     inf = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert 580 <= len(ev) <= 720, len(ev)
+    assert 580 <= len(ev) <= 800, len(ev)
     reviewed = [i for i in inf if i.get("checked")]
     assert len(reviewed) >= 12, len(reviewed)
     assert len(inf) >= 17

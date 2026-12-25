@@ -1,0 +1,197 @@
+P1 静态/回归测试通过：9 组
+P1-B 静态/回归测试通过：11 组
+P2 静态/回归测试通过：5 组
+P3 静态/回归测试通过：3 组
+P5 视觉静态/回归测试通过：4 组
+P6 行程体验静态/回归测试通过：4 组
+P7 日期精确性/行程迁移静态与单测通过：4 组
+P8 晚间体验静态/回归测试通过：5 组
+P9 PASS test_p9_attribution_and_i18n
+P9 PASS test_p9_budget_and_p8_features_kept
+P9 PASS test_p9_dynamic_date_and_mobile_badge_markup
+P9 PASS test_p9_hero_map_structure
+P9 PASS test_p9_rollover_and_review_recovery
+P9 静态/回归测试通过：5/5 组
+P10 PASS test_p10_built_event_and_budget
+P10 PASS test_p10_conditional_free_rules
+P10 PASS test_p10_config_and_persistence_wiring
+P10 PASS test_p10_detail_price_parser
+P10 票价更正测试通过：4/4 组
+P11 PASS test_p11_budget_and_p10_preserved
+P11 PASS test_p11_landmark_geometry_signatures
+P11 PASS test_p11_landmark_metadata
+P11 真实地标白模测试通过：3/3 组
+P12 PASS test_p12_archive_retention_over_one_year_and_backfill
+P12 PASS test_p12_built_budget_and_p11_kept
+P12 PASS test_p12_owner_dashboard_private_gate
+P12 PASS test_p12_tracker_markup_and_privacy_guards
+P12 私密浏览统计测试通过：4/4 组
+P13 PASS test_p13_geo_archive_and_dashboard
+P13 PASS test_p13_geo_daily_merge_retention
+P13 PASS test_p13_geo_markup_and_mapping
+P13 地区浏览统计测试通过：3/3 组
+P14 PASS test_p14_ledger_and_dashboard
+P14 PASS test_p14_pricing_and_peak
+P14 PASS test_p14_update_accumulates_actual_usage_and_keeps_history
+P14 运营成本测试通过：3/3 组
+P15 PASS test_p15_budget_status
+P15 PASS test_p15_built_budget_ui_and_enrichment_applied
+P15 PASS test_p15_enrich_events_fixture
+P15 PASS test_p15_ticketpro_parser_and_matching
+P15 标准档（预算 + P0 补价）测试通过：4/4 组
+P16 PASS test_p16_built_brest_and_overall_price_coverage
+P16 PASS test_p16_megavenue_fixture_enrichment
+P16 P0 第二批（布列斯特票价）测试通过：2/2 组
+P17 PASS test_p17_built_quality_dashboard_and_llm_state
+P17 PASS test_p17_extraction_with_fake_api
+P17 PASS test_p17_llm_helpers_and_watch_patterns
+P17 标准档 P1（LLM 抽取 + 质量看板）测试通过：3/3 组
+P18 PASS test_p18_mobile_css_wrap_and_small_extras
+P18 PASS test_p18_selector_order_default_and_translations
+P18 统计看板三语测试通过：2/2 组
+P19 PASS test_p19_built_archive_and_dashboard
+P19 PASS test_p19_geo_split_merge_unit
+P19 PASS test_p19_tracker_and_source_keys
+P19 免费/收费地区细分测试通过：3/3 组
+P20 PASS test_p20_built_title_time_category_and_translations
+P20 PASS test_p20_title_rule_fix
+P20 标题修复测试通过：2/2 组
+P21 PASS test_p21_built_site_and_template
+P21 PASS test_p21_overrides_unit_and_db
+P21 展期/开放时间修正测试通过：2/2 组
+P22 PASS test_p22_audit_ledger_and_budget
+P22 PASS test_p22_overrides_and_built_site
+P22 全量审核+修正测试通过：2/2 组
+P23 PASS test_p23_f_type_and_buckets
+P23 免费/收费筛选可见性测试通过：1/1 组
+P24 PASS test_p24_owner_panel
+P24 PASS test_p24_review_data
+P24 人工审核区测试通过：2/2 组
+P25 PASS test_p25_section_order
+P25 版块顺序测试通过：1/1 组
+P26 PASS test_p26_dashboard_support
+P26 PASS test_p26_i18n_data
+P26 人工审核三语化测试通过：2/2 组
+P27 PASS test_p27_decisions_and_built_site
+P27 人工审核决定执行测试通过：1/1 组
+P28 PASS test_build_translates_new_ui_codes
+P28 PASS test_catalog_and_config
+P28 PASS test_locale_and_date_format_registration
+P28 PASS test_new_language_scripts_and_no_fallback
+P28 PASS test_site_events_infos_cities_full_coverage
+P28 PASS test_site_ui_all_71_languages
+P28 PASS test_size_budget_and_docs_copy
+P28 PASS test_ui_language_list_and_search_meta
+P28 语言扩展测试通过：8/8 组
+P31 PASS test_p31_archive_has_both_pv_and_uv_per_day
+P31 PASS test_p31_ci_geo_catalog_and_baseline_fix
+P31 PASS test_p31_daily_section_markup_and_kpi
+P31 PASS test_p31_daily_table_logic_and_csv
+P31 PASS test_p31_trilingual_i18n
+P31 每日浏览历史测试通过：5/5 组
+P32 PASS test_p32_built_site_sync_and_light_regression_guard
+P32 PASS test_p32_dark_style_placement_and_isolation
+P32 PASS test_p32_dark_text_contrast_pairs
+P32 PASS test_p32_meta_and_runtime_scheme
+P32 PASS test_p32_palette_and_component_coverage
+P32 自动深色模式测试通过：5/5 组
+P33 PASS test_p33_archive_metrics_and_new_views
+P33 PASS test_p33_i18n_and_build_sync
+P33 PASS test_p33_owner_uses_page_opens_only
+P33 PASS test_p33_page_open_counter_new_metric
+P33 PASS test_p33_regression_cores
+P33 PASS test_p33_tracker_helper_guards_and_retry
+P33 统计采集测试通过：6/6 组
+P35 PASS test_p35_built_pages_synced_with_template
+P35 PASS test_p35_day_nav_markup_and_accessibility
+P35 PASS test_p35_hero_counts_after_dedupe
+P35 PASS test_p35_js_wiring_and_no_new_i18n_keys
+P35 PASS test_p35_size_budget_and_translations_unchanged
+P35 PASS test_p35_style_is_sticky_and_themed
+P35 体验优化测试通过：6/6 组
+P36 PASS test_p36_build_helpers_prefer_manual_override
+P36 PASS test_p36_built_events_have_localized_hours
+P36 PASS test_p36_cost_ledger_has_translation_usage
+P36 PASS test_p36_docs_synced_and_template_contract
+P36 PASS test_p36_map_covers_all_languages_and_preserves_times
+P36 开放时间本地化测试通过：5/5 组
+P37 PASS test_p37_city_bboxes_cover_site_cities
+P37 PASS test_p37_docs_synced_and_safe_rendering
+P37 PASS test_p37_embedded_in_template_and_site
+P37 PASS test_p37_translations_complete
+P37 PASS test_p37_ui_key_counts_unchanged
+P37 住宿地图选择测试通过：5/5 组
+P38 PASS test_p38_build_helpers_and_template_contract
+P38 PASS test_p38_built_event_price_and_counts
+P38 PASS test_p38_docs_quality_review_sync
+P38 PASS test_p38_i18n_table_and_override
+P38 条件票价/开幕日免费测试通过：4/4 组
+P39 PASS test_p39_budget_wiring_and_docs
+P39 PASS test_p39_built_site_sync
+P39 PASS test_p39_i18n_table
+P39 PASS test_p39_template_contract
+P39 花销记账测试通过：4/4 组
+P40 PASS test_p40_built_site_and_cost
+P40 PASS test_p40_i18n_table
+P40 PASS test_p40_template_contract
+P40 PASS test_p40_wiring_docs
+P40 工具入口测试通过：4/4 组
+P41 PASS test_p41_built_site_sync
+P41 PASS test_p41_template_contract
+P41 PASS test_p41_transport_rename
+P41 PASS test_p41_wiring_docs
+P41 切换按钮/交通分类测试通过：4/4 组
+PASS test_p42_template_and_css_contract
+PASS test_p42_built_sync_and_existing_keys_only
+PASS test_p42_regression_contracts_updated
+P42 静态测试：3/3 通过
+PASS test_p43_template_css_contract
+PASS test_p43_markup_and_links_contract
+PASS test_p43_built_sync_sizes_and_no_new_keys
+PASS test_p43_regression_contracts_and_docs
+P43 静态测试：4/4 通过
+PASS test_p44_template_css_and_markup_contract
+PASS test_p44_built_sync_sizes_i18n_and_manifest
+PASS test_p44_feature_contracts
+PASS test_p44_regression_contracts_and_docs
+P44 静态测试：4/4 通过
+PASS test_p45_detector_two_condition_types_and_negatives
+PASS test_p45_current_selfcheck_only_974a45_is_conditional
+PASS test_p45_audit_ledger_cache_and_usage
+PASS test_p45_future_collection_wiring_and_auto_notes
+PASS test_p46_css_and_markup_contract
+PASS test_p46_default_collapsed_and_toggle_js_contract
+PASS test_p46_built_sync_sizes_and_no_new_keys
+PASS test_p46_tests_docs_and_wiring
+P46 静态测试：4/4 通过
+PASS test_p47_markup_and_js_default_collapsed
+PASS test_p47_built_sync_and_size
+PASS test_p47_updated_p46_contract_and_wiring
+P47 静态测试：3/3 通过
+P48 tests OK (4/4)
+P49 PASS test_p49_archive_refreshes_last_seven_days
+P49 PASS test_p49_ci_bootstraps_site_from_docs_and_refresh_constant
+P49 PASS test_p49_current_archive_has_final_values_and_old_days
+P49 PASS test_p49_owner_daily_history_keeps_legacy_uv_days
+P49 统计历史修复测试通过：4/4 组
+P52 PASS test_p52_built_events_counts_cities_and_csv
+P52 PASS test_p52_docs_quality_audit_cost_sync
+P52 PASS test_p52_extra_events_source_shape_and_regions
+P52 PASS test_p52_pipeline_override_and_readme_wiring
+P52 区域漏采补充测试通过：4/4 组
+P53 PASS test_p53_built_data_extras_expiry_dedupe_and_hero_counts
+P53 PASS test_p53_docs_quality_audit_cost_and_archives_synced
+P53 PASS test_p53_extra_source_and_church_schedules
+P53 PASS test_p53_extractor_fixes_positive_and_negative
+P53 PASS test_p53_pipeline_wiring_and_build_log
+P53 PASS test_p53_prewarm_artifacts_and_readme_mentions
+P53 圣诞活动补录测试通过：6/6 组
+P54 PASS test_p54_built_site_docs_and_bypass_evidence
+P54 PASS test_p54_collector_package_config_and_workflow
+P54 PASS test_p54_database_runs_and_manual_rejects
+P54 PASS test_p54_extract_overrides_and_old_guards
+P54 PASS test_p54_gate_v1_survey_evidence
+P54 PASS test_p54_schema_and_gate_helpers
+P54 采集器重构测试：6/6 组
+分类测试通过：81 个用例（含去重/场馆/采集规则/标题/SEO 10 组）
+

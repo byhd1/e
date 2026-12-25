@@ -96,108 +96,13 @@ def _dispatch_fetch_primary(src, settings):
 
 
 def update(cfg, only=None, quiet=False):
-    settings = cfg["settings"]
-    st = store.Store()
-    sources = [s for s in cfg["sources"] if s.get("enabled", True)]
-    if only:
-        sources = [s for s in sources if s["id"] == only]
-        if not sources:
-            raise SystemExit(f"没有 id={only} 的来源")
-    if not sources:
-        raise SystemExit("没有启用的来源，请在 config/config.json 的 sources 里添加")
+    """P54：抓取 → 候选 → LLM 门/旧抽取 → 入库/清理/统计，全部由 collector.collect 完成。
 
-    total_new = total_kept = total_info = 0
-    for idx, src in enumerate(sources, 1):
-        name = src.get("name") or src["id"]
-        util.log(f"[{idx}/{len(sources)}] {name} <{src.get('type')}>")
-        try:
-            items, meta = _dispatch_fetch(src, settings, cfg.get("sources", []))
-        except Exception as e:  # noqa: BLE001
-            util.log(f"    ✗ 抓取失败: {e}")
-            st.save_source_meta(src, False, error=str(e)[:500])
-            continue
-
-        ref_dt = util.now_minsk()
-        kept = new = info_new = expanded = multi = 0
-        for raw in items:
-            try:
-                if raw.get("posted_at"):
-                    try:
-                        from datetime import datetime
-                        ref_dt = datetime.fromisoformat(raw["posted_at"])
-                    except ValueError:
-                        ref_dt = util.now_minsk()
-                ev = extract.build_event(raw, src, ref_dt)
-                if raw.get("price_verified"):
-                    ev["_price_verified"] = True
-            except Exception as e:  # noqa: BLE001
-                util.log(f"    ! 解析异常: {e}")
-                continue
-            if ev:
-                occs = ev.pop("occurrences", None) or []
-                variants = [ev]
-                if len(occs) >= 2:
-                    variants = []
-                    for i, occ in enumerate(occs):
-                        v = dict(ev)
-                        v["date"] = occ["date"]
-                        v["start_date"] = occ.get("start_date") or ev.get("start_date")
-                        v["end_date"] = occ.get("end_date")
-                        v["time"] = occ.get("time")
-                        v["url"] = (ev.get("url") or "") + ("" if i == 0 else f"#{i + 1}")
-                        variants.append(v)
-                    expanded += 1
-                    multi += len(variants)
-                kept += 1
-                for v in variants:
-                    try:
-                        eid, created = st.upsert_event(v, src)
-                        if v.get("_price_verified"):
-                            st.apply_verified_details(eid, v)
-                        if created:
-                            new += 1
-                    except Exception as e:  # noqa: BLE001
-                        util.log(f"    ! 入库异常: {e}")
-                continue
-            # 不是活动 → 看是否能归入「重要信息」（法规/交规/封路/检查）
-            text = raw.get("text") or ""
-            if src.get("type") == "telegram" and text:
-                try:
-                    cat = extract.classify_info(text, ref_dt)
-                    if cat:
-                        title = extract.strip_age(extract.make_title(text))
-                        if title:
-                            _, created = st.upsert_info({
-                                "title": title,
-                                "description": util.one_line(extract.clean_text(text), 700),
-                                "category": cat,
-                                "city": dates.extract_city(text, src.get("city")),
-                                "url": raw.get("url"),
-                                "posted_at": ref_dt.isoformat(timespec="seconds"),
-                            }, src)
-                            if created:
-                                info_new += 1
-                except Exception as e:  # noqa: BLE001
-                    util.log(f"    ! 信息入库异常: {e}")
-        st.save_source_meta(src, True, fetched=len(items), kept=kept)
-        st.conn.commit()
-
-        total_new += new
-        total_kept += kept
-        total_info += info_new
-        util.log(f"    抓取 {len(items)} 条 -> 识别活动 {kept} 条，"
-                 f"重要信息 {info_new} 条，新增活动 {new} 条")
-        if expanded:
-            util.log(f"    排期展开：{expanded} 条多场次消息 -> {multi} 场活动")
-
-    pruned = st.prune(int(settings.get("purge_past_days", 90)))
-    if pruned:
-        util.log(f"清理过期活动 {pruned} 条")
-    st2 = st.stats()
-    util.log(f"完成：库内共 {st2['total']} 个活动，未来 {st2['upcoming']} 个；"
-             f"本次新增活动 {total_new}，重要信息 {total_info}")
-    st.close()
-    return total_new
+    旧的 `_dispatch_fetch*` 仍保留：collector 的站点路径复用它（含 fallback / 多 URL），
+    历史脚本也直接调用它。返回本次新增活动数（与旧实现兼容）。
+    """
+    from . import collector
+    return collector.collect(cfg, only=only, quiet=quiet)
 
 
 _TITLE_STOP = {
@@ -949,6 +854,21 @@ def build(cfg):
     from . import build_site
     settings = cfg["settings"]
     st = store.Store()
+    # P54：LLM 门控已确认的活动，构建期不再用旧关键词/交通时刻表等规则兜底误杀；
+    # 过期、重复、人工移出、覆盖等其它阶段不受影响。
+    _verified_urls = set()
+    try:
+        for _row in st.conn.execute(
+            "SELECT DISTINCT url FROM collector_decisions "
+            "WHERE is_event=1 AND (llm_used=1 OR manual_protect=1)"
+        ):
+            _u = (_row["url"] or "").split("#")[0].rstrip("/")
+            if _u:
+                _verified_urls.add(_u)
+    except Exception:
+        pass
+    if _verified_urls:
+        util.log(f"采集器已复核链接：{len(_verified_urls)} 条（构建期规则兜底放行）")
     today = util.now_minsk().date()
     days_ahead = int(settings.get("days_ahead", 180))
     events = st.list_events(
@@ -1126,7 +1046,8 @@ def build(cfg):
                           for d in _pre_recap])
     kept_events = []
     for e in events:
-        reason = _pseudo_reason(e)
+        _base_url = (e.get("url") or "").split("#")[0].rstrip("/")
+        reason = None if _base_url in _verified_urls else _pseudo_reason(e)
         if reason:
             rule_rejected.append({
                 "title": e.get("title"), "reason": reason,
@@ -1634,7 +1555,7 @@ def build(cfg):
     except Exception as _e:  # noqa: BLE001
         util.log(f"条件价格审核跳过：{_e}")
     out = build_site.render(cfg, events, st.sources_meta(), infos,
-                         rule_rejected + price_fixes)
+                         rule_rejected + price_fixes, verified_urls=_verified_urls)
     try:
         from .price_audit import sync_displayed as _price_audit_sync
         _price_audit_sync(out)

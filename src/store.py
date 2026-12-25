@@ -136,7 +136,30 @@ class Store:
                 return r["id"]
         return None
 
-    def _merge_into(self, eid, ev, source):
+    def _find_url_dup(self, ev):
+        """同一 Telegram/来源帖子（URL 去掉 #场次后缀）在同一天、同一时间的事件。
+
+        新采集器用 LLM 改写标题/分类后，同一帖旧事件在库里的标题可能与新标题
+        完全不同，按标题的近重复检测抓不到，必须优先按来源 URL 归并，否则每条
+        被重新判定的帖子都会多出一份重复活动。
+        """
+        base = (ev.get("url") or "").split("#")[0].rstrip("/")
+        if not base:
+            return None
+        rows = self.conn.execute(
+            "SELECT id,url,date,time FROM events WHERE url LIKE ?", (base + "%",)).fetchall()
+        for r in rows:
+            if (r["url"] or "").split("#")[0].rstrip("/") != base:
+                continue
+            if r["date"] != ev.get("date"):
+                continue
+            t1 = r["time"] or ""
+            t2 = ev.get("time") or ""
+            if t1 == t2 or not t1 or not t2:
+                return r["id"]
+        return None
+
+    def _merge_into(self, eid, ev, source, replace=False):
         now = util.iso_now()
         cur = self.conn.execute("SELECT sources FROM events WHERE id=?", (eid,))
         row = cur.fetchone()
@@ -144,22 +167,40 @@ class Store:
         if source["id"] not in old_sources:
             old_sources.append(source["id"])
         merged = ",".join(old_sources)
-        self.conn.execute(
-            "UPDATE events SET last_seen=?, sources=?,"
-            " description=COALESCE(NULLIF(description,''), ?),"
-            " venue=COALESCE(NULLIF(venue,''), ?),"
-            " address=COALESCE(NULLIF(address,''), ?),"
-            " start_date=COALESCE(start_date, ?),"
-            " time=COALESCE(NULLIF(time,''), ?),"
-            " price=COALESCE(NULLIF(price,''), ?),"
-            " is_free=COALESCE(is_free, ?),"
-            " url=COALESCE(NULLIF(url,''), ?),"
-            " city=COALESCE(NULLIF(city,''), ?)"
-            " WHERE id=?",
-            (now, merged, ev.get("description"), ev.get("venue"),
-             ev.get("address"), ev.get("start_date"), ev.get("time"), ev.get("price"),
-             ev.get("is_free"),
-             ev.get("url"), ev.get("city"), eid))
+        if replace:
+            self.conn.execute(
+                "UPDATE events SET last_seen=?, sources=?, title=?, category=COALESCE(NULLIF(?,''), category),"
+                " description=COALESCE(NULLIF(description,''), ?),"
+                " venue=COALESCE(NULLIF(venue,''), ?),"
+                " address=COALESCE(NULLIF(address,''), ?),"
+                " date=?, start_date=COALESCE(?, start_date), end_date=COALESCE(?, end_date),"
+                " time=COALESCE(NULLIF(?,''), time),"
+                " price=COALESCE(NULLIF(price,''), ?),"
+                " is_free=COALESCE(is_free, ?),"
+                " url=COALESCE(NULLIF(url,''), ?),"
+                " city=COALESCE(NULLIF(city,''), ?)"
+                " WHERE id=?",
+                (now, merged, ev.get("title"), ev.get("category"), ev.get("description"),
+                 ev.get("venue"), ev.get("address"), ev.get("date"), ev.get("start_date"),
+                 ev.get("end_date"), ev.get("time"), ev.get("price"), ev.get("is_free"),
+                 ev.get("url"), ev.get("city"), eid))
+        else:
+            self.conn.execute(
+                "UPDATE events SET last_seen=?, sources=?,"
+                " description=COALESCE(NULLIF(description,''), ?),"
+                " venue=COALESCE(NULLIF(venue,''), ?),"
+                " address=COALESCE(NULLIF(address,''), ?),"
+                " start_date=COALESCE(start_date, ?),"
+                " time=COALESCE(NULLIF(time,''), ?),"
+                " price=COALESCE(NULLIF(price,''), ?),"
+                " is_free=COALESCE(is_free, ?),"
+                " url=COALESCE(NULLIF(url,''), ?),"
+                " city=COALESCE(NULLIF(city,''), ?)"
+                " WHERE id=?",
+                (now, merged, ev.get("description"), ev.get("venue"),
+                 ev.get("address"), ev.get("start_date"), ev.get("time"), ev.get("price"),
+                 ev.get("is_free"),
+                 ev.get("url"), ev.get("city"), eid))
 
     def upsert_event(self, ev, source):
         eid = self.event_id(ev)
@@ -168,6 +209,10 @@ class Store:
         if row:
             self._merge_into(eid, ev, source)
             return eid, False
+        near = self._find_url_dup(ev)
+        if near:
+            self._merge_into(near, ev, source, replace=bool(ev.get("_llm_gate")))
+            return near, False
         near = self._find_near_dup(ev)
         if near:
             self._merge_into(near, ev, source)

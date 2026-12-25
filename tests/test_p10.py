@@ -55,7 +55,8 @@ def test_p10_config_and_persistence_wiring():
     stxt = (ROOT / "src" / "site.py").read_text(encoding="utf-8")
     assert "def _detail_price_note" in stxt and "def _verify_free_detail" in stxt
     assert 'it["price_verified"] = True' in stxt
-    ptxt = (ROOT / "src" / "pipeline.py").read_text(encoding="utf-8")
+    # P54：采集主流程迁入 src/collector/core.py（pipeline.update 委托给它）
+    ptxt = (ROOT / "src" / "collector" / "core.py").read_text(encoding="utf-8")
     assert 'raw.get("price_verified")' in ptxt and "apply_verified_details" in ptxt
     dbstxt = (ROOT / "src" / "store.py").read_text(encoding="utf-8")
     assert "def apply_verified_details" in dbstxt
@@ -85,7 +86,7 @@ def test_p10_built_event_and_budget():
     if e is None:
         # 2026-12-22 开幕场已过期（P52 起跨日退出当前活动池）：只验证它没有复活
         assert all(x.get("id") != EID for x in ev), "过期的玻璃手镯活动不应出现在当前池"
-        assert 580 <= len(ev) <= 720, len(ev)
+        assert 580 <= len(ev) <= 800, len(ev)
         assert len(raw) < 6_000_000, len(raw)
         assert len(gzip.compress(raw, 9)) < 2_100_000
         assert "verify_free_detail" in (ROOT / "config" / "config.json").read_text(encoding="utf-8")
@@ -103,7 +104,7 @@ def test_p10_built_event_and_budget():
     assert (e.get("tl") or {}).get("zh") == "“维捷布斯克的玻璃手镯”"
     free_gck = [x for x in ev if x.get("sid") == "gck-by" and x.get("f") == 1]
     assert [x["id"] for x in free_gck] == [EID], [x["id"] for x in free_gck]
-    assert 580 <= len(ev) <= 720, len(ev)
+    assert 580 <= len(ev) <= 800, len(ev)
     # P28：76 语种全量内嵌，预算由 2.10MB / 620KB 调到 6.00MB / 2.10MB
     assert len(raw) < 6_000_000, len(raw)
     assert len(gzip.compress(raw, 9)) < 2_100_000

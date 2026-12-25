@@ -1068,7 +1068,8 @@ def expand_short_ranges(occs):
     return out
 
 
-def build_event(raw, source, ref_dt=None):
+def build_event(raw, source, ref_dt=None, *, skip_gate=False, category_hint=None,
+                title_override=None, date_override=None, time_override=None, city_override=None):
     """把采集器原始条目转成统一事件；不是活动则返回 None。"""
     ref_dt = ref_dt or util.now_minsk()
     kind = raw.get("kind", "raw")
@@ -1101,9 +1102,15 @@ def build_event(raw, source, ref_dt=None):
     time_field = raw.get("time_text") or ""
 
     if source.get("type") == "telegram":
-        ok, cat_hint = is_likely_event(text, ref_dt)
-        if not ok:
-            return None
+        if skip_gate:
+            # P54：LLM 门已判定为活动，不再被旧关键词门拦下；cat_hint 用 LLM 给的类别。
+            cat_hint = category_hint if category_hint in ("theater", "concert", "festival", "exhibition",
+                                                          "sport", "kids", "show", "excursion", "masterclass",
+                                                          "meeting", "party", "fair", "cinema", "standup", "other") else None
+        else:
+            ok, cat_hint = is_likely_event(text, ref_dt)
+            if not ok:
+                return None
     else:
         cat_hint = None
         if raw.get("category_hint"):
@@ -1114,6 +1121,10 @@ def build_event(raw, source, ref_dt=None):
     cands = dates.extract_datetimes(combined, ref_dt) if combined else []
     if not cands:
         cands = dates.extract_datetimes(text, ref_dt)
+    if not cands and date_override:
+        # P54：LLM 门给出日期（用于旧日期抽取失败的新召回）。
+        cands = [{"date": date_override, "time": time_override or None,
+                  "all_day": not bool(time_override)}]
     if not cands:
         if source.get("type") == "telegram" and ONGOING_ACTIVITY_RE.search(text) \
                 and ACTIVITY_WORD_RE.search(text):
@@ -1134,6 +1145,8 @@ def build_event(raw, source, ref_dt=None):
         return None
 
     time_val = primary.get("time")
+    if not time_val and time_override:
+        time_val = time_override
     if not time_val and time_field:
         t2 = dates.extract_times(time_field)
         if t2:
@@ -1197,6 +1210,10 @@ def build_event(raw, source, ref_dt=None):
                 continue
             title = strip_age(make_title(_cand, fallback=title))
             break
+    if title_override:
+        _ov = strip_age(make_title(title_override, fallback=raw.get("title")))
+        if _ov:
+            title = _ov
     if not title:
         return None
 
@@ -1204,6 +1221,8 @@ def build_event(raw, source, ref_dt=None):
     # 城市：优先从场馆名/正文里认，其次用来源配置的默认城市
     city = (dates.extract_city(" ".join([venue or "", text]), raw.get("city"))
             or raw.get("city") or (source or {}).get("city"))
+    if city_override:
+        city = city_override
     address = raw.get("address") or dates.extract_address(text)
     cat = detect_event_category(title, text + " " + (raw.get("description") or ""), venue)
     desc = body

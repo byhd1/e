@@ -1,0 +1,753 @@
+[
+ {
+  "id": "bobruysk/5214",
+  "source": "tg-bobruysk",
+  "old": true,
+  "dec_date": "2027-02-22",
+  "dec_time": "11:00",
+  "dec_city": "Бобруйск",
+  "title": "Масленичные гуляния в горпарке",
+  "cat": "festival",
+  "city": "Бобруйск",
+  "date": "2027-02-22",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2027-02-22",
+    "11:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "bobruysk/5232",
+  "source": "tg-bobruysk",
+  "old": false,
+  "dec_date": "2026-12-25",
+  "dec_time": "11:30",
+  "dec_city": "Бобруйск",
+  "title": "Новогодние массовые катания на коньках",
+  "cat": "sport",
+  "city": "Бобруйск",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 4,
+  "variants": 4,
+  "keep": 3,
+  "kept": [
+   [
+    "2026-12-25",
+    "11:30",
+    null
+   ],
+   [
+    "2026-12-26",
+    "17:30",
+    null
+   ],
+   [
+    "2026-12-27",
+    "12:00",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 4
+ },
+ {
+  "id": "gomel/18340",
+  "source": "tg-gomel",
+  "old": true,
+  "dec_date": "2026-12-24",
+  "dec_time": "",
+  "dec_city": "Гомель",
+  "title": "Хоккейный матч Гомель — Химик с игрушкопадом",
+  "cat": "sport",
+  "city": "Гомель",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "gomel/18344",
+  "source": "tg-gomel",
+  "old": false,
+  "dec_date": "2026-12-24",
+  "dec_time": "23:30",
+  "dec_city": "Гомель",
+  "title": "Рождественские богослужения в приходах Гомеля",
+  "cat": "other",
+  "city": "Гомель",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 2,
+  "variants": 2,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-25",
+    "09:00",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 2
+ },
+ {
+  "id": "grodno/18087",
+  "source": "tg-grodno",
+  "old": false,
+  "dec_date": "2026-12-22",
+  "dec_time": "12:00",
+  "dec_city": "Гродно",
+  "title": "Новогоднее попурри на колоколах кирхи",
+  "cat": "concert",
+  "city": "Гродно",
+  "date": "2026-12-22",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "grodno/18118",
+  "source": "tg-grodno",
+  "old": false,
+  "dec_date": "2026-12-24",
+  "dec_time": "22:00",
+  "dec_city": "Гродно",
+  "title": "Рождественские службы в костёлах Гродно",
+  "cat": "other",
+  "city": "Гродно",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 2,
+  "variants": 2,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-25",
+    "07:00",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 2
+ },
+ {
+  "id": "lida_vesti/21062",
+  "source": "tg-lida",
+  "old": true,
+  "dec_date": "2027-01-01",
+  "dec_time": "01:00",
+  "dec_city": "Лида",
+  "title": "Новогодний опен-эйр «Диско-ночь 2027»",
+  "cat": "party",
+  "city": "Лида",
+  "date": "2027-01-01",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2027-01-01",
+    "01:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "lida_vesti/21083",
+  "source": "tg-lida",
+  "old": true,
+  "dec_date": "2027-01-01",
+  "dec_time": "12:00",
+  "dec_city": "Лида",
+  "title": "Новогодний забег «Лидский PROбег»",
+  "cat": "sport",
+  "city": "Лида",
+  "date": "2027-01-01",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2027-01-01",
+    "11:30",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "minsk_gl/21793",
+  "source": "tg-minsk-gl",
+  "old": true,
+  "dec_date": "2026-12-25",
+  "dec_time": "13:00",
+  "dec_city": "Минск",
+  "title": "Праздничная программа в Минском зоопарке",
+  "cat": "kids",
+  "city": "Минск",
+  "date": "2026-12-25",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-25",
+    "13:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "mogilev/18263",
+  "source": "tg-mogilev",
+  "old": true,
+  "dec_date": "2026-12-27",
+  "dec_time": "15:00",
+  "dec_city": "Могилёв",
+  "title": "Танцевальная программа в сквере Победы",
+  "cat": "party",
+  "city": "Могилёв",
+  "date": "2026-12-27",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-27",
+    "15:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "mogilev/18269",
+  "source": "tg-mogilev",
+  "old": true,
+  "dec_date": "2027-01-01",
+  "dec_time": "01:00",
+  "dec_city": "Могилёв",
+  "title": "Праздничная программа «Волшебство новогодней ночи»",
+  "cat": "festival",
+  "city": "Могилёв",
+  "date": "2027-01-01",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2027-01-01",
+    "01:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "mogilev/18273",
+  "source": "tg-mogilev",
+  "old": true,
+  "dec_date": "2026-12-26",
+  "dec_time": "17:00",
+  "dec_city": "Могилёв",
+  "title": "Новогодняя фура с Дедом Морозом",
+  "cat": "kids",
+  "city": "Могилёв",
+  "date": "2026-12-26",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-26",
+    "17:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "mogilev/18281",
+  "source": "tg-mogilev",
+  "old": true,
+  "dec_date": "2026-12-25",
+  "dec_time": "14:00",
+  "dec_city": "Могилёв",
+  "title": "Сеансы массового катания в Ледовом дворце",
+  "cat": "sport",
+  "city": "Могилёв",
+  "date": "2026-12-25",
+  "end": null,
+  "occ": 4,
+  "variants": 4,
+  "keep": 4,
+  "kept": [
+   [
+    "2026-12-25",
+    "14:00",
+    null
+   ],
+   [
+    "2026-12-26",
+    "15:00",
+    null
+   ],
+   [
+    "2026-12-27",
+    "14:30",
+    null
+   ],
+   [
+    "2026-12-28",
+    "16:30",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 4
+ },
+ {
+  "id": "mogilev/18282",
+  "source": "tg-mogilev",
+  "old": true,
+  "dec_date": "2026-12-25",
+  "dec_time": "14:00",
+  "dec_city": "Могилёв",
+  "title": "Семейный праздник в парке Подниколье",
+  "cat": "kids",
+  "city": "Могилёв",
+  "date": "2026-12-25",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-25",
+    "14:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "molodechno/8897",
+  "source": "tg-molodechno",
+  "old": true,
+  "dec_date": "2026-12-17",
+  "dec_time": "18:00",
+  "dec_city": "Молодечно",
+  "title": "Зажжение огней на главной ёлке Молодечно",
+  "cat": "festival",
+  "city": "Молодечно",
+  "date": "2026-12-17",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "molodechno/8903",
+  "source": "tg-molodechno",
+  "old": false,
+  "dec_date": "2026-12-17",
+  "dec_time": "",
+  "dec_city": "Молодечно",
+  "title": "Праздничное включение огней на ёлке",
+  "cat": "festival",
+  "city": "Молодечно",
+  "date": "2026-12-17",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "molodechno/8917",
+  "source": "tg-molodechno",
+  "old": true,
+  "dec_date": "2026-12-19",
+  "dec_time": "11:00",
+  "dec_city": "Молодечно",
+  "title": "Выставка Зверополис в Молодечно",
+  "cat": "exhibition",
+  "city": "Молодечно",
+  "date": "2027-01-18",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2027-01-18",
+    "11:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "nashkraj/107193",
+  "source": "tg-nashkraj",
+  "old": true,
+  "dec_date": "2026-12-24",
+  "dec_time": "",
+  "dec_city": "Барановичи",
+  "title": "Новогодний праздник для детей в Жемчужном",
+  "cat": "kids",
+  "city": "Барановичи",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "nashkraj/107227",
+  "source": "tg-nashkraj",
+  "old": false,
+  "dec_date": "2026-12-25",
+  "dec_time": "17:30",
+  "dec_city": "Барановичи",
+  "title": "Массовые катания в Ледовом дворце",
+  "cat": "sport",
+  "city": "Барановичи",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 4,
+  "variants": 4,
+  "keep": 3,
+  "kept": [
+   [
+    "2026-12-25",
+    "17:30",
+    null
+   ],
+   [
+    "2026-12-26",
+    "19:30",
+    null
+   ],
+   [
+    "2026-12-27",
+    "15:45",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 4
+ },
+ {
+  "id": "official_orsha/35940",
+  "source": "tg-orsha",
+  "old": false,
+  "dec_date": "2026-12-25",
+  "dec_time": "11:00",
+  "dec_city": "Орша",
+  "title": "Рождественские богослужения в костёлах Орши",
+  "cat": "other",
+  "city": "Орша",
+  "date": "2026-12-24",
+  "end": null,
+  "occ": 2,
+  "variants": 2,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-25",
+    "09:00",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 2
+ },
+ {
+  "id": "pinskislove/8604",
+  "source": "tg-pinsk",
+  "old": false,
+  "dec_date": "2026-12-20",
+  "dec_time": "12:00",
+  "dec_city": "Пинск",
+  "title": "Праздничная акция «Фабрика чудес»",
+  "cat": "kids",
+  "city": "Пинск",
+  "date": "2026-12-20",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "pinskislove/8616",
+  "source": "tg-pinsk",
+  "old": true,
+  "dec_date": "2026-12-26",
+  "dec_time": "16:00",
+  "dec_city": "Пинск",
+  "title": "Новогодний марафон: «Щелкунчик»",
+  "cat": "theater",
+  "city": "Пинск",
+  "date": "2026-12-19",
+  "end": null,
+  "occ": 2,
+  "variants": 2,
+  "keep": 2,
+  "kept": [
+   [
+    "2027-01-03",
+    "13:30",
+    null
+   ],
+   [
+    "2026-12-26",
+    "16:00",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 2
+ },
+ {
+  "id": "pinskislove/8636",
+  "source": "tg-pinsk",
+  "old": true,
+  "dec_date": "2026-12-24",
+  "dec_time": "10:00",
+  "dec_city": "Пинск",
+  "title": "Ярмарка Полесских мастеров",
+  "cat": "fair",
+  "city": "Пинск",
+  "date": "2026-12-24",
+  "end": "2026-12-27",
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-24",
+    "10:00",
+    "2026-12-27"
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "polotsk_np_novosti/1320",
+  "source": "tg-polotsk-np",
+  "old": true,
+  "dec_date": "2026-12-15",
+  "dec_time": "",
+  "dec_city": "Полоцк",
+  "title": "Открытие главной ёлки города",
+  "cat": "festival",
+  "city": "Полоцк",
+  "date": "2026-12-15",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "polotsk_np_novosti/1337",
+  "source": "tg-polotsk-np",
+  "old": true,
+  "dec_date": "2026-12-15",
+  "dec_time": "",
+  "dec_city": "Полоцк",
+  "title": "Открытие главной ёлки города",
+  "cat": "festival",
+  "city": "Полоцк",
+  "date": "2026-12-15",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "slutskgorodby/23198",
+  "source": "tg-slutsk",
+  "old": true,
+  "dec_date": "2026-12-25",
+  "dec_time": "12:00",
+  "dec_city": "Слуцк",
+  "title": "Шествие Дедов Морозов и ярмарка",
+  "cat": "festival",
+  "city": "Слуцк",
+  "date": "2026-12-25",
+  "end": null,
+  "occ": 2,
+  "variants": 2,
+  "keep": 2,
+  "kept": [
+   [
+    "2026-12-25",
+    "12:00",
+    null
+   ],
+   [
+    "2026-12-29",
+    "17:30",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 2
+ },
+ {
+  "id": "vitebsk/18344",
+  "source": "tg-vitebsk",
+  "old": true,
+  "dec_date": "2026-12-25",
+  "dec_time": "14:00",
+  "dec_city": "Витебск",
+  "title": "Массовые катания в Ледовом дворце",
+  "cat": "sport",
+  "city": "Витебск",
+  "date": "2026-12-25",
+  "end": null,
+  "occ": 3,
+  "variants": 3,
+  "keep": 3,
+  "kept": [
+   [
+    "2026-12-25",
+    "14:00",
+    null
+   ],
+   [
+    "2026-12-26",
+    "17:45",
+    null
+   ],
+   [
+    "2026-12-27",
+    "13:30",
+    null
+   ]
+  ],
+  "expanded": true,
+  "multi": 3
+ },
+ {
+  "id": "vitebsk/18347",
+  "source": "tg-vitebsk",
+  "old": true,
+  "dec_date": "2026-12-23",
+  "dec_time": "16:00",
+  "dec_city": "Витебск",
+  "title": "Праздничный вечер во Дворце железнодорожников",
+  "cat": "concert",
+  "city": "Витебск",
+  "date": "2026-12-23",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 0,
+  "kept": [],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "vitebsk/18366",
+  "source": "tg-vitebsk",
+  "old": true,
+  "dec_date": "2026-12-25",
+  "dec_time": "11:00",
+  "dec_city": "Витебск",
+  "title": "Праздничное мероприятие к Рождеству на площади Победы",
+  "cat": "festival",
+  "city": "Витебск",
+  "date": "2026-12-25",
+  "end": null,
+  "occ": 0,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-25",
+    "11:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ },
+ {
+  "id": "zlobin_21/151727",
+  "source": "tg-zhlobin",
+  "old": true,
+  "dec_date": "2026-12-28",
+  "dec_time": "14:00",
+  "dec_city": "Гомель",
+  "title": "Областной этап конкурса «Учащийся года»",
+  "cat": "show",
+  "city": "Гомель",
+  "date": "2026-12-28",
+  "end": null,
+  "occ": 1,
+  "variants": 1,
+  "keep": 1,
+  "kept": [
+   [
+    "2026-12-28",
+    "14:00",
+    null
+   ]
+  ],
+  "expanded": false,
+  "multi": 0
+ }
+]

@@ -95,7 +95,7 @@ def test_p12_built_budget_and_p11_kept():
     assert h.count("data-landmark=") == 6 and 'data-landmark="Ворота Минска"' in h
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     inf = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert 580 <= len(ev) <= 720, len(ev)
+    assert 580 <= len(ev) <= 800, len(ev)
     assert len([i for i in inf if i.get("checked")]) >= 12
     e = next((x for x in ev if x.get("id") == "974a45fde275b29cf64f"), None)
     if e is not None:  # P52：2026-12-22 开幕场已过期

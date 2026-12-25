@@ -61,7 +61,7 @@ try {
 
   // initial counts consistency (P35 fix) after P38 rebuild: hero == list count (deduped)
   const base = await c.ev("(function(){var b=document.querySelectorAll('.hero-stats .stat b');var cards=document.querySelectorAll('#list .card').length;var ev=JSON.parse(document.getElementById('events-data').textContent);return {hero:[b[0]?b[0].innerText:'',b[1]?b[1].innerText:''],cards:cards,raw:ev.length,meta:(document.getElementById('countLine')||{}).innerText||''};})()");
-  check("P38 首屏数字一致：去重后 685 = hero/列表，原始 687", base.cards === 685 && base.raw === 687 && base.hero[0] === "685" && base.hero[1] === "685" && base.meta.indexOf("685") >= 0, JSON.stringify(base));
+  check("P38 首屏数字一致：去重后 722 = hero/列表，原始 724", base.cards === 722 && base.raw === 724 && base.hero[0] === "722" && base.hero[1] === "722" && base.meta.indexOf("722") >= 0, JSON.stringify(base));
 
   // search the event
   await c.ev("(function(){var q=document.getElementById('q');q.value='玻璃手镯';q.dispatchEvent(new Event('input',{bubbles:true}));return true;})()");

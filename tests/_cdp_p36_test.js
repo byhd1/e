@@ -56,7 +56,7 @@ let h = await modalHours();
 const zh5 = BY.get(E5).ohi.zh;
 check("P36 zh 弹窗：用户截图事件 5a16 的时间行已译成中文", ok && h.includes(zh5) && !/Вт–Вс|Пн — выходной/.test(h), JSON.stringify({ ok, h }));
 let modalHtml = norm(await c.ev("(document.querySelector('#evOverlay .ev-modal')||{}).innerText || ''"));
-check("P36 zh 弹窗：标题/日期/时长保持中文，原文区与语言标注仍在", modalHtml.includes("市政厅将为市民带来新年展览") && modalHtml.includes("12月11日") && modalHtml.includes("俄语原文") && modalHtml.includes("机器翻译"), modalHtml.slice(0, 90));
+check("P36 zh 弹窗：标题/日期/时长保持中文，原文区与语言标注仍在", modalHtml.includes("市政厅新年展览") && modalHtml.includes("12月11日") && modalHtml.includes("俄语原文") && modalHtml.includes("机器翻译"), modalHtml.slice(0, 90));
 await c.shot(`${OUT}/p36_zh_modal_1280.png`);
 await closeModal();
 let ci = await cardInfo(E5);
@@ -65,7 +65,7 @@ await c.ev("(function(){var c=document.querySelector('#list .card[data-id=\"" + 
 await sleep(500);
 await c.shot(`${OUT}/p36_zh_card_1280.png`);
 
-// ---------- 2. all current oh events (8 after P38 cross-day rebuild; 03441 merged into ad7126), zh cards ----------
+// ---------- 2. all current oh events (6 after P54 724 data / cross-day expiry), zh cards ----------
 const ohEvents = EV.filter((e) => e.oh);
 let cardOk = 0, cardBad = [];
 for (const e of ohEvents) {
@@ -73,8 +73,8 @@ for (const e of ohEvents) {
   const t = norm(await c.ev(`(function(){var c=document.querySelector('#list .card[data-id="${cid}"]'); return c ? c.querySelector('.card-info').textContent : '';})()`));
   if (t.includes(e.ohi.zh)) cardOk++; else cardBad.push(e.id);
 }
-check("P36 zh：7 个有开放时间的活动卡片全部显示各自中文译文（P52 687 数据）", ohEvents.length === 7 && cardOk === 7, JSON.stringify({ cardOk, bad: cardBad }));
-check("P36 背景数据：7 个 oh 活动均含 76 语种 ohi", ohEvents.length === 7 && ohEvents.every((e) => Object.keys(e.ohi || {}).length === 76));
+check("P36 zh：6 个有开放时间的活动卡片全部显示各自中文译文（P54 724 数据）", ohEvents.length === 6 && cardOk === 6, JSON.stringify({ cardOk, bad: cardBad }));
+check("P36 背景数据：6 个 oh 活动均含 76 语种 ohi", ohEvents.length === 6 && ohEvents.every((e) => Object.keys(e.ohi || {}).length === 76));
 
 // ---------- 3. other languages (modal + card) ----------
 const expect = {
@@ -132,7 +132,7 @@ await closeModal();
 
 // ---------- 8. errors / baseline intact ----------
 const base = await c.ev("({langs:(window.__p1Test&&window.__p1Test.langs||[]).length,cards:document.querySelectorAll('#list .card').length})");
-check("P36 无 JS 运行时错误；76 语种/700 卡片未回退", c.errs.length === 0 && base.langs === 76 && base.cards === 700, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
+check("P36 无 JS 运行时错误；76 语种/722 卡片未回退", c.errs.length === 0 && base.langs === 76 && base.cards === 722, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
 
 const passed = results.filter((r) => r.ok).length;
 fs.writeFileSync("p36_audit/cdp_p36_report.json", JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results, errors: c.errs.slice(0, 5) }, null, 2) + "\n");

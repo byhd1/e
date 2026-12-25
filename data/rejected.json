@@ -12,12 +12,6 @@
     "url": "https://t.me/brest_gl/18089"
   },
   {
-    "title": "Благотворительная акция \"Наши дети\" стартует в Беларуси",
-    "reason": "规则：新闻综述/活动汇总",
-    "source": "Лида · городские новости",
-    "url": "https://t.me/lida_vesti/20945"
-  },
-  {
     "title": "17 дней отдыха: когда у белорусских школьников начнутся зимние каникулы?",
     "reason": "规则：教育/假期新闻",
     "source": "Лида · городские новости",
@@ -64,12 +58,6 @@
     "reason": "规则：拍卖/出售/招标",
     "source": "Борисов · городские новости",
     "url": "https://t.me/t_borisov/12677"
-  },
-  {
-    "title": "«Волна» подвела итоги сезона",
-    "reason": "规则：招聘广告",
-    "source": "Пинск · городские новости",
-    "url": "https://t.me/pinskislove/8449"
   },
   {
     "title": "«Фауст. Сделка с дьяволом»",
@@ -186,16 +174,16 @@
     "url": "https://ticketpro.by/ru/event/yunona-i-avos"
   },
   {
-    "title": "Ёлочные базары от «Оршанского лесхоза» будут работать с 17 по 31 декабря",
-    "reason": "分类复核：festival → fair",
-    "source": "Орша · городские новости",
-    "url": "https://t.me/official_orsha/35729"
-  },
-  {
     "title": "Зимняя сказка совсем рядом: в Белогруде скоро откроется Резиденция Деда Мороза!",
     "reason": "分类复核：theater → kids",
     "source": "Лида · городские новости",
     "url": "https://t.me/lida_vesti/20658"
+  },
+  {
+    "title": "Резиденция Деда Мороза в Белогруде",
+    "reason": "分类复核：kids → theater",
+    "source": "Лида · городские новости",
+    "url": "https://t.me/lida_vesti/20964"
   },
   {
     "title": "Новогодний интерактивный спектакль «Приключения Алисы в космосе: Мисси",
@@ -246,6 +234,12 @@
     "url": "https://ticketpro.by/ru/event/vij-1"
   },
   {
+    "title": "Резиденция Деда Мороза в парке Горького",
+    "reason": "分类复核：kids → meeting",
+    "source": "Борисов · городские новости",
+    "url": "https://t.me/t_borisov/12943"
+  },
+  {
     "title": "Граф Люксембург",
     "reason": "分类复核：concert → theater",
     "source": "Ticketpro · 12 个主要场馆",
@@ -264,12 +258,6 @@
     "url": "https://t.me/minsk_gl/21094"
   },
   {
-    "title": "Рождественские ярмарки по факту уже начались, а на площади проходят программы для детей.",
-    "reason": "分类复核：concert → fair",
-    "source": "Слуцк · городские новости",
-    "url": "https://t.me/slutskgorodby/23198"
-  },
-  {
     "title": "Новогодняя сказка \"Новогодний детектив. Дело №2027.\"",
     "reason": "分类复核：other → kids",
     "source": "Ticketpro · 12 个主要场馆",
@@ -282,16 +270,28 @@
     "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
   },
   {
-    "title": "Рыжий козлик Владик и встреча с Дедом Морозом — чем удивит Минский зоопарк перед Новым годом",
-    "reason": "分类复核：concert → meeting",
+    "title": "Новогодняя программа в Минском зоопарке",
+    "reason": "分类复核：kids → concert",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21702"
   },
   {
-    "title": "Рыжий козлик Владик и встреча с Дедом Морозом",
-    "reason": "分类复核：concert → meeting",
+    "title": "Праздничный концерт и встреча с Дедом Морозом в зоопарке",
+    "reason": "分类复核：kids → concert",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21793"
+  },
+  {
+    "title": "Семейный праздник в парке Подниколье",
+    "reason": "分类复核：kids → festival",
+    "source": "Могилёв · городские новости (Telegram)",
+    "url": "https://t.me/mogilev/18282"
+  },
+  {
+    "title": "Новогодний автопарад «За рулём Дед Мороз",
+    "reason": "分类复核：other → festival",
+    "source": "Могилёв · городские новости (Telegram)",
+    "url": "https://t.me/mogilev/18062"
   },
   {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
@@ -306,10 +306,16 @@
     "url": "https://ticketpro.by/ru/event/mister-iks-1"
   },
   {
-    "title": "«Зимние чудеса в Мозырском замке»: резиденция двух Дедов Морозов приглашает на праздник!",
-    "reason": "分类复核：theater → festival",
+    "title": "Зимние чудеса в Мозырском замке",
+    "reason": "分类复核：kids → festival",
     "source": "Мозырь · городские новости",
     "url": "https://t.me/gorodmozyr/43046"
+  },
+  {
+    "title": "Аттракционы в городском парке",
+    "reason": "分类复核：kids → theater",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18310"
   },
   {
     "title": "Новогодний автокарнавал — машины нарядят в гирлянды и праздничные кост",
@@ -336,8 +342,8 @@
     "url": "https://t.me/vitebsk/17992"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：party → cinema",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242"
   },
@@ -390,6 +396,18 @@
     "url": "https://ticketpro.by/ru/event/bilety-na-muzykalnoe-shou-rok-metal-messa-27-dekabrya-2026"
   },
   {
+    "title": "Зимние каникулы: квесты и экскурсии для школьников",
+    "reason": "分类复核：kids → excursion",
+    "source": "Жлобин · городские новости",
+    "url": "https://t.me/zlobin_21/151526"
+  },
+  {
+    "title": "Зимние каникулы в учреждениях допобразования",
+    "reason": "分类复核：kids → excursion",
+    "source": "Жлобин · городские новости",
+    "url": "https://t.me/zlobin_21/151680"
+  },
+  {
     "title": "Игровая программа \"Новогодний переполох\"",
     "reason": "分类复核：other → kids",
     "source": "Ticketpro · 12 个主要场馆",
@@ -408,20 +426,14 @@
     "url": "https://bgmteatr.by/staraya-volshebnaya-skazka/"
   },
   {
-    "title": "Рождественские ярмарки по факту уже начались, а на площади проходят программы для детей.",
-    "reason": "分类复核：concert → fair",
-    "source": "Слуцк · городские новости",
-    "url": "https://t.me/slutskgorodby/23198#2"
-  },
-  {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
     "reason": "分类复核：theater → kids",
     "source": "Гродненский областной драматический театр",
     "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
   },
   {
-    "title": "Рыжий козлик Владик и встреча с Дедом Морозом — чем удивит Минский зоопарк перед Новым годом",
-    "reason": "分类复核：concert → meeting",
+    "title": "Новогодняя программа в Минском зоопарке",
+    "reason": "分类复核：kids → concert",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21702#2"
   },
@@ -438,8 +450,8 @@
     "url": "https://t.me/vitebsk/17992#2"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：party → cinema",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#2"
   },
@@ -468,6 +480,18 @@
     "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
   },
   {
+    "title": "Арт-проекты Содружества в Молодечно",
+    "reason": "分类复核：festival → concert",
+    "source": "Молодечно · городские новости",
+    "url": "https://t.me/molodechno/8765"
+  },
+  {
+    "title": "Резиденция Деда Мороза в парке Горького",
+    "reason": "分类复核：kids → concert",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21671"
+  },
+  {
     "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
     "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
@@ -480,8 +504,8 @@
     "url": "https://t.me/vitebsk/17992#3"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：party → cinema",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#5"
   },
@@ -490,6 +514,12 @@
     "reason": "分类复核：concert → theater",
     "source": "Ticketpro · 12 个主要场馆",
     "url": "https://ticketpro.by/ru/event/devchata"
+  },
+  {
+    "title": "Резиденция Деда Мороза в парке Горького",
+    "reason": "分类复核：kids → concert",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21671#2"
   },
   {
     "title": "Старая волшебная сказка",
@@ -516,8 +546,8 @@
     "url": "https://ticketpro.by/ru/event/nevesta-iz-imeretii"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：party → cinema",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#4"
   },
@@ -534,8 +564,8 @@
     "url": "https://t.me/vitebsk/17992#4"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：party → cinema",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#6"
   },
@@ -546,8 +576,8 @@
     "url": "https://ticketpro.by/ru/event/yunona-i-avos"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：party → cinema",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#3"
   },
@@ -930,6 +960,12 @@
     "url": "https://ticketpro.by/ru/event/bilety-na-devchata"
   },
   {
+    "title": "Щелкунчик",
+    "reason": "重复合并（长周期区间）",
+    "source": "Театр-студия киноактёра (Минск)",
+    "url": "https://tska.by/events/shelkunchik"
+  },
+  {
     "title": "Дурак вашего мужа",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
@@ -1098,10 +1134,22 @@
     "url": "http://estrada.by/repertuar/fabrika-novogodnikh-snov772319766363/"
   },
   {
+    "title": "Резиденция Деда Мороза в парке Горького",
+    "reason": "重复合并（长周期区间）",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21671"
+  },
+  {
     "title": "В поисках истинного Я",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
     "url": "https://tska.by/events/v-poiskah-istinnogo-ya"
+  },
+  {
+    "title": "Резиденция Деда Мороза в парке Горького",
+    "reason": "重复合并（长周期区间）",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21671#2"
   },
   {
     "title": "Заколдованная принцесса",
@@ -1338,12 +1386,6 @@
     "url": "https://ticketpro.by/ru/event/spektakl-zolushka-22-oktyabrya-2026"
   },
   {
-    "title": "ЗАБЕГ, ТАЙМИНГИ: 11:00-13:00 – регистрация на забег",
-    "reason": "重复合并（同链接）",
-    "source": "Браслав · городские новости",
-    "url": "https://t.me/vivabraslav_official/2306"
-  },
-  {
     "title": "Спектакль \"Мата Хари\"",
     "reason": "重复合并（同链接）",
     "source": "Ticketpro · 12 个主要场馆",
@@ -1356,43 +1398,37 @@
     "url": "https://mdrama.by/class/m-rt-kontakt-dostoevskij-igrok/"
   },
   {
-    "title": "Рыжий козлик Владик и встреча с Дедом Морозом",
+    "title": "Семейный праздник в парке Подниколье",
     "reason": "重复合并",
-    "source": "Минск · городские новости (Telegram)",
-    "url": "https://t.me/minsk_gl/21793"
+    "source": "Могилёв · городские новости (Telegram)",
+    "url": "https://t.me/mogilev/18282"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
     "reason": "重复合并",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
+    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
     "reason": "重复合并",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#2"
   },
   {
-    "title": "ЗАБЕГ, ТАЙМИНГИ: 11:00-13:00 – регистрация на забег",
-    "reason": "日期复核：距离/尺寸被误判为日期",
-    "source": "Браслав · городские новости",
-    "url": "https://t.me/vivabraslav_official/2306"
-  },
-  {
-    "title": "В Пинске пройдет ярмарка Полесских мастеров.",
+    "title": "Ярмарка Полесских мастеров",
     "reason": "日期复核：日期已过期",
     "source": "Пинск · городские новости",
     "url": "https://t.me/pinskislove/8636"
   },
   {
-    "title": "У Дворца спорта каждый вечер будут проходить концерты, а с 26 декабря минчан ждёт снежное шоу",
+    "title": "Снежное шоу у Дворца спорта",
     "reason": "日期复核：日期已过期",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21688"
   },
   {
-    "title": "19 декабря стартует наш новогодний марафон!",
+    "title": "Новогодний марафон: «Щелкунчик»",
     "reason": "日期复核：日期已过期",
     "source": "Пинск · городские новости",
     "url": "https://t.me/pinskislove/8616"
@@ -1410,7 +1446,7 @@
     "url": "https://t.me/minsk_gl/21217"
   },
   {
-    "title": "С 19 декабря по 10 января в Lakeside Park будет работать большая новогодняя ярмарка с бесплатным кат…",
+    "title": "Новогодняя ярмарка в Lakeside Park",
     "reason": "价格核查：收费→免费",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21571"
@@ -1444,12 +1480,6 @@
     "reason": "价格核查：免费→未标注",
     "source": "Мозырь · городские новости",
     "url": "https://t.me/gorodmozyr/43063"
-  },
-  {
-    "title": "ЗАБЕГ, ТАЙМИНГИ: 11:00-13:00 – регистрация на забег",
-    "reason": "价格核查：免费→未标注",
-    "source": "Браслав · городские новости",
-    "url": "https://t.me/vivabraslav_official/2306"
   },
   {
     "title": "С 2027 года алименты будут считать иначе: что важно знать",

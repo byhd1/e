@@ -127,9 +127,9 @@ def test_p37_city_bboxes_cover_site_cities():
     m = re.search(r"var STAY_CITY_BOX = (\{.*?\});\n  function stayPickCityBox", site, re.S)
     assert m, "STAY_CITY_BOX not found"
     box = json.loads(m.group(1))
-    assert set(box) == set(cities), (set(cities) - set(box), set(box) - set(cities))
-    # P53：导入最新远端数据后城市 17→18（新增 Слуцк）
-    assert len(box) == 18
+    # P54：当前站城市 18（新增 Берёза）；bbox 允许保留暂无活动的旧城（Кобрин）
+    assert set(cities) <= set(box), set(cities) - set(box)
+    assert len(cities) == 18 and 18 <= len(box) <= 19
     for k, v in box.items():
         assert len(v) == 4, (k, v)
         l, t, r, b = v

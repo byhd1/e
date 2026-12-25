@@ -29,7 +29,7 @@ def _weekday_cn(date_str):
         return ""
 
 
-def _apply_filters(events, settings, extra_rejected=None):
+def _apply_filters(events, settings, extra_rejected=None, verified_urls=None):
     """人工审核机制：按配置里的关键词/标题/来源黑名单过滤活动。"""
     filt = settings.get("filters") or {}
     block_kw = [str(k).lower() for k in (filt.get("block_keywords") or []) if k]
@@ -37,6 +37,9 @@ def _apply_filters(events, settings, extra_rejected=None):
     block_sources = {str(s) for s in (filt.get("block_sources") or [])}
     kept, blocked = [], []
     for e in events:
+        if verified_urls and (e.get("url") or "").split("#")[0].rstrip("/") in verified_urls:
+            kept.append(e)
+            continue
         blob = ((e.get("title") or "") + " " + (e.get("description") or "")).lower()
         src_ids = {s for s in (e.get("sources") or "").split(",") if s}
         reason = None
@@ -99,10 +102,10 @@ def _merge_price_note_i18n(eid, existing, table=None):
     return merged
 
 
-def render(cfg, events, sources_meta, infos=None, rule_rejected=None):
+def render(cfg, events, sources_meta, infos=None, rule_rejected=None, verified_urls=None):
     settings = cfg.get("settings", {})
     util.ensure_dirs()
-    events, rejected = _apply_filters(events, settings, rule_rejected)
+    events, rejected = _apply_filters(events, settings, rule_rejected, verified_urls=verified_urls)
     infos = infos or []
 
     # ---- 翻译活动标题 + 城市名（结果带缓存，不会重复请求） ----

@@ -110,7 +110,8 @@ def test_p35_js_wiring_and_no_new_i18n_keys():
     assert {"today", "quickChipsLabel"} <= keys, keys
     # P42 的多日横幅与提示也落在同一段 renderAll 内，复用既有 key（不新增翻译）
     assert keys <= {"today", "quickChipsLabel", "endedToday", "multiDayGroup",
-                    "nowOngoing", "multiDay", "tripToolsExpand", "tripToolsCollapse"}, keys
+                    "nowOngoing", "multiDay", "tripToolsExpand", "tripToolsCollapse",
+                    "subtitle", "minskTime"}, keys  # P54：hero 时间用既有 subtitle/minskTime key 标注 UTC+3 并显示当前明斯克时间
     for k in keys:
         assert (k + ':') in tpl or ('"' + k + '":') in tpl, k
     # reduced-motion + rAF-throttled scroll listener

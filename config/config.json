@@ -136,7 +136,23 @@
     },
     "history_days": 90,
     "infos_limit": 200,
-    "public_url": "https://byhd1.github.io/e/"
+    "public_url": "https://byhd1.github.io/e/",
+    "collector": {
+      "enabled": true,
+      "prompt_version": "p54-gate-v1",
+      "model": "deepseek-chat",
+      "batch_size": 10,
+      "workers": 3,
+      "max_llm_items_per_run": 5000,
+      "use_llm": true,
+      "delete_rejected_events": true,
+      "token_budget_cny": 250,
+      "note": "P54 采集器：旧规则只作候选；Telegram 帖由 LLM 门裁定并回填规范化标题/分类/日期/城市；手补 extras URL 自动保护",
+      "manual_reject_urls": [
+        "https://t.me/lida_vesti/20952",
+        "https://t.me/lida_vesti/21010"
+      ]
+    }
   },
   "sources": [
     {

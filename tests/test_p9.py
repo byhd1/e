@@ -130,7 +130,7 @@ def test_p9_budget_and_p8_features_kept():
     gz = len(gzip.compress(b, 9))
     assert gz < 2_100_000, gz
     h, ev, infos, ui, rej = _built()
-    assert 580 <= len(ev) <= 720, len(ev)
+    assert 580 <= len(ev) <= 800, len(ev)
     reviewed = [i for i in infos if i.get("checked")]
     assert len(reviewed) >= 12, len(reviewed)
     assert len(infos) >= 16

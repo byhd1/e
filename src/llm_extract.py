@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import os
 import re
 import sqlite3
@@ -34,6 +35,7 @@ LLM_DAILY_CAP_CNY = 3.0
 CONF_MIN = 0.78
 USAGE = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "prompt_cache_hit_tokens": 0,
          "prompt_cache_miss_tokens": 0, "total_tokens": 0}
+_USAGE_LOCK = threading.Lock()
 
 
 def usage_totals():
@@ -87,9 +89,10 @@ def _chat(messages, key, base="https://api.deepseek.com", model=MODEL, timeout=9
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.loads(r.read().decode("utf-8", "replace"))
     u = data.get("usage") or {}
-    USAGE["calls"] += 1
-    for k in ("prompt_tokens", "completion_tokens", "prompt_cache_hit_tokens", "prompt_cache_miss_tokens", "total_tokens"):
-        USAGE[k] += int(u.get(k) or 0)
+    with _USAGE_LOCK:
+        USAGE["calls"] += 1
+        for k in ("prompt_tokens", "completion_tokens", "prompt_cache_hit_tokens", "prompt_cache_miss_tokens", "total_tokens"):
+            USAGE[k] += int(u.get(k) or 0)
     return data["choices"][0]["message"]["content"], u
 
 

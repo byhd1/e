@@ -1,5 +1,5 @@
 // P53 · 2026-12-25 缺失活动补录 CDP 测试（教堂礼拜 7 场 + 斯大林防线官邸 + 维捷布斯克/戈梅利）
-// 覆盖：700 卡片/首屏 700·700 一致、搜索发现、弹窗时刻表/票价/地址/原文、de 标题、390 无横溢、深色、0 JS 错误
+// 覆盖：722 卡片/首屏 722·722 一致、搜索发现、弹窗时刻表/票价/地址/原文、de 标题、390 无横溢、深色、0 JS 错误
 import fs from "node:fs";
 import { connect, sleep } from "../p32_audit/tools/cdp_lib.mjs";
 
@@ -46,7 +46,7 @@ async function closeModal() {
   await sleep(350);
 }
 
-// ---------- 1. 首页计数：raw 702 / DOM 700 / hero 700·700 ----------
+// ---------- 1. 首页计数：raw 724 / DOM 722 / hero 722·722 ----------
 await load("?lang=zh");
 const home = await c.ev(`(function(){
   var raw=JSON.parse(document.getElementById('events-data').textContent||'[]');
@@ -57,17 +57,17 @@ const home = await c.ev(`(function(){
     church:!!document.querySelector('#list .card[data-id="${CHURCH}"]'),
     stalin:!!document.querySelector('#list .card[data-id="${STALIN}"]')};
 })()`);
-check("P53 首页：raw 702 / DOM 700 / hero 700·700·38 一致",
-  home.raw === 702 && home.cards === 700 && home.hero[0] === "700" && home.hero[1] === "700" && home.hero[2] === "38",
+check("P53 首页：raw 724 / DOM 722 / hero 722·722·38 一致",
+  home.raw === 724 && home.cards === 722 && home.hero[0] === "722" && home.hero[1] === "722" && home.hero[2] === "38",
   JSON.stringify(home.hero));
-check("P53 首页：共 700 个活动；12月25日 120 个活动；8 个新事件卡片都在", home.count.includes("700") && home.firstHead.includes("12月25日") && home.firstHead.includes("120") && home.church && home.stalin, JSON.stringify({ count: home.count, head: home.firstHead.slice(0, 50), church: home.church, stalin: home.stalin }));
+check("P53 首页：共 722 个活动；12月25日 130 个活动；8 个新事件卡片都在", home.count.includes("722") && home.firstHead.includes("12月25日") && home.firstHead.includes("130") && home.church && home.stalin, JSON.stringify({ count: home.count, head: home.firstHead.slice(0, 50), church: home.church, stalin: home.stalin }));
 await c.shot(`${OUT}/p53_zh_home_1280.png`);
 
 // ---------- 2. 搜索发现：7 场教堂 + 2 城 + 斯大林防线 ----------
 let s = await search("Рождественские");
 const wantNames = CHURCH_IDS.map((id) => E(id).tl.zh);
 const missNames = wantNames.filter((x) => !s.titles.some((t) => t === x || t.includes(x.replace(/^“|”$/g, ""))));
-check("P53 搜索「Рождественские」：13 条结果，9 场新教堂礼拜标题全部出现", s.n === 13 && missNames.length === 0,
+check("P53 搜索「Рождественские」：14 条结果，9 场新教堂礼拜标题全部出现", s.n === 14 && missNames.length === 0,
   JSON.stringify({ n: s.n, missing: missNames, titles: s.titles.slice(0, 14) }));
 await c.shot(`${OUT}/p53_zh_search_church_1280.png`);
 s = await search("Сталина");
@@ -111,7 +111,7 @@ check("P53 de 弹窗：斯大林防线标题德语化，票价/时间/地址保�
 await load("?lang=zh", "light", [390, 844, true]);
 const mob = await c.ev(`(function(){return {iw:innerWidth,sw:document.documentElement.scrollWidth, cards:document.querySelectorAll('#list .card').length, hero:[].map.call(document.querySelectorAll('.hero-stats .stat b'),function(e){return e.textContent.trim();})};})()`);
 let ms = await search("Рождественские");
-check("P53 390：700 卡片/hero 700·700/无横向溢出；搜索「Рождественские」13 条", mob.sw <= mob.iw + 1 && mob.cards === 700 && mob.hero[0] === "700" && mob.hero[1] === "700" && ms.n === 13, JSON.stringify({ mob, n: ms.n }));
+check("P53 390：722 卡片/hero 722·722/无横向溢出；搜索「Рождественские」14 条", mob.sw <= mob.iw + 1 && mob.cards === 722 && mob.hero[0] === "722" && mob.hero[1] === "722" && ms.n === 14, JSON.stringify({ mob, n: ms.n }));
 await c.shot(`${OUT}/p53_zh_390_search.png`);
 await load(`?lang=zh&event=${CHURCH}&nostats=1`, "light", [390, 844, true]);
 const mm = await c.ev(`(function(){var o=document.getElementById('evOverlay'); return {open:!!(o&&!o.hidden), sw:document.documentElement.scrollWidth, iw:innerWidth, text:o?o.innerText:''};})()`);

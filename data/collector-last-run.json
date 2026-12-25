@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-25T04:14:48+03:00",
+  "finished_at": "2026-12-25T04:14:55+03:00",
+  "now": "2026-12-25T04:14:48+03:00",
+  "dry_run": false,
+  "sources_total": 1,
+  "sources_ok": 1,
+  "sources": [
+    {
+      "id": "tg-lida",
+      "name": "Лида · городские новости",
+      "type": "telegram",
+      "ok": true,
+      "fetched": 132,
+      "candidates": 132,
+      "cache_hits": 129,
+      "llm_items": 0,
+      "llm_calls": 0,
+      "cost_cny": 0.0,
+      "accepted": 3,
+      "new": 0,
+      "removed": 2,
+      "info_new": 0,
+      "error": ""
+    }
+  ],
+  "totals": {
+    "fetched": 132,
+    "candidates": 132,
+    "cache_hits": 129,
+    "llm_items": 0,
+    "llm_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0,
+    "cost_cny": 0.0,
+    "accepted": 6,
+    "rejected": 125,
+    "manual_protected": 1,
+    "fallback": 0,
+    "new": 0,
+    "removed": 2,
+    "info_new": 0,
+    "past_skipped": 3,
+    "errors": 0
+  },
+  "usage": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "cost_cny": 0.0,
+  "errors": [],
+  "prompt_version": "p54-gate-v1"
+}

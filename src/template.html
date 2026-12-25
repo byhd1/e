@@ -2257,7 +2257,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 id="siteTitle">__SITE_TITLE__</h1>
-      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено __GEN_TIME__ (время Минска)</p>
+      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено __GEN_TIME__ (время Минска, UTC+3)</p>
       <p class="hero-quote" id="heroQuote">Внести радость в расписание — тоже важное дело.</p>
       <p class="quality-note" id="qualityNote" hidden></p>
       <div class="hero-stats">
@@ -5299,6 +5299,8 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
     window.addEventListener("resize", function(){ syncDayNav(); });
   }
 
+  try{ setInterval(function(){ var el=document.getElementById("subLine"); if(el && el.textContent.indexOf(t("subtitle")) === 0) el.textContent = subLineText(); }, 30000); }catch(e){}
+
   function renderAll(){
     renderDateChips(); renderCatChips(); renderCityChips(); renderFreeChips(); renderSrcChips();
     applyStatic();
@@ -5400,6 +5402,13 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
   // 每次打开网页随机选择一句标语
   var HERO_QUOTE_N = 3; /* P1：固定一条温暖短句，首屏预填避免布局跳动 */
 
+  function minskNowHM(){
+    try{ return new Intl.DateTimeFormat("ru-RU", {timeZone:"Europe/Minsk", hour:"2-digit", minute:"2-digit"}).format(new Date()); }
+    catch(e){ var d = new Date(Date.now() + 3*3600000); return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); }
+  }
+  function subLineText(){
+    return t("subtitle") + " · " + t("updated") + " " + GEN_TIME + " (" + t("minskTime") + ", UTC+3) · " + t("minskTime") + " " + minskNowHM();
+  }
   function applyStatic(){
     document.title = t("siteTitle");
     applyMapDates();
@@ -5408,8 +5417,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
       document.documentElement.dir = (RTL_LANGS.indexOf(LANG) >= 0) ? "rtl" : "ltr";
     }catch(e){}
     document.getElementById("siteTitle").innerHTML = '<span class="title-hl">' + esc(t("siteTitle")) + '</span>';
-    document.getElementById("subLine").textContent =
-      t("subtitle") + " · " + t("updated") + " " + GEN_TIME + " (" + t("minskTime") + ")";
+    document.getElementById("subLine").textContent = subLineText();
     var _hq = document.getElementById("heroQuote");
     if(_hq) _hq.textContent = t("heroQuote" + HERO_QUOTE_N);
     var _qel = document.getElementById("q"); _qel.placeholder = t("searchPh"); _qel.setAttribute("aria-label", t("searchPh"));
@@ -7120,12 +7128,13 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
   function stayPickText(id, txt){ var e = stayPickEl(id); if(e) e.textContent = txt; }
   function stayPickQuery(){ var i = stayPickEl("stayPickInput"); return i ? i.value.trim() : ""; }
   function stayPickCityNow(){ var tp = activeTrip(); return (tp && stayPickDay) ? tripDayCity(tp, stayPickDay) : ""; }
-  // Bounding boxes for the 17 Belarus cities known to the site (left, top, right, bottom).
+  // Bounding boxes for the 18 Belarus cities known to the site (left, top, right, bottom).
   // A bounded search makes generic queries such as "гостиница" return actual hotels in that city.
   var STAY_CITY_BOX = {
     "Барановичи":[25.9025,53.1738,26.1058,53.0798], "Бобруйск":[29.1365,53.2184,29.3218,53.0704],
     "Брест":[23.5654,52.1511,23.8544,52.0238], "Витебск":[30.0768,55.3151,30.3221,55.1303],
-    "Гомель":[30.7470,52.5708,31.1716,52.3435], "Кобрин":[24.2865,52.2282,24.4494,52.1641],
+    "Берёза":[24.8670,52.6040,25.1190,52.4570], "Гомель":[30.7470,52.5708,31.1716,52.3435],
+    "Кобрин":[24.2865,52.2282,24.4494,52.1641],
     "Гродно":[23.7094,53.7598,23.9837,53.5991], "Жлобин":[29.9499,52.9327,30.1026,52.8536],
     "Ивацевичи":[25.2983,52.7331,25.3687,52.6902], "Лида":[25.2224,53.9508,25.3539,53.8565],
     "Минск":[27.3740,53.9718,28.0799,53.7938], "Могилёв":[30.2260,53.9706,30.4739,53.7930],

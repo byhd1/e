@@ -1,0 +1,15 @@
+{
+ "missing_pairs": 2775,
+ "langs": 75,
+ "usage": {
+  "calls": 75,
+  "prompt_tokens": 56130,
+  "completion_tokens": 55320,
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 56130,
+  "total_tokens": 111450
+ },
+ "left": 0,
+ "bad": [],
+ "at": "2026-12-25T04:21:04+03:00"
+}
