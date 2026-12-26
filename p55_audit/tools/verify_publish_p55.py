@@ -126,8 +126,9 @@ def main():
     pc = pa.get("counts") or {}
     assert pc.get("events") == 709 and pc.get("candidates") == 25 and pc.get("llm_findings") == 0, pc
     log(f"quality 709: time 478 / price 396 / venue 658 / address 629; audit-review events 709 pending 0; price-audit candidates 25")
-    lc = (ROOT / "p55_audit" / "live_check.log").read_text(encoding="utf-8", errors="replace")
-    assert "P55 LIVE: 13/13 pass" in lc
+    lcb = (ROOT / "p55_audit" / "live_check.log").read_bytes()
+    lct = lcb.decode("utf-8", "ignore") + "\n" + lcb.decode("utf-16", "ignore")
+    assert "P55 LIVE: 13/13 pass" in lct
     log("live_check: P55 LIVE 13/13 pass")
     for rel in ["p55_audit/P55报告.md", "p55_audit/tools/live_check_p55.mjs", "p55_audit/live_check.log", "p55_audit/publish_receipt_code.json"]:
         assert (ROOT / rel).exists(), rel
