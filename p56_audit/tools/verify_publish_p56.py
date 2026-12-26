@@ -112,11 +112,11 @@ def main():
     log(f"671 events (free 25 / paid 583 / none 63); 12-27 build-day rows {dec26}; ongoing multi-day rows {multi}; no expired rows")
 
     s = docs_idx.decode("utf-8", "replace")
-    for m in ["p56DateBtn", "p56RangeVal", "p56Overlay", "p56MonthName", "P56_UI", "P56_YMD", "P56_MDY", "data-p56-iso", "data-p56-preset"]:
+    for m in ["p55DateBtn", "p55RangeVal", "p55Overlay", "p55MonthName", "P55_UI", "P55_YMD", "P55_MDY", "data-p55-iso", "data-p55-preset"]:
         assert m in s, m
     for old in ["id=\"dateFrom\"", "id=\"dateTo\"", "id=\"applyRange\""]:
         assert old not in s, old
-    assert "if (y === 2026" not in s and "p56ShortMonth**" not in s
+    assert "if (y === 2026" not in s and "p55ShortMonth**" not in s
     log("P56 markup present; old date inputs removed")
     for pid in ["c99a95899508eea74536", "b3d20f2d208962d10156"]:
         assert pid in s, pid
