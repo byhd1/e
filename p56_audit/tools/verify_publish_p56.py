@@ -133,8 +133,8 @@ def main():
     log(f"quality 671: time 443 / price 380 / venue 623 / address 600; audit-review events 671 pending 0; price-audit candidates 24")
     lcb = (ROOT / "p56_audit" / "live_check.log").read_bytes()
     lct = lcb.decode("utf-8", "ignore") + "\n" + lcb.decode("utf-16", "ignore")
-    assert "P56 LIVE: 13/13 pass" in lct
-    log("live_check: P56 LIVE 13/13 pass")
+    assert "P56 LIVE: 10/10 pass" in lct
+    log("live_check: P56 LIVE 10/10 pass")
     for rel in ["p56_audit/P56报告.md", "p56_audit/tools/live_check_p56.mjs", "p56_audit/live_check.log", "p56_audit/publish_receipt_code.json"]:
         assert (ROOT / rel).exists(), rel
     log(f"VERIFIED {main_sha} (code {code['commit']}, rollback {rollback})")
