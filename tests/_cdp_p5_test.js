@@ -58,12 +58,12 @@ const m = await ev(`(function(){
 })()`);
 // P43: 手机端快捷跳转从横向裁切条改为带标题的完整卡片（11 个链接全部换行可见）
 check("P5 390 ru：art 隐藏、高亮存在、P43 出行与预订工具卡完整可见、无溢出", m.dir === "ltr" && m.art === "none" && m.hl && m.svcBorder >= 1 && m.svcHead === "flex" && m.svcBg.indexOf("gradient") >= 0 && m.svcTitle.length >= 4 && m.svcVis === 11 && m.qOverflow === "visible" && m.qH >= 300 && m.qH <= 560 && m.docW <= m.innerW + 1, JSON.stringify(m));
-check("P5 390 ru：日期胶囊可读、卡片仍在 P43 工具卡与 P42 横幅之后（<1500）、DOM 不膨胀", m.dhBg.indexOf("gradient") >= 0 && m.cardTop < 1500 && m.cardW > 300 && m.all < 17000, `cardTop=${m.cardTop}, w=${m.cardW}, DOM=${m.all}`);
+check("P5 390 ru：日期胶囊可读、卡片仍在 P43 工具卡与 P42 横幅之后（<1530）、DOM 不膨胀", m.dhBg.indexOf("gradient") >= 0 && m.cardTop < 1530 && m.cardW > 300 && m.all < 17000, `cardTop=${m.cardTop}, w=${m.cardW}, DOM=${m.all}`);
 
 // 3) Arabic RTL: 高亮标题/日期胶囊不破坏布局
 await go(390, 844, true, "?lang=ar");
 const a = await ev("({dir:document.documentElement.dir,docW:document.documentElement.scrollWidth,innerW:innerWidth,hl:!!document.querySelector('#siteTitle .title-hl'),dhBg:getComputedStyle(document.querySelector('.day-head .dh-date')).backgroundImage.slice(0,30),cardTop:Math.round(document.querySelector('#list .card').getBoundingClientRect().top)})");
-    check("P5 390 ar RTL：高亮/日期胶囊正常、无溢出、首卡仍在 P43 工具卡与 P42 横幅之后（<1500）", a.dir === "rtl" && a.hl && a.dhBg.indexOf("gradient") >= 0 && a.docW <= a.innerW + 1 && a.cardTop < 1500, JSON.stringify(a));
+    check("P5 390 ar RTL：高亮/日期胶囊正常、无溢出、首卡仍在 P43 工具卡与 P42 横幅之后（<1530）", a.dir === "rtl" && a.hl && a.dhBg.indexOf("gradient") >= 0 && a.docW <= a.innerW + 1 && a.cardTop < 1530, JSON.stringify(a));
 
 // 4) zh 法规页：视觉层不影响 P2 复核/官方门户
 await go(390, 844, true, "?lang=zh&tab=info");

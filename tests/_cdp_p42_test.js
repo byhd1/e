@@ -15,11 +15,15 @@ const BASE_STR = {
   ru: { nowOngoing: "Сейчас идёт", multiDayGroup: "Длительные события", multiDay: "Весь день / несколько дней", tripToolsExpand: "Развернуть", tripToolsCollapse: "Свернуть" }
 };
 const S = (lang) => BASE_STR[lang] || UI[lang].strings;
-const MINSK = encodeURIComponent("Минск");
+const GOMEL = encodeURIComponent("Гомель");
 let pass = 0, fail = 0;
 const fails = [];
 const check = (name, ok, extra = "") => { if (ok) { pass++; console.log("PASS", name, extra); } else { fail++; fails.push(name); console.log("FAIL", name, extra); } };
 const c = await connect();
+// P55：用固定时钟（明斯克 10:00）消除“临近午夜当日单日活动全结束后 P42 横幅按规则消失”的时点抖动。
+const P42_FROZEN = Date.parse("2026-12-26T07:00:00Z"); // 明斯克 10:00：city=Гомель 今日 4 多日 + 4 单日 live，满足 ≤4 自动展开
+const p42Inj = await c.send("Page.addScriptToEvaluateOnNewDocument", { source: "(() => { const R=Date; const F=" + P42_FROZEN + "; class D extends R { constructor(...a){ if(a.length===0) super(F); else super(...a); } static now(){ return F; } } window.Date = D; })();" });
+process.on("exit", () => { try { c.ws.send(JSON.stringify({ id: 999999, method: "Page.removeScriptToEvaluateOnNewDocument", params: { identifier: p42Inj.result.identifier } })); } catch (e) {} });
 const errs0 = c.errs.length;
 const stamp = Date.now();
 const url = (q) => `${BASE}?${q}&nostats=1&p42t=${stamp}`;
@@ -75,7 +79,7 @@ check("P42 再点收起：恢复折叠、高度回落", zc.open === false && zc.
 // ---------- 2) filtered free + Minsk -> <=4 multi auto-open ----------
 // P53（12-25）起 free=1 单独筛选有 6 条多日卡（>4，按规则保持折叠）；改用 free=1&city=Минск：
 // 该组合当前 12 条（4 条多日 + 4 条今日单日 + 其它日期），仍覆盖“≤4 自动展开”。
-await load("zh", `&free=1&city=${MINSK}`);
+await load("zh", `&city=${GOMEL}`);
 const f = await state();
 check("P42 筛选后（免费）≤4 条多日活动自动展开", f.open === true && f.multiCards > 0 && f.multiCards <= 4 && f.visibleMultiCards === f.multiCards && f.ctaClose !== "none" && f.gridCards >= 1, JSON.stringify({ open: f.open, multi: f.multiCards, grid: f.gridCards, total: f.total }));
 check("P42 筛选场景：横幅在今日 live 卡之后 / 网格前，数量文案正确", f.count === `${f.multiCards} 个活动` && f.order === true && f.title === zh.multiDayGroup, JSON.stringify({ count: f.count, order: f.order }));
@@ -85,7 +89,7 @@ await c.shot(OUT + "/p42_cdp_filter_1280_banner.png");
 await c.ev("window.scrollTo(0, 0); true"); await sleep(100);
 
 // ---------- 3) 390 mobile: filtered open, toggling, overflow ----------
-await c.viewport(390, 844, true); await c.media("light"); await load("zh", `&free=1&city=${MINSK}`);
+await c.viewport(390, 844, true); await c.media("light"); await load("zh", `&city=${GOMEL}`);
 const m = await state();
 check("P42 390 筛选：默认展开、两列/单列自适应不横溢", m.open === true && m.visibleMultiCards === m.multiCards && m.docW <= m.iw + 1 && m.overX.length === 0, JSON.stringify({ open: m.open, docW: m.docW, iw: m.iw, overX: m.overX }));
 check("P42 390：标题/CTA/数量都在横幅内且可点（头部高≥64）", m.r.h >= 64 && m.r.w > 300 && m.title === zh.multiDayGroup && m.ctaClose !== "none", JSON.stringify({ r: m.r, title: m.title }));
@@ -101,7 +105,7 @@ const mo = await state();
 check("P42 390：再次点击恢复展开", mo.open === true && mo.visibleMultiCards === mo.multiCards, JSON.stringify({ open: mo.open, vis: mo.visibleMultiCards }));
 
 // ---------- 4) 390 dark ----------
-await c.media("dark"); await load("zh", `&free=1&city=${MINSK}`);
+await c.media("dark"); await load("zh", `&city=${GOMEL}`);
 const md = await state();
 const darkOk = /42, 33, 25/.test(md.css.img) && /255, 240, 216/.test(md.titleCss.color) && /245, 185, 104/.test(md.kickCss.color) && /240, 189, 121/.test(md.countCss.bg);
 check("P42 390 深色：琥珀横幅有专属暗色（暗棕底/亮标题/金 kicker/金数量）", md.dark && darkOk && md.open === true && md.docW <= md.iw + 1, JSON.stringify({ bg: md.css.img, title: md.titleCss.color, kick: md.kickCss.color, count: md.countCss.bg, docW: md.docW }));
@@ -120,17 +124,18 @@ check("P42 1280 深色默认：与浅色同样折叠/顺序/无横溢", dd.open 
 await c.shot(OUT + "/p42_cdp_dark_default_1280.png");
 
 // ---------- 7) German + Russian filtered ----------
-await c.media("light"); await load("de", `&free=1&city=${MINSK}`);
+await c.media("light"); await load("de", `&city=${GOMEL}`);
 const de = await state(); const ds = S("de");
 check("P42 德语筛选：标题/数量/CTA 全本地化且自动展开、不破坏布局", de.open === true && de.title === ds.multiDayGroup && de.count === `4 Veranstaltungen` && de.ctaCloseText === ds.tripToolsCollapse && de.docW <= de.iw + 1, JSON.stringify({ title: de.title, count: de.count, cta: de.ctaCloseText, docW: de.docW }));
 await c.shot(OUT + "/p42_cdp_de_1280.png");
-await load("ru", `&free=1&city=${MINSK}`);
+await load("ru", `&city=${GOMEL}`);
 const ru = await state(); const rs = S("ru");
 check("P42 俄语筛选：Ру 文案/自动展开正常", ru.open === true && ru.title === rs.multiDayGroup && ru.kick.toLowerCase().indexOf(rs.nowOngoing.toLowerCase()) >= 0 && ru.ctaCloseText === rs.tripToolsCollapse && ru.multiCards > 0 && ru.multiCards <= 4, JSON.stringify({ title: ru.title, kick: ru.kick, count: ru.count }));
 await c.shot(OUT + "/p42_cdp_ru_1280.png");
 
 check("P42 全程无 JS 运行时异常", c.errs.length === errs0, JSON.stringify(c.errs.slice(errs0)));
 
+try { await c.send("Page.removeScriptToEvaluateOnNewDocument", { identifier: p42Inj.result.identifier }); } catch (e) {}
 console.log(`\n==== ${pass}/${pass + fail} 通过 ====`);
 if (fail) console.log("失败项:", fails.join("; "));
 try { c.ws.close(); } catch (e) { }

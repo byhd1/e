@@ -1,0 +1,134 @@
+{
+  "passed": 32,
+  "total": 32,
+  "results": [
+    {
+      "name": "P55 旧双输入框已移除",
+      "ok": true
+    },
+    {
+      "name": "P55 触发器存在且初始为未设置",
+      "ok": true
+    },
+    {
+      "name": "P55 初始 709 数据 / 当前 upcoming 卡片（640–707）",
+      "ok": true
+    },
+    {
+      "name": "P55 弹层打开/语义/焦点",
+      "ok": true
+    },
+    {
+      "name": "P55 标题/提示/预设",
+      "ok": true
+    },
+    {
+      "name": "P55 月历周一优先 + 今日唯一标记",
+      "ok": true
+    },
+    {
+      "name": "P55 过去禁用/今天+未来可用/上一月禁用",
+      "ok": true
+    },
+    {
+      "name": "P55 第一次点击设开始日，应用可用",
+      "ok": true
+    },
+    {
+      "name": "P55 第二次点设结束日 + 跨月区间/预览",
+      "ok": true
+    },
+    {
+      "name": "P55 应用后关闭弹层 + 触发器显示范围",
+      "ok": true
+    },
+    {
+      "name": "P55 应用后 URL 写入 from/to/date",
+      "ok": true
+    },
+    {
+      "name": "P55 应用后筛选生效（count/summary）",
+      "ok": true
+    },
+    {
+      "name": "P55 应用后卡片数减少且 >0",
+      "ok": true
+    },
+    {
+      "name": "P55 明天预设立即应用",
+      "ok": true
+    },
+    {
+      "name": "P55 未来 7 天预设",
+      "ok": true
+    },
+    {
+      "name": "P55 清除日期范围恢复全部",
+      "ok": true
+    },
+    {
+      "name": "P55 同一天点两次=单日范围",
+      "ok": true
+    },
+    {
+      "name": "P55 单日应用/URL from=to",
+      "ok": true
+    },
+    {
+      "name": "P55 先点晚再点早会自动交换",
+      "ok": true
+    },
+    {
+      "name": "P55 Esc 关闭且不应用草稿 + 焦点回触发按钮",
+      "ok": true
+    },
+    {
+      "name": "P55 直接深链恢复范围与计数",
+      "ok": true
+    },
+    {
+      "name": "P55 德语日期为 dd.mm.yyyy",
+      "ok": true
+    },
+    {
+      "name": "P55 德语弹层标签本地化",
+      "ok": true
+    },
+    {
+      "name": "P55 英语日期为 mm/dd/yyyy",
+      "ok": true
+    },
+    {
+      "name": "P55 英语弹层标签本地化",
+      "ok": true
+    },
+    {
+      "name": "P55 日语日期为年月日",
+      "ok": true
+    },
+    {
+      "name": "P55 日语弹层标签本地化",
+      "ok": true
+    },
+    {
+      "name": "P55 390 底部弹层铺满宽度且无横溢",
+      "ok": true
+    },
+    {
+      "name": "P55 390 日期按钮最小 40px",
+      "ok": true
+    },
+    {
+      "name": "P55 390 预设应用 + 无横溢",
+      "ok": true
+    },
+    {
+      "name": "P55 深色弹层为暗表面亮文字",
+      "ok": true
+    },
+    {
+      "name": "P55 无 JS 运行时错误",
+      "ok": true
+    }
+  ]
+}

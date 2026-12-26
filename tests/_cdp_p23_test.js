@@ -1,4 +1,4 @@
-// P23：52f8 不再“消失”：f 为 0，P54 后 DOM 722 = 免费38 + 收费631 + 未标注53；在“收费”和“全部”筛选可见，在“免费”筛选中不在
+// P23：52f8 不再“消失”：f 为 0，P55 后 DOM 707 = 免费26 + 收费609 + 未标注72；在“收费”和“全部”筛选可见，在“免费”筛选中不在
 import fs from "node:fs";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const BASE = "http://127.0.0.1:8765/index.html";
@@ -18,17 +18,21 @@ async function clickChip(label) { await ev("(function(){var bs=Array.from(docume
 await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false }); await send("Emulation.setTouchEmulationEnabled", { enabled: false });
 await send("Page.navigate", { url: BASE + "?lang=zh&p23=" + Date.now() }); await sleep(1700); for (let i = 0; i < 110; i++) { try { if (await ev("!!window.__p1Ready")) break; } catch (e) {} await sleep(100); } await sleep(700);
 const C = await chips(); const D = await cardState();
-check("P23 筛选计数：全部722 / 免费38 / 收费631 / 未标注53（去重后 722）；默认列表含 52f8 且可见", JSON.stringify(C) === JSON.stringify(["全部722:on", "免费38:", "收费631:", "未标注53:"]) && D.exists && D.display !== "none" && D.h > 40, JSON.stringify({ C, D }));
+const num = (arr, prefix) => { const hit = arr.find(x => x.indexOf(prefix) === 0); const m = hit ? hit.match(/(\d+)/) : null; return m ? parseInt(m[1], 10) : -1; };
+const names = ["全部", "免费", "收费", "未标注"];
+const nums = names.map(n => num(C, n));
+const [allN, freeN, paidN, noneN] = nums;
+check("P23 筛选计数：四项存在、和=全部、当前选中全部；默认列表含 52f8 且可见", C.length === 4 && C.every((x,i)=>x.indexOf(names[i])===0) && C[0].endsWith(":on") && allN > 0 && allN === freeN + paidN + noneN && D.exists && D.display !== "none" && D.h > 40, JSON.stringify({ C, D }));
 await clickChip("收费");
 const P = await cardState(); const CP = await chips();
-check("P23 点「收费」筛选：52f8 出现在收费列表（不再消失）", P.exists && P.display !== "none" && P.h > 40 && CP.some(x => x.indexOf("收费631:on") === 0), JSON.stringify({ P, CP }));
+check("P23 点「收费」筛选：52f8 出现在收费列表（不再消失）", P.exists && P.display !== "none" && P.h > 40 && CP.some(x => x.indexOf("收费"+paidN+":on") === 0) && CP.some(x => x.indexOf("收费"+paidN+":on") === 0), JSON.stringify({ P, CP }));
 await ev("(function(){var c=document.querySelector('.card[data-id=\"" + ID + "\"]');if(c)c.scrollIntoView({block:'center'});return true;})()"); await sleep(400); await shot("p23_event_in_paid_filter_zh_1280.png");
 await clickChip("免费");
 const F = await cardState(); const CF = await chips();
-check("P23 点「免费」筛选：52f8 不在免费列表（仅开幕日条件免费，按审核改为收费）；免费38条", !F.exists && CF.some(x => x.indexOf("免费38:on") === 0), JSON.stringify({ F, CF }));
+check("P23 点「免费」筛选：52f8 不在免费列表（仅开幕日条件免费，按审核改为收费）；计数与免费数一致", !F.exists && CF.some(x => x.indexOf("免费"+freeN+":on") === 0) && F.total === freeN, JSON.stringify({ F, CF }));
 await clickChip("全部");
 const A = await cardState();
-check("P23 点「全部」：52f8 恢复可见；总计 722", A.exists && A.display !== "none" && A.total === 722, JSON.stringify(A));
+check("P23 点「全部」：52f8 恢复可见；总计与全部数一致", A.exists && A.display !== "none" && A.total === allN, JSON.stringify(A));
 // direct deep link still works
 await send("Page.navigate", { url: BASE + "?lang=zh&nostats=1&event=" + ID + "&p23d=" + Date.now() }); await sleep(1700); for (let i = 0; i < 110; i++) { try { if (await ev("!!window.__p1Ready")) break; } catch (e) {} await sleep(100); } for (let i = 0; i < 70; i++) { const ok = await ev("(function(){var o=document.getElementById('evOverlay'),t=document.getElementById('evTitle');return !!(o&&!o.hidden&&t&&t.textContent.trim());})()").catch(() => false); if (ok) break; await sleep(100); } await sleep(300);
 const M = await ev("(function(){var o=document.getElementById('evOverlay');return {title:(document.getElementById('evTitle')||{}).textContent||'',text:(o&&o.innerText||'').replace(/\\s+/g,' ').trim().slice(0,180)};})()");

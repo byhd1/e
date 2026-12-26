@@ -1,0 +1,686 @@
+{
+  "ru": {
+    "p55Pick": "Выбрать даты",
+    "p55Hint": "Сначала нажмите дату начала, затем дату окончания. Дважды нажмите одну дату, чтобы оставить только этот день.",
+    "p55Apply": "Применить",
+    "p55Start": "Начало",
+    "p55End": "Конец",
+    "p55Prev": "Предыдущий месяц",
+    "p55Next": "Следующий месяц"
+  },
+  "be": {
+    "p55Pick": "Выберыце даты",
+    "p55Hint": "Націсніце дату пачатку, затым дату заканчэння. Націсніце той жа дзень двойчы, каб паказаць толькі гэты дзень.",
+    "p55Apply": "Прымяніць",
+    "p55Start": "Пачатак",
+    "p55End": "Канец",
+    "p55Prev": "Папярэдні месяц",
+    "p55Next": "Наступны месяц"
+  },
+  "en": {
+    "p55Pick": "Choose dates",
+    "p55Hint": "Tap a start date, then an end date. Tap the same day twice to show only that day.",
+    "p55Apply": "Apply",
+    "p55Start": "Start",
+    "p55End": "End",
+    "p55Prev": "Previous month",
+    "p55Next": "Next month"
+  },
+  "hi": {
+    "p55Pick": "तारीखें चुनें",
+    "p55Hint": "शुरुआती तारीख पर टैप करें, फिर अंतिम तारीख पर। केवल उसी दिन को दिखाने के लिए उसी दिन पर दो बार टैप करें।",
+    "p55Apply": "लागू करें",
+    "p55Start": "शुरुआत",
+    "p55End": "अंत",
+    "p55Prev": "पिछला महीना",
+    "p55Next": "अगला महीना"
+  },
+  "zh": {
+    "p55Pick": "选择日期",
+    "p55Hint": "先点开始日期，再点结束日期；同一天点两次只看当天。",
+    "p55Apply": "应用",
+    "p55Start": "开始",
+    "p55End": "结束",
+    "p55Prev": "上个月",
+    "p55Next": "下个月"
+  },
+  "si": {
+    "p55Pick": "දින තෝරන්න",
+    "p55Hint": "ආරම්භක දිනයක් තට්ටු කරන්න, පසුව අවසන් දිනයක් තට්ටු කරන්න. එම දිනය පමණක් පෙන්වීමට එකම දිනය දෙවරක් තට්ටු කරන්න.",
+    "p55Apply": "යොදන්න",
+    "p55Start": "ආරම්භය",
+    "p55End": "අවසානය",
+    "p55Prev": "පෙර මාසය",
+    "p55Next": "ඊළඟ මාසය"
+  },
+  "ta": {
+    "p55Pick": "தேதிகளைத் தேர்ந்தெடுக்கவும்",
+    "p55Hint": "தொடக்கத் தேதியைத் தட்டவும், பின்னர் முடிவுத் தேதியைத் தட்டவும். அந்த நாளை மட்டும் காட்ட அதே நாளை இரண்டு முறை தட்டவும்.",
+    "p55Apply": "பயன்படுத்து",
+    "p55Start": "தொடக்கம்",
+    "p55End": "முடிவு",
+    "p55Prev": "முந்தைய மாதம்",
+    "p55Next": "அடுத்த மாதம்"
+  },
+  "bn": {
+    "p55Pick": "তারিখ নির্বাচন করুন",
+    "p55Hint": "শুরুর তারিখে ট্যাপ করুন, তারপর শেষ তারিখে ট্যাপ করুন। শুধু সেই দিনটি দেখাতে একই দিনে দুবার ট্যাপ করুন।",
+    "p55Apply": "প্রয়োগ করুন",
+    "p55Start": "শুরু",
+    "p55End": "শেষ",
+    "p55Prev": "আগের মাস",
+    "p55Next": "পরের মাস"
+  },
+  "ar": {
+    "p55Pick": "اختر التواريخ",
+    "p55Hint": "اضغط على تاريخ البدء، ثم على تاريخ الانتهاء. اضغط على اليوم نفسه مرتين لعرض ذلك اليوم فقط.",
+    "p55Apply": "تطبيق",
+    "p55Start": "البداية",
+    "p55End": "النهاية",
+    "p55Prev": "الشهر السابق",
+    "p55Next": "الشهر التالي"
+  },
+  "fr": {
+    "p55Pick": "Choisir des dates",
+    "p55Hint": "Touchez une date de début, puis une date de fin. Touchez deux fois le même jour pour n'afficher que ce jour.",
+    "p55Apply": "Appliquer",
+    "p55Start": "Début",
+    "p55End": "Fin",
+    "p55Prev": "Mois précédent",
+    "p55Next": "Mois suivant"
+  },
+  "he": {
+    "p55Pick": "בחר תאריכים",
+    "p55Hint": "הקש על תאריך התחלה, ואז על תאריך סיום. הקש פעמיים על אותו יום כדי להציג רק את היום הזה.",
+    "p55Apply": "החל",
+    "p55Start": "התחלה",
+    "p55End": "סיום",
+    "p55Prev": "החודש הקודם",
+    "p55Next": "החודש הבא"
+  },
+  "fa": {
+    "p55Pick": "انتخاب تاریخ‌ها",
+    "p55Hint": "روی تاریخ شروع بزنید، سپس تاریخ پایان. برای نمایش فقط همان روز، دو بار روی همان روز بزنید.",
+    "p55Apply": "اعمال",
+    "p55Start": "شروع",
+    "p55End": "پایان",
+    "p55Prev": "ماه قبل",
+    "p55Next": "ماه بعد"
+  },
+  "kk": {
+    "p55Pick": "Күндерді таңдаңыз",
+    "p55Hint": "Басталу күнін, содан кейін аяқталу күнін түртіңіз. Тек сол күнді көрсету үшін бір күнді екі рет түртіңіз.",
+    "p55Apply": "Қолдану",
+    "p55Start": "Басталуы",
+    "p55End": "Аяқталуы",
+    "p55Prev": "Алдыңғы ай",
+    "p55Next": "Келесі ай"
+  },
+  "ko": {
+    "p55Pick": "날짜 선택",
+    "p55Hint": "시작 날짜를 누른 다음 종료 날짜를 누르세요. 같은 날을 두 번 누르면 해당 날짜만 표시됩니다.",
+    "p55Apply": "적용",
+    "p55Start": "시작",
+    "p55End": "종료",
+    "p55Prev": "이전 달",
+    "p55Next": "다음 달"
+  },
+  "lt": {
+    "p55Pick": "Pasirinkite datas",
+    "p55Hint": "Bakstelėkite pradžios datą, tada pabaigos datą. Bakstelėkite tą pačią dieną du kartus, kad būtų rodoma tik ta diena.",
+    "p55Apply": "Taikyti",
+    "p55Start": "Pradžia",
+    "p55End": "Pabaiga",
+    "p55Prev": "Ankstesnis mėnuo",
+    "p55Next": "Kitas mėnuo"
+  },
+  "dv": {
+    "p55Pick": "ތާރީޚުތައް ނަގާ",
+    "p55Hint": "ފުރަތަމަ ތާރީޚެއްގައި ފިތާލާ، ދެން ނިމޭ ތާރީޚެއްގައި ފިތާލާ. އެއް ދުވަސް ދެފަހަރު ފިތާލައިފިނަމަ އެ ދުވަސް އެކަނި ދައްކާނެ.",
+    "p55Apply": "ޢަމަލުކުރޭ",
+    "p55Start": "ފެށުން",
+    "p55End": "ނިމުން",
+    "p55Prev": "ކުރީ މަހު",
+    "p55Next": "ދެން އަންނަ މަހު"
+  },
+  "mn": {
+    "p55Pick": "Огноо сонгох",
+    "p55Hint": "Эхлэх огноог товшоод, дараа нь дуусах огноог товшоорой. Зөвхөн тэр өдрийг харуулахын тулд ижил өдрийг хоёр удаа товшоорой.",
+    "p55Apply": "Хэрэглэх",
+    "p55Start": "Эхлэх",
+    "p55End": "Дуусах",
+    "p55Prev": "Өмнөх сар",
+    "p55Next": "Дараа сар"
+  },
+  "ur": {
+    "p55Pick": "تاریخیں منتخب کریں",
+    "p55Hint": "آغاز کی تاریخ پر ٹیپ کریں، پھر اختتامی تاریخ پر۔ صرف اسی دن دکھانے کے لیے ایک ہی دن پر دو بار ٹیپ کریں۔",
+    "p55Apply": "لاگو کریں",
+    "p55Start": "آغاز",
+    "p55End": "اختتام",
+    "p55Prev": "پچھلا مہینہ",
+    "p55Next": "اگلا مہینہ"
+  },
+  "tk": {
+    "p55Pick": "Sene saýlaň",
+    "p55Hint": "Başlangyç senäni basyň, soňra gutarýan senäni. Diňe şol güni görkezmek üçin şol güne iki gezek basyň.",
+    "p55Apply": "Ulan",
+    "p55Start": "Başlangyç",
+    "p55End": "Gutarýan",
+    "p55Prev": "Öňki aý",
+    "p55Next": "Indiki aý"
+  },
+  "tr": {
+    "p55Pick": "Tarih seçin",
+    "p55Hint": "Bir başlangıç tarihine, ardından bir bitiş tarihine dokunun. Yalnızca o günü göstermek için aynı güne iki kez dokunun.",
+    "p55Apply": "Uygula",
+    "p55Start": "Başlangıç",
+    "p55End": "Bitiş",
+    "p55Prev": "Önceki ay",
+    "p55Next": "Sonraki ay"
+  },
+  "uz": {
+    "p55Pick": "Sanalarni tanlang",
+    "p55Hint": "Boshlanish sanasini bosing, so'ngra tugash sanasini bosing. Faqat shu kunni ko'rsatish uchun xuddi shu kunga ikki marta bosing.",
+    "p55Apply": "Qo'llash",
+    "p55Start": "Boshlanish",
+    "p55End": "Tugash",
+    "p55Prev": "Oldingi oy",
+    "p55Next": "Keyingi oy"
+  },
+  "uk": {
+    "p55Pick": "Виберіть дати",
+    "p55Hint": "Торкніться дати початку, потім дати завершення. Торкніться того самого дня двічі, щоб показати лише цей день.",
+    "p55Apply": "Застосувати",
+    "p55Start": "Початок",
+    "p55End": "Кінець",
+    "p55Prev": "Попередній місяць",
+    "p55Next": "Наступний місяць"
+  },
+  "sq": {
+    "p55Pick": "Zgjidh datat",
+    "p55Hint": "Prek një datë fillimi, pastaj një datë përfundimi. Prek të njëjtën ditë dy herë për të shfaqur vetëm atë ditë.",
+    "p55Apply": "Apliko",
+    "p55Start": "Fillimi",
+    "p55End": "Fundi",
+    "p55Prev": "Muaji i mëparshëm",
+    "p55Next": "Muaji i ardhshëm"
+  },
+  "hy": {
+    "p55Pick": "Ընտրեք ամսաթվերը",
+    "p55Hint": "Հպեք մեկնարկի ամսաթվին, ապա՝ ավարտի ամսաթվին։ Նույն օրը երկու անգամ հպելով՝ կցուցադրվի միայն այդ օրը։",
+    "p55Apply": "Կիրառել",
+    "p55Start": "Սկիզբ",
+    "p55End": "Ավարտ",
+    "p55Prev": "Նախորդ ամիս",
+    "p55Next": "Հաջորդ ամիս"
+  },
+  "az": {
+    "p55Pick": "Tarixləri seçin",
+    "p55Hint": "Başlanğıc tarixini, sonra bitmə tarixini toxunun. Yalnız həmin günü göstərmək üçün eyni günə iki dəfə toxunun.",
+    "p55Apply": "Tətbiq et",
+    "p55Start": "Başlanğıc",
+    "p55End": "Son",
+    "p55Prev": "Əvvəlki ay",
+    "p55Next": "Növbəti ay"
+  },
+  "bs": {
+    "p55Pick": "Odaberite datume",
+    "p55Hint": "Dodirnite početni datum, zatim završni datum. Dodirnite isti dan dvaput da prikažete samo taj dan.",
+    "p55Apply": "Primijeni",
+    "p55Start": "Početak",
+    "p55End": "Kraj",
+    "p55Prev": "Prethodni mjesec",
+    "p55Next": "Sljedeći mjesec"
+  },
+  "bg": {
+    "p55Pick": "Изберете дати",
+    "p55Hint": "Докоснете начална дата, след това крайна дата. Докоснете същия ден два пъти, за да покажете само този ден.",
+    "p55Apply": "Приложи",
+    "p55Start": "Начало",
+    "p55End": "Край",
+    "p55Prev": "Предишен месец",
+    "p55Next": "Следващ месец"
+  },
+  "ca": {
+    "p55Pick": "Tria les dates",
+    "p55Hint": "Toca una data d'inici i, després, una data de finalització. Toca el mateix dia dues vegades per mostrar només aquell dia.",
+    "p55Apply": "Aplica",
+    "p55Start": "Inici",
+    "p55End": "Final",
+    "p55Prev": "Mes anterior",
+    "p55Next": "Mes següent"
+  },
+  "hr": {
+    "p55Pick": "Odaberite datume",
+    "p55Hint": "Dodirnite početni datum, zatim završni datum. Dodirnite isti dan dvaput da prikažete samo taj dan.",
+    "p55Apply": "Primijeni",
+    "p55Start": "Početak",
+    "p55End": "Kraj",
+    "p55Prev": "Prethodni mjesec",
+    "p55Next": "Sljedeći mjesec"
+  },
+  "cs": {
+    "p55Pick": "Vyberte data",
+    "p55Hint": "Klepněte na počáteční datum a poté na koncové datum. Dvojitým klepnutím na stejný den zobrazíte pouze tento den.",
+    "p55Apply": "Použít",
+    "p55Start": "Začátek",
+    "p55End": "Konec",
+    "p55Prev": "Předchozí měsíc",
+    "p55Next": "Následující měsíc"
+  },
+  "da": {
+    "p55Pick": "Vælg datoer",
+    "p55Hint": "Tryk på en startdato, og derefter en slutdato. Tryk på samme dag to gange for kun at vise den dag.",
+    "p55Apply": "Anvend",
+    "p55Start": "Start",
+    "p55End": "Slut",
+    "p55Prev": "Forrige måned",
+    "p55Next": "Næste måned"
+  },
+  "nl": {
+    "p55Pick": "Kies datums",
+    "p55Hint": "Tik op een startdatum en vervolgens op een einddatum. Tik twee keer op dezelfde dag om alleen die dag weer te geven.",
+    "p55Apply": "Toepassen",
+    "p55Start": "Start",
+    "p55End": "Einde",
+    "p55Prev": "Vorige maand",
+    "p55Next": "Volgende maand"
+  },
+  "et": {
+    "p55Pick": "Vali kuupäevad",
+    "p55Hint": "Puuduta alguskuupäeva, seejärel lõppkuupäeva. Puuduta sama päeva kaks korda, et näidata ainult seda päeva.",
+    "p55Apply": "Rakenda",
+    "p55Start": "Algus",
+    "p55End": "Lõpp",
+    "p55Prev": "Eelmine kuu",
+    "p55Next": "Järgmine kuu"
+  },
+  "fo": {
+    "p55Pick": "Vel dagar",
+    "p55Hint": "Trýst á byrjanardag, síðan á endadag. Trýst tvær ferðir á sama dag til at vísa bert tann dagin.",
+    "p55Apply": "Nýt",
+    "p55Start": "Byrjan",
+    "p55End": "Endi",
+    "p55Prev": "Fyrra mánað",
+    "p55Next": "Næsta mánað"
+  },
+  "fi": {
+    "p55Pick": "Valitse päivämäärät",
+    "p55Hint": "Napauta aloituspäivää ja sitten lopetuspäivää. Napauta samaa päivää kahdesti näyttääksesi vain kyseisen päivän.",
+    "p55Apply": "Käytä",
+    "p55Start": "Alku",
+    "p55End": "Loppu",
+    "p55Prev": "Edellinen kuukausi",
+    "p55Next": "Seuraava kuukausi"
+  },
+  "gl": {
+    "p55Pick": "Escolle datas",
+    "p55Hint": "Toca unha data de inicio e despois unha data de fin. Toca o mesmo día dúas veces para mostrar só ese día.",
+    "p55Apply": "Aplicar",
+    "p55Start": "Inicio",
+    "p55End": "Fin",
+    "p55Prev": "Mes anterior",
+    "p55Next": "Mes seguinte"
+  },
+  "ka": {
+    "p55Pick": "აირჩიეთ თარიღები",
+    "p55Hint": "შეეხეთ დაწყების თარიღს, შემდეგ დასრულების თარიღს. ერთსა და იმავე დღეს ორჯერ შეხებით გამოჩნდება მხოლოდ ეს დღე.",
+    "p55Apply": "გამოყენება",
+    "p55Start": "დაწყება",
+    "p55End": "დასრულება",
+    "p55Prev": "წინა თვე",
+    "p55Next": "შემდეგი თვე"
+  },
+  "de": {
+    "p55Pick": "Daten auswählen",
+    "p55Hint": "Tippen Sie auf ein Startdatum und dann auf ein Enddatum. Tippen Sie zweimal auf denselben Tag, um nur diesen Tag anzuzeigen.",
+    "p55Apply": "Anwenden",
+    "p55Start": "Start",
+    "p55End": "Ende",
+    "p55Prev": "Vorheriger Monat",
+    "p55Next": "Nächster Monat"
+  },
+  "el": {
+    "p55Pick": "Επιλογή ημερομηνιών",
+    "p55Hint": "Πατήστε μια ημερομηνία έναρξης και μετά μια ημερομηνία λήξης. Πατήστε δύο φορές την ίδια ημέρα για να εμφανιστεί μόνο εκείνη η ημέρα.",
+    "p55Apply": "Εφαρμογή",
+    "p55Start": "Έναρξη",
+    "p55End": "Λήξη",
+    "p55Prev": "Προηγούμενος μήνας",
+    "p55Next": "Επόμενος μήνας"
+  },
+  "kl": {
+    "p55Pick": "Ulloq qinersiuk",
+    "p55Hint": "Ulloq aallartiffik tooruk, kiisami ulloq naaneriffik tooruk. Ulloq ataaseq marluk tooruk, taava taanna ulloq kisimi takuneqassaaq.",
+    "p55Apply": "Atuisuk",
+    "p55Start": "Aallartiffik",
+    "p55End": "Naaneriffik",
+    "p55Prev": "Qaammat siulleq",
+    "p55Next": "Qaammat tulleq"
+  },
+  "hu": {
+    "p55Pick": "Dátumok kiválasztása",
+    "p55Hint": "Koppintson egy kezdő dátumra, majd egy záró dátumra. Koppintson kétszer ugyanarra a napra, hogy csak azt a napot jelenítse meg.",
+    "p55Apply": "Alkalmaz",
+    "p55Start": "Kezdés",
+    "p55End": "Befejezés",
+    "p55Prev": "Előző hónap",
+    "p55Next": "Következő hónap"
+  },
+  "is": {
+    "p55Pick": "Veldu dagsetningar",
+    "p55Hint": "Ýttu á upphafsdagsetningu, síðan lokadagsetningu. Ýttu tvisvar á sama dag til að sýna aðeins þann dag.",
+    "p55Apply": "Nota",
+    "p55Start": "Upphaf",
+    "p55End": "Lok",
+    "p55Prev": "Fyrri mánuður",
+    "p55Next": "Næsti mánuður"
+  },
+  "ga": {
+    "p55Pick": "Roghnaigh dátaí",
+    "p55Hint": "Tapáil dáta tosaigh, ansin dáta deiridh. Tapáil an lá céanna faoi dhó chun an lá sin amháin a thaispeáint.",
+    "p55Apply": "Cuir i bhfeidhm",
+    "p55Start": "Tús",
+    "p55End": "Deireadh",
+    "p55Prev": "An mhí roimhe seo",
+    "p55Next": "An mhí seo chugainn"
+  },
+  "it": {
+    "p55Pick": "Scegli le date",
+    "p55Hint": "Tocca una data di inizio, poi una data di fine. Tocca due volte lo stesso giorno per mostrare solo quel giorno.",
+    "p55Apply": "Applica",
+    "p55Start": "Inizio",
+    "p55End": "Fine",
+    "p55Prev": "Mese precedente",
+    "p55Next": "Mese successivo"
+  },
+  "lv": {
+    "p55Pick": "Izvēlieties datumus",
+    "p55Hint": "Pieskarieties sākuma datumam, pēc tam beigu datumam. Pieskarieties tai pašai dienai divreiz, lai rādītu tikai šo dienu.",
+    "p55Apply": "Lietot",
+    "p55Start": "Sākums",
+    "p55End": "Beigas",
+    "p55Prev": "Iepriekšējais mēnesis",
+    "p55Next": "Nākamais mēnesis"
+  },
+  "lb": {
+    "p55Pick": "Daten auswielen",
+    "p55Hint": "Tipp op en Ufanksdatum, dann op en Enddatum. Tipp zweemol op de selwechten Dag, fir nëmmen deen Dag ze weisen.",
+    "p55Apply": "Uwenden",
+    "p55Start": "Ufank",
+    "p55End": "Enn",
+    "p55Prev": "Virege Mount",
+    "p55Next": "Nächste Mount"
+  },
+  "mk": {
+    "p55Pick": "Изберете датуми",
+    "p55Hint": "Допрете почетен датум, потоа краен датум. Допрете го истиот ден двапати за да го прикажете само тој ден.",
+    "p55Apply": "Примени",
+    "p55Start": "Почеток",
+    "p55End": "Крај",
+    "p55Prev": "Претходен месец",
+    "p55Next": "Следен месец"
+  },
+  "mt": {
+    "p55Pick": "Agħżel id-dati",
+    "p55Hint": "Ikklikkja data tal-bidu, imbagħad data tat-tmiem. Ikklikkja l-istess jum darbtejn biex turi dak il-jum biss.",
+    "p55Apply": "Applika",
+    "p55Start": "Bidu",
+    "p55End": "Tmiem",
+    "p55Prev": "Xahar preċedenti",
+    "p55Next": "Xahar li jmiss"
+  },
+  "cnr": {
+    "p55Pick": "Izaberite datume",
+    "p55Hint": "Dodirnite početni datum, zatim krajnji datum. Dodirnite isti dan dva puta da prikažete samo taj dan.",
+    "p55Apply": "Primijeni",
+    "p55Start": "Početak",
+    "p55End": "Kraj",
+    "p55Prev": "Prethodni mjesec",
+    "p55Next": "Sljedeći mjesec"
+  },
+  "se": {
+    "p55Pick": "Vállje beivviid",
+    "p55Hint": "Coahkkal álgobeaivvi, de loahppabeaivvi. Coahkkal seamma beaivvi guktii vai čájeha dušše dan beaivvi.",
+    "p55Apply": "Geavat",
+    "p55Start": "Álgá",
+    "p55End": "Loahpá",
+    "p55Prev": "Ovddit mánnu",
+    "p55Next": "Čuovvut mánnu"
+  },
+  "no": {
+    "p55Pick": "Velg datoer",
+    "p55Hint": "Trykk på en startdato, deretter en sluttdato. Trykk på samme dag to ganger for å vise bare den dagen.",
+    "p55Apply": "Bruk",
+    "p55Start": "Start",
+    "p55End": "Slutt",
+    "p55Prev": "Forrige måned",
+    "p55Next": "Neste måned"
+  },
+  "pl": {
+    "p55Pick": "Wybierz daty",
+    "p55Hint": "Dotknij daty początkowej, a następnie daty końcowej. Dotknij tego samego dnia dwukrotnie, aby pokazać tylko ten dzień.",
+    "p55Apply": "Zastosuj",
+    "p55Start": "Początek",
+    "p55End": "Koniec",
+    "p55Prev": "Poprzedni miesiąc",
+    "p55Next": "Następny miesiąc"
+  },
+  "pt": {
+    "p55Pick": "Escolher datas",
+    "p55Hint": "Toque em uma data de início e depois em uma data de término. Toque duas vezes no mesmo dia para mostrar apenas esse dia.",
+    "p55Apply": "Aplicar",
+    "p55Start": "Início",
+    "p55End": "Término",
+    "p55Prev": "Mês anterior",
+    "p55Next": "Próximo mês"
+  },
+  "ro": {
+    "p55Pick": "Alege datele",
+    "p55Hint": "Atinge o dată de început, apoi o dată de sfârșit. Atinge aceeași zi de două ori pentru a afișa doar acea zi.",
+    "p55Apply": "Aplică",
+    "p55Start": "Început",
+    "p55End": "Sfârșit",
+    "p55Prev": "Luna anterioară",
+    "p55Next": "Luna următoare"
+  },
+  "rm": {
+    "p55Pick": "Tscherna datas",
+    "p55Hint": "Tocca ina data da partenza, alura ina data da fin. Tocca il medem di duas giadas per mussar mo quel di.",
+    "p55Apply": "Applitgar",
+    "p55Start": "Partenza",
+    "p55End": "Fin",
+    "p55Prev": "Mais precedent",
+    "p55Next": "Mais proxim"
+  },
+  "gd": {
+    "p55Pick": "Tagh cinn-latha",
+    "p55Hint": "Tap air ceann-latha tòiseachaidh, an uair sin ceann-latha crìochnachaidh. Tap air an aon latha dà uair gus an latha sin a-mhàin a shealltainn.",
+    "p55Apply": "Cuir an sàs",
+    "p55Start": "Tòiseachadh",
+    "p55End": "Crìoch",
+    "p55Prev": "A' mhìos roimhe",
+    "p55Next": "An ath mhìos"
+  },
+  "sr": {
+    "p55Pick": "Izaberite datume",
+    "p55Hint": "Dodirnite početni datum, zatim krajnji datum. Dodirnite isti dan dvaput da prikažete samo taj dan.",
+    "p55Apply": "Primeni",
+    "p55Start": "Početak",
+    "p55End": "Kraj",
+    "p55Prev": "Prethodni mesec",
+    "p55Next": "Sledeći mesec"
+  },
+  "sk": {
+    "p55Pick": "Vyberte dátumy",
+    "p55Hint": "Ťuknite na počiatočný dátum, potom na koncový dátum. Dvakrát ťuknite na ten istý deň, aby sa zobrazil iba tento deň.",
+    "p55Apply": "Použiť",
+    "p55Start": "Začiatok",
+    "p55End": "Koniec",
+    "p55Prev": "Predchádzajúci mesiac",
+    "p55Next": "Nasledujúci mesiac"
+  },
+  "sl": {
+    "p55Pick": "Izberite datume",
+    "p55Hint": "Dotaknite se začetnega datuma, nato končnega datuma. Dvakrat se dotaknite istega dneva, da prikažete samo ta dan.",
+    "p55Apply": "Uporabi",
+    "p55Start": "Začetek",
+    "p55End": "Konec",
+    "p55Prev": "Prejšnji mesec",
+    "p55Next": "Naslednji mesec"
+  },
+  "es": {
+    "p55Pick": "Elegir fechas",
+    "p55Hint": "Toca una fecha de inicio y luego una fecha de fin. Toca el mismo día dos veces para mostrar solo ese día.",
+    "p55Apply": "Aplicar",
+    "p55Start": "Inicio",
+    "p55End": "Fin",
+    "p55Prev": "Mes anterior",
+    "p55Next": "Mes siguiente"
+  },
+  "sv": {
+    "p55Pick": "Välj datum",
+    "p55Hint": "Tryck på ett startdatum och sedan ett slutdatum. Tryck på samma dag två gånger för att visa endast den dagen.",
+    "p55Apply": "Tillämpa",
+    "p55Start": "Start",
+    "p55End": "Slut",
+    "p55Prev": "Föregående månad",
+    "p55Next": "Nästa månad"
+  },
+  "cy": {
+    "p55Pick": "Dewiswch ddyddiadau",
+    "p55Hint": "Tapiwch ddyddiad dechrau, yna dyddiad gorffen. Tapiwch yr un diwrnod ddwywaith i ddangos y diwrnod hwnnw yn unig.",
+    "p55Apply": "Gweithredu",
+    "p55Start": "Dechrau",
+    "p55End": "Gorffen",
+    "p55Prev": "Mis blaenorol",
+    "p55Next": "Mis nesaf"
+  },
+  "eu": {
+    "p55Pick": "Aukeratu datak",
+    "p55Hint": "Sakatu hasiera-data, gero amaiera-data. Sakatu egun bera bi aldiz egun hori bakarrik erakusteko.",
+    "p55Apply": "Aplikatu",
+    "p55Start": "Hasiera",
+    "p55End": "Amaiera",
+    "p55Prev": "Aurreko hilabetea",
+    "p55Next": "Hurrengo hilabetea"
+  },
+  "ky": {
+    "p55Pick": "Күндөрдү тандаңыз",
+    "p55Hint": "Баштоо күнүн тандаңыз, анан аяктоо күнүн. Ошол эле күндү эки жолу басып, бир гана ошол күндү көрсөтүңүз.",
+    "p55Apply": "Колдонуу",
+    "p55Start": "Башталышы",
+    "p55End": "Аягы",
+    "p55Prev": "Өткөн ай",
+    "p55Next": "Кийинки ай"
+  },
+  "tg": {
+    "p55Pick": "Санаҳоро интихоб кунед",
+    "p55Hint": "Санаи оғозро пахш кунед, баъд санаи анҷомро. Барои нишон додани танҳо ҳамон рӯз, ҳамон рӯзро ду маротиба пахш кунед.",
+    "p55Apply": "Татбиқ кардан",
+    "p55Start": "Оғоз",
+    "p55End": "Анҷом",
+    "p55Prev": "Моҳи гузашта",
+    "p55Next": "Моҳи оянда"
+  },
+  "kaa": {
+    "p55Pick": "Sánelerdi tańlań",
+    "p55Hint": "Baslanǵısh sáneni basıń, keyin aqırǵı sáneni. Tek sol kúndi kórsetiw ushın sol kúndi eki ret basıń.",
+    "p55Apply": "Qollanıw",
+    "p55Start": "Baslanǵısh",
+    "p55End": "Aqırǵı",
+    "p55Prev": "Aldınǵı ay",
+    "p55Next": "Keyingi ay"
+  },
+  "ms": {
+    "p55Pick": "Pilih tarikh",
+    "p55Hint": "Ketik tarikh mula, kemudian tarikh tamat. Ketik hari yang sama dua kali untuk menunjukkan hari itu sahaja.",
+    "p55Apply": "Guna",
+    "p55Start": "Mula",
+    "p55End": "Tamat",
+    "p55Prev": "Bulan sebelumnya",
+    "p55Next": "Bulan seterusnya"
+  },
+  "id": {
+    "p55Pick": "Pilih tanggal",
+    "p55Hint": "Ketuk tanggal mulai, lalu tanggal akhir. Ketuk hari yang sama dua kali untuk menampilkan hanya hari itu.",
+    "p55Apply": "Terapkan",
+    "p55Start": "Mulai",
+    "p55End": "Selesai",
+    "p55Prev": "Bulan sebelumnya",
+    "p55Next": "Bulan berikutnya"
+  },
+  "th": {
+    "p55Pick": "เลือกวันที่",
+    "p55Hint": "แตะวันที่เริ่มต้น แล้วแตะวันที่สิ้นสุด แตะวันเดิมสองครั้งเพื่อแสดงเฉพาะวันนั้น",
+    "p55Apply": "ใช้",
+    "p55Start": "เริ่ม",
+    "p55End": "สิ้นสุด",
+    "p55Prev": "เดือนก่อนหน้า",
+    "p55Next": "เดือนถัดไป"
+  },
+  "vi": {
+    "p55Pick": "Chọn ngày",
+    "p55Hint": "Nhấn vào ngày bắt đầu, sau đó nhấn vào ngày kết thúc. Nhấn cùng một ngày hai lần để chỉ hiển thị ngày đó.",
+    "p55Apply": "Áp dụng",
+    "p55Start": "Bắt đầu",
+    "p55End": "Kết thúc",
+    "p55Prev": "Tháng trước",
+    "p55Next": "Tháng sau"
+  },
+  "km": {
+    "p55Pick": "ជ្រើសរើសកាលបរិច្ឆេទ",
+    "p55Hint": "ប៉ះកាលបរិច្ឆេទចាប់ផ្តើម បន្ទាប់មកកាលបរិច្ឆេទបញ្ចប់។ ប៉ះថ្ងៃដូចគ្នាពីរដង ដើម្បីបង្ហាញតែថ្ងៃនោះ។",
+    "p55Apply": "អនុវត្ត",
+    "p55Start": "ចាប់ផ្តើម",
+    "p55End": "បញ្ចប់",
+    "p55Prev": "ខែមុន",
+    "p55Next": "ខែបន្ទាប់"
+  },
+  "lo": {
+    "p55Pick": "ເລືອກວັນທີ",
+    "p55Hint": "ແຕະວັນທີເລີ່ມຕົ້ນ, ແລ້ວແຕະວັນທີສິ້ນສຸດ. ແຕະມື້ດຽວກັນສອງເທື່ອເພື່ອສະແດງພຽງແຕ່ມື້ນັ້ນ.",
+    "p55Apply": "ນຳໃຊ້",
+    "p55Start": "ເລີ່ມຕົ້ນ",
+    "p55End": "ສິ້ນສຸດ",
+    "p55Prev": "ເດືອນກ່ອນ",
+    "p55Next": "ເດືອນຕໍ່ໄປ"
+  },
+  "my": {
+    "p55Pick": "ရက်စွဲများ ရွေးချယ်ပါ",
+    "p55Hint": "စတင်ရက်ကို နှိပ်ပြီး ပြီးဆုံးရက်ကို နှိပ်ပါ။ ထိုနေ့ကိုသာ ပြရန် နေ့တစ်နေ့တည်းကို နှစ်ကြိမ်နှိပ်ပါ။",
+    "p55Apply": "အသုံးပြုမည်",
+    "p55Start": "စတင်",
+    "p55End": "ပြီးဆုံး",
+    "p55Prev": "ယခင်လ",
+    "p55Next": "နောက်လ"
+  },
+  "fil": {
+    "p55Pick": "Pumili ng mga petsa",
+    "p55Hint": "I-tap ang petsa ng simula, pagkatapos ang petsa ng pagtatapos. I-tap nang dalawang beses ang parehong araw upang ipakita lamang ang araw na iyon.",
+    "p55Apply": "Ilapat",
+    "p55Start": "Simula",
+    "p55End": "Pagtatapos",
+    "p55Prev": "Nakaraang buwan",
+    "p55Next": "Susunod na buwan"
+  },
+  "tet": {
+    "p55Pick": "Hili data",
+    "p55Hint": "Klik data hahú, depois data remata. Klik loron hanesan dala rua atu hatudu de'it loron ne'ebá.",
+    "p55Apply": "Aplika",
+    "p55Start": "Hahú",
+    "p55End": "Remata",
+    "p55Prev": "Fulan liubá",
+    "p55Next": "Fulan tuirmai"
+  },
+  "ja": {
+    "p55Pick": "日付を選択",
+    "p55Hint": "開始日をタップしてから終了日をタップします。同じ日を2回タップすると、その日のみ表示されます。",
+    "p55Apply": "適用",
+    "p55Start": "開始",
+    "p55End": "終了",
+    "p55Prev": "前の月",
+    "p55Next": "次の月"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "usage": {
+    "calls": 73,
+    "prompt_tokens": 12950,
+    "completion_tokens": 7171,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 12950,
+    "total_tokens": 20121
+  },
+  "cost_cny": 0.045,
+  "codes": 76,
+  "keys": [
+    "p55Pick",
+    "p55Hint",
+    "p55Apply",
+    "p55Start",
+    "p55End",
+    "p55Prev",
+    "p55Next"
+  ]
+}

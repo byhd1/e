@@ -1,11 +1,5 @@
 [
   {
-    "title": "Новогодний праздник «Снег! Лёд! Новый год!»",
-    "reason": "重复合并（Telegram 复盘/跨日）",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/18289"
-  },
-  {
     "title": "Завтра по городу будет колесить сказочный трактор с бесплатными елками Получить новогоднее дерево мо…",
     "reason": "重复合并（Telegram 复盘/跨日）",
     "source": "Брест · городские новости (Telegram)",
@@ -258,48 +252,6 @@
     "url": "https://t.me/minsk_gl/21094"
   },
   {
-    "title": "Новогодняя сказка \"Новогодний детектив. Дело №2027.\"",
-    "reason": "分类复核：other → kids",
-    "source": "Ticketpro · 12 个主要场馆",
-    "url": "https://ticketpro.by/ru/event/novogodnyaya-skazka-novogodnij-detektiv-delo-2027-25-dekabrya-2026"
-  },
-  {
-    "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
-    "reason": "分类复核：theater → kids",
-    "source": "Гродненский областной драматический театр",
-    "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
-  },
-  {
-    "title": "Новогодняя программа в Минском зоопарке",
-    "reason": "分类复核：kids → concert",
-    "source": "Минск · городские новости (Telegram)",
-    "url": "https://t.me/minsk_gl/21702"
-  },
-  {
-    "title": "Праздничный концерт и встреча с Дедом Морозом в зоопарке",
-    "reason": "分类复核：kids → concert",
-    "source": "Минск · городские новости (Telegram)",
-    "url": "https://t.me/minsk_gl/21793"
-  },
-  {
-    "title": "Семейный праздник в парке Подниколье",
-    "reason": "分类复核：kids → festival",
-    "source": "Могилёв · городские новости (Telegram)",
-    "url": "https://t.me/mogilev/18282"
-  },
-  {
-    "title": "Новогодний автопарад «За рулём Дед Мороз",
-    "reason": "分类复核：other → festival",
-    "source": "Могилёв · городские новости (Telegram)",
-    "url": "https://t.me/mogilev/18062"
-  },
-  {
-    "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
-    "reason": "分类复核：theater → kids",
-    "source": "Гродненский областной драматический театр",
-    "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
-  },
-  {
     "title": "Мистер Икс",
     "reason": "分类复核：concert → theater",
     "source": "Ticketpro · 12 个主要场馆",
@@ -318,10 +270,28 @@
     "url": "https://t.me/gomel/18310"
   },
   {
+    "title": "Новогодние программы в сквере Громыко",
+    "reason": "分类复核：festival → meeting",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18373"
+  },
+  {
+    "title": "Праздничные мероприятия на площади Ленина",
+    "reason": "分类复核：festival → concert",
+    "source": "Бобруйск · городские новости",
+    "url": "https://t.me/bobruysk/5234#2"
+  },
+  {
     "title": "Новогодний автокарнавал — машины нарядят в гирлянды и праздничные кост",
     "reason": "分类复核：other → festival",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18040"
+  },
+  {
+    "title": "Праздничные мероприятия на новогодних выходных",
+    "reason": "分类复核：festival → party",
+    "source": "Могилёв · городские новости (Telegram)",
+    "url": "https://t.me/mogilev/18299#2"
   },
   {
     "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
@@ -346,6 +316,12 @@
     "reason": "分类复核：festival → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242"
+  },
+  {
+    "title": "Новогодние кинопоказы во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
+    "source": "Витебск · городские новости (Telegram)",
+    "url": "https://t.me/vitebsk/18387"
   },
   {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
@@ -376,6 +352,24 @@
     "reason": "分类复核：theater → festival",
     "source": "Мозырь · городские новости",
     "url": "https://t.me/gorodmozyr/43046"
+  },
+  {
+    "title": "Новогодние ярмарки и интерактивная программа",
+    "reason": "分类复核：festival → fair",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18394"
+  },
+  {
+    "title": "Праздничные мероприятия на площади Ленина",
+    "reason": "分类复核：festival → concert",
+    "source": "Бобруйск · городские новости",
+    "url": "https://t.me/bobruysk/5234#3"
+  },
+  {
+    "title": "Праздничные мероприятия на новогодних выходных",
+    "reason": "分类复核：festival → party",
+    "source": "Могилёв · городские новости (Telegram)",
+    "url": "https://t.me/mogilev/18299#4"
   },
   {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
@@ -456,10 +450,34 @@
     "url": "https://t.me/vitebsk/18242#2"
   },
   {
+    "title": "Праздничные мероприятия на новогодних выходных",
+    "reason": "分类复核：festival → party",
+    "source": "Могилёв · городские новости (Telegram)",
+    "url": "https://t.me/mogilev/18299#3"
+  },
+  {
+    "title": "Новогодние кинопоказы во дворике Ратуши",
+    "reason": "分类复核：festival → cinema",
+    "source": "Витебск · городские новости (Telegram)",
+    "url": "https://t.me/vitebsk/18387#2"
+  },
+  {
+    "title": "Новогодние ярмарки и интерактивная программа",
+    "reason": "分类复核：festival → fair",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18394#2"
+  },
+  {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
     "reason": "分类复核：theater → kids",
     "source": "Гродненский областной драматический театр",
     "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
+  },
+  {
+    "title": "Новогоднее представление «Сказочный патруль»",
+    "reason": "分类复核：kids → festival",
+    "source": "Жлобин · городские новости",
+    "url": "https://t.me/zlobin_21/151763"
   },
   {
     "title": "«ЩЕЛКУНЧИК» – БАЛЕТ В 2-Х ДЕЙСТВИЯХ",
@@ -534,6 +552,12 @@
     "url": "https://gck.by/afisha/tantsui-dusha-2027-01-03"
   },
   {
+    "title": "Праздничные мероприятия в Верхнем городе и Лошицком парке",
+    "reason": "分类复核：festival → theater",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21807"
+  },
+  {
     "title": "ХК \"Динамо-Шинник\" - ХК \"Толпар\"",
     "reason": "分类复核：other → sport",
     "source": "Ticketpro · 更多剧院与场馆",
@@ -562,6 +586,12 @@
     "reason": "分类复核：festival → party",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/17992#4"
+  },
+  {
+    "title": "Праздничные мероприятия в Верхнем городе и Лошицком парке",
+    "reason": "分类复核：festival → theater",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21807#2"
   },
   {
     "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
@@ -966,6 +996,114 @@
     "url": "https://tska.by/events/shelkunchik"
   },
   {
+    "title": "Новый год Марины в царстве Мусорины",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-novyy-god-mariny-v-tsarstve-musoriny"
+  },
+  {
+    "title": "Новогодние шалости Бабайки",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnie-shalosti-babajki-1"
+  },
+  {
+    "title": "Снегурочка",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/snegurochka"
+  },
+  {
+    "title": "Новогодняя музыкальная сказка «Фабрика новогодних снов»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnyaya-muzykalnaya-skazka-fabrika-novogodnix-snov"
+  },
+  {
+    "title": "Главная Ёлочка Страны «Тайна Новогоднего чуда»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Дворец Республики (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/glavnaya-yolochka-strany-tajna-novogodnego-chuda"
+  },
+  {
+    "title": "Главная Елка страны \"Лаборатория чудес\"",
+    "reason": "重复合并（长周期区间）",
+    "source": "Дворец Республики (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/bilety-na-glavnaya-elka-strany"
+  },
+  {
+    "title": "Новогодняя акватория",
+    "reason": "重复合并（长周期区间）",
+    "source": "Белорусский государственный цирк (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/bilety-na-novogodnyaya-akvatoriya"
+  },
+  {
+    "title": "Представление у Ёлки \"Где же ты, Снегурочка?\".",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/predstavlenie-u-yolki-gde-zhe-ty-snegurochka-premera-spektaklya-belosnezhka-novogodnyaya-istoriya"
+  },
+  {
+    "title": "Рождественские грезы",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/rozhdestvenskie-grezy"
+  },
+  {
+    "title": "Новый год Марины в царстве Мусорины",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-novyy-god-mariny-v-tsarstve-musoriny"
+  },
+  {
+    "title": "Снегурочка",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/snegurochka"
+  },
+  {
+    "title": "Новогодняя музыкальная сказка «Фабрика новогодних снов»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnyaya-muzykalnaya-skazka-fabrika-novogodnix-snov"
+  },
+  {
+    "title": "Главная Ёлочка Страны «Тайна Новогоднего чуда»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Дворец Республики (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/glavnaya-yolochka-strany-tajna-novogodnego-chuda"
+  },
+  {
+    "title": "Главная Елка страны \"Лаборатория чудес\"",
+    "reason": "重复合并（长周期区间）",
+    "source": "Дворец Республики (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/bilety-na-glavnaya-elka-strany"
+  },
+  {
+    "title": "Новогодняя акватория",
+    "reason": "重复合并（长周期区间）",
+    "source": "Белорусский государственный цирк (Ticketpro)",
+    "url": "https://ticketpro.by/ru/event/bilety-na-novogodnyaya-akvatoriya"
+  },
+  {
+    "title": "Рождественские грезы",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/rozhdestvenskie-grezy"
+  },
+  {
+    "title": "Девчата",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-devchata"
+  },
+  {
+    "title": "Представление у Ёлки \"Где же ты, Снегурочка?\".",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/predstavlenie-u-yolki-gde-zhe-ty-snegurochka-premera-spektaklya-belosnezhka-novogodnyaya-istoriya"
+  },
+  {
     "title": "Дурак вашего мужа",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
@@ -996,10 +1134,28 @@
     "url": "https://ticketpro.by/ru/event/bilety-na-kak-morozik-stal-morozom"
   },
   {
+    "title": "Концерт «Плейлист Нового года»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/koncert-plejlist-novogo-goda"
+  },
+  {
     "title": "Мышеловка",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
     "url": "https://tska.by/events/myshelovka"
+  },
+  {
+    "title": "Караоке-шоу «Новогодние хиты»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/karaoke-shou-novogodnie-xity"
+  },
+  {
+    "title": "Казанова",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-kazanova"
   },
   {
     "title": "Девчата",
@@ -1116,6 +1272,12 @@
     "url": "https://ticketpro.by/ru/event/inoplanetyonok"
   },
   {
+    "title": "Мистер Икс",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/mister-iks-1"
+  },
+  {
     "title": "Женщины без границ",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
@@ -1125,13 +1287,31 @@
     "title": "Фабрика новогодних снов",
     "reason": "重复合并（长周期区间）",
     "source": "Белорусская государственная эстрада",
-    "url": "http://estrada.by/repertuar/fabrika-novogodnikh-snov77231976/"
+    "url": "http://estrada.by/repertuar/fabrika-novogodnikh-snov772319766363/"
   },
   {
-    "title": "Фабрика новогодних снов",
+    "title": "Новогодние шалости Бабайки",
     "reason": "重复合并（长周期区间）",
-    "source": "Белорусская государственная эстрада",
-    "url": "http://estrada.by/repertuar/fabrika-novogodnikh-snov772319766363/"
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnie-shalosti-babajki-1"
+  },
+  {
+    "title": "Новогодние шалости Бабайки",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnie-shalosti-babajki-1#2"
+  },
+  {
+    "title": "Новогодние шалости Бабайки",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnie-shalosti-babajki-1#3"
+  },
+  {
+    "title": "Новогодние шалости Бабайки",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnie-shalosti-babajki-1#4"
   },
   {
     "title": "Резиденция Деда Мороза в парке Горького",
@@ -1398,22 +1578,28 @@
     "url": "https://mdrama.by/class/m-rt-kontakt-dostoevskij-igrok/"
   },
   {
-    "title": "Семейный праздник в парке Подниколье",
-    "reason": "重复合并",
-    "source": "Могилёв · городские новости (Telegram)",
-    "url": "https://t.me/mogilev/18282"
-  },
-  {
     "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
     "reason": "重复合并",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242"
   },
   {
+    "title": "Новогодние кинопоказы во дворике Ратуши",
+    "reason": "重复合并",
+    "source": "Витебск · городские новости (Telegram)",
+    "url": "https://t.me/vitebsk/18387"
+  },
+  {
     "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
     "reason": "重复合并",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#2"
+  },
+  {
+    "title": "Новогодние кинопоказы во дворике Ратуши",
+    "reason": "重复合并",
+    "source": "Витебск · городские новости (Telegram)",
+    "url": "https://t.me/vitebsk/18387#2"
   },
   {
     "title": "Ярмарка Полесских мастеров",
@@ -1485,6 +1671,11 @@
     "title": "С 2027 года алименты будут считать иначе: что важно знать",
     "reason": "关键词黑名单",
     "source": "Кобрин · городские новости"
+  },
+  {
+    "title": "Выставка «Коллаборанты. Преступление и наказание»",
+    "reason": "关键词黑名单",
+    "source": "Жлобин · городские новости"
   },
   {
     "title": "Фонбет Неделя Звезд хоккея впервые за 17 лет пройдет в Минске!",

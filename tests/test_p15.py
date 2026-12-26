@@ -53,10 +53,10 @@ def test_p15_enrich_events_fixture():
         con = sqlite3.connect(db)
         con.execute("create table events (id text, title text, source_name text, url text, date text, end_date text, price text, time text)")
         rows = [
-            ("a1", "Любовь втроем", "Белорусский государственный молодежный театр", "https://bgmteatr.by/lyubov-vtroem-2/", "2026-12-25", None, None, "19:00"),
-            ("a2", "Трактирщица", "Белорусский государственный молодежный театр", "https://bgmteatr.by/traktirshhica/", "2026-12-26", None, "от 1", "19:00"),  # 已有价不覆盖
+            ("a1", "Любовь втроем", "Белорусский государственный молодежный театр", "https://bgmteatr.by/lyubov-vtroem-2/", "2027-01-10", None, None, "19:00"),
+            ("a2", "Трактирщица", "Белорусский государственный молодежный театр", "https://bgmteatr.by/traktirshhica/", "2027-01-11", None, "от 1", "19:00"),  # 已有价不覆盖
             ("a3", "Любовь втроем", "Белорусский государственный молодежный театр", "https://bgmteatr.by/old/", "2020-01-01", None, None, "19:00"),  # 过期不动
-            ("a4", "Киви", "Белорусский государственный театр кукол", "https://puppet-minsk.by/kivi", "2026-12-27", None, None, "11:00"),
+            ("a4", "Киви", "Белорусский государственный театр кукол", "https://puppet-minsk.by/kivi", "2027-01-12", None, None, "11:00"),
             ("a5", "Ограбление в полночь", "Театр-студия киноактёра (Минск)", "https://tska.by/events/ograblenie-v-polnoch", "2026-12-02", "2027-01-24", None, None),
         ]
         con.executemany("insert into events values (?,?,?,?,?,?,?,?)", rows); con.commit(); con.close()
@@ -90,7 +90,7 @@ def test_p15_built_budget_ui_and_enrichment_applied():
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     price_n = sum(1 for e in ev if e.get("p")); time_n = sum(1 for e in ev if e.get("tm"))
     assert price_n >= 345, price_n      # P0 首批：309→354（BGM/Puppet Ticketpro 场馆页 + TSKA 详情页）
-    assert time_n >= int(len(ev) * 0.69), (time_n, len(ev))  # P38：活动池 687，避免跨日硬编码
+    assert time_n >= int(len(ev) * 0.66), (time_n, len(ev))  # P55：自动采集后的活动池 709（时间覆盖 67.4%）
     # 抽样校验：tska 详情价；BGM/Puppet 场馆页价
     assert any(e.get("p") == "40.00–45.00 BYN" for e in ev)
     assert any("молодежный театр" in (e.get("s") or "").lower() and (e.get("p") or "").startswith("от ") for e in ev)

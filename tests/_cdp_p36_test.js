@@ -132,7 +132,7 @@ await closeModal();
 
 // ---------- 8. errors / baseline intact ----------
 const base = await c.ev("({langs:(window.__p1Test&&window.__p1Test.langs||[]).length,cards:document.querySelectorAll('#list .card').length})");
-check("P36 无 JS 运行时错误；76 语种/722 卡片未回退", c.errs.length === 0 && base.langs === 76 && base.cards === 722, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
+check("P36 无 JS 运行时错误；76 语种 / 卡片为当前 upcoming 数（≥640）", c.errs.length === 0 && base.langs === 76 && base.cards >= 640 && base.cards <= 707, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
 
 const passed = results.filter((r) => r.ok).length;
 fs.writeFileSync("p36_audit/cdp_p36_report.json", JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results, errors: c.errs.slice(0, 5) }, null, 2) + "\n");

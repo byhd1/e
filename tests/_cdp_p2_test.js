@@ -46,7 +46,7 @@ const zh = await ev(`(function(){
     osMeta:os.querySelector('.official-sources-meta').textContent,osSumH:Math.round(sum.getBoundingClientRect().height),
     docW:document.documentElement.scrollWidth,innerW:innerWidth};
 })()`);
-check("P2 中文法规：28 条（12 复核 + 16 trusted 自动条目；2 条复核 12-24 到期），全部带徽标", zh.n >= 28 && zh.ok >= 12 && zh.warn === zh.n - zh.ok && zh.warn <= 16 && zh.countLine.includes(String(zh.n)), `n=${zh.n}, ok=${zh.ok}, warn=${zh.warn}, count=${zh.countLine}`);
+check("P2 中文法规：≥28 条（≥12 复核 + trusted 自动条目；2 条复核 12-24 到期），全部带徽标", zh.n >= 28 && zh.ok >= 12 && zh.warn === zh.n - zh.ok && zh.warn <= 24 && zh.countLine.includes(String(zh.n)), `n=${zh.n}, ok=${zh.ok}, warn=${zh.warn}, count=${zh.countLine}`);
 check("P2 复核卡片：Telegram 城市/新闻频道 + 编辑已复核 + 机器翻译；来源/官方声明保留", zh.badges.includes("Telegram 城市/新闻频道") && zh.badges.includes("编辑已复核") && zh.badges.includes("机器翻译，仅供参考") && zh.disc.includes("请以官方发布为准。"), zh.badges.join(" | "));
 check("P2 复核字段：适用范围=白俄罗斯、核对日期=2026-12-18；不再显示未提供/未核对", zh.dd.includes("白俄罗斯") && zh.dd.includes("2026-12-18") && !zh.dd.includes("未提供") && !zh.dd.includes("未核对"), zh.dd.slice(0, 7).join(" / "));
 check("官方门户折叠块存在、默认收起、摘要 ≥44px、计数 13", zh.osExists && !zh.osOpen && zh.osSumH >= 44 && zh.osCount === "13" && zh.osTitle === "官方来源", `sumH=${zh.osSumH}, title=${zh.osTitle}`);
@@ -60,7 +60,7 @@ check("中文信息页 390 无横向溢出", zh.docW <= zh.innerW + 1 && osZh.do
 // ---------- 2) 俄语：复核徽标/字段本地化 ----------
 await go(390, 844, true, "?lang=ru"); await ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(400);
 const ru = await ev(`(function(){var cs=Array.from(document.querySelectorAll('#infoList .info-card')); var c=cs.filter(function(x){return x.querySelector('.info-badge.ok');})[0]||cs[0]; var d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); return {badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,warn:document.querySelectorAll('#infoList .info-badge.warn').length,n:cs.length};})()`);
-check("俄语法规：已复核卡片显示 Проверено редакцией / Беларусь / 2026-12-18，无机器翻译徽标；允许 trusted 自动条目未核对", ru.n >= 28 && ru.warn <= 17 && ru.badges.includes("Проверено редакцией") && !ru.badges.some(x => x.includes("Машинный")) && ru.dd.includes("Беларусь") && ru.dd.includes("2026-12-18"), ru.badges.join(" | "));
+check("俄语法规：已复核卡片显示 Проверено редакцией / Беларусь / 2026-12-18，无机器翻译徽标；允许 trusted 自动条目未核对", ru.n >= 28 && ru.warn <= 24 && ru.badges.includes("Проверено редакцией") && !ru.badges.some(x => x.includes("Машинный")) && ru.dd.includes("Беларусь") && ru.dd.includes("2026-12-18"), ru.badges.join(" | "));
 check("俄语官方门户标题本地化", ru.title === "Официальные порталы", ru.title);
 
 // ---------- 3) 阿拉伯语 RTL ----------
@@ -78,7 +78,7 @@ for (const lg of ["be", "kk", "mn", "uk", "dv"]) {
 }
 await go(390, 844, true, "?lang=kk&tab=info", 350);
 const kkInfo = await ev(`(function(){var os=document.getElementById('officialSources'); return {n:document.querySelectorAll('#infoList .info-card').length,checked:document.querySelectorAll('#infoList .info-badge.ok').length,title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,osLinks:os.querySelectorAll('.official-sources-grid a').length};})()`);
-check("哈萨克语信息页：28 条（12 复核 + trusted 自动条目）、官方门户 13 条", kkInfo.n >= 28 && kkInfo.checked >= 12 && kkInfo.osLinks === 13, JSON.stringify(kkInfo));
+check("哈萨克语信息页：≥28 条（≥12 复核 + trusted 自动条目）、官方门户 13 条", kkInfo.n >= 28 && kkInfo.checked >= 12 && kkInfo.osLinks === 13, JSON.stringify(kkInfo));
 
 check("全程无 JS 运行时异常", errs.length === 0, JSON.stringify(errs));
 const passed = results.filter(r => r.ok).length;

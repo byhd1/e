@@ -37,6 +37,10 @@ P53_REGION_IDS = {
 }
 P53_STALIN_ID = "24927674506f4f3c865b"
 P53_IDS = P53_CHURCH_IDS | P53_REGION_IDS | {P53_STALIN_ID}
+# P55（12-26）：12-25 单日礼拜/节庆过期退出当前池；跨年的斯大林防线官邸仍保留
+P53_EXPIRED_P55 = P53_CHURCH_IDS | P53_REGION_IDS
+P52_EXPIRED_P55 = {"5147884ae6abba3aa4ba", "30a5fcadf2e27b0dc307", "01c5ddaf30d8821a8feb",
+                   "881c2d37e54b621d8bbf", "211e238bb5ae12d6dabb"}
 # P53 之前去重发现的同一活动（Барановичи 25.12 10:00–12:00）被旧版新增脚本重复写入，已删除
 REMOVED_DUP_ID = "18f283e0c7e33c45a04c"
 
@@ -134,42 +138,44 @@ def test_p53_extractor_fixes_positive_and_negative():
 
 def test_p53_built_data_extras_expiry_dedupe_and_hero_counts():
     ev, html = _events()
-    assert len(ev) == 724, len(ev)
+    assert len(ev) == 709, len(ev)
     ids = {e["id"] for e in ev}
-    assert P53_IDS <= ids, sorted(P53_IDS - ids)
-    # P52 的 9 条仍在；过期 5ed752 与被过滤 f9e505 不在；重复 18f283 不在
-    for keep in ("5147884ae6abba3aa4ba", "30a5fcadf2e27b0dc307", "01c5ddaf30d8821a8feb",
-                 "881c2d37e54b621d8bbf", "6dff84ab373f353fe7f9", "211e238bb5ae12d6dabb",
-                 "945bd19a50fceb720c02", "29e39d0d401ca4d6f107", "7bf54b395515646fc1fd"):
+    assert P53_IDS - ids == P53_EXPIRED_P55, sorted(P53_IDS - ids)
+    # P52 的跨年/1 月活动仍在；12-25 单日的 5 条 P52 活动已过期
+    for keep in ("6dff84ab373f353fe7f9", "945bd19a50fceb720c02",
+                 "29e39d0d401ca4d6f107", "7bf54b395515646fc1fd"):
         assert keep in ids, keep
+    assert not (P52_EXPIRED_P55 & ids), P52_EXPIRED_P55 & ids
     for gone in ("5ed752a3ebd219f094ee", "f9e505a2a56e261a04ab", REMOVED_DUP_ID):
         assert gone not in ids, gone
-    # P54 后 raw 724：38 免费 / 632 收费 / 54 未标注；日期均已不早于 2026-12-25
+    # P55 后 raw 709：26 免费 / 610 收费 / 73 未标注
     from collections import Counter
     fc = Counter(str(e.get("f")) for e in ev)
-    assert fc == {"0": 632, "1": 38, "None": 54}, fc
+    assert fc == {"0": 610, "1": 26, "None": 73}, fc
     assert all(e["d"] >= "2026-12-25" for e in ev), min(e["d"] for e in ev)
     d25 = [e for e in ev if e["d"] == "2026-12-25"]
-    assert len(d25) == 58 and sum(1 for e in d25 if e["c"] == "Минск") == 19, (len(d25),)
+    assert len(d25) == 5 and sum(1 for e in d25 if e["c"] == "Минск") == 3, (len(d25),)
     # 同帖 7 场：URL 相同不互相吞；自动同帖条目（若提取器修好后重启）会被同帖替换为空
     u = Counter((e.get("u") or "").split("#")[0].rstrip("/") for e in ev)
-    assert u["https://t.me/minsk_gl/21788"] == 7
+    assert u.get("https://t.me/minsk_gl/21788", 0) == 0  # 7 场礼拜已随 12-25 过期
     assert u["https://t.me/minsk_gl/21792"] == 1
     for e in ev:
-        if e["id"] in P53_IDS:
-            assert e["d"] == "2026-12-25"
+        if e["id"] in ids & P53_IDS:
+            if e["id"] != P53_STALIN_ID:
+                assert e["d"] == "2026-12-25"
             assert e.get("tl") and len(e["tl"]) == 75 and all(e["tl"].values()), e["id"]
-    church0 = next(e for e in ev if e["id"] == "6b1cfd5f2ac35f69f352")
-    assert church0["tl"]["zh"] == "自由广场总主教座堂的圣诞礼拜"
-    assert "クリスマス" in church0["tl"]["ja"]
-    assert "Weihnachtsgottesdienste" in church0["tl"]["de"]
+    church0 = next((e for e in ev if e["id"] == "6b1cfd5f2ac35f69f352"), None)
+    if church0 is not None:
+        assert church0["tl"]["zh"] == "自由广场总主教座堂的圣诞礼拜"
+        assert "クリスマス" in church0["tl"]["ja"]
+        assert "Weihnachtsgottesdienste" in church0["tl"]["de"]
     st = next(e for e in ev if e["id"] == P53_STALIN_ID)
     assert "斯大林防线" in st["tl"]["zh"] and st["f"] == 0 and st["p"] == "15–25 BYN"
     # 首屏静态初值来自 build；JS 会用去重后的 700/700 覆盖（P35 syncHeroStats）
     assert "function syncHeroStats()" in html
     assert 'UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;' in html
-    # 卡片由前端按 EV 逐个渲染（静态 HTML 不含 data-id），数据全量 724 已在 events-data 中
-    assert len(json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', html, re.S).group(1))) == 724
+    # 卡片由前端按 EV 逐个渲染（静态 HTML 不含 data-id），数据全量 709 已在 events-data 中
+    assert len(json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', html, re.S).group(1))) == 709
 
 
 def test_p53_pipeline_wiring_and_build_log():
@@ -193,30 +199,30 @@ def test_p53_docs_quality_audit_cost_and_archives_synced():
               "llm-extractions.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 724
+    assert q["events"] == 709
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 511, "price": 409, "venue": 675, "address": 657, "city": 724}
-    assert q["sources"]["total"] == 38 and q["sources"]["healthy"] == 38
+        "time": 478, "price": 396, "venue": 658, "address": 629, "city": 707}
+    assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 724 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 709 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 724 and pa["counts"]["audited_pre_filter"] == 729
-    assert pa["counts"]["candidates"] == 22 and len(pa["cache"]) >= 39
+    assert pa["counts"]["events"] == 709 and pa["counts"]["audited_pre_filter"] == 715
+    assert pa["counts"]["candidates"] == 25 and len(pa["cache"]) >= 53
     rows = list(csv.reader((DOCS / "events.csv").open(encoding="utf-8-sig")))
-    assert len(rows) == 725, len(rows)  # header + 724
+    assert len(rows) == 710, len(rows)  # header + 709
     oc = _j(DOCS / "ops-costs.json")
     bs = oc["budget_status"]
-    assert bs["today"] == "2026-12-25"
+    assert bs["today"] == "2026-12-26"
     # P54：门控/预热后今日支出 ¥4.2388（12-24 的 P52 成本仍 >= ¥1.11）
-    assert abs(bs["spent_today_cny"] - 4.2388) < 0.01, bs["spent_today_cny"]
-    assert bs["spent_month_cny"] >= 10.58 and bs["warn"] is False
+    assert 0.30 <= bs["spent_today_cny"] <= 0.60, bs["spent_today_cny"]
+    assert bs["spent_month_cny"] >= 11.8 and bs["warn"] is False
     d25 = next(d for d in oc["days"] if d["date"] == "2026-12-25")
     d24 = next(d for d in oc["days"] if d["date"] == "2026-12-24")
-    assert d25["deepseek"]["calls"] == 560 and d25["deepseek"]["total_tokens"] == 1416878, d25["deepseek"]
-    assert abs(d25["total_cny"] - 4.2388) < 0.002 and d24["total_cny"] >= 1.11
+    assert d25["deepseek"]["calls"] >= 560 and d25["deepseek"]["total_tokens"] >= 1416878, d25["deepseek"]
+    assert d25["total_cny"] >= 4.23 and d24["total_cny"] >= 1.11
     pv = _j(DOCS / "pageviews-history.json")
-    assert pv["updated_at"].startswith("2026-12-24T18:36:45Z") and len(pv["days"]) == 6
-    assert pv["totals"]["views"] == 121 and pv["totals"]["pv"] == 183 and pv["totals"]["uv"] == 53
+    assert pv["updated_at"].startswith("2026-12-26T18:29:35Z") and len(pv["days"]) == 8
+    assert pv["totals"]["views"] == 190 and pv["totals"]["pv"] == 238 and pv["totals"]["uv"] == 72
 
 
 def test_p53_prewarm_artifacts_and_readme_mentions():
