@@ -106,7 +106,7 @@ def test_p55_template_calendar_contract():
 
 def test_p55_built_site_docs_and_i18n():
     ev, html = _html_ev()
-    assert len(ev) == 709
+    assert len(ev) == 671
     assert 'id="p55DateBtn"' in html and "var P55_UI = " in html
     assert "var P55_YMD = " in html and 'var P55_MDY = ["en", "fil"];' in html
     assert 'id="dateFrom"' not in html and 'id="dateTo"' not in html
@@ -115,21 +115,21 @@ def test_p55_built_site_docs_and_i18n():
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     raw = (SITE / "index.html").read_bytes()
     assert len(raw) < 5_500_000 and len(gzip.compress(raw, 9)) < 2_000_000
-    assert len(ev) == 709 and sum(1 for e in ev if str(e.get("f")) == "1") == 26
+    assert len(ev) == 671 and sum(1 for e in ev if str(e.get("f")) == "1") == 25
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 709
+    assert q["events"] == 671
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 478, "price": 396, "venue": 658, "address": 629, "city": 707}
+        "time": 443, "price": 380, "venue": 623, "address": 600, "city": 669}
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 709 and ar["summary"]["pending"] == 0
+    assert ar["summary"]["events_now"] == 671 and ar["summary"]["pending"] == 0
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 709 and pa["counts"]["audited_pre_filter"] == 715
-    # 翻译成本已入账（P55 UI 73 calls / 20,121 tokens）
+    assert pa["counts"]["events"] == 671 and pa["counts"]["audited_pre_filter"] == 677
+    # P55 翻译成本已入账；P56 跨日重建追加 55 calls / 15,557 tokens / ¥0.0318
     costs = _j(DOCS / "ops-costs.json")
     today = costs["days"][-1]
-    assert today["date"] == "2026-12-26" and today["deepseek"]["calls"] == 847
-    assert today["deepseek"]["total_tokens"] == 273501
-    assert abs(costs["totals"]["total_cny"] - 11.9401) < 1e-6
+    assert today["date"] == "2026-12-27" and today["deepseek"]["calls"] == 55
+    assert today["deepseek"]["total_tokens"] == 15557
+    assert abs(costs["totals"]["total_cny"] - 11.9719) < 1e-6
     u = _j(ROOT / "p55_audit" / "p55_ui_usage.json")
     assert u["usage"]["calls"] == 73 and u["usage"]["total_tokens"] == 20121
     for f in ("build_p55.log", "probe_p55.mjs", "probe_formats.mjs", "p55_ui_usage.json"):

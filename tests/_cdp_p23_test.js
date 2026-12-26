@@ -1,4 +1,4 @@
-// P23：52f8 不再“消失”：f 为 0，P55 后 DOM 707 = 免费26 + 收费609 + 未标注72；在“收费”和“全部”筛选可见，在“免费”筛选中不在
+// P23：52f8 不再“消失”：f 为 0，P55 后 DOM 669 = 免费25 + 收费609 + 未标注72；在“收费”和“全部”筛选可见，在“免费”筛选中不在
 import fs from "node:fs";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const BASE = "http://127.0.0.1:8765/index.html";

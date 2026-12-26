@@ -1,0 +1,1 @@
+{"translate": {"calls": 54, "prompt_tokens": 10065, "completion_tokens": 4575, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 10065, "total_tokens": 14640}, "llm": {"calls": 1, "prompt_tokens": 788, "completion_tokens": 129, "prompt_cache_hit_tokens": 256, "prompt_cache_miss_tokens": 532, "total_tokens": 917}}

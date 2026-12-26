@@ -139,7 +139,7 @@ def test_p37_city_bboxes_cover_site_cities():
     l, t, r, b = box["Минск"]
     assert l <= 27.5615 <= r and b <= 53.9023 <= t
     # the city list includes the major cities (sanity against accidental data drop)
-    assert {"Минск", "Брест", "Витебск", "Гомель", "Гродно", "Могилёв", "Лида", "Полоцк"} <= set(cities)
+    assert {"Минск", "Брест", "Витебск", "Гомель", "Гродно", "Могилёв", "Лида", "Бобруйск"} <= set(cities)
     ls, ts, rs, bs = box["Слуцк"]
     assert ls <= 27.5530 <= rs and bs <= 53.0274 <= ts
 

@@ -64,9 +64,9 @@ def test_p45_detector_two_condition_types_and_negatives():
 def test_p45_current_selfcheck_only_974a45_is_conditional():
     from src.price_conditions import annotate
     ev = _events()
-    assert len(ev) == 709, len(ev)
+    assert len(ev) == 671, len(ev)
     free = [x for x in ev if str(x.get("f")) == "1"]
-    assert len(free) == 26
+    assert len(free) == 25
     # 自检：当前活动除了 P38 的 974a45 之外，没有任何带有 pn（条件价格说明）的卡片。
     # P52：974a45（2026-12-22 开幕场）已过期退出当前池，以下按“若在场”校验。
     pn = [(e.get("id"), e.get("pn")) for e in ev if (e.get("pn") or "").strip()]
@@ -92,9 +92,9 @@ def test_p45_audit_ledger_cache_and_usage():
     assert a == b, "docs/site price-audit.json must be identical"
     assert a["schema"] == 1 and a["version"] == "p45.1" and a.get("updated_at")
     c = a["counts"]
-    assert c["events"] == 709 and c["audited_pre_filter"] == 715
+    assert c["events"] == 671 and c["audited_pre_filter"] == 677
     assert c["rule_hits"] == 0 and c["llm_findings"] == 0
-    assert c["manual"] == 0 and c["candidates"] == 25, c
+    assert c["manual"] == 0 and c["candidates"] == 24, c
     assert len(a["rule_hits"]) == 0 and len(a["llm_findings"]) == 0
     man = a["manual"]
     # P52：974a45 已过期；manual 为空；全部候选经 LLM 复核（cache 39 条）。
@@ -103,8 +103,8 @@ def test_p45_audit_ledger_cache_and_usage():
     from src.price_conditions import FREE_RE
     ev = _events()
     cand = [e for e in ev if len(_ev_text(e)) >= 30 and FREE_RE.search(_ev_text(e))]
-    # P55：自动更新后候选 19；P54 建立的价格审核缓存继续累积（48→53）
-    assert len(cand) == 19 and len(a["cache"]) == 53
+    # P56：自动更新后候选 19（跨日仍为 19）；P54 起价格审核缓存继续累积（53→55）
+    assert len(cand) == 19 and len(a["cache"]) == 55
     pos = [(k, v) for k, v in a["cache"].items() if v.get("period") or v.get("partial") or v.get("rejected")]
     assert pos == [], pos
     # LLM 用量：12-22 4 次（首轮 2 + 构建内 2），12-24 2 次（P52 重跑）；当日 ≤ 子额度 ¥2
@@ -128,7 +128,7 @@ def test_p45_audit_ledger_cache_and_usage():
         if d.get("date") == "2026-12-24":
             ds = d.get("deepseek") or {}
             d24_cost = float(ds.get("cost_cny") or ds.get("cost") or 0)
-    assert today_cost >= 0.13 and d24_cost >= 1.11, (today, today_cost, d24_cost)
+    assert today_cost >= 0.03 and d24_cost >= 1.11, (today, today_cost, d24_cost)
 
 
 def test_p45_future_collection_wiring_and_auto_notes():

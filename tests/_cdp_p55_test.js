@@ -82,7 +82,7 @@ await load("?lang=zh");
 const fresh = await st();
 check("P55 旧双输入框已移除", (await c.ev(`document.querySelectorAll('#dateFrom,#dateTo,#applyRange').length`)) === 0);
 check("P55 触发器存在且初始为未设置", fresh.text === "选择日期" && fresh.clearHidden === true && fresh.expanded === "false" && fresh.isSet === false, fresh);
-check("P55 初始 709 数据 / 当前 upcoming 卡片（640–707）", fresh.raw === 709 && fresh.cards >= 640 && fresh.cards <= 707, { raw: fresh.raw, cards: fresh.cards });
+check("P55 初始 671 数据 / 当前 upcoming 卡片（640–669）", fresh.raw === 671 && fresh.cards >= 640 && fresh.cards <= 669, { raw: fresh.raw, cards: fresh.cards });
 
 await openPicker();
 const open = await c.ev(`(function(){

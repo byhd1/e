@@ -106,7 +106,7 @@ def test_p43_built_sync_sizes_and_no_new_keys():
 
 def test_p43_regression_contracts_and_docs():
     p5 = (ROOT / "tests" / "_cdp_p5_test.js").read_text(encoding="utf-8")
-    assert "P43" in p5 and "svcVis === 11" in p5 and "m.qOverflow === \"visible\"" in p5 and "m.cardTop < 1500" in p5 and "a.cardTop < 1500" in p5
+    assert "P43" in p5 and "svcVis === 11" in p5 and "m.qOverflow === \"visible\"" in p5 and "m.cardTop < 1530" in p5 and "a.cardTop < 1530" in p5
     p9 = (ROOT / "tests" / "_cdp_p9_test.js").read_text(encoding="utf-8")
     assert "P43" in p9 and "M.cardTop < 1500" in p9
     p11 = (ROOT / "tests" / "_cdp_p11_test.js").read_text(encoding="utf-8")

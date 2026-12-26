@@ -1,4 +1,4 @@
-// P54 · 采集器重构后的公开站回归（P55 基准：709 raw / 707 cards / 707 hero）
+// P54 · 采集器重构后的公开站回归（P55 基准：671 raw / 669 cards / 669 hero）
 // 覆盖：LLM 放行的旧误杀活动可见、人工拒绝/失败案例不在池中、搜索、弹窗、390、深色、0 JS 错
 import fs from "node:fs";
 import { connect, sleep } from "../p32_audit/tools/cdp_lib.mjs";
@@ -58,7 +58,7 @@ const home = await c.ev(`(function(){
     count:(document.getElementById('countLine')||{}).innerText||'', firstHead:(document.querySelector('#list .day-head')||{}).innerText||'',
     dom:document.getElementsByTagName('*').length};
 })()`);
-check("P54 首页：raw 709 / hero 700+·707·38 / 动态 upcoming 与 DOM 一致", home.raw === 709 && home.hero[1] === "707" && home.hero[2] === "38" && home.hero[0] === String(home.cards) && home.cards >= 650 && home.cards <= 707, JSON.stringify(home.hero));
+check("P54 首页：raw 671 / hero 700+·669·38 / 动态 upcoming 与 DOM 一致", home.raw === 671 && home.hero[1] === "669" && home.hero[2] === "38" && home.hero[0] === String(home.cards) && home.cards >= 650 && home.cards <= 669, JSON.stringify(home.hero));
 check("P54 首页：数据中保留 6 个放行 ID、8 个 12-25 到期不在数据；当前卡片 ⊆ 数据；无被拒/失败项", home.rawPresent.length === 6 && home.rawExpired.length === 0 && home.expMissing.length === 0 && home.bad.length === 0 && home.liveRestored.every((i) => home.rawPresent.includes(i)), JSON.stringify({ rawPresent: home.rawPresent.length, rawExpired: home.rawExpired.length, live: home.liveRestored.length, bad: home.bad }));
 check("P54 首页：countLine 与 hero 当前数一致；首个日组有活动", home.count.includes(home.hero[0]) && home.firstHead.includes("个活动"), JSON.stringify({ count: home.count, head: home.firstHead.slice(0, 50) }));
 await c.shot(`${OUT}/p54_zh_home_1280.png`);
@@ -79,12 +79,12 @@ await c.shot(`${OUT}/p54_zh_modal_restored_1280.png`);
 await load("?lang=zh", "light", [390, 844, true]);
 const mob = await c.ev(`(function(){return {iw:innerWidth,sw:document.documentElement.scrollWidth,cards:document.querySelectorAll('#list .card').length,hero:[].map.call(document.querySelectorAll('.hero-stats .stat b'),function(e){return e.textContent.trim();})};})()`);
 let ms = await search("Рождественские");
-check("P54 390：hero 707·38 / 动态 upcoming=DOM / 无横溢；搜索 Рождественские 有结果", mob.sw <= mob.iw + 1 && mob.hero[1] === "707" && mob.hero[0] === String(mob.cards) && mob.cards >= 650 && mob.cards <= 707 && ms.n === s.n, JSON.stringify({ mob, n: ms.n }));
+check("P54 390：hero 669·38 / 动态 upcoming=DOM / 无横溢；搜索 Рождественские 有结果", mob.sw <= mob.iw + 1 && mob.hero[1] === "669" && mob.hero[0] === String(mob.cards) && mob.cards >= 650 && mob.cards <= 669 && ms.n === s.n, JSON.stringify({ mob, n: ms.n }));
 await c.shot(`${OUT}/p54_zh_390_search.png`);
 
 await load("?lang=zh", "dark", [1280, 1000, false]);
 const dk = await c.ev(`(function(){return {bg:getComputedStyle(document.body).backgroundColor, cards:document.querySelectorAll('#list .card').length};})()`);
-check("P54 深色：body 深色、动态卡片数量正常", dk.bg === "rgb(15, 20, 28)" && dk.cards >= 650 && dk.cards <= 707, JSON.stringify(dk));
+check("P54 深色：body 深色、动态卡片数量正常", dk.bg === "rgb(15, 20, 28)" && dk.cards >= 650 && dk.cards <= 669, JSON.stringify(dk));
 await c.shot(`${OUT}/p54_zh_dark_1280.png`);
 
 check("P54 无 JS 运行时错误", c.errs.length === 0, JSON.stringify(c.errs.slice(0, 4)));

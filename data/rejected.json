@@ -18,12 +18,6 @@
     "url": "https://t.me/lida_vesti/20435"
   },
   {
-    "title": "Магазин одежды и обуви «ШОК ЦЕНА» дарит скидку 10% НА ВСЁ до 26 декабря",
-    "reason": "规则：广告/促销",
-    "source": "Кобрин · городские новости",
-    "url": "https://t.me/kobrin_online/19273"
-  },
-  {
     "title": "Белоруска рассказала про необычный способ отметить Новый год. Соцсети в восторге",
     "reason": "规则：个人新闻/故事",
     "source": "Лида · городские новости",
@@ -268,66 +262,6 @@
     "reason": "分类复核：kids → theater",
     "source": "Гомель · городские новости (Telegram)",
     "url": "https://t.me/gomel/18310"
-  },
-  {
-    "title": "Новогодние программы в сквере Громыко",
-    "reason": "分类复核：festival → meeting",
-    "source": "Гомель · городские новости (Telegram)",
-    "url": "https://t.me/gomel/18373"
-  },
-  {
-    "title": "Праздничные мероприятия на площади Ленина",
-    "reason": "分类复核：festival → concert",
-    "source": "Бобруйск · городские новости",
-    "url": "https://t.me/bobruysk/5234#2"
-  },
-  {
-    "title": "Новогодний автокарнавал — машины нарядят в гирлянды и праздничные кост",
-    "reason": "分类复核：other → festival",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/18040"
-  },
-  {
-    "title": "Праздничные мероприятия на новогодних выходных",
-    "reason": "分类复核：festival → party",
-    "source": "Могилёв · городские новости (Telegram)",
-    "url": "https://t.me/mogilev/18299#2"
-  },
-  {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：festival → cinema",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/17992"
-  },
-  {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "分类复核：festival → cinema",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/17992"
-  },
-  {
-    "title": "Расписание: 26 декабря в 17:30",
-    "reason": "分类复核：festival → party",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/17992"
-  },
-  {
-    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
-    "reason": "分类复核：festival → cinema",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/18242"
-  },
-  {
-    "title": "Новогодние кинопоказы во дворике Ратуши",
-    "reason": "分类复核：festival → cinema",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/18387"
-  },
-  {
-    "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
-    "reason": "分类复核：theater → kids",
-    "source": "Гродненский областной драматический театр",
-    "url": "https://old.megamag.by/newsdesk_info.php?newsdesk_id=8373"
   },
   {
     "title": "Укрощение мужчин",
@@ -1284,12 +1218,6 @@
     "url": "https://tska.by/events/zhenshchiny-bez-granits-251120190847"
   },
   {
-    "title": "Фабрика новогодних снов",
-    "reason": "重复合并（长周期区间）",
-    "source": "Белорусская государственная эстрада",
-    "url": "http://estrada.by/repertuar/fabrika-novogodnikh-snov772319766363/"
-  },
-  {
     "title": "Новогодние шалости Бабайки",
     "reason": "重复合并（长周期区间）",
     "source": "Ticketpro · 更多剧院与场馆",
@@ -1458,18 +1386,6 @@
     "url": "https://ticketpro.by/ru/event/solnyj-koncert-shou-allyur-poj-gitara-zvonkaya"
   },
   {
-    "title": "Во внутреннем дворике Ратуши состоятся новогодние кинопоказы",
-    "reason": "重复合并（同链接）",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/17992"
-  },
-  {
-    "title": "Расписание: 26 декабря в 17:30",
-    "reason": "重复合并（同链接）",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/17992"
-  },
-  {
     "title": "«Зимние чудеса в Мозырском замке»: резиденция двух Дедов Морозов приглашает на праздник!",
     "reason": "重复合并（同链接）",
     "source": "Мозырь · городские новости",
@@ -1581,18 +1497,6 @@
     "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
     "reason": "重复合并",
     "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/18242"
-  },
-  {
-    "title": "Новогодние кинопоказы во дворике Ратуши",
-    "reason": "重复合并",
-    "source": "Витебск · городские новости (Telegram)",
-    "url": "https://t.me/vitebsk/18387"
-  },
-  {
-    "title": "Новогодние кинопоказы и шоу во дворике Ратуши",
-    "reason": "重复合并",
-    "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18242#2"
   },
   {
@@ -1608,10 +1512,22 @@
     "url": "https://t.me/pinskislove/8636"
   },
   {
-    "title": "Снежное шоу у Дворца спорта",
+    "title": "Зимние чудеса в Мозырском замке",
     "reason": "日期复核：日期已过期",
-    "source": "Минск · городские новости (Telegram)",
-    "url": "https://t.me/minsk_gl/21688"
+    "source": "Мозырь · городские новости",
+    "url": "https://t.me/gorodmozyr/43046"
+  },
+  {
+    "title": "Аттракционы в городском парке",
+    "reason": "日期复核：日期已过期",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18310"
+  },
+  {
+    "title": "Открытие главной ёлки в Лиде",
+    "reason": "日期复核：日期已过期",
+    "source": "Лида · городские новости",
+    "url": "https://t.me/lida_vesti/21130"
   },
   {
     "title": "Новогодний марафон: «Щелкунчик»",
