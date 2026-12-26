@@ -123,7 +123,8 @@ def main():
     ar = json.loads((ROOT / "docs" / "audit-review.json").read_text(encoding="utf-8"))["summary"]
     assert ar["events_now"] == 709 and ar["pending"] == 0 and ar["resolved"] == 39 and ar["hidden_events"] == 7, ar
     pa = json.loads((ROOT / "docs" / "price-audit.json").read_text(encoding="utf-8"))
-    assert pa.get("candidates", 0) == 25
+    pc = pa.get("counts") or {}
+    assert pc.get("events") == 709 and pc.get("candidates") == 25 and pc.get("llm_findings") == 0, pc
     log(f"quality 709: time 478 / price 396 / venue 658 / address 629; audit-review events 709 pending 0; price-audit candidates 25")
     lc = (ROOT / "p55_audit" / "live_check.log").read_text(encoding="utf-8", errors="replace")
     assert "P55 LIVE: 13/13 pass" in lc
