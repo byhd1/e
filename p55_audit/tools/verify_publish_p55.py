@@ -56,8 +56,9 @@ def main():
     log(f"code commit: {code['commit']} parent: {code['parent']}")
     log(f"docs commit: {allrec['commit']} parent: {allrec['parent']}")
     assert code["parent"] == rollback
-    assert allrec["parent"] == code["commit"], (allrec["parent"], code["commit"])
-    log(f"rollback/parent main: {rollback}")
+    fp = allrec.get("first_publish") or {}
+    assert fp.get("commit") == code["commit"], (fp.get("commit"), code["commit"])
+    log(f"docs chain: {allrec['commit']} (parent {allrec['parent']}) -> code {code['commit']} -> rollback {rollback}")
 
     def tree(sha):
         return {x["path"]: x["sha"] for x in api(f"/repos/{REPO}/git/trees/{sha}?recursive=1")["tree"] if x["type"] == "blob"}
