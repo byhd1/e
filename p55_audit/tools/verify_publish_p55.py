@@ -103,8 +103,9 @@ def main():
     ids = {e.get("id") for e in events}
     log(f"LIVE data: events={len(events)} free={f1} paid={f0} none={fn}")
     assert len(events) == 709 and (f1, f0, fn) == (26, 610, 73), (len(events), f1, f0, fn)
-    assert all(ids) and all(str(e.get("d") or "") >= "2026-12-27" or str(e.get("e") or "") >= "2026-12-27" for e in events)
-    log("709 events (free 26 / paid 610 / none 73); no expired 12-24/25 rows")
+    assert all(ids) and all(str(e.get("d") or "") >= "2026-12-26" for e in events)
+    dec26 = sum(1 for e in events if str(e.get("d") or "") == "2026-12-26")
+    log(f"709 events (free 26 / paid 610 / none 73); 12-26 build-day rows {dec26}; no 12-25-or-earlier rows")
 
     s = docs_idx.decode("utf-8", "replace")
     for m in ["p55DateBtn", "p55RangeVal", "p55Overlay", "p55MonthName", "P55_UI", "P55_YMD", "P55_MDY", "data-p55-iso", "data-p55-preset"]:
