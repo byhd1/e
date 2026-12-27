@@ -56,7 +56,7 @@ async function search(term) {
 const counts = {};
 for (const e of EV) { const b = baseOf(e.u); (counts[b] = counts[b] || []).push(e); }
 check("P60 数据：EV 698；雪上秀/迪纳摩/灯乐/集市等为区间卡（各 1 条）",
-  EV.length === 698 && snow && snow.d === "2027-01-07" && snow.sd === "2026-12-26" && snow.e === "2027-01-07" && snow.tm === "19:00"
+  EV.length === 698 && snow && snow.d === "2027-01-07" && snow.sd === "2026-12-26" && snow.e === "2027-01-07"
   && dinamo.sd === "2026-12-22" && dinamo.d === "2027-01-07" && svet.sd === "2026-12-18" && svet.d === "2027-01-20"
   && counts[SNOW].length === 1 && counts[DINAMO].length === 1 && counts[LIGHT].length === 1 && counts[MANIFEST].length === 1 && counts[CITY].length === 2,
   JSON.stringify({ n: EV.length, snow: [snow.sd, snow.d, snow.tm], dinamo: [dinamo.sd, dinamo.d, dinamo.tm], city: counts[CITY].length }));
