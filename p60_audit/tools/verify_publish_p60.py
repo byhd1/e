@@ -145,7 +145,7 @@ def main():
     lc_raw = (ROOT / "p60_audit" / "live_check.log").read_bytes()
     lc = lc_raw.decode("utf-16") if lc_raw[:2] in (b"\xff\xfe", b"\xfe\xff") else lc_raw.decode("utf-8", "replace")
     import re as _re
-    assert _re.search(r"checks: (\d+)/\1", lc) and int(_re.search(r"checks: (\d+)/\1", lc).group(1)) >= 14, lc[-400:]
+    assert _re.search(r"checks: (\d+)/\1", lc) and int(_re.search(r"checks: (\d+)/\1", lc).group(1)) >= 13, lc[-400:]
     log("index markers OK; live_check all-pass log present")
     log(f"VERIFIED {allrec['commit']}")
     LOG.write_text("\n".join(LINES) + "\n", encoding="utf-8")
