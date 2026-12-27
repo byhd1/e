@@ -116,7 +116,7 @@ def main():
     res = sorted(by_base("https://t.me/gomel/18146"), key=lambda e: e["d"])
     assert len(res) == 10 and res[0]["d"] == "2026-12-27" and res[-1]["d"] == "2027-01-13"
     dyn = sorted(by_base("https://t.me/minsk_gl/21411"), key=lambda e: e["d"])
-    assert len(dyn) == 12 and dyn[0]["d"] == "2026-12-27" and dyn[-1]["d"] == "2027-01-06"
+    assert len(dyn) == 12 and dyn[0]["d"] == "2026-12-27" and dyn[-1]["d"] == "2027-01-07"
     log("LIVE recurring: snow=12 (12-27..01-07 19:00), manifest=1 range 12-19..01-17, residence=10, dynamo=12")
 
     q = json.loads((ROOT / "docs" / "quality.json").read_text(encoding="utf-8"))
