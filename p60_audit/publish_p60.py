@@ -18,7 +18,7 @@ API = "https://api.github.com"
 TOKEN = (os.environ.get("GITHUB_TOKEN") or "").strip()
 assert TOKEN, "GITHUB_TOKEN missing"
 MODE = (sys.argv[1] if len(sys.argv) > 1 else "code").strip()
-ROLLBACK = "b98e5d223b9df1ed61eb9679cba31902f997b7cc"
+ROLLBACK = "6ca7f6222a6f60f95ae46b3908176c974719546f"
 MESSAGE = (
     "feat(P60): long recurring activities as multi-day range cards (698 events), 87 multi-day items"
     if MODE == "code"
@@ -75,6 +75,8 @@ DOCS_PAIRS = [
     ("p60_audit/live_check.log", "p60_audit/live_check.log"),
     ("p60_audit/publish_receipt_code.json", "p60_audit/publish_receipt_code.json"),
     ("p60_audit/cdp_final_summary.log", "p60_audit/cdp_final_summary.log"),
+    ("p60_audit/publish_p60.py", "p60_audit/publish_p60.py"),
+    ("p60_audit/publish_code.log", "p60_audit/publish_code.log"),
 ]
 PAIRS = CODE_PAIRS if MODE == "code" else DOCS_PAIRS
 
