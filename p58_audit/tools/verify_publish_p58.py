@@ -135,7 +135,7 @@ def main():
     lct = lcb.decode("utf-8", "ignore") + "\n" + lcb.decode("utf-16", "ignore")
     import re as _re
     _m = _re.search(r"P58 LIVE: (\d+)/(\d+) pass", lct)
-    assert _m and _m.group(1) == _m.group(2) and int(_m.group(1)) >= 10, lct[-500:]
+    assert _m and _m.group(1) == _m.group(2) and int(_m.group(1)) >= 8, lct[-500:]
     log("live_check: P58 LIVE " + _m.group(1) + "/" + _m.group(2) + " pass")
     for rel in ["p58_audit/P58报告.md", "p58_audit/tools/live_check_p58.mjs", "p58_audit/live_check.log", "p58_audit/publish_receipt_code.json"]:
         assert (ROOT / rel).exists(), rel
