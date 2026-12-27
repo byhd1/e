@@ -261,7 +261,7 @@
 - 构建：`run.py build` → EV **684**；旧自动条（同帖无锚点）已被替换、12 条新条目保留 `e=""` 不再 flatten；首屏 **682 卡**、hero 682/682/38；免费 25 / 收费 583 / 未标注 76；12-27 共 118 活动；搜索「Город мастеров」4 张、「Гоголя」9 张、「площади Ленина」9 张。质量：时间 447(65.4%)、票价 380(55.6%)、场馆 636(93.0%)、地址 611(89.3%)、城市 682(99.7%)、来源 37/38；审核 684/pending0/resolved39；price-audit 684/690/24；CSV 685 行。
 - 翻译：23 个新标题 × 75 语种 → 75 次调用、18,710 tokens、**¥0.0884**；缓存 81,489；今日成本 **¥0.1623**、累计 **¥12.1024**；`site/index.html` **5,226,881 B** / gzip **1,761,315 B**，`site` 与 `docs` 字节一致。
 - 测试：`tests/test_p58.py` 4/4（extras 结构/排期、构建替换与中文标题、质量/审计/账本/CSV、产物与报告）；旧测试适配 684/682 新基线及 P53/P54/P56 extras 37、P53 账本与归档、P56 历史报告快照；`test_classify.py` 全过（81 用例）；CDP `tests/_cdp_p58_test.js` **10/10** + 全量回归首轮 48 套中 36 套通过（12 套为 671→684 / 669→682 旧计数断言）；逐项修正后 12 套复跑全部通过：P5 9/9、P10 4/4、P17 6/6、P22 4/4、P24 7/7、P26 6/6、P27 4/4、P36 16/16、P53 11/11、P54 9/9、P55 32/32、P56 10/10；日志 `p58_audit/cdp_final_summary.log`（首轮）与 `p58_audit/rerun2/`（复跑）。
-- 上线记录：回退点 `360914d502f05967894fb3f51c9f391b176fbde5`；发布/验证/线上截图见 `p58_audit/publish_receipt*.json`、`p58_audit/verify_final.log`、`p12_audit/shots_live/p58_live_*.png`；报告 [`p58_audit/P58报告.md`](p58_audit/P58报告.md)。
+- 上线：代码/数据提交 **`de422f320b92ad3626e2544b31968258ce307b0f`**（parent `a5e29f89935c70117069eab7c8e32bd8d758ce09`；2026-12-27T12:41:04Z；78 文件 / 19,392,763 B）；线上 `docs/index.html` 5,226,881 B 与本地一致；`live_check_p58.mjs` **8/8 PASS**（`p58_audit/live_check.log`，截图 `p12_audit/shots_live/p58_live_*.png`）；docs 验证提交、最终 main 与验证结果见 `p58_audit/publish_receipt*.json`、`p58_audit/verify_final.log`；回退点 P57 main `360914d502f05967894fb3f51c9f391b176fbde5`；报告 [`p58_audit/P58报告.md`](p58_audit/P58报告.md)。
 
 ### P57 日期范围返回后保留（2026-12-27 02:49）
 

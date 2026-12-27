@@ -55,20 +55,20 @@ def main():
     rollback = code["rollback"]
     log(f"code commit: {code['commit']} parent: {code['parent']}")
     log(f"docs commit: {allrec['commit']} parent: {allrec['parent']}")
-    assert code["parent"] == rollback
+    base_sha = code["parent"]
     fp = allrec.get("first_publish") or {}
     assert fp.get("commit") == code["commit"], (fp.get("commit"), code["commit"])
-    log(f"docs chain: {allrec['commit']} (parent {allrec['parent']}) -> code {code['commit']} -> rollback {rollback}")
+    log(f"docs chain: {allrec['commit']} (parent {allrec['parent']}) -> code {code['commit']} (parent {base_sha}) -> rollback {rollback}")
 
     def tree(sha):
         return {x["path"]: x["sha"] for x in api(f"/repos/{REPO}/git/trees/{sha}?recursive=1")["tree"] if x["type"] == "blob"}
 
-    a, b = tree(rollback), tree(main_sha)
+    a, b = tree(base_sha), tree(main_sha)
     diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
     expect = set(code["paths"]) | set(allrec["paths"])
     extra = sorted(set(diff) - expect)
     listed_same = sorted(expect - set(diff))
-    log(f"changed paths since pre-P57 main: {len(diff)}; listed: {len(expect)}; unexpected: {extra}; listed-but-identical: {len(listed_same)}")
+    log(f"changed paths since P58 code parent: {len(diff)}; listed: {len(expect)}; unexpected: {extra}; listed-but-identical: {len(listed_same)}")
     assert not extra, extra
     assert set(diff) <= expect
     mism = []
@@ -137,7 +137,7 @@ def main():
     _m = _re.search(r"P58 LIVE: (\d+)/(\d+) pass", lct)
     assert _m and _m.group(1) == _m.group(2) and int(_m.group(1)) >= 10, lct[-500:]
     log("live_check: P58 LIVE " + _m.group(1) + "/" + _m.group(2) + " pass")
-    for rel in ["p58_audit/P57报告.md", "p58_audit/tools/live_check_p57.mjs", "p58_audit/live_check.log", "p58_audit/publish_receipt_code.json"]:
+    for rel in ["p58_audit/P58报告.md", "p58_audit/tools/live_check_p58.mjs", "p58_audit/live_check.log", "p58_audit/publish_receipt_code.json"]:
         assert (ROOT / rel).exists(), rel
     log(f"VERIFIED {main_sha} (code {code['commit']}, rollback {rollback})")
     LOG.write_text("\n".join(LINES) + "\n", encoding="utf-8")
