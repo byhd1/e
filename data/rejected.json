@@ -612,6 +612,12 @@
     "url": "https://tska.by/events/kinokontsert-vot-takoe-kino-031020241445"
   },
   {
+    "title": "Новогодние катания с Дедом Морозом",
+    "reason": "分类复核：kids → sport",
+    "source": "Бобруйск · городские новости",
+    "url": "https://t.me/bobruysk/5247"
+  },
+  {
     "title": "СТАС ЯРУШИН & МУЗ LOFT BAND",
     "reason": "分类复核：other → concert",
     "source": "Ticketpro · 12 个主要场馆",
@@ -1038,6 +1044,12 @@
     "url": "https://ticketpro.by/ru/event/predstavlenie-u-yolki-gde-zhe-ty-snegurochka-premera-spektaklya-belosnezhka-novogodnyaya-istoriya"
   },
   {
+    "title": "Щелкунчик",
+    "reason": "重复合并（长周期区间）",
+    "source": "Театр-студия киноактёра (Минск)",
+    "url": "https://tska.by/events/shelkunchik"
+  },
+  {
     "title": "Дурак вашего мужа",
     "reason": "重复合并（长周期区间）",
     "source": "Театр-студия киноактёра (Минск)",
@@ -1096,6 +1108,12 @@
     "reason": "重复合并（长周期区间）",
     "source": "Ticketpro · 12 个主要场馆",
     "url": "https://ticketpro.by/ru/event/devchata"
+  },
+  {
+    "title": "Новый год Марины в царстве Мусорины",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 12 个主要场馆",
+    "url": "https://ticketpro.by/ru/event/bilety-na-novyy-god-mariny-v-tsarstve-musoriny"
   },
   {
     "title": "Ох, уж эта Анна!",
@@ -1258,6 +1276,18 @@
     "reason": "重复合并（长周期区间）",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21671#2"
+  },
+  {
+    "title": "Смешанные чувства",
+    "reason": "重复合并（长周期区间）",
+    "source": "Театр-студия киноактёра (Минск)",
+    "url": "https://tska.by/events/smeshannye-chuvstva"
+  },
+  {
+    "title": "Смешанные чувства",
+    "reason": "重复合并（长周期区间）",
+    "source": "Театр-студия киноактёра (Минск)",
+    "url": "https://tska.by/events/smeshannye-chuvstva#2"
   },
   {
     "title": "Заколдованная принцесса",

@@ -1,5 +1,5 @@
 // P56 · 「绿港新年节日活动」每周六 4 场补全 CDP 测试
-// 覆盖：raw 671 / 首页 669 一致、1月2日与1月9日两场可见、12-19/12-26 已过期、搜索发现、弹窗原文、深链、de 标题、390、深色、0 JS 错误
+// 覆盖：raw 684 / 首页 682 一致、1月2日与1月9日两场可见、12-19/12-26 已过期、搜索发现、弹窗原文、深链、de 标题、390、深色、0 JS 错误
 import fs from "node:fs";
 import { connect, sleep } from "../p32_audit/tools/cdp_lib.mjs";
 
@@ -37,7 +37,7 @@ async function search(term) {
   return c.ev(`(function(){return {n:document.querySelectorAll('#list .card').length, ids:[].map.call(document.querySelectorAll('#list .card'),function(e){return e.getAttribute('data-id');}), titles:[].map.call(document.querySelectorAll('#list .card .card-title'),function(e){return e.textContent.trim();}), count:(document.getElementById('countLine')||{}).innerText||''};})()`);
 }
 
-// 1. 首页：raw 671 / DOM 669 / hero 669·669·38；4 条 P56 中仅 1/2、1/9 两场在
+// 1. 首页：raw 684 / DOM 682 / hero 682·682·38；4 条 P56 中仅 1/2、1/9 两场在
 await load("?lang=zh");
 const home = await c.ev(`(function(){
   var raw=JSON.parse(document.getElementById('events-data').textContent||'[]');
@@ -46,7 +46,7 @@ const home = await c.ev(`(function(){
     count:(document.getElementById('countLine')||{}).innerText||'',
     p56:raw.filter(function(e){return ${JSON.stringify(P56)}.indexOf(e.id)>=0;}).map(function(e){return [e.id,e.d,e.tl.zh];})};
 })()`);
-check("P56 首页：raw 671 / DOM 669 / hero 669·669·38 一致", home.raw === 671 && home.cards === 669 && home.hero[0] === "669" && home.hero[1] === "669" && home.hero[2] === "38" && home.count.includes("669"), JSON.stringify({ raw: home.raw, cards: home.cards, hero: home.hero }));
+check("P56 首页：raw 684 / DOM 682 / hero 682·682·38 一致", home.raw === 684 && home.cards === 682 && home.hero[0] === "682" && home.hero[1] === "682" && home.hero[2] === "38" && home.count.includes("682"), JSON.stringify({ raw: home.raw, cards: home.cards, hero: home.hero }));
 check("P56 首页：4 条里只留 1/2、1/9 两场（12-19、12-26 已过期），标题中文「绿港新年节日活动」", home.p56.length === 2 && home.p56.every((x) => x[2] === "绿港新年节日活动") && home.p56.map((x) => x[0]).sort().join(",") === VISIBLE.slice().sort().join(",") && home.p56.map((x) => x[1]).sort().join(",") === "2027-01-02,2027-01-09", JSON.stringify(home.p56));
 await c.shot(`${OUT}/p56_zh_home_1280.png`);
 
@@ -79,7 +79,7 @@ check("P56 de 弹窗：标题用 tl.de，日期含 2. Januar", de.open && de.tit
 await load("?lang=zh", "light", [390, 844, true]);
 const mob = await c.ev(`(function(){return {iw:innerWidth, sw:document.documentElement.scrollWidth, cards:document.querySelectorAll('#list .card').length, hero:[].map.call(document.querySelectorAll('.hero-stats .stat b'),function(e){return e.textContent.trim();})};})()`);
 let ms = await search("Зелёной гавани");
-check("P56 390：669 卡 / 无横溢；搜索命中两场", mob.sw <= mob.iw + 1 && mob.cards === 669 && mob.hero[0] === "669" && ms.n === 2, JSON.stringify({ iw: mob.iw, sw: mob.sw, n: ms.n }));
+check("P56 390：682 卡 / 无横溢；搜索命中两场", mob.sw <= mob.iw + 1 && mob.cards === 682 && mob.hero[0] === "682" && ms.n === 2, JSON.stringify({ iw: mob.iw, sw: mob.sw, n: ms.n }));
 await c.shot(`${OUT}/p56_zh_390_search.png`);
 await load("?lang=zh&event=c99a95899508eea74536&nostats=1", "light", [390, 844, true]);
 const mm = await c.ev(`(function(){var o=document.getElementById('evOverlay'); return {open:!!(o&&!o.hidden), sw:document.documentElement.scrollWidth, iw:innerWidth, text:o?o.innerText:''};})()`);

@@ -25,7 +25,7 @@ def test_p27_decisions_and_built_site():
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     by = {e["id"]: e for e in ev}
-    assert len(ev) == 671 and not any(i in by for i in HIDDEN)
+    assert len(ev) == 684 and not any(i in by for i in HIDDEN)
     # approved 字段
     x = by["ad7126f46bb745bd53ae"]
     assert x["t"] == "Рождественская ярмарка «Каляды над Дзвиной»" and x["oh"].startswith("Пн–Пт 16:00–21:00") and x["tl"]["zh"]
@@ -55,13 +55,13 @@ def test_p27_decisions_and_built_site():
     assert by["0f1b05db128065a4cb9e"]["cat"] == "other"       # approve → other
     # reject：起始日期保持 2026-12-25；跨过起始日后展示日期推进到仍在进行的 12-30
     assert by["8a9bea26bd089f99fbd9"]["sd"] == "2026-12-25" and by["8a9bea26bd089f99fbd9"]["d"] == "2026-12-30"
-    # 计数：P55 后 671 = 免费25 + 收费583 + 未标注63
+    # 计数：P55 后 684 = 免费25 + 收费583 + 未标注76
     from collections import Counter
-    c = Counter(str(e.get("f")) for e in ev); assert c == {"0": 583, "1": 25, "None": 63}, c
+    c = Counter(str(e.get("f")) for e in ev); assert c == {"0": 583, "1": 25, "None": 76}, c
     # 质量指标同步
     q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 671 and q["coverage"]["time"]["n"] == 443 and q["coverage"]["price"]["n"] == 380
-    assert q["coverage"]["venue"]["n"] == 623 and q["coverage"]["address"]["n"] == 600
+    assert q["events"] == 684 and q["coverage"]["time"]["n"] == 447 and q["coverage"]["price"]["n"] == 380
+    assert q["coverage"]["venue"]["n"] == 636 and q["coverage"]["address"]["n"] == 611
     # 代码钩子
     eo = (ROOT / "src" / "event_overrides.py").read_text(encoding="utf-8")
     assert "audit_decisions.json" in eo and "HIDDEN_IDS" in eo and "DECISION_OVERRIDES" in eo
@@ -69,7 +69,7 @@ def test_p27_decisions_and_built_site():
     assert "人工审核移出活动" in pipe and "_hidden" in pipe
     # 审核区数据
     a = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
-    assert a["summary"]["events_now"] == 671 and a["summary"]["pending"] == 0 and a["summary"]["resolved"] == 39
+    assert a["summary"]["events_now"] == 684 and a["summary"]["pending"] == 0 and a["summary"]["resolved"] == 39
     assert a["summary"]["hidden_events"] == 7 and a["summary"]["decision_applied_events"] == 19
     assert {x["id"] for x in a["pending"]} == set(dec["unresolved_ids"])
     # 成本账本：P27 新增 21 次新标题翻译；P28 计入预热/探测 942 次后，今日总成本 ¥3.8495

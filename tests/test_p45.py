@@ -64,7 +64,7 @@ def test_p45_detector_two_condition_types_and_negatives():
 def test_p45_current_selfcheck_only_974a45_is_conditional():
     from src.price_conditions import annotate
     ev = _events()
-    assert len(ev) == 671, len(ev)
+    assert len(ev) == 684, len(ev)
     free = [x for x in ev if str(x.get("f")) == "1"]
     assert len(free) == 25
     # 自检：当前活动除了 P38 的 974a45 之外，没有任何带有 pn（条件价格说明）的卡片。
@@ -92,7 +92,7 @@ def test_p45_audit_ledger_cache_and_usage():
     assert a == b, "docs/site price-audit.json must be identical"
     assert a["schema"] == 1 and a["version"] == "p45.1" and a.get("updated_at")
     c = a["counts"]
-    assert c["events"] == 671 and c["audited_pre_filter"] == 677
+    assert c["events"] == 684 and c["audited_pre_filter"] == 690
     assert c["rule_hits"] == 0 and c["llm_findings"] == 0
     assert c["manual"] == 0 and c["candidates"] == 24, c
     assert len(a["rule_hits"]) == 0 and len(a["llm_findings"]) == 0
