@@ -1,5 +1,5 @@
 // P58 · 布列斯特 12-27~30 三类活动 CDP 测试
-// 覆盖：home raw 684 / 682 卡 / hero 682·682·38、旧自动条 3c84 被替换、搜索、12-27 默认可见、
+// 覆盖：home raw 758 / 756 卡 / hero 756·756·38、旧自动条 3c84 被替换、搜索、12-27 默认可见、
 // 年货集市/列宁广场弹窗、de 标题、390 无横溢、深色、0 JS 错误
 import fs from "node:fs";
 import { connect, sleep } from "../p32_audit/tools/cdp_lib.mjs";
@@ -41,7 +41,7 @@ async function search(term) {
   return c.ev(`(function(){var cards=[].map.call(document.querySelectorAll('#list .card'),function(e){return e.getAttribute('data-id');}); return {n:cards.length, ids:cards, count:(document.getElementById('countLine')||{}).innerText||'', docW:document.documentElement.scrollWidth, iw:innerWidth};})()`);
 }
 
-// 1. 首页：raw 684 / 682 卡 / hero 682·682·38；12 条 P58 全在；旧自动 3c84 不在
+// 1. 首页：raw 758 / 756 卡 / hero 756·756·38；12 条 P58 全在；旧自动 3c84 不在
 await load("?lang=zh");
 const home = await c.ev(`(function(){
   var raw=JSON.parse(document.getElementById('events-data').textContent||'[]');
@@ -51,8 +51,8 @@ const home = await c.ev(`(function(){
     p58:ids.filter(function(x){return ${JSON.stringify(P58)}.indexOf(x)>=0;}).length, old:ids.indexOf(${JSON.stringify(OLD_AUTO)})>=0,
     zh:raw.filter(function(e){return e.id==${JSON.stringify(FAIR)};})[0].tl.zh};
 })()`);
-check("P58 首页：raw 684 / DOM 682 / hero 682·682·38，countLine 一致",
-  home.raw === 684 && home.cards === 682 && home.hero[0] === "682" && home.hero[1] === "682" && home.hero[2] === "38" && home.count.includes("682"),
+check("P58 首页：raw 758 / DOM 756 / hero 756·756·38，countLine 一致",
+  home.raw === 758 && home.cards === 756 && home.hero[0] === "756" && home.hero[1] === "756" && home.hero[2] === "38" && home.count.includes("756"),
   JSON.stringify(home));
 check("P58 首页：12 条 P58 均在 EV、旧自动 3c84 已被替换、中文标题正确",
   home.p58 === 12 && home.old === false && home.zh === "果戈里街新年集市", JSON.stringify({ p58: home.p58, old: home.old, zh: home.zh }));
@@ -88,12 +88,12 @@ check("P58 de 弹窗：标题用 tl.de，日期含 28. Dezember，原文在",
   de.open && de.title === E(FAIR).tl.de && /28\. Dezember/.test(norm(de.text)) && de.text.includes("торговые ряды"), JSON.stringify({ title: de.title, snip: norm(de.text).slice(0, 120) }));
 await c.shot(`${OUT}/p58_de_modal_fair_1280.png`);
 
-// 6. 390 手机：682 卡无横溢；搜索 Гоголя 有 P58；弹窗可读
+// 6. 390 手机：756 卡无横溢；搜索 Гоголя 有 P58；弹窗可读
 await load("?lang=zh", "light", [390, 844, true]);
 const mob = await c.ev(`(function(){return {iw:innerWidth, sw:document.documentElement.scrollWidth, cards:document.querySelectorAll('#list .card').length, hero:[].map.call(document.querySelectorAll('.hero-stats .stat b'),function(e){return e.textContent.trim();})};})()`);
 let ms = await search("Гоголя");
-check("P58 390：682 卡 / hero 682 / 无横溢；搜索 Гоголя 含 P58 多条",
-  mob.sw <= mob.iw + 1 && mob.cards === 682 && mob.hero[0] === "682" && ms.n >= 8 && P58.slice(0, 8).filter((id) => ms.ids.includes(id)).length === 8,
+check("P58 390：756 卡 / hero 756 / 无横溢；搜索 Гоголя 含 P58 多条",
+  mob.sw <= mob.iw + 1 && mob.cards === 756 && mob.hero[0] === "756" && ms.n >= 8 && P58.slice(0, 8).filter((id) => ms.ids.includes(id)).length === 8,
   JSON.stringify({ iw: mob.iw, sw: mob.sw, cards: mob.cards, n: ms.n }));
 await c.shot(`${OUT}/p58_zh_390_search.png`);
 await load(`?lang=zh&event=${FAIR}&nostats=1`, "light", [390, 844, true]);

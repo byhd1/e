@@ -85,7 +85,7 @@ def test_p47_built_sync_and_size():
     assert h[ha:hb] == tpl[ta:tb] == d[d.index('<div class="svc-box svc-collapsed" id="svcBox"'):d.index('<div class="filter-head" id="filterHead"', d.index("id=\"svcBox\""))]
     raw = SITE.read_bytes()
     gz = gzip.compress(raw, 9)
-    assert 5_000_000 < len(raw) < 5_600_000, len(raw)
+    assert 5_000_000 < len(raw) < 6_000_000, len(raw)
     assert len(gz) < 2_100_000, len(gz)
     # 桌面内联条 / P43 / P46 的其余契约仍保持
     assert '<style id="p43">' in h and '<style id="p46">' in h

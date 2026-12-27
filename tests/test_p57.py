@@ -65,16 +65,16 @@ def test_p57_built_sync_and_data_unchanged():
     for f in ("data.json", "events.csv"):
         assert (SITE / f).read_bytes() == (DOCS / f).read_bytes(), f
     raw = _site_json("events-data")
-    assert len(raw) == 684, len(raw)
+    assert len(raw) == 758, len(raw)
     html = _read(SITE / "index.html")
     assert 'var P57_RANGE_KEY = "be_p57_range_v1";' in html
     assert "p57PersistRange();" in html
     assert "p57ReadSavedRange" in html
     # 日期范围数据/质量/审计不被 P57 改动
     q = json.loads(_read(DOCS / "quality.json"))
-    assert q["events"] == 684
+    assert q["events"] == 758
     ar = json.loads(_read(DOCS / "audit-review.json"))
-    assert ar["summary"]["events_now"] == 684 and ar["summary"]["pending"] == 0
+    assert ar["summary"]["events_now"] == 758 and ar["summary"]["pending"] == 0
     # 首页仍应存在 P56 绿港活动两条可见（1/2、1/9）与 P55 日期按钮
     assert "绿港新年节日活动" in html and "p55DateBtn" in html
     assert (OUT_DIR / "P57报告.md").exists()

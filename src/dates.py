@@ -421,15 +421,40 @@ def extract_datetimes(text, ref_dt):
                     "all_day": True,
                 }]
 
-    # 去重
+    # P59 去重：同一天可能被多次提及（如 "с 26 декабря ..." 和 "с 26 декабря по 7 января"）。
+    # 若其中一项带 end_date/start_date，保留跨度更大的那项，并用所有提及里最早的时间；
+    # 否则按 (date,time) 去重，保留一天多个场次。
+    spanned = {}
+    for o in out:
+        if o.get("end_date") or o.get("start_date"):
+            try:
+                _span = (datetime.fromisoformat(o.get("end_date") or o["date"]) -
+                         datetime.fromisoformat(o.get("start_date") or o["date"])).days
+            except ValueError:
+                _span = 0
+            cur = spanned.get(o["date"])
+            if cur is None or _span > cur[0]:
+                spanned[o["date"]] = (_span, o)
     seen = set()
     uniq = []
     for o in out:
-        k = (o["date"], o["time"])
+        d = o["date"]
+        if d in spanned:
+            if any(u["date"] == d for u in uniq):
+                continue
+            best = dict(spanned[d][1])
+            times_for = sorted({x["time"] for x in out if x["date"] == d and x.get("time")})
+            if times_for:
+                best["time"] = times_for[0]
+                best["all_day"] = False
+            uniq.append(best)
+            continue
+        k = (d, o["time"])
         if k in seen:
             continue
         seen.add(k)
         uniq.append(o)
+    uniq.sort(key=lambda x: x["date"])
     return uniq
 
 
@@ -438,7 +463,8 @@ def pick_primary(cands, ref_dt):
     if not cands:
         return None
     today = (ref_dt or util.now_minsk()).date()
-    future = [c for c in cands if c["date"] >= today.isoformat()]
+    # P59：已经进行中的多日区间（end_date 仍 >= 今天）也算未来候选。
+    future = [c for c in cands if (c.get("end_date") or c["date"]) >= today.isoformat()]
     pool = future or cands
     return sorted(pool, key=lambda c: (c["date"], c["time"] or "99:99"))[0]
 
@@ -587,6 +613,168 @@ def extract_schedule(text, ref_dt=None):
         elif t < out[ds]:
             out[ds] = t
     return [{"date": d, "time": out[d]} for d in order]
+
+
+_RECUR_DAILY_RE = re.compile(
+    r"(?:ежедневн\w*|ежевечерн\w*|кажд\w+\s+(?:день|вечер\w*|ноч\w*|утр\w*)|"
+    r"каждый\s+(?:день|вечер\w*)|каждодневн\w*)", re.I)
+_RECUR_WEEKDAY_STEMS = [
+    (r"понед[а-яё]*", 0), (r"вторн[а-яё]*", 1), (r"сред[а-яё]*", 2),
+    (r"четверг[а-яё]*", 3), (r"пятниц[а-яё]*", 4), (r"суббот[а-яё]*", 5),
+    (r"воскресень[а-яё]*", 6),
+]
+_RECUR_NON_EXPAND_CATS = {"exhibition", "excursion", "fair"}
+
+
+def _recur_weekdays(low):
+    """返回重复星期集合；没有“每…”类触发时返回 None。"""
+    days = set()
+    if re.search(r"\bпо\s+выходным\b", low):
+        days |= {5, 6}
+    if re.search(r"\bпо\s+будням\b", low):
+        days |= {0, 1, 2, 3, 4}
+    for m in re.finditer(r"кажд\w+\s+([^.;!?\n]{0,90})", low):
+        chunk = m.group(1)
+        for pat, num in _RECUR_WEEKDAY_STEMS:
+            if re.search(r"\b" + pat, chunk):
+                days.add(num)
+    for m in re.finditer(
+            r"\bпо\s+((?:понед[а-яё]*|вторн[а-яё]*|сред[а-яё]*|четверг[а-яё]*|"
+            r"пятниц[а-яё]*|суббот[а-яё]*|воскресень[а-яё]*)[^.;!?\n]{0,80})", low):
+        chunk = m.group(1)
+        for pat, num in _RECUR_WEEKDAY_STEMS:
+            if re.search(r"\b" + pat, chunk):
+                days.add(num)
+    return days or None
+
+
+def _recur_time(low, trig_pos, default):
+    """从触发词后的短语里取开始时间（“каждую субботу с 18:00 …”）。"""
+    seg = low[trig_pos:trig_pos + 140]
+    m = re.search(r"(?:\bс|\bв)\s*([01]?\d|2[0-3])[:.]([0-5]\d)", seg)
+    if m:
+        return "%02d:%02d" % (int(m.group(1)), int(m.group(2)))
+    return default
+
+
+def _recur_start_override(low, trig_pos, ref):
+    """触发词前最近一处 “с 22 декабря” 可作为开始日期（如不是区间右端）。"""
+    seg = low[:trig_pos]
+    ms = list(re.finditer(r"\bс\s+(\d{1,2})\s*(" + MONTH_RE + r")(?:\s+(\d{4}))?", seg, re.UNICODE))
+    if not ms:
+        return None
+    m = ms[-1]
+    mon = month_num(m.group(2))
+    d = int(m.group(1))
+    if not mon or not 1 <= d <= 31:
+        return None
+    y, _ = _infer_year(mon, d, ref, int(m.group(3)) if m.group(3) else None)
+    return _mk_date(y, mon, d)
+
+
+def recurring_occurrences(text, ref_dt, primary, time_val=None, category=None):
+    """P59：把 “ежедневно с 26 декабря по 7 января” / “каждую субботу до 9 января”
+    这类重复日程展开为逐日/逐周 occurrence 列表。
+
+    只在识别出重复触发词且能确定起止范围时返回；展览/集市这类长期场馆用区间展示，
+    不做逐日拆分。返回 [{date,end_date:None,time,all_day}] 或 []。
+    """
+    if not text:
+        return []
+    if (category or "").lower() in _RECUR_NON_EXPAND_CATS:
+        return []
+    low = text.lower().replace("ё", "е")
+    wd = _recur_weekdays(low)
+    dm = _RECUR_DAILY_RE.search(low)
+    daily = bool(dm)
+    if not wd and not daily:
+        return []
+    trig = dm.start() if (daily and dm) else low.find("кажд")
+    if trig < 0:
+        trig = 0
+    ref = ref_dt or util.now_minsk()
+    ref_day = ref.date() if hasattr(ref, "date") else datetime.fromisoformat(str(ref)[:10]).date()
+    cands = extract_datetimes(text, ref)
+    rngs = [c for c in cands if c.get("end_date") and c["end_date"] > c["date"]]
+    start = end = None
+    if rngs:
+        def _span(c):
+            try:
+                return (datetime.fromisoformat(c["end_date"]) - datetime.fromisoformat(c["date"])).days
+            except ValueError:
+                return 0
+        r = max(rngs, key=_span)
+        start, end = r["date"], r["end_date"]
+        if daily:
+            ov = _recur_start_override(low, trig, ref)
+            if ov and ov < start:
+                start = ov
+    else:
+        dates_only = sorted({c["date"] for c in cands if c.get("date")})
+        if not dates_only:
+            return []
+        end = dates_only[-1]
+        if daily:
+            start = min([ref_day.isoformat()] + [d for d in dates_only if d <= end])
+            ov = _recur_start_override(low, trig, ref)
+            if ov and ov <= end:
+                start = min(start, ov)
+        else:
+            start = ref_day.isoformat()
+            ov = _recur_start_override(low, trig, ref)
+            if ov and ov <= end:
+                start = min(start, ov)
+    # “откроется 15 декабря” / “открытие состоится 18 декабря” 这类开场日期不早于发帖日。
+    mo = re.search(r"(?:откро\w+|начн[её]т\w*|старту\w+|открытие\s+(?:состоится|пройд[её]т|запланирован\w*))"
+                   r"[^.]{0,50}?(\d{1,2})\s*(" + MONTH_RE + r")(?:\s+(\d{4}))?", low[:max(trig, 80)], re.UNICODE)
+    if mo:
+        _mon = month_num(mo.group(2))
+        _d = int(mo.group(1))
+        if _mon and 1 <= _d <= 31:
+            _y, _ = _infer_year(_mon, _d, ref, int(mo.group(3)) if mo.group(3) else None)
+            _od = _mk_date(_y, _mon, _d)
+            if _od and start and end and start < _od <= end:
+                start = _od
+    if not start or not end or start > end:
+        return []
+    try:
+        s = datetime.fromisoformat(start).date()
+        e = datetime.fromisoformat(end).date()
+    except ValueError:
+        return []
+    if (e - s).days > 62:
+        return []
+    days = set()
+    cur = s
+    while cur <= e:
+        if daily or (wd and cur.weekday() in wd):
+            days.add(cur.isoformat())
+        cur += timedelta(days=1)
+    if wd:
+        # 节假日/特别场次可能在非周末：把文本里明确出现的日期也纳入。
+        for c in cands:
+            if c.get("date") and start <= c["date"] <= end:
+                days.add(c["date"])
+    if not days:
+        return []
+    t = _recur_time(low, trig, time_val)
+    # P59：个别日常场地“в будни — с 17:00, в выходные … — с 12:00”，按星期取开始时间。
+    wk = re.search(r"в\s+будни[^.;]{0,25}?с\s*([01]?\d|2[0-3])[:.]([0-5]\d)", low)
+    we = re.search(r"в\s+выходн\w*[^.;]{0,60}?с\s*([01]?\d|2[0-3])[:.]([0-5]\d)", low)
+    out = []
+    for d in sorted(days):
+        td = t
+        if daily and wk and we:
+            try:
+                wd = datetime.fromisoformat(d).weekday()
+            except ValueError:
+                wd = 0
+            if wd < 5:
+                td = "%02d:%02d" % (int(wk.group(1)), int(wk.group(2)))
+            else:
+                td = "%02d:%02d" % (int(we.group(1)), int(we.group(2)))
+        out.append({"date": d, "end_date": None, "time": td, "all_day": not bool(td)})
+    return out
 
 
 def weekday_ru(date_str):

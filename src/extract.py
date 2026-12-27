@@ -1032,9 +1032,21 @@ def clean_address(addr):
 
 # ---------------------------------------------------------------- 归一化
 
-def _expand_occurrences(text, primary, time_val, ref_dt):
-    """优先用"场次列表"；若整条活动本身是 2–3 天连续区间，则按天展开。"""
+def _expand_occurrences(text, primary, time_val, ref_dt, category=None):
+    """优先用排期表；P59 起识别“ежедневно/каждую субботу…”类重复日程；否则展开 2–3 天短区间。"""
     occs = expand_short_ranges(dates.extract_schedule(text, ref_dt))
+    rec = dates.recurring_occurrences(text, ref_dt, primary, time_val, category=category)
+    if rec:
+        # 排期表里明确给某天多个时间时，仅覆盖该日的时间；其余沿用重复日程时间。
+        by = {}
+        for o in occs:
+            if o.get("date") and o.get("time"):
+                by.setdefault(o["date"], []).append(o["time"])
+        out = []
+        for o in rec:
+            t = min(by[o["date"]]) if by.get(o["date"]) else o.get("time")
+            out.append({"date": o["date"], "end_date": None, "time": t, "all_day": not bool(t)})
+        return out
     if not occs and primary and primary.get("end_date"):
         occs = expand_short_ranges([{
             "date": primary["date"],
@@ -1253,5 +1265,6 @@ def build_event(raw, source, ref_dt=None, *, skip_gate=False, category_hint=None
         "is_free": _free,
         "url": raw.get("url") or source.get("url"),
         "posted_at": raw.get("posted_at"),
-        "occurrences": _expand_occurrences(text, primary, time_val, ref_dt),
+        "occurrences": _expand_occurrences(text, primary, time_val, ref_dt,
+                                            category=cat_hint or cat),
     }

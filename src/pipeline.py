@@ -646,6 +646,14 @@ def merge_long_range_dupes(events):
                 out.append(x)
         return ",".join(out)
 
+    def _recur_base_ok(a, b):
+        # P59 按日回填的条目（url 带 #p59-YYYYMMDD）只能与同一原帖的活动合并；
+        # 不能因为“同城 + 标题关键词相近 + 一方缺场馆”被另一条长周期活动吸收。
+        ua, ub = (a.get("url") or ""), (b.get("url") or "")
+        if "#p59-" in ua or "#p59-" in ub:
+            return ua.split("#")[0].rstrip("/") == ub.split("#")[0].rstrip("/")
+        return True
+
     def _place_ok(a, b):
         # 城市必须一致；场馆/地址若双方都有值则必须一致（单边缺失放行）
         if (a.get("city") or "") != (b.get("city") or ""):
@@ -698,6 +706,8 @@ def merge_long_range_dupes(events):
                 continue
             if not _place_ok(g, e):
                 continue
+            if not _recur_base_ok(g, e):
+                continue
             if not _titles_similar(g.get("title"), e.get("title")):
                 continue
             found = g
@@ -725,6 +735,8 @@ def merge_long_range_dupes(events):
             if not (gs and gt and gs <= d <= gt):
                 continue
             if not _place_ok(g, e):
+                continue
+            if not _recur_base_ok(g, e):
                 continue
             if not _titles_similar(g.get("title"), e.get("title")):
                 continue

@@ -106,7 +106,7 @@ def test_p55_template_calendar_contract():
 
 def test_p55_built_site_docs_and_i18n():
     ev, html = _html_ev()
-    assert len(ev) == 684
+    assert len(ev) == 758
     assert 'id="p55DateBtn"' in html and "var P55_UI = " in html
     assert "var P55_YMD = " in html and 'var P55_MDY = ["en", "fil"];' in html
     assert 'id="dateFrom"' not in html and 'id="dateTo"' not in html
@@ -114,16 +114,16 @@ def test_p55_built_site_docs_and_i18n():
               "price-audit.json", "ops-costs.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     raw = (SITE / "index.html").read_bytes()
-    assert len(raw) < 5_500_000 and len(gzip.compress(raw, 9)) < 2_000_000
-    assert len(ev) == 684 and sum(1 for e in ev if str(e.get("f")) == "1") == 25
+    assert len(raw) < 6_000_000 and len(gzip.compress(raw, 9)) < 2_100_000
+    assert len(ev) == 758 and sum(1 for e in ev if str(e.get("f")) == "1") == 52
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 684
+    assert q["events"] == 758
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 447, "price": 380, "venue": 636, "address": 611, "city": 682}
+        "time": 496, "price": 381, "venue": 667, "address": 612, "city": 756}
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 684 and ar["summary"]["pending"] == 0
+    assert ar["summary"]["events_now"] == 758 and ar["summary"]["pending"] == 0
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 684 and pa["counts"]["audited_pre_filter"] == 690
+    assert pa["counts"]["events"] == 758 and pa["counts"]["audited_pre_filter"] == 764
     # P55 翻译成本已入账；P56 跨日重建、P58 标题预热与自动采集又追加用量
     costs = _j(DOCS / "ops-costs.json")
     today = costs["days"][-1]

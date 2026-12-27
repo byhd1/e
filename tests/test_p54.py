@@ -116,7 +116,7 @@ def test_p54_database_runs_and_manual_rejects():
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
     ev = con.execute("select count(*) from events").fetchone()[0]
-    assert ev >= 684, ev
+    assert ev >= 758, ev
     runs = [dict(r) for r in con.execute("select * from collector_runs order by run_id")]
     assert len(runs) >= 3
     # 首轮全量运行必须 38/38 源成功；之后定时运行允许个别慢源（mdrama-by）失败
@@ -145,7 +145,7 @@ def test_p54_database_runs_and_manual_rejects():
 
 def test_p54_built_site_docs_and_bypass_evidence():
     ev, html = _html_ev()
-    assert len(ev) == 684
+    assert len(ev) == 758
     ids = {e["id"] for e in ev}
     # P54 LLM 找回、但旧构建规则曾隐藏的活动；到 P56（12-27）仅 3 条仍在展期，其余已随 12-25/26 过期
     p54_still = ("9c327aef0e275c0424f0", "08a99c94391824813b9b", "d0d6bf29031d46e44ab8")
@@ -161,17 +161,17 @@ def test_p54_built_site_docs_and_bypass_evidence():
     for url in ("lida_vesti/20952", "lida_vesti/21010", "f9e505", "18f283", "5ed752"):
         assert not any(url in (e.get("u") or "") for e in ev), url
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 684
+    assert q["events"] == 758
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 447, "price": 380, "venue": 636, "address": 611, "city": 682}
+        "time": 496, "price": 381, "venue": 667, "address": 612, "city": 756}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     for n in ("index.html", "data.json", "events.csv", "quality.json", "audit-review.json",
               "price-audit.json", "ops-costs.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 684 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 758 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 684 and pa["counts"]["audited_pre_filter"] == 690
+    assert pa["counts"]["events"] == 758 and pa["counts"]["audited_pre_filter"] == 764
     # 构建日志/证据
     for n in ("p54_audit/run_full1.log", "p54_audit/gate_v1_survey.json", "p54_audit/llm_gate_proto.py",
               "p54_audit/tools/run_collect.py", "p53_audit/add_extras.py"):
@@ -184,7 +184,7 @@ def test_p54_built_site_docs_and_bypass_evidence():
     # 旧自动移除已过期活动回归防线：7 个教堂（12-25）已过期，斯大林官邸（展至 1 月）仍在
     assert "6b1cfd5f2ac35f69f352" not in ids
     assert "24927674506f4f3c865b" in ids
-    # 前端首屏逻辑仍对 682 去重后计数
+    # 前端首屏逻辑仍对 756 去重后计数
     assert "syncHeroStats" in html
     assert "采集器" in (ROOT / "src" / "pipeline.py").read_text(encoding="utf-8")
 
