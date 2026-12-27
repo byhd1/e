@@ -186,6 +186,7 @@ def improve_event_title(t, desc="", city=""):
     t = (t or "").strip()
     if not t:
         return t
+    _orig = t
     desc = desc or ""
     city = city or ""
     # 1) 末尾 emoji
@@ -293,6 +294,10 @@ def improve_event_title(t, desc="", city=""):
             _seg = _m.group(1).strip()
             if len(_seg) >= 25:
                 t = _seg
+    # P60：自动优化不能把正常的完整标题改成「18 декабря」这类纯日期短语。
+    # 18012「Светомузыкальная сказка в Парке Мира」的回填区间行曾命中此问题。
+    if extract._title_is_date_only(t) and not extract._title_is_date_only(_orig):
+        return _orig
     return t.strip()
 
 
@@ -676,7 +681,9 @@ def merge_long_range_dupes(events):
                 found[k] = e[k]
         # 若 e 信息更完整，采用其字段，但保留更简洁标题
         if _completeness(e) > _completeness(found):
-            for k in ("title", "venue", "address", "price", "description", "url",
+            # P60：长周期合并保留 found 的 URL（多为带 #1 的折叠区间行），
+            # 避免日期复核拿到另一方原始帖后又把并集区间缩短（如 21411 与 21746）。
+            for k in ("title", "venue", "address", "price", "description",
                       "category", "is_free", "source_name", "posted_at"):
                 if e.get(k) not in (None, ""):
                     found[k] = e[k]

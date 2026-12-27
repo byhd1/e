@@ -1,0 +1,83 @@
+{
+  "done": [
+    {
+      "base": "https://t.me/brest_gl/18012",
+      "title": "Светомузыкальная сказка в Парке Мира",
+      "date": "2026-12-18",
+      "end_date": "2027-01-20",
+      "time": null,
+      "deleted": 26,
+      "kept_after": [],
+      "id": "f75a33708495edf62c55",
+      "url": "https://t.me/brest_gl/18012#1"
+    },
+    {
+      "base": "https://t.me/minsk_gl/21411",
+      "title": "На стадионе Динамо с 22 декабря заработает бесплатный каток",
+      "date": "2026-12-22",
+      "end_date": "2027-01-07",
+      "time": null,
+      "deleted": 13,
+      "kept_after": [],
+      "id": "d22d3ba1e4e2ef270a9b",
+      "url": "https://t.me/minsk_gl/21411#1"
+    },
+    {
+      "base": "https://t.me/minsk_gl/21493",
+      "title": "Минчане смогут бесплатно покататься на коньках в центре города",
+      "date": "2026-12-19",
+      "end_date": "2027-01-17",
+      "time": null,
+      "deleted": 23,
+      "kept_after": [],
+      "id": "7f860453e3fb12d81b73",
+      "url": "https://t.me/minsk_gl/21493#1"
+    },
+    {
+      "base": "https://t.me/minsk_gl/21688",
+      "title": "Снежное шоу у Дворца спорта",
+      "date": "2026-12-26",
+      "end_date": "2027-01-07",
+      "time": "19:00",
+      "deleted": 13,
+      "kept_after": [],
+      "id": "72d20497f02a692e6253",
+      "url": "https://t.me/minsk_gl/21688#1"
+    },
+    {
+      "base": "https://t.me/minsk_gl/21807",
+      "title": "Праздничные мероприятия в Верхнем городе и Лошицком парке",
+      "date": "2026-12-25",
+      "end_date": "2027-01-04",
+      "time": "17:00",
+      "deleted": 9,
+      "kept_after": [
+        "2027-01-07"
+      ],
+      "id": "c2ac683728740b1005f1",
+      "url": "https://t.me/minsk_gl/21807#1"
+    },
+    {
+      "base": "https://t.me/minsk_gl/21839",
+      "title": "Новогоднее шоу «Волшебный граммофон» у ратуши",
+      "date": "2026-12-26",
+      "end_date": "2027-01-04",
+      "time": "17:30",
+      "deleted": 9,
+      "kept_after": [],
+      "id": "1c53e6732e4609cc517f",
+      "url": "https://t.me/minsk_gl/21839#1"
+    }
+  ],
+  "skipped": [
+    [
+      "https://t.me/gomel/18146",
+      "not collapsed"
+    ],
+    [
+      "https://t.me/mogilev/18328",
+      "not collapsed"
+    ]
+  ],
+  "total_events": 1864
+}

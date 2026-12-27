@@ -1,0 +1,286 @@
+=== test_price.py rc=0 (0.2s)
+价格测试通过：20 个用例
+
+=== test_p1.py rc=0 (0.1s)
+P1 静态/回归测试通过：9 组
+
+=== test_p1b.py rc=0 (0.1s)
+P1-B 静态/回归测试通过：11 组
+
+=== test_p2.py rc=0 (0.4s)
+P2 静态/回归测试通过：5 组
+
+=== test_p3.py rc=0 (0.4s)
+P3 静态/回归测试通过：3 组
+
+=== test_p5.py rc=0 (0.4s)
+P5 视觉静态/回归测试通过：4 组
+
+=== test_p6.py rc=0 (0.4s)
+P6 行程体验静态/回归测试通过：4 组
+
+=== test_p7.py rc=0 (0.3s)
+P7 日期精确性/行程迁移静态与单测通过：4 组
+
+=== test_p8.py rc=0 (0.5s)
+P8 晚间体验静态/回归测试通过：5 组
+
+=== test_p9.py rc=0 (0.7s)
+P9 PASS test_p9_dynamic_date_and_mobile_badge_markup
+P9 PASS test_p9_hero_map_structure
+P9 PASS test_p9_rollover_and_review_recovery
+P9 静态/回归测试通过：5/5 组
+
+=== test_p10.py rc=0 (0.6s)
+P10 PASS test_p10_conditional_free_rules
+P10 PASS test_p10_config_and_persistence_wiring
+P10 PASS test_p10_detail_price_parser
+P10 票价更正测试通过：4/4 组
+
+=== test_p11.py rc=0 (0.5s)
+P11 PASS test_p11_budget_and_p10_preserved
+P11 PASS test_p11_landmark_geometry_signatures
+P11 PASS test_p11_landmark_metadata
+P11 真实地标白模测试通过：3/3 组
+
+=== test_p12.py rc=0 (0.5s)
+P12 PASS test_p12_built_budget_and_p11_kept
+P12 PASS test_p12_owner_dashboard_private_gate
+P12 PASS test_p12_tracker_markup_and_privacy_guards
+P12 私密浏览统计测试通过：4/4 组
+
+=== test_p13.py rc=0 (0.2s)
+P13 PASS test_p13_geo_archive_and_dashboard
+P13 PASS test_p13_geo_daily_merge_retention
+P13 PASS test_p13_geo_markup_and_mapping
+P13 地区浏览统计测试通过：3/3 组
+
+=== test_p14.py rc=0 (0.1s)
+P14 PASS test_p14_ledger_and_dashboard
+P14 PASS test_p14_pricing_and_peak
+P14 PASS test_p14_update_accumulates_actual_usage_and_keeps_history
+P14 运营成本测试通过：3/3 组
+
+=== test_p15.py rc=0 (0.5s)
+P15 PASS test_p15_built_budget_ui_and_enrichment_applied
+P15 PASS test_p15_enrich_events_fixture
+P15 PASS test_p15_ticketpro_parser_and_matching
+P15 标准档（预算 + P0 补价）测试通过：4/4 组
+
+=== test_p16.py rc=0 (0.5s)
+P16 PASS test_p16_built_brest_and_overall_price_coverage
+P16 PASS test_p16_megavenue_fixture_enrichment
+P16 P0 第二批（布列斯特票价）测试通过：2/2 组
+
+=== test_p17.py rc=0 (0.6s)
+P17 PASS test_p17_built_quality_dashboard_and_llm_state
+P17 PASS test_p17_extraction_with_fake_api
+P17 PASS test_p17_llm_helpers_and_watch_patterns
+P17 标准档 P1（LLM 抽取 + 质量看板）测试通过：3/3 组
+
+=== test_p18.py rc=0 (0.0s)
+P18 PASS test_p18_mobile_css_wrap_and_small_extras
+P18 PASS test_p18_selector_order_default_and_translations
+P18 统计看板三语测试通过：2/2 组
+
+=== test_p19.py rc=0 (0.1s)
+P19 PASS test_p19_built_archive_and_dashboard
+P19 PASS test_p19_geo_split_merge_unit
+P19 PASS test_p19_tracker_and_source_keys
+P19 免费/收费地区细分测试通过：3/3 组
+
+=== test_p20.py rc=1 (0.3s)
+P20 FAIL test_p20_built_title_time_category_and_translations: 
+P20 PASS test_p20_title_rule_fix
+P20 标题修复测试通过：1/2 组
+
+=== test_p21.py rc=1 (0.1s)
+P21 FAIL test_p21_built_site_and_template: 
+P21 PASS test_p21_overrides_unit_and_db
+P21 展期/开放时间修正测试通过：1/2 组
+
+=== test_p22.py rc=1 (0.1s)
+P22 PASS test_p22_audit_ledger_and_budget
+P22 FAIL test_p22_overrides_and_built_site: 
+P22 全量审核+修正测试通过：1/2 组
+
+=== test_p23.py rc=1 (0.1s)
+P23 FAIL test_p23_f_type_and_buckets: 
+P23 免费/收费筛选可见性测试通过：0/1 组
+
+=== test_p24.py rc=1 (0.1s)
+P24 PASS test_p24_owner_panel
+P24 FAIL test_p24_review_data: 
+P24 人工审核区测试通过：1/2 组
+
+=== test_p25.py rc=0 (0.0s)
+P25 PASS test_p25_section_order
+P25 版块顺序测试通过：1/1 组
+
+=== test_p26.py rc=0 (0.1s)
+P26 PASS test_p26_dashboard_support
+P26 PASS test_p26_i18n_data
+P26 人工审核三语化测试通过：2/2 组
+
+=== test_p27.py rc=1 (0.1s)
+P27 FAIL test_p27_decisions_and_built_site: 
+P27 人工审核决定执行测试通过：0/1 组
+
+=== test_p28.py rc=0 (0.5s)
+P28 PASS test_site_ui_all_71_languages
+P28 PASS test_size_budget_and_docs_copy
+P28 PASS test_ui_language_list_and_search_meta
+P28 语言扩展测试通过：8/8 组
+
+=== test_p31.py rc=0 (0.0s)
+P31 PASS test_p31_daily_section_markup_and_kpi
+P31 PASS test_p31_daily_table_logic_and_csv
+P31 PASS test_p31_trilingual_i18n
+P31 每日浏览历史测试通过：5/5 组
+
+=== test_p32.py rc=0 (0.5s)
+P32 PASS test_p32_dark_text_contrast_pairs
+P32 PASS test_p32_meta_and_runtime_scheme
+P32 PASS test_p32_palette_and_component_coverage
+P32 自动深色模式测试通过：5/5 组
+
+=== test_p33.py rc=0 (0.1s)
+P33 PASS test_p33_page_open_counter_new_metric
+P33 PASS test_p33_regression_cores
+P33 PASS test_p33_tracker_helper_guards_and_retry
+P33 统计采集测试通过：6/6 组
+
+=== test_p35.py rc=0 (0.4s)
+P35 PASS test_p35_js_wiring_and_no_new_i18n_keys
+P35 PASS test_p35_size_budget_and_translations_unchanged
+P35 PASS test_p35_style_is_sticky_and_themed
+P35 体验优化测试通过：6/6 组
+
+=== test_p36.py rc=1 (0.3s)
+P36 PASS test_p36_cost_ledger_has_translation_usage
+P36 FAIL test_p36_docs_synced_and_template_contract: 
+P36 PASS test_p36_map_covers_all_languages_and_preserves_times
+P36 开放时间本地化测试通过：3/5 组
+
+=== test_p37.py rc=1 (0.3s)
+P37 PASS test_p37_embedded_in_template_and_site
+P37 PASS test_p37_translations_complete
+P37 PASS test_p37_ui_key_counts_unchanged
+P37 住宿地图选择测试通过：4/5 组
+
+=== test_p38.py rc=1 (0.2s)
+P38 FAIL test_p38_built_event_price_and_counts: 698
+P38 FAIL test_p38_docs_quality_review_sync: 698
+P38 PASS test_p38_i18n_table_and_override
+P38 条件票价/开幕日免费测试通过：2/4 组
+
+=== test_p39.py rc=1 (0.2s)
+P39 FAIL test_p39_built_site_sync: 
+P39 PASS test_p39_i18n_table
+P39 PASS test_p39_template_contract
+P39 花销记账测试通过：3/4 组
+
+=== test_p40.py rc=1 (0.2s)
+P40 PASS test_p40_i18n_table
+P40 PASS test_p40_template_contract
+P40 PASS test_p40_wiring_docs
+P40 工具入口测试通过：3/4 组
+
+=== test_p41.py rc=1 (0.2s)
+P41 PASS test_p41_template_contract
+P41 PASS test_p41_transport_rename
+P41 PASS test_p41_wiring_docs
+P41 切换按钮/交通分类测试通过：3/4 组
+
+=== test_p42.py rc=0 (0.5s)
+PASS test_p42_template_and_css_contract
+PASS test_p42_built_sync_and_existing_keys_only
+PASS test_p42_regression_contracts_updated
+P42 静态测试：3/3 通过
+
+=== test_p43.py rc=0 (0.5s)
+PASS test_p43_markup_and_links_contract
+PASS test_p43_built_sync_sizes_and_no_new_keys
+PASS test_p43_regression_contracts_and_docs
+P43 静态测试：4/4 通过
+
+=== test_p44.py rc=0 (0.5s)
+PASS test_p44_built_sync_sizes_i18n_and_manifest
+PASS test_p44_feature_contracts
+PASS test_p44_regression_contracts_and_docs
+P44 静态测试：4/4 通过
+
+=== test_p45.py rc=1 (0.2s)
+  File "E:\Deepseek工作区\belarus-events\tests\test_p45.py", line 67, in test_p45_current_selfcheck_only_974a45_is_conditional
+    assert len(ev) == 758, len(ev)
+           ^^^^^^^^^^^^^^
+AssertionError: 698
+
+=== test_p46.py rc=0 (0.5s)
+PASS test_p46_default_collapsed_and_toggle_js_contract
+PASS test_p46_built_sync_sizes_and_no_new_keys
+PASS test_p46_tests_docs_and_wiring
+P46 静态测试：4/4 通过
+
+=== test_p47.py rc=0 (0.5s)
+PASS test_p47_markup_and_js_default_collapsed
+PASS test_p47_built_sync_and_size
+PASS test_p47_updated_p46_contract_and_wiring
+P47 静态测试：3/3 通过
+
+=== test_p48.py rc=0 (0.1s)
+P48 tests OK (4/4)
+
+=== test_p49.py rc=1 (0.1s)
+P49 PASS test_p49_ci_bootstraps_site_from_docs_and_refresh_constant
+P49 FAIL test_p49_current_archive_has_final_values_and_old_days: 
+P49 PASS test_p49_owner_daily_history_keeps_legacy_uv_days
+P49 统计历史修复测试通过：3/4 组
+
+=== test_p52.py rc=1 (0.1s)
+P52 FAIL test_p52_docs_quality_audit_cost_sync: pageviews-history.json
+P52 PASS test_p52_extra_events_source_shape_and_regions
+P52 PASS test_p52_pipeline_override_and_readme_wiring
+P52 区域漏采补充测试通过：2/4 组
+
+=== test_p53.py rc=1 (0.4s)
+P53 PASS test_p53_extractor_fixes_positive_and_negative
+P53 PASS test_p53_pipeline_wiring_and_build_log
+P53 PASS test_p53_prewarm_artifacts_and_readme_mentions
+P53 圣诞活动补录测试通过：4/6 组
+
+=== test_p54.py rc=1 (0.4s)
+P54 PASS test_p54_extract_overrides_and_old_guards
+P54 PASS test_p54_gate_v1_survey_evidence
+P54 PASS test_p54_schema_and_gate_helpers
+P54 采集器重构测试：4/6 组
+
+=== test_p55.py rc=1 (0.2s)
+P55 FAIL test_p55_built_site_docs_and_i18n: AssertionError()
+P55 PASS test_p55_template_calendar_contract
+P55 PASS test_p55_ui_i18n_catalog_and_embed
+P55 日期范围测试：2/3 组
+
+=== test_p56.py rc=1 (0.1s)
+P56 FAIL test_p56_built_site_expiry_titles_and_no_dup: AssertionError(698)
+P56 PASS test_p56_extra_saturdays_and_source
+P56 FAIL test_p56_quality_audit_price_csv_and_ledger: AssertionError()
+P56 绿港活动测试：2/4 组
+
+=== test_p57.py rc=1 (0.2s)
+P57 FAIL test_p57_built_sync_and_data_unchanged: AssertionError(698)
+P57 PASS test_p57_readme_and_assets
+P57 PASS test_p57_template_contract
+P57 日期范围保留测试：2/3 组
+
+=== test_p58.py rc=1 (0.1s)
+P58 FAIL test_p58_built_site_titles_replacement_and_counts: AssertionError(698)
+P58 FAIL test_p58_docs_quality_audit_ledger_and_archives: AssertionError('pageviews-history.json')
+P58 PASS test_p58_extra_events_shape_and_schedule
+P58 布列斯特补录测试通过：1/4 组
+
+=== test_p59.py rc=1 (0.2s)
+  File "E:\Deepseek工作区\belarus-events\tests\test_p59.py", line 112, in test_db_backfilled_occurrences
+    assert set(["2026-12-26"] + ["2026-12-%02d" % d for d in range(27, 32)] +
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

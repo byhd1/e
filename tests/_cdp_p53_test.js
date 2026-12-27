@@ -46,7 +46,7 @@ async function closeModal() {
   await sleep(350);
 }
 
-// ---------- 1. 首页计数：P55 基准 raw 758 / DOM 756 / hero 756·756 ----------
+// ---------- 1. 首页计数：P55 基准 raw 698 / DOM 696 / hero 696·696 ----------
 await load("?lang=zh");
 const home = await c.ev(`(function(){
   var raw=JSON.parse(document.getElementById('events-data').textContent||'[]');
@@ -57,8 +57,8 @@ const home = await c.ev(`(function(){
     church:!!document.querySelector('#list .card[data-id="${CHURCH}"]'),
     stalin:!!document.querySelector('#list .card[data-id="${STALIN}"]')};
 })()`);
-check("P53 首页：raw 758 / hero 动态·756·38 / upcoming 与 DOM 一致",
-  home.raw === 758 && home.hero[1] === "756" && home.hero[2] === "38" && home.hero[0] === String(home.cards) && home.cards >= 660 && home.cards <= 756,
+check("P53 首页：raw 698 / hero 动态·696·38 / upcoming 与 DOM 一致",
+  home.raw === 698 && home.hero[1] === "696" && home.hero[2] === "38" && home.hero[0] === String(home.cards) && home.cards >= 660 && home.cards <= 696,
   JSON.stringify(home.hero));
 check("P53 首页：countLine 与动态 hero 一致；12-25 教堂已到期，斯大林防线仍在", home.count.includes(home.hero[0]) && home.firstHead.includes("个活动") && !home.church && home.stalin, JSON.stringify({ count: home.count, head: home.firstHead.slice(0, 50), church: home.church, stalin: home.stalin }));
 await c.shot(`${OUT}/p53_zh_home_1280.png`);
@@ -102,7 +102,7 @@ check("P53 de 弹窗：斯大林防线标题德语化，票价/时间/地址保�
 await load("?lang=zh", "light", [390, 844, true]);
 const mob = await c.ev(`(function(){return {iw:innerWidth,sw:document.documentElement.scrollWidth, cards:document.querySelectorAll('#list .card').length, hero:[].map.call(document.querySelectorAll('.hero-stats .stat b'),function(e){return e.textContent.trim();})};})()`);
 let ms = await search("Сталина");
-check("P53 390：upcoming=DOM、hero 756·38、无横向溢出；搜索「Сталина」命中官邸", mob.sw <= mob.iw + 1 && mob.hero[0] === String(mob.cards) && mob.hero[1] === "756" && mob.hero[2] === "38" && mob.cards >= 660 && mob.cards <= 756 && ms.n >= 1 && ms.titles.indexOf(stTitle) >= 0, JSON.stringify({ mob, n: ms.n }));
+check("P53 390：upcoming=DOM、hero 696·38、无横向溢出；搜索「Сталина」命中官邸", mob.sw <= mob.iw + 1 && mob.hero[0] === String(mob.cards) && mob.hero[1] === "696" && mob.hero[2] === "38" && mob.cards >= 660 && mob.cards <= 696 && ms.n >= 1 && ms.titles.indexOf(stTitle) >= 0, JSON.stringify({ mob, n: ms.n }));
 await c.shot(`${OUT}/p53_zh_390_search.png`);
 await load(`?lang=zh&event=${STALIN}&nostats=1`, "light", [390, 844, true]);
 const mm = await c.ev(`(function(){var o=document.getElementById('evOverlay'); return {open:!!(o&&!o.hidden), sw:document.documentElement.scrollWidth, iw:innerWidth, text:o?o.innerText:''};})()`);

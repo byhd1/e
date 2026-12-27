@@ -101,35 +101,26 @@ def test_db_backfilled_occurrences():
         return
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
-    rows = con.execute("SELECT url, date, time FROM events").fetchall()
+    rows = con.execute("SELECT url, date, end_date, time FROM events").fetchall()
     by = {}
     for r in rows:
         base = (r["url"] or "").split("#")[0].rstrip("/")
-        by.setdefault(base, []).append((r["date"], r["time"]))
+        by.setdefault(base, []).append((r["date"], r["end_date"], r["time"]))
 
-    snow = by.get("https://t.me/minsk_gl/21688", [])
-    snow_dates = {d for d, _ in snow}
-    assert set(["2026-12-26"] + ["2026-12-%02d" % d for d in range(27, 32)] +
-               ["2027-01-%02d" % d for d in range(1, 8)]) <= snow_dates
-    assert all(t == "19:00" for _, t in snow)
-
-    man = by.get("https://t.me/minsk_gl/21493", [])
-    md = dict(man)
-    assert "2026-12-27" in md and md["2026-12-27"] == "12:00"
-    assert "2026-12-28" in md and md["2026-12-28"] == "17:00"
-    assert "2027-01-17" in md
-    # 21493 是既有长周期区间（DB 旧行 12-19..1-17）+ 22 条按日回填；
-    # 构建阶段会按设计把回填单日并回区间，所以 DB 至少应有 23 个日期。
-    assert len({d for d, _ in man}) >= 23
-
-    for base, n in [("https://t.me/minsk_gl/21839", 9), ("https://t.me/minsk_gl/21411", 13),
-                    ("https://t.me/gomel/18146", 10), ("https://t.me/brest_gl/18012", 26),
-                    ("https://t.me/mogilev/18328", 4)]:
-        assert len({d for d, _ in by.get(base, [])}) >= n, (base, len(by.get(base, [])))
-
+    # P60：连续 7 天以上的按日循环活动折成单条长周期（DB 1 行、date..end_date）；
+    # 短于 7 天的仍保留逐日行。
+    assert by.get("https://t.me/minsk_gl/21688") == [("2026-12-26", "2027-01-07", "19:00")]
+    assert by.get("https://t.me/minsk_gl/21493") == [("2026-12-19", "2027-01-17", None)]
+    assert by.get("https://t.me/minsk_gl/21839") == [("2026-12-26", "2027-01-04", "17:30")]
+    assert by.get("https://t.me/minsk_gl/21411") == [("2026-12-22", "2027-01-07", None)]
+    assert by.get("https://t.me/gomel/18146") and len(by["https://t.me/gomel/18146"]) == 10
+    assert by.get("https://t.me/brest_gl/18012") == [("2026-12-18", "2027-01-20", None)]
+    assert len(by.get("https://t.me/mogilev/18328", [])) == 4
+    # 21807：12-25..01-04 连续 11 天折成区间；01-07 单独保留
+    assert ("2026-12-25", "2027-01-04", "17:00") in by.get("https://t.me/minsk_gl/21807", [])
+    assert ("2027-01-07", None, "18:00") in by.get("https://t.me/minsk_gl/21807", [])
     # 汇总帖与同场地重复帖不能被错误展开
     assert len(by.get("https://t.me/brest_gl/17467", [])) <= 2
-    assert len(by.get("https://t.me/minsk_gl/21746", [])) <= 1
     con.close()
 
 

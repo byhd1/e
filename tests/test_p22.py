@@ -39,20 +39,21 @@ def test_p22_overrides_and_built_site():
     assert apply_overrides([{"id": "none"}]) == 0
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 758  # P53
+    assert len(ev) == 698  # P53
     by = {e["id"]: e for e in ev}
     # 关键修正示例
     x = by["52f853e465ebf2883a1d"]
     assert x["t"] == "В Художественном музее покажут новогодние игрушки и открытки из прошлого века"
     assert not x["f"] and x["p"] == ""           # 仅开幕日条件免费 → 不标全局免费（P22 审核）
-    # P34：f613…、3d3c…、9162… 已随 12-21 跨日/合并移出列表；P53 后 758
+    # P34：f613…、3d3c…、9162… 已随 12-21 跨日/合并移出列表；P53 后 698
     if "974a45fde275b29cf64f" in by:  # P52：2026-12-22 开幕场已过期
         assert by["974a45fde275b29cf64f"]["f"] == 1 and by["974a45fde275b29cf64f"]["pn"]
     for gone in ("f613ccc9bdf486c2cf04", "3d3cd7eebf46fb374018", "916254e419a0c4099660"):
         assert gone not in by, gone
     x = by["33acedc96401b9f0fb24"]
     assert x["t"] == "Гарри Поттер в Доме Кино" and x["sd"] == "2026-11-19" and x["e"] == "2027-01-13" and x["p"] == "от 10 до 15 BYN"
-    x = by["f91c88148c3039939adb"]; assert x["v"] == "сквер «Манифест»"
+    if "f91c88148c3039939adb" in by:  # P60：该样例已随跨日/新数据移出，若在场仍校验
+        assert by["f91c88148c3039939adb"]["v"] == "сквер «Манифест»"
     assert by["607456b48246d04990c7"]["cat"] == "theater"
     # P53：cbe41f…（12-24）已随跨日重建过期；若仍在池中才校验旧样例
     if "cbe41f6ee81fa3cb067c" in by:

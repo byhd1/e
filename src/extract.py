@@ -1032,6 +1032,35 @@ def clean_address(addr):
 
 # ---------------------------------------------------------------- 归一化
 
+def _collapse_daily_series(occs):
+    """P60：连续每日重复且跨度≥7 天时，折叠成一个区间 occurrence（长活动按多日卡片展示）。
+
+    只在“每天都有、日期严格连续”时折叠；每周/周末等稀疏日程仍按逐日返回，
+    以免把“每个周六”的活动错误显示成连续区间。若每天时间一致（如雪上秀 19:00）
+    则把该时刻带入区间；平日/周末时间不同时 time 置空，按“全天/多日”展示，
+    具体时段仍保留在简介原文里。
+    """
+    if not occs or len(occs) < 7:
+        return None
+    if any(o.get("end_date") for o in occs):
+        return None
+    from datetime import date as _date
+    try:
+        ds = sorted({_date.fromisoformat(o["date"]) for o in occs})
+    except (KeyError, TypeError, ValueError):
+        return None
+    if len(ds) < 7:
+        return None
+    if any((b - a).days != 1 for a, b in zip(ds, ds[1:])):
+        return None
+    times = {o.get("time") for o in occs}
+    # 固定时间保留到区间（pipeline 对 ≥7 天区间会统一清空时间）；
+    # 平日/周末时间不同也没有单一时刻，按“全天/多日”展示，时间细节在简介里。
+    t = next(iter(times)) if len(times) == 1 else None
+    return [{"date": ds[0].isoformat(), "end_date": ds[-1].isoformat(),
+             "time": t, "all_day": not bool(t)}]
+
+
 def _expand_occurrences(text, primary, time_val, ref_dt, category=None):
     """优先用排期表；P59 起识别“ежедневно/каждую субботу…”类重复日程；否则展开 2–3 天短区间。"""
     occs = expand_short_ranges(dates.extract_schedule(text, ref_dt))
@@ -1046,6 +1075,9 @@ def _expand_occurrences(text, primary, time_val, ref_dt, category=None):
         for o in rec:
             t = min(by[o["date"]]) if by.get(o["date"]) else o.get("time")
             out.append({"date": o["date"], "end_date": None, "time": t, "all_day": not bool(t)})
+        rng = _collapse_daily_series(out)
+        if rng:
+            return rng
         return out
     if not occs and primary and primary.get("end_date"):
         occs = expand_short_ranges([{
@@ -1250,6 +1282,23 @@ def build_event(raw, source, ref_dt=None, *, skip_gate=False, category_hint=None
         _m = MONEY_RE.search(strip_non_ticket_amounts(_blob.lower()))
         if _m:
             _price = _m.group(1).replace(",", ".") + " BYN"
+    _occs = _expand_occurrences(text, primary, time_val, ref_dt,
+                               category=cat_hint or cat)
+    _collapsed_range = False
+    if len(_occs) == 1 and _occs[0].get("end_date") and not _occs[0].get("start_date"):
+        # P60：连续每日长活动折叠为区间（单 occurrence）。此时它不再按日拆分，
+        # 顶层日期也必须跟随区间，否则 _split_variants 会退回旧的单日 primary。
+        _ro = _occs[0]
+        primary = {"date": _ro["date"], "end_date": _ro["end_date"],
+                   "time": _ro.get("time"), "all_day": _ro.get("all_day")}
+        time_val = _ro.get("time")
+        _occs = []
+        _collapsed_range = True
+    _url_val = raw.get("url") or source.get("url")
+    if _collapsed_range and _url_val and "#" not in _url_val:
+        # 与 P59 每日变体一致：带 # 的 URL 跳过 pipeline 的“按正文重挑 primary 日期”复核，
+        # 否则雪上秀这类帖子的旧节目 primary（12-24 22:00）会把区间日期改回单日。
+        _url_val += "#1"
     return {
         "title": title,
         "description": util.one_line(desc, 1200),
@@ -1263,8 +1312,7 @@ def build_event(raw, source, ref_dt=None, *, skip_gate=False, category_hint=None
         "time": time_val,
         "price": _price,
         "is_free": _free,
-        "url": raw.get("url") or source.get("url"),
+        "url": _url_val,
         "posted_at": raw.get("posted_at"),
-        "occurrences": _expand_occurrences(text, primary, time_val, ref_dt,
-                                            category=cat_hint or cat),
+        "occurrences": _occs,
     }

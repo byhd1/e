@@ -85,7 +85,7 @@ def test_p17_built_quality_dashboard_and_llm_state():
     cov = q["coverage"]
     # P38：按当前活动池（687）取相对阈值，避免跨日自然到期后硬编码失效
     qev = q["events"]
-    assert cov["time"]["n"] >= int(qev * 0.65) and cov["time"]["target"] == 90.0  # P58: 496/758=65.4%
+    assert cov["time"]["n"] >= int(qev * 0.65) and cov["time"]["target"] == 90.0  # P58: 453/698=65.4%
     assert cov["price"]["n"] >= int(qev * 0.50) and cov["price"]["target"] == 85.0
     assert cov["venue"]["n"] >= int(qev * 0.80) and cov["address"]["n"] >= int(qev * 0.80)
     assert cov["venue"]["target"] == 97.0 and cov["address"]["target"] == 98.0
