@@ -2206,7 +2206,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
-<body data-gen="2026-12-27 01:49">
+<body data-gen="2026-12-27 02:49">
 
 <a class="skip-link" id="skipLink" href="#main" data-i18n="skipTo">Перейти к поиску и событиям</a>
 <noscript>
@@ -2257,7 +2257,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <h1 id="siteTitle">Календарь событий Беларуси</h1>
-      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-27 01:49 (время Минска, UTC+3)</p>
+      <p class="sub" id="subLine">Автоматическая сводка с сайтов площадок и публичных каналов Telegram · Обновлено 2026-12-27 02:49 (время Минска, UTC+3)</p>
       <p class="hero-quote" id="heroQuote">Внести радость в расписание — тоже важное дело.</p>
       <p class="quality-note" id="qualityNote" hidden></p>
       <div class="hero-stats">
@@ -4321,6 +4321,47 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
   var state = {q:"", date:"upcoming", cat:"all", city:"all", free:"all", src:"all", col:"all",
                tab:"events", icat:"all", icatCity:"all", from:"", to:"",
                ncity:"all", nfree:"all"};
+  // P57：手机端/桌面端返回或重载时，若浏览器把筛选 URL 还原成未筛选地址，
+  // 从本标签页会话里恢复已选日期范围（仅 reload / back_forward 时启用，
+  // 避免普通新导航到无参数首页时被旧筛选“粘住”）。
+  var P57_RANGE_KEY = "be_p57_range_v1";
+  function p57NavKind(){
+    try{
+      if(window.performance && performance.getEntriesByType){
+        var ne = performance.getEntriesByType("navigation");
+        if(ne && ne.length && ne[0].type) return ne[0].type;
+      }
+      if(window.performance && performance.navigation){
+        var nt = performance.navigation.type;
+        if(nt === 1) return "reload";
+        if(nt === 2) return "back_forward";
+      }
+    }catch(e){}
+    return "";
+  }
+  function p57ReadSavedRange(){
+    try{
+      var ss = window.sessionStorage;
+      var raw = ss && ss.getItem(P57_RANGE_KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      var ok = /^\d{4}-\d{2}-\d{2}$/;
+      if(!o || !ok.test(String(o.from || ""))) return null;
+      if(!o.ts || Date.now() - o.ts > 24 * 3600 * 1000) return null;
+      return {from: o.from, to: ok.test(String(o.to || "")) ? o.to : o.from};
+    }catch(e){ return null; }
+  }
+  function p57PersistRange(){
+    try{
+      var ss = window.sessionStorage;
+      if(!ss) return;
+      if(state.date === "range" && state.from){
+        ss.setItem(P57_RANGE_KEY, JSON.stringify({from: state.from, to: state.to || state.from, ts: Date.now()}));
+      } else if(ss.getItem(P57_RANGE_KEY)){
+        ss.removeItem(P57_RANGE_KEY);
+      }
+    }catch(e){}
+  }
   (function initFromURL(){
     try{
       var p = new URLSearchParams(window.location.search);
@@ -4342,6 +4383,13 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
       if(/^\d{4}-\d{2}-\d{2}$/.test(p.get("from") || "")) state.from = p.get("from");
       if(/^\d{4}-\d{2}-\d{2}$/.test(p.get("to") || "")) state.to = p.get("to");
       if((state.from || state.to) && !p.get("date")) state.date = "range";
+      if(!p.get("date") && !p.get("from") && !p.get("to")){
+        var _p57nk = p57NavKind();
+        if(_p57nk === "reload" || _p57nk === "back_forward"){
+          var _p57sr = p57ReadSavedRange();
+          if(_p57sr){ state.from = _p57sr.from; state.to = _p57sr.to; state.date = "range"; }
+        }
+      }
       if(window.location.hash === "#info") state.tab = "info";
       if(window.location.hash === "#new") state.tab = "new";
       if(window.location.hash === "#trip") state.tab = "trip";
@@ -4802,6 +4850,7 @@ body.p44-float-on .to-top{bottom:calc(112px + env(safe-area-inset-bottom))}
       // 保留：语言、搜索词、活动深链、标签与所有筛选；同时保留标签锚点兼容旧链接
       var hash = (state.tab === "info") ? "#info" : (state.tab === "new" ? "#new" : (state.tab === "trip" ? "#trip" : ""));
       var p = urlParamsForState(true);
+      p57PersistRange();
       history.replaceState(null, "", window.location.pathname + "?" + p.toString() + hash);
     }catch(e){}
   }

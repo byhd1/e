@@ -16,7 +16,7 @@ const RESTORED = [
   "e1a828d08da2fd002ee7", "80f4d84acb429c95dcf2", "745b61697464a1bdbf29",
   "9b079e3b26608094b06b", "d0d6bf29031d46e44ab8",
 ];
-const BOBR = "aa88d8bc4761ac72e9ae"; // P55 时仍可打开的最早 P54 放行活动（2026-12-26 17:30）
+const BOBR = "9c327aef0e275c0424f0"; // 当前仍可打开的 P54 放行活动（Bobruisk-Arena；d=2026-12-27 12:00）
 const EXPIRED = ["e5ce26b9b778c5ba8dc8", "da08cc432713e414bc4f", "2737551b230a166b8b2d", "2f0235cc5cfbacee2aba", "bccf67c85f270f3489ce", "e1a828d08da2fd002ee7", "80f4d84acb429c95dcf2", "745b61697464a1bdbf29"];
 const BAD = ["lida_vesti/20952", "lida_vesti/21010", "f9e505", "18f283", "5ed752", "brest_gl/18029"];
 const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -59,7 +59,7 @@ const home = await c.ev(`(function(){
     dom:document.getElementsByTagName('*').length};
 })()`);
 check("P54 首页：raw 671 / hero 700+·669·38 / 动态 upcoming 与 DOM 一致", home.raw === 671 && home.hero[1] === "669" && home.hero[2] === "38" && home.hero[0] === String(home.cards) && home.cards >= 650 && home.cards <= 669, JSON.stringify(home.hero));
-check("P54 首页：数据中保留 6 个放行 ID、8 个 12-25 到期不在数据；当前卡片 ⊆ 数据；无被拒/失败项", home.rawPresent.length === 6 && home.rawExpired.length === 0 && home.expMissing.length === 0 && home.bad.length === 0 && home.liveRestored.every((i) => home.rawPresent.includes(i)), JSON.stringify({ rawPresent: home.rawPresent.length, rawExpired: home.rawExpired.length, live: home.liveRestored.length, bad: home.bad }));
+check("P54 首页：数据中保留当前仍有效放行 ID（≥3，随日期递减；12-27 03:15 为 3）、8 个旧日到期项不在数据；当前卡片 ⊆ 数据；无被拒/失败项", home.rawPresent.length >= 3 && home.rawPresent.length <= 6 && home.expMissing.length === 0 && home.bad.length === 0 && home.liveRestored.every((i) => home.rawPresent.includes(i)), JSON.stringify({ rawPresent: home.rawPresent.length, rawExpired: home.rawExpired.length, live: home.liveRestored.length, bad: home.bad }));
 check("P54 首页：countLine 与 hero 当前数一致；首个日组有活动", home.count.includes(home.hero[0]) && home.firstHead.includes("个活动"), JSON.stringify({ count: home.count, head: home.firstHead.slice(0, 50) }));
 await c.shot(`${OUT}/p54_zh_home_1280.png`);
 
@@ -73,7 +73,7 @@ check("P54 人工拒绝 Lida 20952 «главной ёлки района» 搜�
 await load(`?lang=zh&event=${BOBR}&nostats=1`);
 const m = await c.ev(`(function(){var o=document.getElementById('evOverlay'); return {open:!!(o&&!o.hidden), title:(document.getElementById('evTitle')||{}).innerText||'', text:o?o.innerText:''};})()`);
 const tt = BY.get(BOBR).tl.zh;
-check("P54 LLM 放行活动弹窗：Бобруйск-Арена 新年滑冰（17:30 / 12月26日 / 标题 / 城市）", m.open && m.title === tt && m.text.includes("17:30") && m.text.includes("12月26日") && m.text.includes("Бобруйск"), JSON.stringify({ title: m.title, t: m.text.includes("17:30") }));
+check("P54 LLM 放行活动弹窗：Бобруйск-Арена 新年滑冰（12:00 / 12月27日 / 标题 / 城市）", m.open && m.title === tt && m.text.includes("12:00") && m.text.includes("12月27日") && m.text.includes("Бобруйск"), JSON.stringify({ title: m.title, t: m.text.includes("12:00"), day: m.text.includes("12月27日") }));
 await c.shot(`${OUT}/p54_zh_modal_restored_1280.png`);
 
 await load("?lang=zh", "light", [390, 844, true]);

@@ -1,0 +1,127 @@
+{
+  "when": "2026-12-27T00:14:44.717Z",
+  "total": 13,
+  "passed": 13,
+  "totalCards": 669,
+  "filtered": 169,
+  "results": [
+    {
+      "name": "P57 基线：无筛选时 0 个已保存范围",
+      "ok": true,
+      "info": {
+        "url": "?lang=zh",
+        "cards": 669,
+        "btn": "选择日期",
+        "cls": "p55-trigger",
+        "rv": "选择日期",
+        "saved": null,
+        "count": "共 669 个活动"
+      }
+    },
+    {
+      "name": "P57 基线：手机首屏活动正常加载",
+      "ok": true,
+      "info": {
+        "total": 669,
+        "count": "共 669 个活动"
+      }
+    },
+    {
+      "name": "P57 选定范围：按钮显示日期范围、卡片被筛选、已写入 sessionStorage",
+      "ok": true,
+      "info": {
+        "cards": 169,
+        "total": 669,
+        "btn": "2026年12月28日 – 2027年1月2日",
+        "rv": "2026年12月28日 – 2027年1月2日",
+        "saved": "{\"from\":\"2026-12-28\",\"to\":\"2027-01-02\",\"ts\":1798330466897}"
+      }
+    },
+    {
+      "name": "P57 手机端返回（URL 无日期参数 + reload）：范围恢复、卡片仍筛选、URL 回写、存储仍在",
+      "ok": true,
+      "info": {
+        "cards": 169,
+        "url": "?lang=zh&date=range&from=2026-12-28&to=2027-01-02",
+        "btn": "2026年12月28日 – 2027年1月2日",
+        "saved": "{\"from\":\"2026-12-28\",\"to\":\"2027-01-02\",\"ts\":1798330467804}"
+      }
+    },
+    {
+      "name": "P57 再次普通刷新：范围仍保留（不重复计数/不丢失）",
+      "ok": true,
+      "info": {
+        "cards": 169,
+        "saved": "{\"from\":\"2026-12-28\",\"to\":\"2027-01-02\",\"ts\":1798330470946}",
+        "url": "?lang=zh&date=range&from=2026-12-28&to=2027-01-02"
+      }
+    },
+    {
+      "name": "P57 普通新导航到无参数首页：不恢复旧范围且清掉会话存储",
+      "ok": true,
+      "info": {
+        "cards": 669,
+        "total": 669,
+        "saved": null,
+        "url": "?lang=zh"
+      }
+    },
+    {
+      "name": "P57 重新筛选后准备清除",
+      "ok": true,
+      "info": {
+        "cards": 169
+      }
+    },
+    {
+      "name": "P57 点清除：移除筛选并删掉会话存储",
+      "ok": true,
+      "info": {
+        "cards": 669,
+        "saved": null,
+        "url": "?lang=zh"
+      }
+    },
+    {
+      "name": "P57 清除后 reload：不恢复旧范围",
+      "ok": true,
+      "info": {
+        "cards": 669,
+        "saved": null,
+        "url": "?lang=zh"
+      }
+    },
+    {
+      "name": "P57 点今天快捷芯片：切换为今天并删掉范围存储",
+      "ok": true,
+      "info": {
+        "cards": 115,
+        "saved": null,
+        "url": "?lang=zh&date=today"
+      }
+    },
+    {
+      "name": "P57 今天芯片后 reload：不会恢复旧日期范围",
+      "ok": true,
+      "info": {
+        "cards": 669,
+        "total": 669,
+        "saved": null,
+        "url": "?lang=zh"
+      }
+    },
+    {
+      "name": "P57 桌面 1280：常规首页/范围按钮正常、无 JS 异常",
+      "ok": true,
+      "info": {
+        "cards": 669,
+        "btn": "选择日期"
+      }
+    },
+    {
+      "name": "P57 全程无 JS 运行时异常",
+      "ok": true,
+      "info": []
+    }
+  ]
+}
