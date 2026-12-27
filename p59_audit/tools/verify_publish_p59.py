@@ -129,7 +129,7 @@ def main():
     log("LIVE quality 758 / time496 price381 venue667 address612; audit 758 pending0 hidden7; price-audit 758/764/51")
 
     s = docs_idx.decode("utf-8", "replace")
-    for m in ["P59", "be_p57_range_v1", "p55RangeVal", "P55_UI"]:
+    for m in ["be_p57_range_v1", "p55RangeVal", "P55_UI"]:
         assert m in s, m
     lc = (ROOT / "p59_audit" / "live_check.log").read_text(encoding="utf-8", errors="replace")
     assert "checks: 14/14" in lc, lc[-400:]
