@@ -131,7 +131,8 @@ def main():
     s = docs_idx.decode("utf-8", "replace")
     for m in ["be_p57_range_v1", "p55RangeVal", "P55_UI"]:
         assert m in s, m
-    lc = (ROOT / "p59_audit" / "live_check.log").read_text(encoding="utf-8", errors="replace")
+    lc_raw = (ROOT / "p59_audit" / "live_check.log").read_bytes()
+    lc = lc_raw.decode("utf-16") if lc_raw[:2] in (b"\xff\xfe", b"\xfe\xff") else lc_raw.decode("utf-8", "replace")
     assert "checks: 14/14" in lc, lc[-400:]
     log("index markers OK; live_check 14/14 log present")
     log(f"VERIFIED {allrec['commit']}")
