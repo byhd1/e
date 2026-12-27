@@ -263,7 +263,7 @@
 - 构建：EV **758**、DOM/首屏 **756**、hero 756/756/38；free 52 / paid 584 / none 122；质量 时间 496(65.4%)、票价 381(50.3%)、场馆 667(88.0%)、地址 612(80.7%)、城市 756(99.7%)、来源 37/38；审核 758/pending0/resolved39；price-audit 758/764/candidates51/cache82；账本今日 ¥0.1878（409 次/140,379 tok）、累计 ¥12.1279；`site/index.html` **5,630,122 B** / gzip **1,935,218 B**（测试阈值 6 MB / 2.1 MB）；site 与 docs 全量字节一致。
 - 测试：`tests/test_p59.py` 8/8（日循环、周循环、周末/分时、结束星期、静态不扩、区间去重、源码接线、DB 回填）；`tests/test_classify.py` 全过（81 用例）；`tests/_cdp_p59_test.js` 14/14（雪上秀 12-27 卡片/弹窗 19:00、12 场全周期、迪纳摩 12 场、21493 长周期卡、12-27 深链、周末时刻、AR/EN/DE、390、深色、0 JS 错）；旧测试按 758/756 新基线修正（P3/P10/P11/P16/P17/P22/P23/P24/P26/P27/P36/P38/P45/P53/P54/P55/P56/P58 等）。
 - 全量 CDP **49 套**首轮 46 套通过，3 项环境性失败（P12/P18 Abacus 限速、P33 测试专用 Chrome 9333 未启动）恢复后复跑全部通过：P12 12/12、P18 13/13、P33 9/9（`p59_audit/rerun_p12.log`/`rerun_p18.log`/`rerun_p33.log`；总表 `p59_audit/cdp_final_summary.log`）。
-- 上线：代码/数据提交、docs 最终 main 与验证结果见 `p59_audit/publish_receipt*.json`、`p59_audit/verify_final.log`、`p59_audit/live_check.log`；回退点 P58 最终 main `356fb5c3…`；报告 [`p59_audit/P59报告.md`](p59_audit/P59报告.md)。
+- 上线：代码/数据提交 `ab9b2d1c…`（86 文件，25.2 MB），线上实检 **14/14**（`p59_audit/live_check.log`）；docs 最终 main 与验证批次见 `p59_audit/publish_receipt*.json`、`p59_audit/verify_final.log`；回退点 P58 最终 main `356fb5c3…`；报告 [`p59_audit/P59报告.md`](p59_audit/P59报告.md)。
 
 ### P58 布列斯特 12-27~30 新年活动补录（2026-12-27 14:40）
 
