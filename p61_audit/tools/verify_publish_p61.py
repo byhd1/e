@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """P61 上线终验：远端 main == 发布回执；关键文件 raw 与本地一致；线上数据/页面/报告快照正确。"""
 import json, os, sys, time, urllib.request
+from urllib.parse import quote
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LOG = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "p61_audit/verify_final.log")
@@ -43,7 +44,7 @@ def main():
         ("tests/test_p61.py", "tests/test_p61.py"), ("tests/_cdp_p61_test.js", "tests/_cdp_p61_test.js"),
     ]
     for dst, rel in checks:
-        raw = get(base + dst)
+        raw = get(base + quote(dst))
         loc = (ROOT / rel).read_bytes()
         assert raw == loc, f"raw mismatch {dst}: remote {len(raw)} local {len(loc)}"
     log(f"raw parity: {len(checks)}/{len(checks)} files identical to local")

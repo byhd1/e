@@ -263,7 +263,7 @@
 - 全量 run 40：38/38 源，fetched 3,513 / candidates 2,828 / LLM 2,818 条（292 calls、1,284,645 tok、¥3.1896）；accepted 60 帖、**new 118 / removed 7 / replaced 51**、fallback 155、info_new 1,430；删除 7 条均为广告/旧闻/非活动。DB **1,935 events / 未来 899**、infos 2,056、decisions 2,831；今日账本 **¥5.7578**（含 run41–43 补跑 ¥0.0063），累计 ¥18.086，日预算 57.6%。
 - 构建结果：`site/index.html` 5,514,718 B（gzip 1,882,319）；EV **722**、DOM 718、多日横幅 101；免费 34 / 收费 595 / 未标注 93；quality 476/386/697/619（time/price/venue/address）；audit-review 722、price-audit 722/728/candidates 53。
 - 测试：`tests/test_p61.py` 5/5；81 单测全过；`_cdp_p61_test.js` 11/11；51 套 CDP 均有通过记录（首轮 44 套通过，P22/P23/P27/P54/P58/P59/P60 适配过期/跨日变化后复跑全过）；`_run_unit_all`、`test_classify` 通过；详见 `p61_audit/P61报告.md`。
-- 上线记录与验证（04d6158c → P61）：见 `p61_audit/publish_receipt.json`、`p61_audit/verify_final.log`、`p61_audit/live_check.log`；回退 P60 最终提交 `04d6158c4ab5ff16fa356d915eb5c1c29abba607`，数据备份 `p61_audit/events_before_p61.db`。
+- 上线记录与验证（04d6158c → P61）：初始代码 `18ddecafc47f`；首次发布脚本模板漏掉 `src/collector/*` 与 `config`，已补交 **`0038cfedf76d`**（父 `9d9f3b86…`）并重新发 docs；完整链与最终提交见 `p61_audit/publish_receipt.json`、`publish_receipt_fix.json`、`verify_final.log`、`live_check.log`；回退 P60 最终提交 `04d6158c4ab5ff16fa356d915eb5c1c29abba607`，数据备份 `p61_audit/events_before_p61.db`。
 
 ### P60 长周期循环活动 → “持续多日的活动”区间卡（2026-12-27 19:38）
 

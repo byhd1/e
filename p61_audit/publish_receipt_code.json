@@ -403,5 +403,24 @@
     "published_at": "2026-12-28T11:40:13Z",
     "files": 389,
     "total_bytes": 36648828
+  },
+  "supplement": {
+    "published_at": "2026-12-28T11:54:24Z",
+    "commit": "0038cfedf76d304eaec340f392e16310f261467f",
+    "parent": "9d9f3b86bea404e716a1ae3ce5f7ac9105a53011",
+    "files": 10,
+    "paths": [
+      "config/config.json",
+      "src/build_site.py",
+      "src/geo_catalog.py",
+      "src/llm_extract.py",
+      "src/collector/__init__.py",
+      "src/collector/contracts.py",
+      "src/collector/core.py",
+      "src/collector/fetchers.py",
+      "src/collector/gate.py",
+      "src/collector/schema.py"
+    ],
+    "reason": "code commit 18ddeca omitted src/collector/* and config due publisher template; supplement"
   }
 }
