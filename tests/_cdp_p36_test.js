@@ -65,7 +65,7 @@ await c.ev("(function(){var c=document.querySelector('#list .card[data-id=\"" + 
 await sleep(500);
 await c.shot(`${OUT}/p36_zh_card_1280.png`);
 
-// ---------- 2. all current oh events (5 after P60 698 data / cross-day expiry), zh cards ----------
+// ---------- 2. all current oh events (4 after P61 722 data / cross-day expiry), zh cards ----------
 const ohEvents = EV.filter((e) => e.oh);
 let cardOk = 0, cardBad = [];
 for (const e of ohEvents) {
@@ -73,8 +73,8 @@ for (const e of ohEvents) {
   const t = norm(await c.ev(`(function(){var c=document.querySelector('#list .card[data-id="${cid}"]'); return c ? c.querySelector('.card-info').textContent : '';})()`));
   if (t.includes(e.ohi.zh)) cardOk++; else cardBad.push(e.id);
 }
-check("P36 zh：5 个有开放时间的活动卡片全部显示各自中文译文（P60 698 数据）", ohEvents.length === 5 && cardOk === 5, JSON.stringify({ cardOk, bad: cardBad }));
-check("P36 背景数据：5 个 oh 活动均含 76 语种 ohi", ohEvents.length === 5 && ohEvents.every((e) => Object.keys(e.ohi || {}).length === 76));
+check("P36 zh：4 个有开放时间的活动卡片全部显示各自中文译文（P61 722 数据）", ohEvents.length === 4 && cardOk === 4, JSON.stringify({ cardOk, bad: cardBad }));
+check("P36 背景数据：4 个 oh 活动均含 76 语种 ohi", ohEvents.length === 4 && ohEvents.every((e) => Object.keys(e.ohi || {}).length === 76));
 
 // ---------- 3. other languages (modal + card) ----------
 const expect = {
@@ -132,7 +132,7 @@ await closeModal();
 
 // ---------- 8. errors / baseline intact ----------
 const base = await c.ev("({langs:(window.__p1Test&&window.__p1Test.langs||[]).length,cards:document.querySelectorAll('#list .card').length})");
-check("P36 无 JS 运行时错误；76 语种 / 卡片为当前 upcoming 数（≥640）", c.errs.length === 0 && base.langs === 76 && base.cards >= 640 && base.cards <= 696, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
+check("P36 无 JS 运行时错误；76 语种 / 卡片为当前 upcoming 数（≥640）", c.errs.length === 0 && base.langs === 76 && base.cards >= 640 && base.cards <= 720, JSON.stringify({ errors: c.errs.slice(0, 3), base }));
 
 const passed = results.filter((r) => r.ok).length;
 fs.writeFileSync("p36_audit/cdp_p36_report.json", JSON.stringify({ at: new Date().toISOString(), passed, total: results.length, results, errors: c.errs.slice(0, 5) }, null, 2) + "\n");

@@ -31,7 +31,8 @@ await ev("try{localStorage.clear();}catch(e){}; true");
 await ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(500);
 const zh = await ev(`(function(){
   var cards=Array.from(document.querySelectorAll('#infoList .info-card'));
-  var first=cards.filter(function(c){return c.querySelector('.info-badge.ok');})[0]||cards[0], d=first.querySelector('.info-src'); d.open=true;
+  var oks=cards.filter(function(c){return c.querySelector('.info-badge.ok');});
+  var first=oks.filter(function(c){return c.textContent.indexOf('白俄罗斯')>=0;})[0]||oks[0]||cards[0], d=first.querySelector('.info-src'); d.open=true;
   var os=document.getElementById('officialSources'), sum=os.querySelector('summary');
   return {n:cards.length,countLine:document.getElementById('infoCountLine').textContent,
     ok:document.querySelectorAll('#infoList .info-badge.ok').length,
@@ -59,14 +60,14 @@ check("中文信息页 390 无横向溢出", zh.docW <= zh.innerW + 1 && osZh.do
 
 // ---------- 2) 俄语：复核徽标/字段本地化 ----------
 await go(390, 844, true, "?lang=ru"); await ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(400);
-const ru = await ev(`(function(){var cs=Array.from(document.querySelectorAll('#infoList .info-card')); var c=cs.filter(function(x){return x.querySelector('.info-badge.ok');})[0]||cs[0]; var d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); return {badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,warn:document.querySelectorAll('#infoList .info-badge.warn').length,n:cs.length};})()`);
+const ru = await ev(`(function(){var cs=Array.from(document.querySelectorAll('#infoList .info-card')); var oks=cs.filter(function(x){return x.querySelector('.info-badge.ok');}); var c=oks.filter(function(x){return x.textContent.indexOf('Беларусь')>=0;})[0]||oks[0]||cs[0]; var d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); return {badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,warn:document.querySelectorAll('#infoList .info-badge.warn').length,n:cs.length};})()`);
 check("俄语法规：已复核卡片显示 Проверено редакцией / Беларусь / 2026-12-18，无机器翻译徽标；允许 trusted 自动条目未核对", ru.n >= 28 && ru.warn <= 24 && ru.badges.includes("Проверено редакцией") && !ru.badges.some(x => x.includes("Машинный")) && ru.dd.includes("Беларусь") && ru.dd.includes("2026-12-18"), ru.badges.join(" | "));
 check("俄语官方门户标题本地化", ru.title === "Официальные порталы", ru.title);
 
 // ---------- 3) 阿拉伯语 RTL ----------
 await go(390, 844, true, "?lang=ar"); await ev("document.getElementById('tabInfoBtn').click(); true"); await sleep(400);
 await ev("document.querySelector('#officialSources > summary').click(); true"); await sleep(250);
-const ar = await ev(`(function(){var cs=Array.from(document.querySelectorAll('#infoList .info-card')); var c=cs.filter(function(x){return x.querySelector('.info-badge.ok');})[0]||cs[0]; var d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); var links=Array.from(os.querySelectorAll('.official-sources-grid a')); return {dir:document.documentElement.dir,badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,n:links.length,minH:Math.min.apply(null,links.map(function(a){return Math.round(a.getBoundingClientRect().height);})),docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
+const ar = await ev(`(function(){var cs=Array.from(document.querySelectorAll('#infoList .info-card')); var oks=cs.filter(function(x){return x.querySelector('.info-badge.ok');}); var c=oks.filter(function(x){return x.textContent.indexOf('بيلاروسيا')>=0;})[0]||oks[0]||cs[0]; var d=c.querySelector('.info-src'); d.open=true; var os=document.getElementById('officialSources'); var links=Array.from(os.querySelectorAll('.official-sources-grid a')); return {dir:document.documentElement.dir,badges:Array.from(c.querySelectorAll('.info-badge')).map(function(x){return x.textContent.trim();}),dd:Array.from(c.querySelectorAll('dd')).map(function(x){return x.textContent.trim();}),title:os.querySelector('[data-i18n=officialSourcesTitle]').textContent,n:links.length,minH:Math.min.apply(null,links.map(function(a){return Math.round(a.getBoundingClientRect().height);})),docW:document.documentElement.scrollWidth,innerW:innerWidth};})()`);
 check("阿拉伯语 RTL 法规：本地化复核徽标/范围/日期，无横向溢出", ar.dir === "rtl" && ar.n === 13 && ar.docW <= ar.innerW + 1 && ar.dd.includes("بيلاروسيا") && ar.dd.includes("2026-12-18") && ar.badges.some(x => x.includes("مراجعته تحريريًا")), JSON.stringify({dir: ar.dir, docW: ar.docW, innerW: ar.innerW, badges: ar.badges.slice(0, 3)}));
 check("阿拉伯语官方门户：标题/13 链接/44px", ar.title === "البوابات الرسمية" && ar.n === 13 && ar.minH >= 44, `n=${ar.n}, minH=${ar.minH}`);
 

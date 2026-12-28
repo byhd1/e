@@ -41,7 +41,7 @@ def test_p21_built_site_and_template():
         return
     h = p.read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 698  # P53
+    assert len(ev) == 722  # P53
     x = next(e for e in ev if e["id"] == EID)
     assert x["sd"] == "2026-12-17" and x["d"] == "2027-01-31" and x["e"] == "2027-01-31", (x["sd"], x["d"], x["e"])
     assert x["f"] == 1 and x["cat"] == "exhibition" and x["p"] == ""
@@ -51,7 +51,9 @@ def test_p21_built_site_and_template():
     assert "Вт–Пт 12:00–19:00" in x["oh"] and "Пн — выходной" in x["oh"]
     assert x.get("tm") == "12:00"  # 原时间字段保留，仅展示层改用 oh
     # 其它活动不受影响
-    assert next(e for e in ev if e["id"] == "52f853e465ebf2883a1d")["t"].startswith("В Художественном музее")
+    _ref = next((e for e in ev if e["id"] == "52f853e465ebf2883a1d"), None)
+    if _ref is not None:
+        assert _ref["t"].startswith("В Художественном музее")
     tpl = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
     for m in ["function eventHours", "e.ohi", "ohTxt", "eventHours(e)", "oh + \" · \"", "oh ? \" · \""]:
         assert m in tpl, m

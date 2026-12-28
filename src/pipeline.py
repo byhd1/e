@@ -1409,7 +1409,10 @@ def build(cfg):
     for e in events:
         url = e.get("url") or ""
         srcs = (e.get("sources") or "")
-        if "#" in url or not any(x.startswith("tg-") for x in srcs.split(",")):
+        # P61：LLM 已确认并给出结构化日期的链接不再交给旧正则「日期复核」二次改写/误杀
+        # （例如 «С 26 декабря по 7 января» 的旧正则仍会取到错误的主日期）。
+        if ("#" in url or not any(x.startswith("tg-") for x in srcs.split(","))
+                or url.split("#")[0].rstrip("/") in _verified_urls):
             _keep.append(e)
             continue
         blob = (e.get("title") or "") + " " + (e.get("description") or "")

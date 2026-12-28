@@ -1,0 +1,5 @@
+test_price.py rc 0 | 价格测试通过：20 个用例
+test_schedule.py rc 0 | 排期测试通过：7 个场次
+test_dates.py rc 0 |   '20 декабря' -> [{'date': '2026-12-20', 'end_date': None, 'time': None, 'all_day': True}] /   '2 января' -> [{'date': '2027-01-02', 'end_date': None, 'time': None, 'all_day': True}] /   '15 ноября' -> [{'date': '2026-11-15', 'end_date': None, 'time': None, 'all_day': True}]
+test_classify.py rc 1 | P13 PASS test_p13_geo_daily_merge_retention / P13 FAIL test_p13_geo_markup_and_mapping: 未映射的当前城市: ['Красный Берег'] / P13 地区浏览统计测试通过：2/3 组
+

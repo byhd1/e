@@ -1,0 +1,91 @@
+== test_p22 rc=0 0.1s
+P22 PASS test_p22_audit_ledger_and_budget
+P22 PASS test_p22_overrides_and_built_site
+P22 全量审核+修正测试通过：2/2 组
+
+== test_p23 rc=0 0.1s
+P23 PASS test_p23_f_type_and_buckets
+P23 免费/收费筛选可见性测试通过：1/1 组
+
+== test_p27 rc=0 0.1s
+P27 PASS test_p27_decisions_and_built_site
+P27 人工审核决定执行测试通过：1/1 组
+
+== test_p36 rc=0 0.4s
+P36 PASS test_p36_cost_ledger_has_translation_usage
+P36 PASS test_p36_docs_synced_and_template_contract
+P36 PASS test_p36_map_covers_all_languages_and_preserves_times
+P36 开放时间本地化测试通过：5/5 组
+
+== test_p37 rc=1 0.3s
+P37 PASS test_p37_embedded_in_template_and_site
+P37 PASS test_p37_translations_complete
+P37 PASS test_p37_ui_key_counts_unchanged
+P37 住宿地图选择测试通过：4/5 组
+
+== test_p38 rc=0 0.3s
+P38 PASS test_p38_built_event_price_and_counts
+P38 PASS test_p38_docs_quality_review_sync
+P38 PASS test_p38_i18n_table_and_override
+P38 条件票价/开幕日免费测试通过：4/4 组
+
+== test_p45 rc=0 0.5s
+PASS test_p45_detector_two_condition_types_and_negatives
+PASS test_p45_current_selfcheck_only_974a45_is_conditional
+PASS test_p45_audit_ledger_cache_and_usage
+PASS test_p45_future_collection_wiring_and_auto_notes
+
+== test_p52 rc=1 0.2s
+P52 PASS test_p52_docs_quality_audit_cost_sync
+P52 PASS test_p52_extra_events_source_shape_and_regions
+P52 PASS test_p52_pipeline_override_and_readme_wiring
+P52 区域漏采补充测试通过：3/4 组
+
+== test_p53 rc=1 0.5s
+P53 PASS test_p53_extractor_fixes_positive_and_negative
+P53 PASS test_p53_pipeline_wiring_and_build_log
+P53 PASS test_p53_prewarm_artifacts_and_readme_mentions
+P53 圣诞活动补录测试通过：5/6 组
+
+== test_p54 rc=1 0.8s
+P54 FAIL test_p54_database_runs_and_manual_rejects: AssertionError('https://t.me/lida_vesti/20952')
+P54 PASS test_p54_extract_overrides_and_old_guards
+P54 PASS test_p54_gate_v1_survey_evidence
+P54 PASS test_p54_schema_and_gate_helpers
+
+== test_p55 rc=0 0.5s
+P55 PASS test_p55_built_site_docs_and_i18n
+P55 PASS test_p55_template_calendar_contract
+P55 PASS test_p55_ui_i18n_catalog_and_embed
+
+== test_p56 rc=0 0.3s
+P56 PASS test_p56_build_artifacts_and_readme_mentions
+P56 PASS test_p56_built_site_expiry_titles_and_no_dup
+P56 PASS test_p56_extra_saturdays_and_source
+P56 PASS test_p56_quality_audit_price_csv_and_ledger
+
+== test_p58 rc=0 0.3s
+P58 PASS test_p58_built_site_titles_replacement_and_counts
+P58 PASS test_p58_docs_quality_audit_ledger_and_archives
+P58 PASS test_p58_extra_events_shape_and_schedule
+P58 布列斯特补录测试通过：4/4 组
+
+== test_p59 rc=0 0.1s
+PASS test_extract_datetimes_keeps_range_when_start_date_repeated
+PASS test_src_wiring
+PASS test_db_backfilled_occurrences
+P59 重复日程测试：8/8 通过
+
+== test_p60 rc=1 0.2s
+PASS test_collapse_daily_series_contract
+PASS test_build_event_synthetic_snow_show_is_range
+FAIL test_site_ranges_and_counts: 
+Traceback (most recent call last):
+  File "E:\Deepseek工作区\belarus-events\tests\test_p60.py", line 164, in <module>
+    main()
+  File "E:\Deepseek工作区\belarus-events\tests\test_p60.py", line 154, in main
+    fn()
+  File "E:\Deepseek工作区\belarus-events\tests\test_p60.py", line 82, in test_site_ranges_and_counts
+    assert len(by["https://t.me/gomel/18146"]) == 4
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

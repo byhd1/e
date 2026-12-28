@@ -1,0 +1,116 @@
+{
+ "minsk_gl/21736": {
+  "id": "minsk_gl/21736",
+  "is_event": false,
+  "events": [],
+  "info_title": "Вакансии LC Waikiki",
+  "info_category": "other",
+  "confidence": 0.95,
+  "reason": "Реклама вакансий, не событие афиши"
+ },
+ "minsk_gl/21737": {
+  "id": "minsk_gl/21737",
+  "is_event": false,
+  "events": [],
+  "info_title": "Экспериментальные авиарейсы Минск — Ижевск",
+  "info_category": "transport",
+  "confidence": 0.9,
+  "reason": "Информация о рейсах/транспорте, не событие афиши"
+ },
+ "minsk_gl/21738": {
+  "id": "minsk_gl/21738",
+  "is_event": false,
+  "events": [],
+  "info_title": "Кража экшн-камеры в Минске",
+  "info_category": "other",
+  "confidence": 0.95,
+  "reason": "Криминальная новость"
+ },
+ "minsk_gl/21739": {
+  "id": "minsk_gl/21739",
+  "is_event": false,
+  "events": [],
+  "info_title": "Суд над мошенниками, продававшими крахмал под видом лекарств",
+  "info_category": "law",
+  "confidence": 0.95,
+  "reason": "Криминальная новость/суд"
+ },
+ "minsk_gl/21740": {
+  "id": "minsk_gl/21740",
+  "is_event": false,
+  "events": [],
+  "info_title": "Советский витраж в центре технического творчества",
+  "info_category": "other",
+  "confidence": 0.7,
+  "reason": "Новость о сохранившемся витраже, без анонса события с датой/временем"
+ },
+ "minsk_gl/21742": {
+  "id": "minsk_gl/21742",
+  "is_event": false,
+  "events": [],
+  "info_title": "Температурный рекорд в Минске",
+  "info_category": "weather",
+  "confidence": 0.95,
+  "reason": "Погодная новость"
+ },
+ "minsk_gl/21743": {
+  "id": "minsk_gl/21743",
+  "is_event": false,
+  "events": [],
+  "info_title": "Презентация продуктов «Северсталь Сеть»",
+  "info_category": "other",
+  "confidence": 0.9,
+  "reason": "Коммерческая реклама компании, не событие афиши"
+ },
+ "minsk_gl/21744": {
+  "id": "minsk_gl/21744",
+  "is_event": false,
+  "events": [],
+  "info_title": "Бюджет Минска на 2027 год",
+  "info_category": "other",
+  "confidence": 0.9,
+  "reason": "Новость о бюджете, не событие"
+ },
+ "minsk_gl/21746": {
+  "id": "minsk_gl/21746",
+  "is_event": true,
+  "events": [
+   {
+    "title": "Бесплатный каток на стадионе Динамо",
+    "category": "sport",
+    "dates": null,
+    "start_date": "2026-12-22",
+    "end_date": null,
+    "weekdays": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "time": "12:00–22:00",
+    "city": "Минск",
+    "venue": "Стадион Динамо",
+    "address": "",
+    "is_free": true,
+    "price": "",
+    "confidence": 0.9
+   }
+  ],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.9,
+  "reason": "Анонс бесплатного катка с ежедневным расписанием; сокращённые дни 25 и 31 декабря, 1 и 7 января"
+ },
+ "minsk_gl/21747": {
+  "id": "minsk_gl/21747",
+  "is_event": false,
+  "events": [],
+  "info_title": "Акция мастерской «Петрович» — нож в подарок",
+  "info_category": "other",
+  "confidence": 0.95,
+  "reason": "Реклама/розыгрыш товара, не событие афиши"
+ }
+}

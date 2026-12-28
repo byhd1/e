@@ -255,6 +255,16 @@
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
 
+### P61 采集器全面重写（LLM 结构化抽取 + 多活动/循环/法规）（2026-12-28）
+
+- 用户 m23185：“将采集器全部重写，要求将采集器做到完美”。旧采集器是正则初筛 + 正则抽标题/类别/日期 + 一帖只能一条活动；反复出现漏场次/漏文章/错分类。
+- 新采集器 `src/collector/`：`contracts.py`（严格 JSON 合同 + 日期/循环校验与补全 + 循环合并）、`gate.py`（`p61-extract-v2` 提示词：是否活动/法规/一文多活动 + 每活动完整字段；按内容哈希缓存；预算闸门；失败拆批重试）、`core.py`（逐帖事务：LLM → 校验 → 多活动增改、同 URL 安全替换/删除、逐帖审计、人工保护原生条目）、`schema.py`（`collector_runs` / `collector_run_items` / `collector_decisions.result_json`）、`fetchers.py`（TG/官网抓取）。旧 `extract.py` 仅作 LLM 失败时兜底（155 帖），并保留全部既有 P59/P60 循环日期逻辑。
+- 关键改进：一次 LLM 同时出标题/类别/多活动/日期/时间/地点/价格；**一文多活动**可分别发布；LLM 判非活动才删旧自动事件，人工保护/P52/P53 永不删；调度（daily/weekly/weekends/range/weekday_time/weekend_time/single）由确定性规则展开（≤62 天）；每日循环 ≥7 天仍折为单条区间卡。
+- 全量 run 40：38/38 源，fetched 3,513 / candidates 2,828 / LLM 2,818 条（292 calls、1,284,645 tok、¥3.1896）；accepted 60 帖、**new 118 / removed 7 / replaced 51**、fallback 155、info_new 1,430；删除 7 条均为广告/旧闻/非活动。DB **1,935 events / 未来 899**、infos 2,056、decisions 2,831；今日账本 **¥5.7578**（含 run41–43 补跑 ¥0.0063），累计 ¥18.086，日预算 57.6%。
+- 构建结果：`site/index.html` 5,514,718 B（gzip 1,882,319）；EV **722**、DOM 718、多日横幅 101；免费 34 / 收费 595 / 未标注 93；quality 476/386/697/619（time/price/venue/address）；audit-review 722、price-audit 722/728/candidates 53。
+- 测试：`tests/test_p61.py` 5/5；81 单测全过；`_cdp_p61_test.js` 11/11；51 套 CDP 均有通过记录（首轮 44 套通过，P22/P23/P27/P54/P58/P59/P60 适配过期/跨日变化后复跑全过）；`_run_unit_all`、`test_classify` 通过；详见 `p61_audit/P61报告.md`。
+- 上线记录与验证（04d6158c → P61）：见 `p61_audit/publish_receipt.json`、`p61_audit/verify_final.log`、`p61_audit/live_check.log`；回退 P60 最终提交 `04d6158c4ab5ff16fa356d915eb5c1c29abba607`，数据备份 `p61_audit/events_before_p61.db`。
+
 ### P60 长周期循环活动 → “持续多日的活动”区间卡（2026-12-27 19:38）
 
 - 用户 m22329 截图：`体育宫雪上秀` 每天重复一张单日卡（12-28、12-29…）；希望持续时间较长的活动像“持续进行的多日活动”横幅那样展示。

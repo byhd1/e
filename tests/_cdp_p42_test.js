@@ -21,7 +21,7 @@ const fails = [];
 const check = (name, ok, extra = "") => { if (ok) { pass++; console.log("PASS", name, extra); } else { fail++; fails.push(name); console.log("FAIL", name, extra); } };
 const c = await connect();
 // P55：用固定时钟（明斯克 10:00）消除“临近午夜当日单日活动全结束后 P42 横幅按规则消失”的时点抖动。
-const P42_FROZEN = Date.parse("2026-12-27T07:00:00Z"); // 明斯克 10:00：city=Гомель 今日 4 多日 + 3 单日 live，满足 ≤4 自动展开
+const P42_FROZEN = Date.parse("2026-12-28T07:00:00Z"); // 明斯克 10:00：对齐 P61 2026-12-28 数据，今日多日 + live 同时存在
 const p42Inj = await c.send("Page.addScriptToEvaluateOnNewDocument", { source: "(() => { const R=Date; const F=" + P42_FROZEN + "; class D extends R { constructor(...a){ if(a.length===0) super(F); else super(...a); } static now(){ return F; } } window.Date = D; })();" });
 process.on("exit", () => { try { c.ws.send(JSON.stringify({ id: 999999, method: "Page.removeScriptToEvaluateOnNewDocument", params: { identifier: p42Inj.result.identifier } })); } catch (e) {} });
 const errs0 = c.errs.length;

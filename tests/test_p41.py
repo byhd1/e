@@ -130,7 +130,7 @@ def test_p41_built_site_sync():
         assert needle in h, needle
     em = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
     ev = json.loads(em.group(1))
-    assert len(ev) == 698, len(ev)
+    assert len(ev) == 722, len(ev)
     # 体积仍守 4.5MB / 1.5MB 观察上限
     data = (SITE / "index.html").read_bytes()
     assert 4_200_000 < len(data) < 6_000_000, len(data)

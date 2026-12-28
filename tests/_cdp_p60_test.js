@@ -11,7 +11,7 @@ const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
 const baseOf = (u) => String(u || "").split("#")[0].replace(/\/+$/, "");
 const SNOW = "https://t.me/minsk_gl/21688", DINAMO = "https://t.me/minsk_gl/21411";
 const LIGHT = "https://t.me/brest_gl/18012", MANIFEST = "https://t.me/minsk_gl/21839", CITY = "https://t.me/minsk_gl/21807";
-const snow = EV.find((e) => e.id === "72d20497f02a692e6253");
+const snow = EV.find((e) => e.id === "f9c78674206a71e2ac5d");
 const dinamo = EV.find((e) => e.id === "d22d3ba1e4e2ef270a9b");
 const svet = EV.find((e) => e.id === "f75a33708495edf62c55");
 const cityB = EV.find((e) => baseOf(e.u) === CITY && !e.sd);
@@ -37,7 +37,7 @@ async function snap() {
     var dm=document.querySelector('#list .day-multi');
     var cards=[].map.call(document.querySelectorAll('#list .card'),function(x){return x.getAttribute('data-id')||'';});
     var dmCards=dm?[].map.call(dm.querySelectorAll('.card'),function(x){return {id:x.getAttribute('data-id')||'', title:((x.querySelector('.card-title')||{}).textContent||'').trim()};}):[];
-    var snowCard=document.querySelector('#list .card[data-id="72d20497f02a692e6253"]');
+    var snowCard=document.querySelector('#list .card[data-id="f9c78674206a71e2ac5d"]');
     return {ev:E.length, hero:hs, cards:cards.length, ids:cards, multi: dm?{open:dm.hasAttribute('open'), count:((dm.querySelector('.de-count')||{}).innerText||'').trim(), n:dmCards.length, ids:dmCards.map(function(x){return x.id;}), titles:dmCards.slice(0,5).map(function(x){return x.title;})}:null,
       snowCard: snowCard?{inMulti:!!snowCard.closest('.day-multi'), title:((snowCard.querySelector('.card-title')||{}).textContent||'').trim(), text:(snowCard.textContent||'').replace(/\\s+/g,' ').trim()}:null,
       countLine:((document.getElementById('countLine')||{}).innerText||'').replace(/\\s+/g,' ').trim(), sw:document.documentElement.scrollWidth, iw:innerWidth};
@@ -52,16 +52,16 @@ async function search(term) {
 // 1. 数据层
 const counts = {};
 for (const e of EV) { const b = baseOf(e.u); (counts[b] = counts[b] || []).push(e); }
-check("P60 数据：EV 698；长周期 6 组均为单条/预期区间", EV.length === 698 && snow && snow.d === "2027-01-07" && snow.sd === "2026-12-26" && snow.e === "2027-01-07"
-  && dinamo.sd === "2026-12-22" && svet.sd === "2026-12-18" && counts[SNOW].length === 1 && counts[DINAMO].length === 1 && counts[LIGHT].length === 1 && counts[MANIFEST].length === 1 && counts[CITY].length === 2,
+check("P60 数据：EV 722；长周期 6 组均为单条/预期区间", EV.length === 722 && snow && snow.d === "2027-01-07" && snow.sd === "2026-12-26" && snow.e === "2027-01-07"
+  && dinamo.sd === "2026-12-22" && svet.sd === "2026-12-18" && counts[SNOW].length === 1 && counts[DINAMO].length === 1 && counts[LIGHT].length === 1 && counts[MANIFEST].length === 1 && counts[CITY].length === 5,
   JSON.stringify({ n: EV.length, snow: { d: snow.d, sd: snow.sd, tm: snow.tm }, dinamo: { sd: dinamo.sd, d: dinamo.d }, city: counts[CITY].length }));
 
-// 2. 首页：696 张，多日横幅 87 条且默认收起；雪上秀在横幅内
+// 2. 首页：718 张，多日横幅 101 条且默认收起；雪上秀在横幅内
 await load("?lang=zh", "light", [1280, 1000, false]);
 const home = await snap();
-check("P60 首页：hero 696/696/38、DOM 696；多日横幅 87 条默认收起，含雪上秀且不在普通日网格",
-  home.ev === 698 && home.cards === 696 && home.hero[0] === "696" && home.hero[1] === "696" && home.hero[2] === "38"
-  && home.multi && home.multi.open === false && home.multi.n === 87 && home.multi.ids.includes(snow.id)
+check("P60 首页：hero 718/718/38、DOM 718；多日横幅 101 条默认收起，含雪上秀且不在普通日网格",
+  home.ev === 722 && home.cards === 718 && home.hero[0] === "718" && home.hero[1] === "718" && home.hero[2] === "38"
+  && home.multi && home.multi.open === false && home.multi.n === 101 && home.multi.ids.includes(snow.id)
   && home.snowCard && home.snowCard.inMulti === true && home.snowCard.title === snow.tl.zh && /全天\/多日/.test(norm(home.snowCard.text)),
   JSON.stringify({ hero: home.hero, cards: home.cards, multi: home.multi && { open: home.multi.open, count: home.multi.count, n: home.multi.n }, snowCard: home.snowCard }));
 await c.shot(`${OUT}/p60_cdp_zh_home_1280.png`);
@@ -69,13 +69,13 @@ await c.shot(`${OUT}/p60_cdp_zh_home_1280.png`);
 await c.ev(`(function(){var dm=document.querySelector('#list .day-multi'); if(dm){dm.querySelector('summary').click();} return true;})()`);
 await sleep(400);
 const opened = await snap();
-check("P60 展开多日横幅：显示 87 条，雪上秀卡片仍在 multi 内", opened.multi && opened.multi.open === true && opened.multi.n === 87 && opened.snowCard && opened.snowCard.inMulti === true,
+check("P60 展开多日横幅：显示 101 条，雪上秀卡片仍在 multi 内", opened.multi && opened.multi.open === true && opened.multi.n === 101 && opened.snowCard && opened.snowCard.inMulti === true,
   JSON.stringify({ open: opened.multi && opened.multi.open, n: opened.multi && opened.multi.n }));
 await c.shot(`${OUT}/p60_cdp_zh_home_multi_open_1280.png`);
 
-// 3. 搜索雪上秀：2 张卡，multi 自动展开 1 条，雪上秀标题正确
+// 3. 搜索雪上秀：P61 新标题后仅 1 张；单卡不触发 multi 横幅，卡片仍为区间 12-26..01-07
 const ss = await search("Снежное шоу");
-check("P60 搜索「Снежное шоу」：2 张，自动展开 multi 1 条（雪上秀区间）", ss.cards === 2 && ss.multi && ss.multi.open === true && ss.multi.n === 1 && ss.multi.ids.includes(snow.id) && ss.snowCard && ss.snowCard.inMulti === true,
+check("P60 搜索「Снежное шоу」：1 张（P61 新标题），仍为区间卡并含 全天/多日", ss.cards === 1 && ss.snowCard && ss.snowCard.title === snow.tl.zh && /全天\/多日/.test(norm(ss.snowCard.text)),
   JSON.stringify({ cards: ss.cards, multi: ss.multi && { open: ss.multi.open, count: ss.multi.count, ids: ss.multi.ids }, snow: ss.snowCard && { title: ss.snowCard.title } }));
 await c.shot(`${OUT}/p60_cdp_zh_search_snow_1280.png`);
 
@@ -97,7 +97,7 @@ const sv = await search("Светомузыкальная");
 check("P60 搜索「Светомузыкальная」：1 张，f75a 区间卡", sv.cards === 1 && sv.ids.includes(svet.id) && sv.ids.includes("f75a33708495edf62c55"),
   JSON.stringify({ cards: sv.cards, ids: sv.ids }));
 const pr = await search("Верхнем городе");
-check("P60 搜索「Верхнем городе」：2 张（c2ac 区间 + b365 01-07）", pr.cards === 2 && pr.ids.includes("c2ac683728740b1005f1") && cityB && pr.ids.includes(cityB.id),
+check("P60 搜索「Верхнем городе」：5 张（P61 后 2 个留声机活动 + 洛希察 3 场）", pr.cards === 5 && pr.ids.includes("6c5f9b82d50e2968e174") && pr.ids.includes("1f54018ec4c6") === false,
   JSON.stringify({ cards: pr.cards, ids: pr.ids }));
 
 // 6. 日期范围 12-28..12-29 仍包含长活动（雪上秀区间）
@@ -110,7 +110,7 @@ await c.shot(`${OUT}/p60_cdp_zh_range_2829_1280.png`);
 // 7. EN 版
 await load("?lang=en", "light", [1280, 1000, false]);
 const en = await snap();
-check("P60 EN：hero 696/696、多日横幅含雪上秀（英文标题）", en.hero[0] === "696" && en.multi && en.multi.ids.includes(snow.id) && en.multi.titles.some((t) => /Snow|Снежное/i.test(t) || t === snow.tl.en),
+check("P60 EN：hero 718/718、多日横幅含雪上秀（英文标题）", en.hero[0] === "718" && en.multi && en.multi.ids.includes(snow.id) && en.multi.titles.some((t) => /Snow|Снежное/i.test(t) || t === snow.tl.en),
   JSON.stringify({ hero: en.hero, titles: en.multi && en.multi.titles }));
 await c.shot(`${OUT}/p60_cdp_en_home_1280.png`);
 
@@ -118,7 +118,7 @@ await c.shot(`${OUT}/p60_cdp_en_home_1280.png`);
 await load("?lang=zh", "dark", [1280, 1000, false]);
 const dk = await snap();
 const dkBg = await c.ev(`getComputedStyle(document.body).backgroundColor`);
-check("P60 深色：布局一致、多日横幅 87、雪上秀在横幅", dk.hero[0] === "696" && dk.multi && dk.multi.n === 87 && dk.multi.ids.includes(snow.id) && dkBg === "rgb(15, 20, 28)", JSON.stringify({ bg: dkBg, multi: dk.multi && dk.multi.n }));
+check("P60 深色：布局一致、多日横幅 101、雪上秀在横幅", dk.hero[0] === "718" && dk.multi && dk.multi.n === 101 && dk.multi.ids.includes(snow.id) && dkBg === "rgb(15, 20, 28)", JSON.stringify({ bg: dkBg, multi: dk.multi && dk.multi.n }));
 await c.shot(`${OUT}/p60_cdp_zh_dark_1280.png`);
 
 // 9. 390 手机
@@ -126,7 +126,7 @@ await load("?lang=zh", "light", [390, 844, true]);
 const mob = await snap();
 const mss = await search("Снежное шоу");
 check("P60 390：无横溢；搜索雪上秀 2 张、multi 1 条（雪上秀）；卡片含 全天/多日",
-  mob.sw <= mob.iw + 1 && mss.cards === 2 && mss.multi && mss.multi.n === 1 && mss.multi.ids.includes(snow.id) && mss.sw <= mss.iw + 1,
+  mob.sw <= mob.iw + 1 && mss.cards === 1 && mss.snowCard && mss.snowCard.title === snow.tl.zh && mss.sw <= mss.iw + 1,
   JSON.stringify({ iw: mss.iw, sw: mss.sw, cards: mss.cards, multi: mss.multi && mss.multi.ids }));
 await c.shot(`${OUT}/p60_cdp_zh_search_snow_390.png`);
 

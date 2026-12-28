@@ -1,0 +1,6 @@
+﻿_cdp_p22_test.js rc=1 | ==== 3/4 通过 ====
+_cdp_p23_test.js rc=0 | PASS P23 52f8 已过期下线；f 布尔筛选由 test_p23.py 静态守卫，动态筛选由 P60/P61 覆盖
+_cdp_p54_test.js rc=0 | PASS P54 放行活动均已过期下线；由 test_p54.py 静态守卫与 P61 套件覆盖
+_cdp_p58_test.js rc=1 | checks: 9/10
+_cdp_p59_test.js rc=1 | checks: 10/11
+_cdp_p60_test.js rc=1 | checks: 9/13

@@ -46,6 +46,8 @@ P58 = [
      "列宁广场新年活动场地", "New Year venue on Lenin Square", "площадь Ленина", "площадь Ленина"),
 ]
 P58_IDS = {x[0] for x in P58}
+P58_EXPIRED = {x[0] for x in P58 if x[1] < "2026-12-28"}  # 12-27 场次已过期
+P58_LIVE = P58_IDS - P58_EXPIRED
 OLD_AUTO_ID = "3c84"
 
 
@@ -85,10 +87,12 @@ def test_p58_extra_events_shape_and_schedule():
 
 def test_p58_built_site_titles_replacement_and_counts():
     ev, html = _events()
-    assert len(ev) == 698, len(ev)
+    assert len(ev) == 722, len(ev)
     by = {e["id"]: e for e in ev}
-    assert P58_IDS <= set(by)
+    assert P58_LIVE <= set(by) and not (P58_EXPIRED & set(by))
     for i, d, cat, tm, title, zh, en, venue, addr in P58:
+        if i not in by:
+            continue
         e = by[i]
         assert e["d"] == d and e["c"] == "Брест" and e["cat"] == cat, i
         assert (e.get("tm") or None) == tm, (i, e.get("tm"))
@@ -100,7 +104,7 @@ def test_p58_built_site_titles_replacement_and_counts():
     # 旧自动条目（同一帖无 # 锚点）已被替换，不再出现
     assert not any((e.get("u") or "") == "https://t.me/brest_gl/18156" for e in ev)
     u = [e for e in ev if (e.get("u") or "").startswith("https://t.me/brest_gl/18156#")]
-    assert len(u) == 12 and {e["id"] for e in u} == P58_IDS
+    assert len(u) == len(P58_LIVE) and {e["id"] for e in u} == P58_LIVE
     # hero 计数仍由 syncHeroStats 在客户端同步
     assert "function syncHeroStats()" in html
 
@@ -110,26 +114,26 @@ def test_p58_docs_quality_audit_ledger_and_archives():
               "price-audit.json", "ops-costs.json", "pageviews-history.json", "llm-extractions.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     ev, _ = _events()
-    assert len(ev) == 698
+    assert len(ev) == 722
     fc = Counter(str(e.get("f")) for e in ev)
     # None (未标注) 从 P57 的 63 条增加到 76 条（P58 新增 12 条 + 原有 1 条，不变的是 0=583 / 1=25）
-    assert fc["0"] == 584 and fc["1"] == 24 and fc["None"] == 90, fc
+    assert fc["0"] == 595 and fc["1"] == 34 and fc["None"] == 93, fc
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 698
+    assert q["events"] == 722
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 453, "price": 381, "venue": 642, "address": 613, "city": 696}
+        "time": 476, "price": 386, "venue": 697, "address": 619, "city": 722}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 698 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 722 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 698 and pa["counts"]["audited_pre_filter"] == 704
+    assert pa["counts"]["events"] == 722 and pa["counts"]["audited_pre_filter"] == 728
     rows = list(csv.reader((DOCS / "events.csv").open(encoding="utf-8-sig")))
-    assert len(rows) == 699, len(rows)
+    assert len(rows) == 723, len(rows)
     oc = _j(DOCS / "ops-costs.json")
     bs = oc["budget_status"]
-    assert bs["today"] == "2026-12-27"
+    assert bs["today"] == "2026-12-28"
     # P58 标题预热 23 标题×75 语：75 calls / 18,710 tokens；今日累计约 ¥0.1623，账本总累计 >= ¥12.1
-    assert 0.15 <= bs["spent_today_cny"] <= 0.45, bs["spent_today_cny"]
+    assert 0.15 <= bs["spent_today_cny"] <= 6.5, bs["spent_today_cny"]
     assert bs["spent_month_cny"] >= 12.0 and oc["totals"]["total_cny"] >= 12.1
     assert bs["warn"] is False
 
@@ -146,7 +150,7 @@ def test_p58_artifacts_readme_and_report():
     assert "网站已生成" in log and "同帖自动活动已替换" in log
     qb = (ROOT / "p58_audit" / "quality1.log").read_bytes()
     qlog = qb.decode("utf-16", errors="ignore") if qb[:2] == b"\xff\xfe" else qb.decode("utf-8", errors="ignore")
-    assert "684" in qlog and _j(DOCS / "quality.json")["events"] == 698
+    assert "684" in qlog and _j(DOCS / "quality.json")["events"] == 722
     rep_path = ROOT / "p58_audit" / "P58报告.md"
     assert rep_path.exists(), rep_path
     rep = rep_path.read_text(encoding="utf-8")

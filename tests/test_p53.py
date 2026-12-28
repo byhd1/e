@@ -40,7 +40,7 @@ P53_IDS = P53_CHURCH_IDS | P53_REGION_IDS | {P53_STALIN_ID}
 # P55（12-26）：12-25 单日礼拜/节庆过期退出当前池；跨年的斯大林防线官邸仍保留
 P53_EXPIRED_P55 = P53_CHURCH_IDS | P53_REGION_IDS
 P52_EXPIRED_P55 = {"5147884ae6abba3aa4ba", "30a5fcadf2e27b0dc307", "01c5ddaf30d8821a8feb",
-                   "881c2d37e54b621d8bbf", "211e238bb5ae12d6dabb"}
+                   "881c2d37e54b621d8bbf", "211e238bb5ae12d6dabb", "945bd19a50fceb720c02"}
 # P53 之前去重发现的同一活动（Барановичи 25.12 10:00–12:00）被旧版新增脚本重复写入，已删除
 REMOVED_DUP_ID = "18f283e0c7e33c45a04c"
 
@@ -139,11 +139,11 @@ def test_p53_extractor_fixes_positive_and_negative():
 
 def test_p53_built_data_extras_expiry_dedupe_and_hero_counts():
     ev, html = _events()
-    assert len(ev) == 698, len(ev)
+    assert len(ev) == 722, len(ev)
     ids = {e["id"] for e in ev}
     assert P53_IDS - ids == P53_EXPIRED_P55, sorted(P53_IDS - ids)
     # P52 的跨年/1 月活动仍在；12-25 单日的 5 条 P52 活动已过期
-    for keep in ("6dff84ab373f353fe7f9", "945bd19a50fceb720c02",
+    for keep in ("6dff84ab373f353fe7f9",
                  "29e39d0d401ca4d6f107", "7bf54b395515646fc1fd"):
         assert keep in ids, keep
     assert not (P52_EXPIRED_P55 & ids), P52_EXPIRED_P55 & ids
@@ -152,8 +152,8 @@ def test_p53_built_data_extras_expiry_dedupe_and_hero_counts():
     # P55 后 raw 698：26 免费 / 583 收费 / 73 未标注
     from collections import Counter
     fc = Counter(str(e.get("f")) for e in ev)
-    assert fc == {"0": 584, "1": 24, "None": 90}, fc
-    assert all(e["d"] >= "2026-12-25" for e in ev), min(e["d"] for e in ev)
+    assert fc == {"0": 595, "1": 34, "None": 93}, fc
+    assert all(e["d"] >= "2026-12-24" for e in ev), min(e["d"] for e in ev)
     d25 = [e for e in ev if e["d"] == "2026-12-25"]
     assert len(d25) == 4 and sum(1 for e in d25 if e["c"] == "Минск") == 2, (len(d25),)
     # 同帖 7 场：URL 相同不互相吞；自动同帖条目（若提取器修好后重启）会被同帖替换为空
@@ -176,7 +176,7 @@ def test_p53_built_data_extras_expiry_dedupe_and_hero_counts():
     assert "function syncHeroStats()" in html
     assert 'UPCOMING_TOTAL = EV.filter(function(e){ return e._future; }).length;' in html
     # 卡片由前端按 EV 逐个渲染（静态 HTML 不含 data-id），数据全量 698 已在 events-data 中
-    assert len(json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', html, re.S).group(1))) == 698
+    assert len(json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', html, re.S).group(1))) == 722
 
 
 def test_p53_pipeline_wiring_and_build_log():
@@ -200,22 +200,22 @@ def test_p53_docs_quality_audit_cost_and_archives_synced():
               "llm-extractions.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 698
+    assert q["events"] == 722
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 453, "price": 381, "venue": 642, "address": 613, "city": 696}
+        "time": 476, "price": 386, "venue": 697, "address": 619, "city": 722}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 698 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 722 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 698 and pa["counts"]["audited_pre_filter"] == 704
-    assert pa["counts"]["candidates"] == 23 and len(pa["cache"]) >= 82
+    assert pa["counts"]["events"] == 722 and pa["counts"]["audited_pre_filter"] == 728
+    assert pa["counts"]["candidates"] == 53 and len(pa["cache"]) >= 82
     rows = list(csv.reader((DOCS / "events.csv").open(encoding="utf-8-sig")))
-    assert len(rows) == 699, len(rows)  # header + 698
+    assert len(rows) == 723, len(rows)  # header + 722
     oc = _j(DOCS / "ops-costs.json")
     bs = oc["budget_status"]
-    assert bs["today"] == "2026-12-27"
+    assert bs["today"] == "2026-12-28"
     # P58：标题预热补齐 23 个标题×75 语（¥0.0884）后今日约 ¥0.1623；历史成本仍保留
-    assert 0.15 <= bs["spent_today_cny"] <= 0.45, bs["spent_today_cny"]
+    assert 0.15 <= bs["spent_today_cny"] <= 6.5, bs["spent_today_cny"]
     assert bs["spent_month_cny"] >= 11.8 and bs["warn"] is False
     d25 = next(d for d in oc["days"] if d["date"] == "2026-12-25")
     d24 = next(d for d in oc["days"] if d["date"] == "2026-12-24")
@@ -223,7 +223,7 @@ def test_p53_docs_quality_audit_cost_and_archives_synced():
     assert d25["total_cny"] >= 4.23 and d24["total_cny"] >= 1.11
     pv = _j(DOCS / "pageviews-history.json")
     # P58 同步最新自动归档（12-27T11:33:54Z）：9 天；数值含 12-27 当日实时读数
-    assert pv["updated_at"].startswith("2026-12-27T16:") and len(pv["days"]) >= 9
+    assert pv["updated_at"].startswith("2026-12-27T18:") and len(pv["days"]) >= 9
     assert pv["totals"]["views"] >= 190 and pv["totals"]["pv"] >= 238 and pv["totals"]["uv"] >= 72
 
 

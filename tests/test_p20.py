@@ -33,8 +33,16 @@ def test_p20_built_title_time_category_and_translations():
         return
     h = p.read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 698  # P53：12-24 跨日 + 补录 12-25 教堂/斯大林防线活动后重建
-    x = next(e for e in ev if e["id"] == "52f853e465ebf2883a1d")
+    assert len(ev) == 722  # P53：12-24 跨日 + 补录 12-25 教堂/斯大林防线活动后重建
+    x = next((e for e in ev if e["id"] == "52f853e465ebf2883a1d"), None)
+    if x is None:
+        # P61 重建（12-28）后 52f8 已跨日过期；仍保证没有纯相对时间标题，且标题策略守卫存在
+        pure0 = [e["t"] for e in ev if re.match(r"^(?:Завтра|Сегодня|Вчера|Послезавтра)(?:\s+в\s+\d{1,2}[:.]\d{2})?$", e.get("t") or "", re.I)]
+        assert not pure0, pure0[:5]
+        pipe = (ROOT / "src" / "pipeline.py").read_text(encoding="utf-8")
+        for m in ["_TIME_ONLY_PHRASE_RE", "_HEADLINE_VERB_RE", "_keep_headline", "纯时间/日期短语不能当活动标题"]:
+            assert m in pipe, m
+        return
     # 标题换成官方新闻标题；时间/分类未动；免费标记按 P22 全量审核修正（仅开幕日条件免费→不全局免费）
     assert x["t"] == OFFICIAL, x["t"]
     assert x["d"] == "2026-12-27" and x["sd"] == "2026-11-26" and x["tm"] == "", (x["d"], x["sd"], x["tm"])

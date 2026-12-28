@@ -1,0 +1,24 @@
+selected [('minsk_gl/21788', '2026-12-24T17:28:11+03:00'), ('minsk_gl/21792', '2026-12-24T20:05:11+03:00'), ('minsk_gl/21804', '2026-12-25T13:16:04+03:00'), ('minsk_gl/21807', '2026-12-25T16:33:06+03:00'), ('minsk_gl/21832', '2026-12-26T14:07:41+03:00'), ('minsk_gl/21839', '2026-12-26T18:59:27+03:00')]
+    P61 gate: 4 条候选 → 1 批（模型 deepseek-chat，并发 3，prompt p61-extract-v1）…
+stats= {"candidates": 6, "cache_hits": 0, "manual_protected": 2, "manual_rejected": 0, "llm_items": 4, "fallback": 0, "invalid_llm": 2, "deferred": 0, "pending_total": 4, "llm_calls": 1, "prompt_tokens": 2337, "completion_tokens": 810, "total_tokens": 3147, "cost_cny": 0.006, "accepted": 2, "events_accepted": 4, "rejected": 2, "protected": 2, "model": "deepseek-chat", "prompt_version": "p61-extract-v1"}
+
+=== minsk_gl/21788 is_event= False reason= manual_extra
+
+=== minsk_gl/21792 is_event= False reason= manual_extra
+
+=== minsk_gl/21804 is_event= True reason= Анонс резиденции Деда Мороза с периодом работы до 3 января.
+  - Резиденция Деда Мороза на «Линии Сталина | kids | time  | city Минск | free None | conf 0.85
+    occ: [('2026-12-26', '2027-01-03', None)]
+
+=== minsk_gl/21807 is_event= True reason= Три бесплатных праздничных события с расписанием.
+  - Ремесленные мастерские в Верхнем городе | masterclass | time 17:00–20:00 | city Минск | free 1 | conf 0.9
+    occ: [('2026-12-25', '2027-01-04', None)]
+  - Шоу «Волшебный граммофон» в Верхнем городе | show | time 17:30, 20:00 | city Минск | free 1 | conf 0.9
+    occ: [('2026-12-25', '2027-01-04', None)]
+  - Колядки в Лошицком парке | festival | time 18:00–19:30 | city Минск | free 1 | conf 0.9
+    occ: [('2026-12-25', None, '18:00–19:30'), ('2026-12-26', None, '18:00–19:30'), ('2026-12-27', None, '18:00–19:30'), ('2027-01-01', None, '18:00–19:30'), ('2027-01-02', None, '18:00–19:30'), ('2027-01-03', None, '18:00–19:30'), ('2027-01-07', None, '18:00–19:30')]
+
+=== minsk_gl/21832 is_event= False reason= Упоминается действующая до 31 января выставка со свободным входом. | schedule_invalid
+
+=== minsk_gl/21839 is_event= False reason= Бесплатное шоу с расписанием до 4 января. | schedule_invalid
+

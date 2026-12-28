@@ -56,7 +56,7 @@ def test_build_event_synthetic_snow_show_is_range():
 
 def test_site_ranges_and_counts():
     ev = _site_data()
-    assert len(ev) == 698, len(ev)
+    assert len(ev) == 722, len(ev)
     by = {}
     for e in ev:
         by.setdefault(_base(e.get("u")), []).append(e)
@@ -74,18 +74,21 @@ def test_site_ranges_and_counts():
         assert len(rows) == 1, (base, len(rows))
         e = rows[0]
         assert (e.get("sd"), e.get("d"), e.get("e"), e.get("tm") or "") == (first, last, last, tm), (base, e.get("sd"), e.get("d"), e.get("e"), e.get("tm"))
-    # 21807 还有 1 月 7 日单日
-    remain = [e for e in by["https://t.me/minsk_gl/21807"] if not e.get("sd")]
-    assert len(remain) == 1 and remain[0]["d"] == "2027-01-07" and remain[0]["tm"] == "18:00"
-    # 稀疏/短周期仍逐日：Гомель 10 场、Могилёв 4 场
-    assert len(by["https://t.me/gomel/18146"]) == 10
-    assert len(by["https://t.me/mogilev/18328"]) == 4
+    # 21807：P61 归一为 12-25..01-04 区间 + 01-01/02/03/07 四个单日
+    remain = sorted(e["d"] for e in by["https://t.me/minsk_gl/21807"] if not e.get("sd"))
+    assert remain == ["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-07"], remain
+    assert all(e["tm"] == "18:00–19:30" for e in by["https://t.me/minsk_gl/21807"] if not e.get("sd"))
+    # 稀疏/短周期仍逐日；随时间推进，12-28 的场次已过期。
+    # P61：Гомель 18146 的原始文本还写了「каждую пятницу, субботу и воскресенье」，
+    # 确定性循环补全后现存 9 个未来场次；Могилёв 18328 仍 3。
+    assert len(by["https://t.me/gomel/18146"]) == 9
+    assert len(by["https://t.me/mogilev/18328"]) == 3
     # 多活动汇总帖、重复场地仍不误扩
     assert len(by.get("https://t.me/brest_gl/17467", [])) <= 2
     # 免费/收费/未标注
     from collections import Counter
     c = Counter(str(e.get("f")) for e in ev)
-    assert (c.get("1", 0), c.get("0", 0), c.get("None", 0)) == (24, 584, 90), c
+    assert (c.get("1", 0), c.get("0", 0), c.get("None", 0)) == (34, 595, 93), c
 
 
 def test_site_and_docs_sync_and_quality():
@@ -94,17 +97,17 @@ def test_site_and_docs_sync_and_quality():
                 "audit-overrides.json"]:
         assert (ROOT / "site" / rel).read_bytes() == (ROOT / "docs" / rel).read_bytes(), rel
     q = json.loads((ROOT / "docs/quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 698, q["events"]
+    assert q["events"] == 722, q["events"]
     cov = q["coverage"]
-    assert cov["time"]["n"] == 453 and cov["price"]["n"] == 381 and cov["venue"]["n"] == 642 and cov["address"]["n"] == 613, (cov["time"], cov["price"], cov["venue"], cov["address"])
-    assert cov["city"]["n"] == 696, cov["city"]
+    assert cov["time"]["n"] == 476 and cov["price"]["n"] == 386 and cov["venue"]["n"] == 697 and cov["address"]["n"] == 619, (cov["time"], cov["price"], cov["venue"], cov["address"])
+    assert cov["city"]["n"] == 722, cov["city"]
     # 来源自查：mdrama 备用站仍失败，其余 37 源在线
-    assert q["sources"]["total"] == 38 and q["sources"]["healthy"] == 37, q["sources"]
+    assert q["sources"]["total"] == 38 and q["sources"]["healthy"] == 38, q["sources"]
     ar = json.loads((ROOT / "docs/audit-review.json").read_text(encoding="utf-8"))
-    assert ar["summary"]["events_now"] == 698 and ar["summary"]["pending"] == 0
+    assert ar["summary"]["events_now"] == 722 and ar["summary"]["pending"] == 0
     pa = json.loads((ROOT / "docs/price-audit.json").read_text(encoding="utf-8"))
-    assert pa["counts"]["events"] == 698 and pa["counts"]["audited_pre_filter"] == 704
-    assert pa["counts"]["candidates"] == 23
+    assert pa["counts"]["events"] == 722 and pa["counts"]["audited_pre_filter"] == 728
+    assert pa["counts"]["candidates"] == 53
 
 
 def test_schema_migration_and_code_wiring():
@@ -124,12 +127,13 @@ def test_schema_migration_and_code_wiring():
     by = {}
     for r in rows:
         by.setdefault(_base(r["url"]), []).append((r["date"], r["end_date"], r["time"]))
-    assert by.get("https://t.me/minsk_gl/21688") == [("2026-12-26", "2027-01-07", "19:00")]
+    assert by.get("https://t.me/minsk_gl/21688") == [("2026-12-26", "2027-01-07", None)]
     assert by.get("https://t.me/minsk_gl/21411") == [("2026-12-22", "2027-01-07", None)]
     assert by.get("https://t.me/minsk_gl/21493") == [("2026-12-19", "2027-01-17", None)]
-    assert by.get("https://t.me/minsk_gl/21839") == [("2026-12-26", "2027-01-04", "17:30")]
+    assert by.get("https://t.me/minsk_gl/21839") == [("2026-12-26", "2027-01-04", None)]
     assert by.get("https://t.me/brest_gl/18012") == [("2026-12-18", "2027-01-20", None)]
-    assert by.get("https://t.me/minsk_gl/21807") and len(by["https://t.me/minsk_gl/21807"]) == 2
+    assert by.get("https://t.me/minsk_gl/21807") and len(by["https://t.me/minsk_gl/21807"]) == 5
+    # P61 循环补全后 18146 共 10 行（1 条 12-27 历史 + 9 条未来）
     assert len(by.get("https://t.me/gomel/18146", [])) == 10
     assert len(by.get("https://t.me/mogilev/18328", [])) == 4
     rep = json.loads((ROOT / "p60_audit/migrate_report.json").read_text(encoding="utf-8"))

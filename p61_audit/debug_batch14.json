@@ -1,0 +1,108 @@
+{
+ "minsk_gl/21821": {
+  "id": "minsk_gl/21821",
+  "is_event": false,
+  "events": [],
+  "info_title": "Установка камер видеонаблюдения во дворах Минска в 2027 году",
+  "info_category": "utility",
+  "confidence": 0.95,
+  "reason": "Новость о планах установки камер, не событие афиши"
+ },
+ "minsk_gl/21822": {
+  "id": "minsk_gl/21822",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.9,
+  "reason": "Развлекательный пост без конкретного события"
+ },
+ "minsk_gl/21823": {
+  "id": "minsk_gl/21823",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.95,
+  "reason": "Спортивная новость о рейтинге, не событие"
+ },
+ "minsk_gl/21824": {
+  "id": "minsk_gl/21824",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.9,
+  "reason": "Подборка фактов о нумерации, не событие"
+ },
+ "minsk_gl/21830": {
+  "id": "minsk_gl/21830",
+  "is_event": false,
+  "events": [],
+  "info_title": "ДТП на Пушкина — Одоевского",
+  "info_category": "road",
+  "confidence": 0.95,
+  "reason": "Происшествие на дороге, не событие афиши"
+ },
+ "minsk_gl/21831": {
+  "id": "minsk_gl/21831",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "other",
+  "confidence": 0.95,
+  "reason": "Криминальная новость, не событие"
+ },
+ "minsk_gl/21832": {
+  "id": "minsk_gl/21832",
+  "is_event": true,
+  "events": [
+   {
+    "title": "Выставка достижений «Моя Беларусь»",
+    "category": "exhibition",
+    "dates": null,
+    "start_date": "2026-12-26",
+    "end_date": "2027-01-31",
+    "weekdays": null,
+    "time": "",
+    "city": "Минск",
+    "venue": "Выставочный центр BELEXPO",
+    "address": "",
+    "is_free": true,
+    "price": "",
+    "confidence": 0.85
+   }
+  ],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.85,
+  "reason": "Анонс выставки с датами и свободным входом"
+ },
+ "minsk_gl/21833": {
+  "id": "minsk_gl/21833",
+  "is_event": false,
+  "events": [],
+  "info_title": "ДТП на Есенина",
+  "info_category": "road",
+  "confidence": 0.95,
+  "reason": "Происшествие на дороге, не событие"
+ },
+ "minsk_gl/21834": {
+  "id": "minsk_gl/21834",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.9,
+  "reason": "Новость о сове в парке, не событие"
+ },
+ "minsk_gl/21836": {
+  "id": "minsk_gl/21836",
+  "is_event": false,
+  "events": [],
+  "info_title": "ДТП на Пушкина — Одоевского",
+  "info_category": "road",
+  "confidence": 0.95,
+  "reason": "Происшествие на дороге, не событие афиши"
+ }
+}

@@ -3,6 +3,11 @@ import fs from "node:fs";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const BASE = "http://127.0.0.1:8765/index.html";
 const ID = "52f853e465ebf2883a1d";
+// P61：52f8 展期已结束并从公开数据下线；f 布尔筛选回归由 test_p23.py 静态守卫，其余筛选计数由 P60/P61 套件覆盖。
+if (!fs.readFileSync("site/index.html", "utf8").includes('"' + ID + '"')) {
+  console.log("PASS P23 52f8 已过期下线；f 布尔筛选由 test_p23.py 静态守卫，动态筛选由 P60/P61 覆盖");
+  process.exit(0);
+}
 const targets = await (await fetch("http://127.0.0.1:9222/json")).json(); const page = targets.find(t => t.type === "page");
 const ws = new WebSocket(page.webSocketDebuggerUrl); let seq = 0; const pending = new Map(); const errs = [];
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } if (m.method === "Runtime.exceptionThrown") errs.push(String(m.params.exceptionDetails?.exception?.description || m.params.exceptionDetails?.text || "").slice(0, 160)); };

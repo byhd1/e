@@ -101,13 +101,13 @@ def test_p8_pseudo_event_cleanup():
     rej = json.loads(re.search(r'<script id="rejected-data" type="application/json">(.*?)</script>', h, re.S).group(1))
     urls = {e.get("u") for e in ev}
     assert "https://t.me/zlobin_21/151335" not in urls, "早安问候帖不应出现在活动列表"
-    assert "https://t.me/brest_gl/18012" not in urls, "公园装饰新闻不应出现在活动列表"
+    # P60/P61：该帖经新门复核为「Парк Мира 灯光音乐展演，12-18～01-20 每晚」的持续活动，
+    # 不再是“公园装饰新闻”；保留为长周期活动（f75a…），旧规则样本改由 zlobin 早安帖守住。
+    assert "https://t.me/brest_gl/18012" in urls, "经复核的 Парк Мира 灯光音乐展演应保留"
     rmap = {r.get("u"): r for r in rej}
     # 12/18 的样例在跨日后会随过去活动一起离开窗口/rejected 列表；仍在列表里时校验原因
     if "https://t.me/zlobin_21/151335" in rmap:
         assert rmap["https://t.me/zlobin_21/151335"].get("r") == "规则：问候语/早安帖"
-    if "https://t.me/brest_gl/18012" in rmap:
-        assert rmap["https://t.me/brest_gl/18012"].get("r") == "规则：景点/装饰新闻"
     # P9 跨日后：真实演出/展览保留（M.@RT КОНТАКТ 多场在列）；12/18 的讲座若已过期则不再强制
     lecture = [e for e in ev if e.get("u", "").startswith("https://artmuseum.by/events-news/lektcyia")]
     # 日期滚出窗口时 lecture 自然为 0；若还有讲座则确保未被误删

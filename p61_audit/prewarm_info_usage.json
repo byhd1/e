@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-28T11:06:49+03:00",
+ "tasks": 63,
+ "batches_ok": 63,
+ "pairs_total": 1287,
+ "pairs_added": 1287,
+ "usage": {
+  "calls": 63,
+  "prompt_tokens": 31694,
+  "completion_tokens": 33633,
+  "prompt_cache_hit_tokens": 8064,
+  "prompt_cache_miss_tokens": 23630,
+  "total_tokens": 65327
+ },
+ "cost_cny": 0.342
+}

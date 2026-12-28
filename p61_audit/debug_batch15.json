@@ -1,0 +1,116 @@
+{
+ "minsk_gl/21837": {
+  "id": "minsk_gl/21837",
+  "is_event": false,
+  "events": [],
+  "info_title": "Ёлочный базар на Багратиона, 70",
+  "info_category": "other",
+  "confidence": 0.9,
+  "reason": "Продажа ёлок и цены — не событие афиши"
+ },
+ "minsk_gl/21839": {
+  "id": "minsk_gl/21839",
+  "is_event": true,
+  "events": [
+   {
+    "title": "Новогоднее шоу «Волшебный граммофон» у ратуши",
+    "category": "show",
+    "dates": null,
+    "start_date": "2026-12-26",
+    "end_date": "2027-01-04",
+    "weekdays": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "time": "17:30, 20:00",
+    "city": "Минск",
+    "venue": "Ратуша",
+    "address": "площадь Свободы, 2",
+    "is_free": true,
+    "price": "",
+    "confidence": 0.95
+   }
+  ],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.95,
+  "reason": "Анонс бесплатного шоу с расписанием до 4 января"
+ },
+ "minsk_gl/21841": {
+  "id": "minsk_gl/21841",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.9,
+  "reason": "Новостной пост без конкретного события"
+ },
+ "minsk_gl/21842": {
+  "id": "minsk_gl/21842",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "weather",
+  "confidence": 0.95,
+  "reason": "Историческая справка о погоде"
+ },
+ "minsk_gl/21843": {
+  "id": "minsk_gl/21843",
+  "is_event": false,
+  "events": [],
+  "info_title": "Усиление мобильной связи в новогоднюю ночь",
+  "info_category": "utility",
+  "confidence": 0.9,
+  "reason": "Информация об инфраструктуре, не событие"
+ },
+ "minsk_gl/21844": {
+  "id": "minsk_gl/21844",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "other",
+  "confidence": 0.9,
+  "reason": "Историческое фото, не событие"
+ },
+ "minsk_gl/21845": {
+  "id": "minsk_gl/21845",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "weather",
+  "confidence": 0.95,
+  "reason": "Погодная новость"
+ },
+ "minsk_gl/21846": {
+  "id": "minsk_gl/21846",
+  "is_event": false,
+  "events": [],
+  "info_title": "Работа общественного транспорта в новогоднюю ночь",
+  "info_category": "transport",
+  "confidence": 0.9,
+  "reason": "Расписание транспорта и костюмы водителей — не событие афиши"
+ },
+ "minsk_gl/21848": {
+  "id": "minsk_gl/21848",
+  "is_event": false,
+  "events": [],
+  "info_title": "Правила тишины в новогоднюю ночь",
+  "info_category": "law",
+  "confidence": 0.9,
+  "reason": "Напоминание о правилах, не событие"
+ },
+ "minsk_gl/21849": {
+  "id": "minsk_gl/21849",
+  "is_event": false,
+  "events": [],
+  "info_title": "",
+  "info_category": "other",
+  "confidence": 0.9,
+  "reason": "Развлекательный пост без события"
+ }
+}

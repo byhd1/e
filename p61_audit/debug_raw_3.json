@@ -1,0 +1,60 @@
+{
+ "21832": {
+  "id": "21832",
+  "is_event": true,
+  "events": [
+   {
+    "title": "Выставка достижений «Моя Беларусь»",
+    "category": "exhibition",
+    "dates": null,
+    "start_date": "2026-12-26",
+    "end_date": "2027-01-31",
+    "weekdays": null,
+    "time": "",
+    "city": "Минск",
+    "venue": "Выставочный центр BELEXPO",
+    "address": "",
+    "is_free": true,
+    "price": "",
+    "confidence": 0.85
+   }
+  ],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.85,
+  "reason": "Анонс выставки с датами и бесплатным входом; БЕЛАЗ в гирляндах — иллюстрация."
+ },
+ "21839": {
+  "id": "21839",
+  "is_event": true,
+  "events": [
+   {
+    "title": "Новогоднее шоу «Волшебный граммофон»",
+    "category": "show",
+    "dates": null,
+    "start_date": "2026-12-26",
+    "end_date": "2027-01-04",
+    "weekdays": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "time": "17:30, 20:00",
+    "city": "Минск",
+    "venue": "Ратуша",
+    "address": "",
+    "is_free": true,
+    "price": "",
+    "confidence": 0.9
+   }
+  ],
+  "info_title": "",
+  "info_category": "",
+  "confidence": 0.9,
+  "reason": "Ежедневное бесплатное шоу у ратуши до 4 января с двумя сеансами."
+ }
+}

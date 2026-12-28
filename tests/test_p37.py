@@ -127,9 +127,9 @@ def test_p37_city_bboxes_cover_site_cities():
     m = re.search(r"var STAY_CITY_BOX = (\{.*?\});\n  function stayPickCityBox", site, re.S)
     assert m, "STAY_CITY_BOX not found"
     box = json.loads(m.group(1))
-    # P55：自动更新后站内城市 17（Берёза 暂无活动）；bbox 允许保留暂无活动的旧城（Берёза/Кобрин）
+    # P61：自动更新后站内城市 18（含 Красный Берег）；bbox 允许保留暂无活动的旧城（Берёза/Кобрин/Полоцк）
     assert set(cities) <= set(box), set(cities) - set(box)
-    assert 17 <= len(cities) <= 18 and len(cities) <= len(box) <= 20
+    assert 17 <= len(cities) <= 19 and len(cities) <= len(box) <= 21
     for k, v in box.items():
         assert len(v) == 4, (k, v)
         l, t, r, b = v

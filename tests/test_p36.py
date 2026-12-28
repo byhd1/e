@@ -98,10 +98,10 @@ def test_p36_build_helpers_prefer_manual_override():
 
 def test_p36_built_events_have_localized_hours():
     ev = _index_events()
-    assert len(ev) == 698  # P53
+    assert len(ev) == 722  # P53
     langs = [x["code"] for x in _catalog()]
     oh_events = [e for e in ev if e.get("oh")]
-    assert len(oh_events) == 5  # P54：原有带开放时间活动中有 1 条随跨日/新数据过期
+    assert len(oh_events) == 4  # P61：开放时间活动中有 1 条随跨日/新数据过期
     table = _map()["strings"]
     for e in oh_events:
         ohi = e.get("ohi") or {}
@@ -138,9 +138,9 @@ def test_p36_docs_synced_and_template_contract():
     ddata = _h(ROOT / "docs" / "data.json")
     assert sdata == ddata, "docs/data.json must mirror site/data.json"
     data = json.loads(sdata)
-    assert len(data) == 698  # P53
+    assert len(data) == 722  # P53
     oh = [e for e in data if e.get("oh")]
-    assert len(oh) == 5 and all(len(e["ohi"]) == 76 for e in oh)
+    assert len(oh) == 4 and all(len(e["ohi"]) == 76 for e in oh)
     # P36 only relied on the pre-existing eventHours() reader; P37 (and later
     # UI work) may extend the template, so no longer freeze the whole file.
     assert 'function eventHours(e)' in tpl and "e.ohi" in tpl and "return e.oh || \"\"" in tpl

@@ -109,16 +109,21 @@ def test_db_backfilled_occurrences():
 
     # P60：连续 7 天以上的按日循环活动折成单条长周期（DB 1 行、date..end_date）；
     # 短于 7 天的仍保留逐日行。
-    assert by.get("https://t.me/minsk_gl/21688") == [("2026-12-26", "2027-01-07", "19:00")]
+    assert by.get("https://t.me/minsk_gl/21688") == [("2026-12-26", "2027-01-07", None)]
     assert by.get("https://t.me/minsk_gl/21493") == [("2026-12-19", "2027-01-17", None)]
-    assert by.get("https://t.me/minsk_gl/21839") == [("2026-12-26", "2027-01-04", "17:30")]
+    assert by.get("https://t.me/minsk_gl/21839") == [("2026-12-26", "2027-01-04", None)]
     assert by.get("https://t.me/minsk_gl/21411") == [("2026-12-22", "2027-01-07", None)]
-    assert by.get("https://t.me/gomel/18146") and len(by["https://t.me/gomel/18146"]) == 10
+    # P61：LLM 只给了 3 个日期；按原帖「каждую пятницу, субботу и воскресенье」的
+    # 确定性循环补全后，18146 共 10 行（12-27 历史 + 12-31..01-13 的 9 个未来日期）。
+    g = by.get("https://t.me/gomel/18146") or []
+    assert len(g) == 10, g
+    assert sum(1 for d, _e, _t in g if d >= "2026-12-30") == 9, g
     assert by.get("https://t.me/brest_gl/18012") == [("2026-12-18", "2027-01-20", None)]
     assert len(by.get("https://t.me/mogilev/18328", [])) == 4
-    # 21807：12-25..01-04 连续 11 天折成区间；01-07 单独保留
-    assert ("2026-12-25", "2027-01-04", "17:00") in by.get("https://t.me/minsk_gl/21807", [])
-    assert ("2027-01-07", None, "18:00") in by.get("https://t.me/minsk_gl/21807", [])
+    # 21807：P61 归一为 12-25..01-04 区间 + 01-01/02/03/07 四场单日
+    rows = by.get("https://t.me/minsk_gl/21807", [])
+    assert ("2026-12-25", "2027-01-04", None) in rows
+    assert ("2027-01-07", None, "18:00–19:30") in rows and ("2027-01-01", None, "18:00–19:30") in rows
     # 汇总帖与同场地重复帖不能被错误展开
     assert len(by.get("https://t.me/brest_gl/17467", [])) <= 2
     con.close()

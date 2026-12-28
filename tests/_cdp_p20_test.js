@@ -3,6 +3,10 @@ import fs from "node:fs";
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const live = "http://127.0.0.1:8765/index.html";
 const EID = "52f853e465ebf2883a1d";
+// P61：52f8 展期已在 2026-12-27 结束并从公开数据下线；标题修复仍由 test_p20.py 静态守卫。
+if (!fs.readFileSync("site/index.html", "utf8").includes('"' + EID + '"')) {
+  console.log("PASS P20 52f8 已过期下线；标题修复由 test_p20.py 静态守卫"); process.exit(0);
+}
 const OFFICIAL = "В Художественном музее покажут новогодние игрушки и открытки из прошлого века";
 const targets = await (await fetch("http://127.0.0.1:9222/json")).json(); const page = targets.find(t => t.type === "page");
 const ws = new WebSocket(page.webSocketDebuggerUrl); let seq = 0; const pending = new Map(); const errs = [];

@@ -30,7 +30,7 @@ EXPECTED_BLOCKED = {"f9e505a2a56e261a04ab"}
 # P53：5ed752…（12-24 Барановичи）跨日后被 pipeline 主动过滤；P52 其余 9 条仍在。
 # P55（12-26）：12-25 单日活动自然过期，5 条 P52 补充活动退出当前池。
 EXPECTED_EXPIRED = {"5147884ae6abba3aa4ba", "30a5fcadf2e27b0dc307", "01c5ddaf30d8821a8feb",
-                    "881c2d37e54b621d8bbf", "211e238bb5ae12d6dabb"}
+                    "881c2d37e54b621d8bbf", "211e238bb5ae12d6dabb", "945bd19a50fceb720c02"}
 EXPECTED_MISSING = EXPECTED_BLOCKED | {"5ed752a3ebd219f094ee"} | EXPECTED_EXPIRED
 
 
@@ -77,7 +77,7 @@ def test_p52_pipeline_override_and_readme_wiring():
 
 def test_p52_built_events_counts_cities_and_csv():
     ev, h = _site_events()
-    assert len(ev) == 698, len(ev)
+    assert len(ev) == 722, len(ev)
     by = {e["id"]: e for e in ev}
     assert EXTRA_IDS - EXPECTED_MISSING <= set(by), EXTRA_IDS - EXPECTED_MISSING - set(by)
     assert (EXTRA_IDS - set(by)) == EXPECTED_MISSING, EXTRA_IDS - set(by)
@@ -92,20 +92,21 @@ def test_p52_built_events_counts_cities_and_csv():
     assert "452196969b3e03e25257" not in by
     from collections import Counter
     cnt = Counter("free" if x.get("f") == 1 else ("paid" if x.get("f") == 0 else "none") for x in ev)
-    assert cnt == {"free": 24, "paid": 584, "none": 90}, cnt
+    assert cnt == {"free": 34, "paid": 595, "none": 93}, cnt
     # 所有 extra 都在 data.json / events.csv；Кобрин 进入住宿 bbox 表
     data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
-    assert len(data) == 698 and EXTRA_IDS - EXPECTED_MISSING <= {x["id"] for x in data}
+    assert len(data) == 722 and EXTRA_IDS - EXPECTED_MISSING <= {x["id"] for x in data}
     rows = list(csv.DictReader((SITE / "events.csv").open(encoding="utf-8", newline="")))
-    assert len(rows) == 698
+    assert len(rows) == 722
     csv_txt = (SITE / "events.csv").read_text(encoding="utf-8")
     assert "площадка перед Дворцом культуры ОАО «Гомсельмаш»" not in csv_txt
     assert "«Зажигаем по-лидски»" in csv_txt and "Фарном костёле" in csv_txt
     tpl = (ROOT / "src" / "template.html").read_text(encoding="utf-8")
     assert '"Кобрин":[' in tpl and '"Городок":[' not in tpl
     cities = json.loads(re.search(r'<script id="cities-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    # P56：当前 16 城（12-27 跨日后 Полоцк/Ивацевичи 等变化；Полоцк 无活动）；bbox 仍保留 Берёза/Кобрин
-    assert len(cities) == 17 and "Берёза" not in cities and "Слуцк" in cities and "Столин" in cities and "Кобрин" not in cities
+    # P61：当前 18 城（含新出现的 Красный Берег）；bbox 仍保留 Берёза/Кобрин，且已补 Красный Берег
+    assert len(cities) == 18 and "Берёза" not in cities and "Слуцк" in cities and "Столин" in cities and "Кобрин" not in cities
+    assert "Красный Берег" in cities and '"Красный Берег":[' in tpl
 
 
 def test_p52_docs_quality_audit_cost_sync():
@@ -113,14 +114,14 @@ def test_p52_docs_quality_audit_cost_sync():
               "price-audit.json", "ops-costs.json", "pageviews-history.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 698
-    assert {k: v["n"] for k, v in q["coverage"].items()} == {"time": 453, "price": 381, "venue": 642, "address": 613, "city": 696}
+    assert q["events"] == 722
+    assert {k: v["n"] for k, v in q["coverage"].items()} == {"time": 476, "price": 386, "venue": 697, "address": 619, "city": 722}
     # P53：mdrama-by 本轮临时断连 → 37/38 健康（38 个来源仍启用）
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
-    assert ar["summary"]["events_now"] == 698 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 722 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = json.loads((DOCS / "price-audit.json").read_text(encoding="utf-8"))
-    assert pa["counts"]["events"] == 698 and pa["counts"]["manual"] == 0 and pa["counts"]["candidates"] == 23
+    assert pa["counts"]["events"] == 722 and pa["counts"]["manual"] == 0 and pa["counts"]["candidates"] == 53
     # P53：条件审核缓存 39→40（多 1 条新文本），历史运行记录仍保留
     assert len(pa["cache"]) >= 82 and len(pa["runs"]) >= 9
     oc = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
