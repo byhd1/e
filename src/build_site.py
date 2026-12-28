@@ -121,7 +121,6 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None, verified_u
         from .translate import Translator
         tr = Translator(settings)
         titles = [e.get("title") or "" for e in events]
-        titles += [i.get("title") or "" for i in infos]
         # P2：人工复核条目的具体适用范围也做本地化（BY/CITY 由前端用现有本地化标签/城市名）
         try:
             _review_cfg = util.load_json(util.CONFIG_DIR / "info_review.json", {}) or {}
@@ -623,6 +622,20 @@ def render(cfg, events, sources_meta, infos=None, rule_rejected=None, verified_u
                 continue
         clean_infos.append(it)
     infos = clean_infos
+    # P61：只为最终保留的信息条目补翻译。旧写法把 list_infos(200) 全部 200 条都送去
+    # 翻 75 种语言（其中 160+ 条马上被过滤掉），会耗尽 240s 翻译预算。
+    _info_titles = [i.get("title") or "" for i in infos if i.get("title")]
+    if _info_titles:
+        try:
+            from .translate import Translator
+            _tr_info = Translator(settings)
+            if _tr_info.enabled:
+                _more_tr = _tr_info.translate_all(_info_titles, codes_list)
+                for _short, _full in lang_map.items():
+                    translated.setdefault(_short, {}).update(_more_tr.get(_full) or {})
+                _tr_info.save()
+        except Exception as _e:  # noqa: BLE001
+            util.log(f"信息翻译跳过：{_e}")
     if _reviewed_kept or _reviewed_dropped:
         util.log(f"P2 法规人工复核：保留 {_reviewed_kept} 条、隐藏 {_reviewed_dropped} 条")
     if info_cat_fixed:

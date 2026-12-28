@@ -1,55 +1,63 @@
 # -*- coding: utf-8 -*-
-"""P54 Telegram 事件门：候选（旧规则/日期/时间）→ DeepSeek 结构化门 → 预算/缓存。
+"""P61 采集器 2.0 的 LLM 结构化抽取层。
 
-设计要点：
-- 旧 `extract.is_likely_event` 只作为**候选产生器**；新帖子由 LLM 逐条裁定是否演出/活动；
-- LLM 同时返回规范化 title / category / date / time / city，供 core 覆盖旧抽取的坏标题/错城市；
-- 决策按 `(source_id, external_id, content_hash, prompt_version)` 落 `collector_decisions`，后续运行
-  直接复用（不再花 token）；内容变更或 prompt 版本升级自动重判；
-- 手补活动 URL（`src/extra_events.json`）永不进入自动删除/覆盖；
-- 可选并发（默认 3 批），用量汇总在 `llm_extract.USAGE`，由 run.py 记入运营成本账本；
-- 预算：`ops_cost.budget_status()` 显示当日/月可选 LLM 不可用时，自动退回旧规则路径（不缓存，下次重试）。
+与 P54 的“一条帖子只判一个活动”不同，这里让 DeepSeek 一次返回 0..N 个活动，
+每个活动带完整日程规格（dates / start_date / end_date / weekdays / time / city /
+venue / address / price / is_free），再由 `contracts` 用确定性代码校验、展开。
+
+- 结果按 `(source_id, external_id, content_hash, prompt_version)` 缓存于
+  `collector_decisions`（完整 `result_json`），同一帖内容不变不重复花钱；
+- 模型/预算/API 失败时 `fallback=True`，core 走旧 `extract.build_event`（保持“绝不漏”的安全网）；
+- 手工保护（src/extra_events.json）与 manual_reject 仍优先于 LLM；
+- prompt 输出要求 JSON：{"decisions":[{"id":..., "is_event":..., "events":[...], ...}]}。
 """
 import hashlib
 import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date as _date
-from pathlib import Path
 
-from .. import dates, llm_extract, ops_cost, util
+from .. import llm_extract, ops_cost, util
+from . import contracts
+from .schema import ensure_schema
 
-PROMPT_VERSION = "p54-gate-v1"
+PROMPT_VERSION = "p61-extract-v2"
+CATEGORIES = list(contracts.CATEGORIES)
 
-CATEGORIES = [
-    "theater", "concert", "festival", "exhibition", "sport", "kids", "show",
-    "excursion", "masterclass", "meeting", "party", "fair", "cinema", "standup", "other",
-]
-_CAT_ALIASES = {
-    "театр": "theater", "концерт": "concert", "фестиваль": "festival", "выставка": "exhibition",
-    "спорт": "sport", "дети": "kids", "шоу": "show", "экскурсия": "excursion",
-    "мастер-класс": "masterclass", "встреча": "meeting", "вечеринка": "party", "ярмарка": "fair",
-    "кино": "cinema", "стендап": "standup", "другое": "other",
-}
-
-SYSTEM_TEMPLATE = """Ты — редактор афиши событий Беларуси. Сегодня {today}. Для каждого поста из списка реши, является ли он конкретным событием (мероприятием) для афиши.
+SYSTEM_TEMPLATE = """Ты — старший редактор афиши событий Беларуси. Сегодня {today}. Тебе дают посты из Telegram-каналов. Для КАЖДОГО поста определи, какие конкретные публичные события (0, 1 или несколько) он анонсирует, и извлеки их расписание.
 
 ВКЛЮЧАЙ (is_event=true):
-- концерты, спектакли, выставки, фестивали, ярмарки и тематические маркеты, экскурсии, мастер-классы, встречи, лекции, вечеринки, стендап, шоу, спортивные и детские события, массовые катания, праздничные гуляния, ёлочные открытия, резиденции Деда Мороза, новогодние программы;
-- богослужения, пастерки и рождественские/праздничные службы в храмах (это афишные события);
-- многодневные события и события с расписанием на несколько дат или несколько мест, если это афишное событие.
+- концерты, спектакли, выставки, фестивали, ярмарки/маркеты, экскурсии, мастер-классы, встречи, лекции, вечеринки, стендап, шоу, спорт, детские события, массовые катания, резиденции Деда Мороза, новогодние площадки, ёлочные открытия;
+- богослужения и праздничные службы в храмах — это события афиши;
+- многодневные события, события с расписанием по датам/дням недели, а также анонсы, где в одном посте перечислено несколько отдельных событий/площадок.
 
-НЕ ВКЛЮЧАЙ (is_event=false):
-- анонсы открытия/презентации коммерческих и сервисных объектов: СПА, санаториев, бань и их отделений, магазинов, салонов, ресторанов, кафе, ТЦ, офисов, клиник, автосалонов — даже если указаны дата и время;
-- продажу ёлок, ёлочные базары, распродажи, рекламу товаров/услуг/скидок;
-- расписания транспорта, автовокзалов, касс, изменения маршрутов, графики работы бань/ЖКХ, ремонт, ограничения;
-- новости об открытии/строительстве/реконструкции/закрытии объектов, политику, кадры, происшествия, криминал, погоду, курсы валют;
-- подборки «куда пойти» без конкретного события, опросы, конкурсы, розыгрыши, вакансии, объявления;
-- события, ВСЕ даты которых раньше сегодняшней даты {today} — «уже прошло». Если событие началось раньше, но идёт сегодня или позже — включай.
+НЕ ВКЛЮЧАЙ (is_event=false, events=[]):
+- открытие/презентация/реклама коммерческих и сервисных объектов (СПА, бани, санатории, магазины, салоны, рестораны, кафе, ТЦ, офисы, клиники, автосалоны) — даже с датой и временем;
+- продажа ёлок/товаров, скидки, распродажи, реклама, вакансии, опросы, конкурсы, розыгрыши;
+- расписания транспорта/автовокзалов/касс, изменения маршрутов, графики работы, ремонт, ограничения (кроме самих событий, если в посте есть и события — тогда извлеки события);
+- новости, политика, кадры, происшествия, криминал, погода, курсы валют; подборки «куда пойти» без конкретики;
+- события, ВСЕ даты которых раньше {today} («уже прошло»). Если событие началось раньше, но идёт сегодня/позже — включай.
 
-Верни СТРОГО JSON-объект вида:
-{{"decisions":[{{"id":"<id>","is_event":true,"category":"<одна из: {cats}>","title":"<краткий русский заголовок 2–10 слов, без эмодзи, без даты/времени>","date":"YYYY-MM-DD или null — дата начала ближайшего/главного события","time":"HH:MM или null","city":"<стандартное русское название города Беларуси: Минск, Гомель, Гродно, Витебск, Могилёв, Брест, Барановичи, Бобруйск, Орша, Полоцк, Пинск, Лида, Кобрин, Слуцк, Молодечно, Борисов, Браслав, Мозырь, Жлобин и т.п.; или null>","confidence":0.0,"reason":"<коротко по-русски>"}}]}}
+ИЗВЛЕКАЙ ПО КАЖДОМУ СОБЫТИЮ:
+- title: краткий русский заголовок 2–12 слов, без эмодзи, дат и времени;
+- category: одна из {cats};
+- dates: массив конкретных дат "YYYY-MM-DD", если в посте перечислены отдельные даты/сессии (например «25 и 26 декабря», «1, 2 и 3 января»). Иначе null;
+- start_date, end_date: для непрерывного периода («с 26 декабря по 7 января» → обе даты; один день → обе равны этой дате); иначе null. НЕ используй start_date/end_date для «каждую субботу» — там только start_date + weekdays;
+- если событие уже идёт, а в посте указано только окончание («до 31 января», «до 4 января»), началом считай дату публикации поста (поле posted, формат YYYY-MM-DD) и обязательно заполни и start_date, и end_date;
+- weekdays: массив номеров дней ISO (1=пн … 7=вс), ТОЛЬКО если повторяется по дням недели («каждую субботу», «по выходным», «ежедневно» = [1,2,3,4,5,6,7]). Для «каждую субботу с 19 декабря по 9 января» → start_date=2026-12-19, end_date=2027-01-09, weekdays=[6];
+- time: "HH:MM" или "HH:MM–HH:MM" (диапазон), несколько сессий через запятую; "" если не указано. Если по выходным/будням разное время — раздели на отдельные events с одинаковым title;
+- city: стандартное русское название города Беларуси (Минск, Гомель, Гродно, Витебск, Могилёв, Брест, Барановичи, Бобруйск, Орша, Полоцк, Пинск, Лида, Кобрин, Слуцк, Молодечно, Борисов, Браслав, Мозырь, Жлобин, Солигорск, Барановичи и т.п.); если в посте несколько площадок в разных городах — отдельные events; город площадки важнее города канала;
+- venue: название площадки (концертный зал, театр, парк, дворец, улица/площадь) или "";
+- address: улица, дом/номер, при наличии; иначе "";
+- is_free: true только если в тексте явно сказано «бесплатно/вход свободный/свободный вход»; иначе false или null;
+- price: кратко как в тексте («3–5 BYN», «10 BYN», «от 20 BYN»); "" если бесплатно/не указано;
+- confidence: 0.0–1.0.
+
+ЕСЛИ В ПОСТЕ НЕСКОЛЬКО РАЗНЫХ СОБЫТИЙ (например, «Город мастеров», ярмарка и площадка на площади Ленина; или 7 костёлов с расписанием): верни НЕСКОЛЬКО events. Если это одно событие с разными сессиями — один event с dates/time.
+ЕСЛИ ЭТО НЕ СОБЫТИЕ: is_event=false, events=[], по возможности укажи info_title (кратко) и info_category (одно из: law, road, weather, health, utility, transport, other) для важных информационных постов (законы, дороги, коммунальные работы, безопасность); иначе info_category="".
+
+Верни СТРОГО JSON-объект:
+{{"decisions":[{{"id":"<id>","is_event":true,"events":[{{"title":"...","category":"festival","dates":null,"start_date":"YYYY-MM-DD","end_date":"YYYY-MM-DD","weekdays":null,"time":"11:00–20:00","city":"Минск","venue":"...","address":"...","is_free":false,"price":"","confidence":0.9}}],"info_title":"","info_category":"","confidence":0.9,"reason":"кратко по-русски"}}]}}
 В decisions должен быть ровно один объект на каждый пост, в том же порядке, с тем же id. Никакого текста вне JSON."""
 
 
@@ -61,55 +69,37 @@ def _system(today: str) -> str:
     return SYSTEM_TEMPLATE.format(today=today, cats=", ".join(CATEGORIES))
 
 
+# ---- 兼容 P54 工具/测试的薄包装 -------------------------------------------------
 def _norm_text(s, limit=140):
-    s = util.strip_emoji(str(s or ""))
-    s = re.sub(r"\s+", " ", s).strip()
-    return s[:limit].strip()
+    return contracts.norm_text(s, limit)
 
 
 def _norm_city(s) -> str:
-    s = util.norm_space(str(s or ""))
-    s = re.sub(r"^(?:г\.|город)\s*", "", s, flags=re.I).strip(" .,;")
-    if not s or s.lower() in ("null", "none", "-", "—"):
-        return ""
-    try:
-        got = dates.extract_city(s, None)
-        if got:
-            return got
-    except Exception:  # noqa: BLE001
-        pass
-    return s[:40]
+    return contracts.norm_city(s)
 
 
 def normalize_decision(d: dict) -> dict:
-    """把 LLM 单条结果清洗成固定字段；防御性处理缺字段/类型错误。"""
+    """兼容旧 gate 调用：旧扁平对象走旧语义；带 events 的新对象走 contracts。
+
+    新采集器内部一律调用 `normalize_result`（见下），不依赖这里的旧语义。
+    """
     d = d or {}
+    if "events" in d:
+        return normalize_result(d, "", util.now_minsk().date(), 180)
     ev = d.get("is_event")
     if isinstance(ev, str):
         ev = ev.strip().lower() in ("true", "1", "yes", "да")
     ev = bool(ev)
     cat = str(d.get("category") or "").strip().lower()
-    cat = _CAT_ALIASES.get(cat, cat)
+    cat = contracts._CAT_ALIASES.get(cat, cat)
     if cat not in CATEGORIES:
         cat = "other" if ev else ""
     if not ev:
         return {"is_event": False, "category": "", "title": "", "date": "", "time": "",
                 "city": "", "confidence": 0.0, "reason": _norm_text(d.get("reason"), 200) or "not_event"}
     title = _norm_text(d.get("title"), 120)
-    date_s = str(d.get("date") or "").strip()[:10]
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_s):
-        date_s = ""
-    else:
-        try:
-            _date.fromisoformat(date_s)
-        except ValueError:
-            date_s = ""
-    time_s = str(d.get("time") or "").strip()
-    m = re.fullmatch(r"(\d{1,2}):(\d{2})", time_s)
-    if m and int(m.group(1)) <= 23 and int(m.group(2)) <= 59:
-        time_s = f"{int(m.group(1)):02d}:{m.group(2)}"
-    else:
-        time_s = ""
+    date_s = contracts.valid_date(d.get("date"))
+    time_s = contracts.norm_time(d.get("time"))
     try:
         conf = max(0.0, min(1.0, float(d.get("confidence") or 0)))
     except (TypeError, ValueError):
@@ -119,8 +109,16 @@ def normalize_decision(d: dict) -> dict:
             "reason": _norm_text(d.get("reason"), 200)}
 
 
+def normalize_result(d: dict, text: str, today, days_ahead: int = 180,
+                     src_city: str = "", src_default_category: str = "",
+                     src_start: str = "") -> dict:
+    """P61 正规化：多活动 + 完整日程校验/展开。"""
+    return contracts.normalize_decision(d, text, today, days_ahead, src_city, src_default_category,
+                                        src_start)
+
+
 def _parse_response(raw, ids):
-    """解析 LLM JSON；只接受本批 id；返回 {id: normalized}。"""
+    """解析 LLM JSON；只接受本批 id 的原始 decision 字典（未做业务校验）。"""
     s = (raw or "").strip()
     if s.startswith("```"):
         s = re.sub(r"^```(?:json)?\s*", "", s, flags=re.I)
@@ -140,19 +138,20 @@ def _parse_response(raw, ids):
         i = str(d.get("id") or "")
         if i not in allowed or i in out:
             continue
-        out[i] = normalize_decision(d)
+        out[i] = d
     return out
 
 
 def _post_payload(c):
-    text = util.one_line(c.get("text") or "", 1400)
+    text = util.one_line(c.get("text") or "", 3200)
     return {"id": c["external_id"], "source": c.get("source_name") or c.get("source_id"),
-            "city_hint": c.get("city_hint") or "", "posted": (c.get("posted_local") or "")[:16],
-            "text": text}
+            "city_hint": c.get("city_hint") or "",
+            "default_category": c.get("default_category") or "",
+            "posted": (c.get("posted_local") or "")[:16], "text": text}
 
 
 def _call_batch(batch, key, model, base, today, log):
-    """调用一次 LLM；失败重试一次，仍失败则二分递归；单个也失败返回 {}。"""
+    """调用一次 LLM；失败/缺 id 重试一次，仍失败则二分递归；单条也失败返回 {}。"""
     ids = [c["external_id"] for c in batch]
     payload = {"today": today, "posts": [_post_payload(c) for c in batch]}
     messages = [{"role": "system", "content": _system(today)},
@@ -160,7 +159,8 @@ def _call_batch(batch, key, model, base, today, log):
     last = ""
     for attempt in range(2):
         try:
-            content, _ = llm_extract._chat(messages, key, base=base, model=model, timeout=120)
+            content, _ = llm_extract._chat(messages, key, base=base, model=model,
+                                           timeout=180, max_tokens=7000)
             out = _parse_response(content, ids)
             if len(out) == len(ids):
                 return out
@@ -171,61 +171,94 @@ def _call_batch(batch, key, model, base, today, log):
             time.sleep(1.2)
     if len(batch) > 1:
         mid = len(batch) // 2
-        log(f"    ! gate 批次 {len(batch)} 条失败（{last[:90]}），拆成 {mid}+{len(batch) - mid} 重试")
+        log(f"    ! P61 gate 批次 {len(batch)} 条失败（{last[:90]}），拆成 {mid}+{len(batch) - mid} 重试")
         left = _call_batch(batch[:mid], key, model, base, today, log)
         right = _call_batch(batch[mid:], key, model, base, today, log)
         left.update(right)
         return left
-    log(f"    ! gate 单条 {ids[0]} 失败：{last[:120]}")
+    log(f"    ! P61 gate 单条 {ids[0]} 失败：{last[:120]}")
     return {}
 
 
 def _row_to_decision(row):
-    return {"is_event": bool(row["is_event"]), "category": row["category"] or "", "title": row["title"] or "",
-            "date": row["date"] or "", "time": row["time"] or "", "city": row["city"] or "",
-            "confidence": float(row["confidence"] or 0), "reason": row["reason"] or "",
-            "llm_used": int(row["llm_used"] or 0), "manual_protect": int(row["manual_protect"] or 0),
-            "fallback": not bool(row["llm_used"]), "prompt_version": row["prompt_version"] or "",
-            "content_hash": row["content_hash"] or ""}
+    """DB row → decision dict。优先读 P61 的完整 result_json；旧行按旧字段还原。"""
+    d = dict(row)
+    raw = d.get("result_json") or ""
+    if raw:
+        try:
+            dec = json.loads(raw)
+            if isinstance(dec, dict):
+                dec.setdefault("events", [])
+                dec["is_event"] = bool(dec.get("is_event"))
+                dec["llm_used"] = int(d.get("llm_used") or 0)
+                dec["manual_protect"] = int(d.get("manual_protect") or 0)
+                dec["fallback"] = not bool(d.get("llm_used"))
+                dec["prompt_version"] = d.get("prompt_version") or ""
+                dec["content_hash"] = d.get("content_hash") or ""
+                return dec
+        except Exception:  # noqa: BLE001
+            pass
+    return {"is_event": bool(d.get("is_event")), "events": [], "category": d.get("category") or "",
+            "title": d.get("title") or "", "date": d.get("date") or "", "time": d.get("time") or "",
+            "city": d.get("city") or "", "confidence": float(d.get("confidence") or 0),
+            "reason": d.get("reason") or "", "llm_used": int(d.get("llm_used") or 0),
+            "manual_protect": int(d.get("manual_protect") or 0), "fallback": not bool(d.get("llm_used")),
+            "prompt_version": d.get("prompt_version") or "", "content_hash": d.get("content_hash") or ""}
 
 
 def _save_decision(conn, c, dec, prompt_version, model, now_s):
+    rj = json.dumps(dec, ensure_ascii=False) if dec.get("events") is not None else ""
+    n_events = len(dec.get("events") or []) if dec.get("is_event") else 0
     conn.execute(
         "INSERT INTO collector_decisions(source_id,external_id,url,content_hash,prompt_version,rule_ok,rule_category,dates_json,"
-        "is_event,category,title,date,time,city,confidence,reason,model,llm_used,manual_protect,decided_at,last_seen) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
+        "is_event,category,title,date,time,city,confidence,reason,model,llm_used,manual_protect,decided_at,last_seen,"
+        "result_json,events_count,warnings_json) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
         "ON CONFLICT(source_id,external_id) DO UPDATE SET url=excluded.url,content_hash=excluded.content_hash,"
         "prompt_version=excluded.prompt_version,rule_ok=excluded.rule_ok,rule_category=excluded.rule_category,"
         "dates_json=excluded.dates_json,is_event=excluded.is_event,category=excluded.category,title=excluded.title,"
         "date=excluded.date,time=excluded.time,city=excluded.city,confidence=excluded.confidence,reason=excluded.reason,"
         "model=excluded.model,llm_used=excluded.llm_used,manual_protect=excluded.manual_protect,"
-        "decided_at=excluded.decided_at,last_seen=excluded.last_seen",
+        "decided_at=excluded.decided_at,last_seen=excluded.last_seen,result_json=excluded.result_json,"
+        "events_count=excluded.events_count,warnings_json=excluded.warnings_json",
         (c["source_id"], c["external_id"], c.get("url") or "", c.get("content_hash") or "",
          prompt_version, 1 if c.get("rule_ok") else 0, c.get("rule_category") or "",
          json.dumps(c.get("dates") or [], ensure_ascii=False), 1 if dec.get("is_event") else 0,
          dec.get("category") or "", dec.get("title") or "", dec.get("date") or "", dec.get("time") or "",
          dec.get("city") or "", float(dec.get("confidence") or 0), dec.get("reason") or "",
-         model, int(dec.get("llm_used") or 0), int(dec.get("manual_protect") or 0), now_s, now_s))
+         model, int(dec.get("llm_used") or 0), int(dec.get("manual_protect") or 0), now_s, now_s,
+         rj, n_events, json.dumps(dec.get("warnings") or [], ensure_ascii=False)))
+
+
+def _manual_dec(reason: str, protect: int = 0) -> dict:
+    return {"is_event": False, "events": [], "category": "", "title": "", "date": "", "time": "",
+            "city": "", "confidence": 0.0, "reason": reason, "llm_used": 0,
+            "manual_protect": protect, "fallback": False, "warnings": []}
 
 
 def evaluate_candidates(store, cfg, candidates, now, *, log=None, key=None, model=None, base=None, force=False):
-    """对候选 Telegram 帖子做 LLM 裁定（含缓存/手补保护/预算降级）。
+    """对候选帖做 P61 LLM 结构化抽取（缓存/手工保护/预算降级）。
 
     返回 {"decisions": {(source_id, external_id): decision}, "stats": {...}}。
-    决策里 `fallback=True` 表示未获得 LLM 决议（无 key/预算/API 失败/超限），core 应走旧 build_event。
+    `fallback=True` 表示没有拿到合法 LLM 结果，核心应走旧 `extract.build_event` 安全网。
     """
     log = log or util.log
-    cc = ((cfg.get("settings") or {}).get("collector") or {})
-    tr = (cfg.get("settings") or {}).get("translation") or {}
+    ensure_schema(store.conn)
+    settings = cfg.get("settings") or {}
+    cc = settings.get("collector") or {}
+    tr = settings.get("translation") or {}
+    dates_cfg = settings.get("dates") or {}
     prompt_version = str(cc.get("prompt_version") or PROMPT_VERSION)
     batch_size = max(1, int(cc.get("batch_size", 10) or 10))
     workers = max(1, min(8, int(cc.get("workers", 3) or 3)))
     max_items = int(cc.get("max_llm_items_per_run", 5000) or 5000)
+    days_ahead = int(cc.get("days_ahead") or dates_cfg.get("days_ahead") or 180)
     model = model or cc.get("model") or tr.get("deepseek_model") or llm_extract.MODEL
     base = base or tr.get("deepseek_base_url") or "https://api.deepseek.com"
     if key is None:
         key = llm_extract._find_key(cfg)
-    today = now.strftime("%Y-%m-%d")
+    today_s = now.strftime("%Y-%m-%d")
+    today_d = now.date()
     now_s = now.isoformat(timespec="seconds")
 
     rows = {}
@@ -241,29 +274,30 @@ def evaluate_candidates(store, cfg, candidates, now, *, log=None, key=None, mode
         c.setdefault("content_hash", content_hash(c.get("text") or ""))
         k = (c["source_id"], c["external_id"])
         if c.get("manual_reject"):
-            dec = {"is_event": False, "category": "", "title": "", "date": "", "time": "", "city": "",
-                   "confidence": 0.0, "reason": "manual_reject", "llm_used": 0, "manual_protect": 0,
-                   "fallback": False, "prompt_version": prompt_version}
+            dec = _manual_dec("manual_reject")
             decisions[k] = dec
             _save_decision(store.conn, c, dec, prompt_version, model, now_s)
             manual_reject_n += 1
             continue
         if c.get("protected"):
-            dec = {"is_event": False, "category": "", "title": "", "date": "", "time": "", "city": "",
-                   "confidence": 0.0, "reason": "manual_extra", "llm_used": 0, "manual_protect": 1,
-                   "fallback": False, "prompt_version": prompt_version}
+            dec = _manual_dec("manual_extra", protect=1)
             decisions[k] = dec
             _save_decision(store.conn, c, dec, prompt_version, model, now_s)
             manual_n += 1
             continue
         row = rows.get(k)
-        if (not force) and row and row.get("content_hash") == c["content_hash"] \
-                and row.get("prompt_version") == prompt_version and int(row.get("llm_used") or 0) == 1:
+        cached_ok = bool(
+            (not force) and row and row.get("content_hash") == c["content_hash"]
+            and row.get("prompt_version") == prompt_version
+            and int(row.get("llm_used") or 0) == 1 and (row.get("result_json") or "")
+        )
+        if cached_ok:
             dec = _row_to_decision(row)
-            decisions[k] = dec
-            cache_hits += 1
-            continue
-        pending.append((c, c["content_hash"]))
+            if dec.get("is_event") is not None and "events" in dec:
+                decisions[k] = dec
+                cache_hits += 1
+                continue
+        pending.append(c)
     pending_total = len(pending)
 
     use_llm = bool(key) and pending_total > 0 and bool(cc.get("use_llm", True))
@@ -272,9 +306,10 @@ def evaluate_candidates(store, cfg, candidates, now, *, log=None, key=None, mode
             bs = ops_cost.budget_status(now=now)
             if not bs.get("optional_llm_allowed"):
                 use_llm = False
-                log(f"    ! 今日/本月可选 LLM 预算已用完（今日 ¥{bs.get('spent_today_cny')}），gate 退回旧规则")
+                log(f"    ! 今日/本月可选 LLM 预算已用完（今日 ¥{bs.get('spent_today_cny')}），P61 gate 退回旧规则")
         except Exception as e:  # noqa: BLE001
             log(f"    ! 读取预算失败，继续尝试 LLM：{e}")
+
     llm_result = {}
     u_before = llm_extract.usage_totals()
     deferred_n = 0
@@ -283,19 +318,18 @@ def evaluate_candidates(store, cfg, candidates, now, *, log=None, key=None, mode
         if max_items > 0 and len(todo) > max_items:
             deferred_n = len(todo) - max_items
             todo = todo[:max_items]
-            log(f"    ! 本次 gate 超过单次上限 {max_items}，余下 {deferred_n} 条暂用旧规则（不缓存，下次再判）")
-        todo_items = [c for c, _h in todo]
-        batches = [(todo_items[i:i + batch_size],) for i in range(0, len(todo_items), batch_size)]
-        log(f"    gate: {len(todo)} 条候选 → {len(batches)} 批（模型 {model}，并发 {workers}）…")
+            log(f"    ! 本次 P61 抽取超过单次上限 {max_items}，余下 {deferred_n} 条暂用旧规则（不缓存，下次再判）")
+        batches = [todo[i:i + batch_size] for i in range(0, len(todo), batch_size)]
+        log(f"    P61 gate: {len(todo)} 条候选 → {len(batches)} 批（模型 {model}，并发 {workers}，prompt {prompt_version}）…")
         if batches:
             with ThreadPoolExecutor(max_workers=workers) as ex:
-                futs = {ex.submit(_call_batch, b[0], key, model, base, today, log): b[0] for b in batches}
+                futs = {ex.submit(_call_batch, b, key, model, base, today_s, log): b for b in batches}
                 for fut in as_completed(futs):
                     batch = futs[fut]
                     try:
                         got = fut.result()
                     except Exception as e:  # noqa: BLE001
-                        log(f"    ! gate 批次异常 {len(batch)} 条: {e}")
+                        log(f"    ! P61 gate 批次异常 {len(batch)} 条: {e}")
                         got = {}
                     for c in batch:
                         if c["external_id"] in got:
@@ -305,35 +339,61 @@ def evaluate_candidates(store, cfg, candidates, now, *, log=None, key=None, mode
     cost_cny = float(ops_cost.price_usage(u_delta, now).get("cost_cny") or 0.0) if int(u_delta.get("calls") or 0) else 0.0
 
     fallback_n = 0
-    for c, _h in pending:
+    invalid_n = 0
+    for c in pending:
         k = (c["source_id"], c["external_id"])
         got = llm_result.get(k)
         if got is not None:
-            dec = dict(got)
+            dec = normalize_result(got, c.get("text") or "", today_d, days_ahead,
+                                   src_city=c.get("city_hint") or "",
+                                   src_default_category=(c.get("default_category") or ""),
+                                   src_start=(c.get("posted_local") or "")[:10])
+            if got.get("is_event") and not dec.get("is_event"):
+                invalid_n += 1
             dec["llm_used"] = 1
             dec["manual_protect"] = 0
             dec["fallback"] = False
             dec["prompt_version"] = prompt_version
+            dec["model"] = model
+            dec["content_hash"] = c.get("content_hash") or ""
+            dec["warnings"] = list(dec.get("warnings") or [])
+            if got.get("is_event") and not dec.get("is_event"):
+                dec["reason"] = (dec.get("reason") or "") + " | schedule_invalid"
+            # 回填兼容旧统计字段（同日多条时 date 用最后一天；仅用于展示/兼容）
+            dec.setdefault("events", [])
+            if dec["events"]:
+                ev0 = dec["events"][0]
+                occ0 = (ev0.get("occurrences") or [{}])[0]
+                dec["category"] = dec.get("category") or ev0.get("category") or ""
+                dec["title"] = dec.get("title") or ev0.get("title") or ""
+                dec["date"] = dec.get("date") or (occ0.get("end_date") or occ0.get("date") or "")
+                dec["time"] = dec.get("time") or ev0.get("time") or ""
+                dec["city"] = dec.get("city") or ev0.get("city") or ""
         else:
             fallback_n += 1
             ok = bool(c.get("rule_ok"))
-            dec = {"is_event": ok, "category": (c.get("rule_category") or "") if ok else "",
+            dec = {"is_event": ok, "events": [], "category": (c.get("rule_category") or "") if ok else "",
                    "title": "", "date": "", "time": "", "city": "", "confidence": 0.0,
                    "reason": "fallback_rule" + ("" if key else " (no api key)"), "llm_used": 0,
-                   "manual_protect": 0, "fallback": True, "prompt_version": prompt_version}
+                   "manual_protect": 0, "fallback": True, "prompt_version": prompt_version,
+                   "warnings": []}
         decisions[k] = dec
         _save_decision(store.conn, c, dec, prompt_version, model, now_s)
 
     store.conn.commit()
+    accepted_posts = [d for d in decisions.values() if d.get("is_event") and not d.get("manual_protect")]
+    events_total = sum(len(d.get("events") or []) for d in accepted_posts)
     stats = {"candidates": len(candidates), "cache_hits": cache_hits, "manual_protected": manual_n,
              "manual_rejected": manual_reject_n,
-             "llm_items": len(llm_result), "fallback": fallback_n, "deferred": deferred_n,
-             "pending_total": pending_total, "llm_calls": int(u_delta.get("calls") or 0),
+             "llm_items": len(llm_result), "fallback": fallback_n, "invalid_llm": invalid_n,
+             "deferred": deferred_n, "pending_total": pending_total,
+             "llm_calls": int(u_delta.get("calls") or 0),
              "prompt_tokens": int(u_delta.get("prompt_tokens") or 0),
              "completion_tokens": int(u_delta.get("completion_tokens") or 0),
              "total_tokens": int(u_delta.get("total_tokens") or 0),
              "usage": u_delta, "cost_cny": cost_cny,
-             "accepted": sum(1 for d in decisions.values() if d.get("is_event") and not d.get("manual_protect")),
+             "accepted": len(accepted_posts),
+             "events_accepted": events_total,
              "rejected": sum(1 for d in decisions.values() if not d.get("is_event") and not d.get("manual_protect")),
              "protected": manual_n, "model": model, "prompt_version": prompt_version}
     return {"decisions": decisions, "stats": stats}

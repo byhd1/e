@@ -80,8 +80,8 @@ def _find_key(cfg=None):
     return ""
 
 
-def _chat(messages, key, base="https://api.deepseek.com", model=MODEL, timeout=90):
-    payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": 2500,
+def _chat(messages, key, base="https://api.deepseek.com", model=MODEL, timeout=90, max_tokens=2500):
+    payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": int(max_tokens or 2500),
                "response_format": {"type": "json_object"}}
     req = urllib.request.Request(base.rstrip("/") + "/chat/completions", data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                                  method="POST", headers={"Authorization": "Bearer " + key, "Content-Type": "application/json",
