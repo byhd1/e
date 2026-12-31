@@ -15,6 +15,8 @@ const MANIFEST = "https://t.me/minsk_gl/21493";
 const RESIDENCE = "https://t.me/gomel/18146";
 const snow = EV.find((e) => e.id === "f9c78674206a71e2ac5d");
 const res = byBase(RESIDENCE).sort((a, b) => a.d.localeCompare(b.d));
+const todayMin = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+const resFuture = res.filter((e) => (e.d || "") >= todayMin);
 const c = await connect();
 const results = [];
 function check(name, ok, info) {
@@ -66,8 +68,8 @@ await c.shot(`${OUT}/p59_zh_modal_snow_1280.png`);
 await c.ev(`(function(){var q=document.getElementById('q'); q.value='Резиденция Деда Мороза'; q.dispatchEvent(new Event('input',{bubbles:true})); return true;})()`);
 await sleep(700);
 const sr = await c.ev(`(function(){return {ids:[].map.call(document.querySelectorAll('#list .card'),function(x){return x.getAttribute('data-id')||'';}), count:((document.getElementById('countLine')||{}).innerText||'')};})()`);
-check("P59→P60 搜索「Резиденция Деда Мороза」：9 场都在（<7 天不折）", sr.ids.length >= 9 && res.every((e) => sr.ids.includes(e.id)),
-  JSON.stringify({ n: sr.ids.length, count: norm(sr.count) }));
+check("P59→P60 搜索「Резиденция Деда Мороза」：未来场次都在（跨年后 12-31 过期不显示；<7 天不折）", sr.ids.length >= 9 && resFuture.length >= 1 && resFuture.every((e) => sr.ids.includes(e.id)),
+  JSON.stringify({ n: sr.ids.length, future: resFuture.length, count: norm(sr.count) }));
 await c.shot(`${OUT}/p59_zh_search_residence_1280.png`);
 
 // 5. 德语弹窗

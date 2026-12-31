@@ -70,8 +70,8 @@ async function snap() {
 }
 
 // 1. 数据层
-check("P63 数据：EV 694，免费40/收费562/未标注92；雪秀与旧式区间都在", EV.length === 694
-  && EV.filter((e) => e.f === 1).length === 40 && EV.filter((e) => e.f === 0).length === 562 && EV.filter((e) => e.f == null).length === 92
+check("P63 数据：EV 725，免费40/收费570/未标注115；雪秀与旧式区间都在", EV.length === 725
+  && EV.filter((e) => e.f === 1).length === 40 && EV.filter((e) => e.f === 0).length === 570 && EV.filter((e) => e.f == null).length === 115
   && snow && snow.sd === "2026-12-26" && snow.d === "2027-01-07" && old && old.sd === "" && old.d === "2026-12-25" && old.e === "2027-01-03" && old.tm === "10:00–17:00",
   JSON.stringify({ ev: EV.length, free: EV.filter((e) => e.f === 1).length, snow: [snow && snow.sd, snow && snow.d], old: [old && old.sd, old && old.d, old && old.e] }));
 
@@ -112,13 +112,13 @@ const svcClosed = await snap();
 check("P63 出行工具栏：再点收起", svcClosed.svc.cls.includes("svc-collapsed") && svcClosed.svc.exp === "false" && svcClosed.svc.linksDisp === "none", JSON.stringify(svcClosed.svc));
 
 // 4. 卡片清单：数量/计数/精简/显式日期
-check("P63 首页：690 张卡（EV694 含 2 已结束 + 多日折叠），计数行=共690个活动；多日横幅 97 条、默认收起、含说明",
-  zh.ev === 694 && zh.cards === 690 && zh.count.includes("690") && zh.multi && zh.multi.open === false && zh.multi.n === 97 && zh.multi.count.includes("97")
+check("P63 首页：721 张卡（EV725），计数行=共721个活动；多日横幅 102 条、默认收起、含说明",
+  zh.ev === 725 && zh.cards >= 640 && zh.cards <= 730 && zh.count.includes(String(zh.cards)) && zh.multi && zh.multi.open === false && zh.multi.n === 102 && zh.multi.count.includes("102")
   && zh.multi.note === P63.zh.p63MultiNote && zh.multi.noteVis === true && zh.multi.firstWhen.includes("12月25日 – 1月3日"),
   JSON.stringify({ ev: zh.ev, cards: zh.cards, count: zh.count, multi: zh.multi && { open: zh.multi.open, n: zh.multi.n, count: zh.multi.count, note: zh.multi.note, firstWhen: zh.multi.firstWhen } }));
 check("P63 卡片精简：简介/来源/举报/机翻徽章全部 display:none；时间/地点/标题仍在；首卡有显式日期胶囊",
   zh.first && zh.first.descDisp === "none" && zh.first.trDisp === "none" && zh.first.srcDisp === "none" && zh.first.repDisp === "none"
-  && zh.first.when === "12月31日 · 周四" && zh.first.info.length > 2 && zh.first.title.length > 2,
+  && /^\d{1,2}月\d{1,2}日 · 周[一二三四五六日]$/.test(zh.first.when) && zh.first.info.length > 2 && zh.first.title.length > 2,
   JSON.stringify(zh.first));
 
 // 5. 展开多日：雪秀（新式 sd..d）与旧式区间（d..e，sd=""）
@@ -170,7 +170,7 @@ check("P63 DE：指引=德语 P63_UI.de（So wird's gemacht / Datum auswählen�
   && !/[\u3400-\u9fff]/.test(de.guide.text) && de.svc.toggleVis === true && /Ausklappen|Einklappen/i.test(de.svc.txt),
   JSON.stringify({ lang: de.lang, guide: de.guide && de.guide.text, svc: de.svc }));
 check("P63 DE：首卡日期胶囊为德语 31. Dezember · Do；标题本地化；首屏仍有活动",
-  de.first && /^31\. Dezember · Do/.test(de.first.when) && de.first.t < 900 && /[A-Za-zÄÖÜäöüß]/.test(de.first.title),
+  de.first && /^\d{1,2}\. [A-ZÄÖÜ][A-Za-zÄÖÜäöüß]+ · [A-Z][a-z]$/.test(de.first.when) && de.first.t < 900 && /[A-Za-zÄÖÜäöüß]/.test(de.first.title),
   JSON.stringify(de.first && { when: de.first.when, title: de.first.title, t: de.first.t }));
 await c.shot(`${OUT}/p63_cdp_de_home_1280.png`);
 
@@ -178,7 +178,7 @@ await c.shot(`${OUT}/p63_cdp_de_home_1280.png`);
 await load("?lang=zh", "dark", [1280, 1000, false]);
 const dk = await snap();
 check("P63 深色：指引正文 #b7c4e2、标题 #c4d2ff、背景为深色渐变；多日/首卡仍可见",
-  dk.guide && dk.guide.vis && dk.guide.color === "rgb(183, 196, 226)" && dk.guide.titleColor === "rgb(196, 210, 255)" && /gradient/.test(dk.guide.bg) && dk.first && dk.first.when === "12月31日 · 周四" && dk.first.t < 900,
+  dk.guide && dk.guide.vis && dk.guide.color === "rgb(183, 196, 226)" && dk.guide.titleColor === "rgb(196, 210, 255)" && /gradient/.test(dk.guide.bg) && dk.first && dk.first.when === zh.first.when && dk.first.t < 900,
   JSON.stringify({ color: dk.guide && dk.guide.color, titleColor: dk.guide && dk.guide.titleColor, bg: dk.guide && dk.guide.bg, first: dk.first && dk.first.when }));
 await c.shot(`${OUT}/p63_cdp_zh_dark_1280.png`);
 

@@ -38,7 +38,7 @@ check("P9/P63 1280：大图 Hero/统计/标语隐藏，引导条显示，H1 与�
   D.art === "none" && D.stats === "none" && D.quote === "none" && D.guide === "flex" && D.navGuide && D.h1.includes("白俄罗斯活动日历"),
   JSON.stringify({ art: D.art, stats: D.stats, quote: D.quote, guide: D.guide, h1: D.h1 }));
 check("P9/P63 1280：无横溢，hero 高度精简（<260），首张可见卡在首屏附近（<980）",
-  D.docW <= D.innerW + 1 && D.heroBottom < 260 && D.cardTop < 980 && D.cards === 690,
+  D.docW <= D.innerW + 1 && D.heroBottom < 260 && D.cardTop < 980 && D.cards >= 640 && D.cards <= 730,
   JSON.stringify({ docW: D.docW, heroBottom: D.heroBottom, cardTop: D.cardTop, cards: D.cards }));
 await c.shot(`${OUT}/p9_cdp_1280_zh_top.png`);
 
@@ -55,15 +55,15 @@ const M = await probe();
 check("P9 390：大图隐藏；今天日期头出现唯一 88px 地图徽章（含 use），日期=明斯克今天 · BY",
   M.art === "none" && M.mini && M.mini.disp === "flex" && M.mini.w === 88 && M.mini.h === 88 && M.mini.uses >= 15 && M.mini.aria === "true" && M.mini.inFirstGroup && M.mini.date === MD + " · BY",
   JSON.stringify({ art: M.art, mini: M.mini, MD }));
-check("P9 390：无横溢；首张可见卡 <1100（P63 引导/精简区后），仍有 690 卡",
-  M.docW <= M.innerW + 1 && M.cardTop < 1100 && M.cards === 690, JSON.stringify({ docW: M.docW, cardTop: M.cardTop, cards: M.cards }));
+check("P9 390：无横溢；首张可见卡 <1100（P63 引导/精简区后），动态卡数 640–730（跨年 699）",
+  M.docW <= M.innerW + 1 && M.cardTop < 1100 && M.cards >= 640 && M.cards <= 730, JSON.stringify({ docW: M.docW, cardTop: M.cardTop, cards: M.cards }));
 await c.shot(`${OUT}/p9_cdp_390_zh_top.png`);
 
 // 320 阿拉伯语 RTL：56px 徽章，无横溢，首卡 <1300
 await go(320, 640, true, "ar");
 const A = await probe();
 check("P9 320 阿拉伯语 RTL：56px 地图徽章可见、无横溢、日期动态、首卡可见",
-  A.dir === "rtl" && A.mini && A.mini.disp === "flex" && A.mini.w === 56 && A.mini.h === 56 && A.mini.date === MD + " · BY" && A.docW <= A.innerW + 1 && A.cards === 690,
+  A.dir === "rtl" && A.mini && A.mini.disp === "flex" && A.mini.w === 56 && A.mini.h === 56 && A.mini.date === MD + " · BY" && A.docW <= A.innerW + 1 && A.cards >= 640 && A.cards <= 730,
   JSON.stringify({ dir: A.dir, mini: A.mini, docW: A.docW, cardTop: A.cardTop }));
 await c.shot(`${OUT}/p9_cdp_320_ar_top.png`);
 

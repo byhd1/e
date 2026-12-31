@@ -1,0 +1,136 @@
+{
+  "gck-by": {
+    "url": "https://gck.by/",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 426249,
+      "sec": 1.0,
+      "final": "https://gck.by/"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 426256,
+      "sec": 0.87,
+      "url": "https://gck.by/"
+    }
+  },
+  "stadium-dinamo": {
+    "url": "https://ticketpro.by/ru/venues/nacionalnyj-olimpijskij-stadion-dinamo",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 141698,
+      "sec": 0.13,
+      "final": "https://ticketpro.by/ru/venues/nacionalnyj-olimpijskij-stadion-dinamo"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 141793,
+      "sec": 0.14,
+      "url": "https://ticketpro.by/ru/venues/nacionalnyj-olimpijskij-stadion-dinamo"
+    }
+  },
+  "ticketpro-root": {
+    "url": "https://ticketpro.by/ru/venues",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 508032,
+      "sec": 0.14,
+      "final": "https://ticketpro.by/ru/venues"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 508032,
+      "sec": 0.16,
+      "url": "https://ticketpro.by/ru/venues"
+    }
+  },
+  "tg-vitebsk": {
+    "url": "https://t.me/s/vitebsk",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 112845,
+      "sec": 0.3,
+      "final": "https://t.me/s/vitebsk"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 112845,
+      "sec": 0.25,
+      "url": "https://t.me/s/vitebsk"
+    }
+  },
+  "mdrama-by": {
+    "url": "https://mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 1065663,
+      "sec": 2.72,
+      "final": "https://mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 1065663,
+      "sec": 1.42,
+      "url": "https://mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc"
+    }
+  },
+  "mdrama-www": {
+    "url": "https://www.mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 1065663,
+      "sec": 1.52,
+      "final": "https://www.mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 1065663,
+      "sec": 1.42,
+      "url": "https://www.mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc"
+    }
+  },
+  "puppet": {
+    "url": "https://puppet-minsk.by/bilety/afisha",
+    "legacy": {
+      "ok": false,
+      "err": "RuntimeError: HTTP 404 https://puppet-minsk.by/bilety/afisha",
+      "sec": 0.39
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 404,
+      "bytes": 21170,
+      "sec": 0.46,
+      "url": "https://puppet-minsk.by/bilety/afisha"
+    }
+  },
+  "artmuseum": {
+    "url": "https://artmuseum.by/",
+    "legacy": {
+      "ok": true,
+      "status": "?",
+      "bytes": 209683,
+      "sec": 1.26,
+      "final": "https://artmuseum.by/"
+    },
+    "scrapling": {
+      "ok": true,
+      "status": 200,
+      "bytes": 209683,
+      "sec": 1.13,
+      "url": "https://artmuseum.by/"
+    }
+  }
+}

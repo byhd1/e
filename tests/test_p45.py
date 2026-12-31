@@ -64,7 +64,7 @@ def test_p45_detector_two_condition_types_and_negatives():
 def test_p45_current_selfcheck_only_974a45_is_conditional():
     from src.price_conditions import annotate
     ev = _events()
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     free = [x for x in ev if str(x.get("f")) == "1"]
     assert len(free) == 40
     # 自检：当前活动除了 P38 的 974a45 之外，没有任何带有 pn（条件价格说明）的卡片。
@@ -92,7 +92,7 @@ def test_p45_audit_ledger_cache_and_usage():
     assert a == b, "docs/site price-audit.json must be identical"
     assert a["schema"] == 1 and a["version"] == "p45.1" and a.get("updated_at")
     c = a["counts"]
-    assert c["events"] == 694 and c["audited_pre_filter"] == 700
+    assert c["events"] == 725 and c["audited_pre_filter"] == 731
     assert c["rule_hits"] == 0 and c["llm_findings"] == 0
     assert c["manual"] == 0 and c["candidates"] == 48, c
     assert len(a["rule_hits"]) == 0 and len(a["llm_findings"]) == 0
@@ -103,7 +103,7 @@ def test_p45_audit_ledger_cache_and_usage():
     from src.price_conditions import FREE_RE
     ev = _events()
     cand = [e for e in ev if len(_ev_text(e)) >= 30 and FREE_RE.search(_ev_text(e))]
-    # P61：自动更新后候选 50、缓存 141；P63（12-31 数据 694）：候选 44、缓存 141
+    # P61：自动更新后候选 50、缓存 141；P63（12-31 数据 725）：候选 44、缓存 141
     assert len(cand) == 44 and len(a["cache"]) == 141
     pos = [(k, v) for k, v in a["cache"].items() if v.get("period") or v.get("partial") or v.get("rejected")]
     assert pos == [], pos

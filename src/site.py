@@ -159,6 +159,26 @@ def _origin(url):
     return f"{p.scheme}://{p.netloc}"
 
 
+def _fetch_backend(source):
+    """P64：来源级可选抓取后端；未配置即 legacy（util.http_get）。"""
+    return str(source.get("fetcher") or "").strip().lower()
+
+
+def _scrapling_fetch(url, source):
+    """P64：经 Scrapling 适配器抓取；约定与 util.http_get 一致。"""
+    from .collector import scrapling_fetch
+    req = source.get("request") or {}
+    timeout = float(req.get("timeout") or 25)
+    headers = dict(req.get("headers") or {})
+    return scrapling_fetch.fetch_text(
+        url,
+        backend=_fetch_backend(source),
+        timeout=timeout,
+        headers=headers or None,
+        wait_selector=req.get("wait_selector") or source.get("wait_selector"),
+    )
+
+
 def _fetch_html(source):
     """按来源 request 配置抓取页面；未配置时沿用 util.http_get 默认行为。
 
@@ -166,6 +186,8 @@ def _fetch_html(source):
     Accept-Language 并轮换浏览器 UA，避免一次 403 就判定来源失败。
     """
     url = source["url"]
+    if _fetch_backend(source) in ("scrapling-http", "scrapling-browser"):
+        return _scrapling_fetch(url, source)
     req = source.get("request") or {}
     if not req:
         return util.http_get(url)
@@ -257,7 +279,10 @@ def _wpjson_items(source):
     """从 WordPress REST API 拉取事件列表（mdrama 等站点）。"""
     parser = source.get("parser") or {}
     api_url = parser.get("api_url") or source.get("url")
-    text, _, final = util.http_get(api_url)
+    if _fetch_backend(source) in ("scrapling-http", "scrapling-browser"):
+        text, _, final = _scrapling_fetch(api_url, source)
+    else:
+        text, _, final = util.http_get(api_url)
     try:
         data = json.loads(text)
     except Exception:
@@ -415,7 +440,8 @@ def _verify_free_detail(items, source, parser):
         if not it.get("url") or not _FREE_CLAIM_RE.search(it.get("price") or ""):
             continue
         try:
-            d_html, _, _ = _fetch_html({"url": it["url"], "request": req})
+            d_html, _, _ = _fetch_html({"url": it["url"], "request": req,
+                                         "fetcher": source.get("fetcher")})
             res = _detail_price_note(d_html)
         except Exception:  # noqa: BLE001
             res = None

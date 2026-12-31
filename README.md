@@ -7,6 +7,7 @@
 - ✅ **自动深色模式**：跟随手机 / 电脑系统的外观设置，自动切换公共活动站配色（`prefers-color-scheme: dark`；不刷新页面即可生效，全部功能不变；详见 P32）
 - ✅ **更准确的统计口径**：站长看板新增「页面打开（PV）」新口径（每次可见加载计 1 次，含刷新/新标签，自 2026-12-21 起）；旧会话 PV 仅存档对照，累计改用逐日相加并自检差异；详见 P33
 - ✅ **首页信息架构改版（P63）**：针对“页面信息太多、没有重点”，把首屏收敛为「标题 → 搜索 → 怎么用 3 步 → 标签页 → 快捷筛选 → 可折叠工具条 → 筛选/计数 → 日期滑条 → 多日活动横幅 → 卡片」；隐藏大插画/统计/标语/促销条，所有屏统一为单行可展开出行工具条；卡片只留日期、标题、时间、地点/地址、类别/价格、行程，简介/来源/举报/机翻徽章/分享移入弹窗；旧式长区间（`d..e`）与 P60 多日区间（`sd..d`）都在卡顶显式显示 `开始日 – 结束日`；5 条指引×76 语种独立小表（不进 224 keys）；详见 P63
+- ✅ **Scrapling 抓取后端试点 + CI 两阻塞修复（P64）**：新增可选抓取后端 `scrapling-http`（curl_cffi 浏览器 TLS 指纹），仅对 3 个站点源（mdrama-by / ticketpro / gck-by）启用，失败/空自动回退旧抓取；6 个可比来源 PoC 计数与标题 100% 对齐，mdrama 连续 7 次 7/7（均 1.10s，旧法 1.31s）；同时修 CI run 433 两条失败（旧闻关键词 + 翻译 240s 截止→1800s，补完 420 条缺译）；EV 725、质量 65.0/52.7/96.7/84.3；详见 P64
 - ✅ **开放时间全语种本地化**：有营业时间的活动，其「周二至周日 11:00–19:00 · 周一休息」等开放时间在 76 种语言界面同步显示（7 条文案 × 76 语种机翻表；人工校准值仍优先）；详见 P36
 - ✅ **住宿地址地图选点**：「我的行程」住宿输入旁新增「地图选住宿」：可按当天城市搜索酒店、民宿或街道（OSM 搜索结果自动填入并持久化），也可一键打开 Yandex 地图；9 条文案 × 76 语种独立本地化；详见 P37
 - ✅ **条件票价说明**：维捷布斯克「玻璃手镯」展 2026-12-22 开幕当天免费、其他日期 3–5 BYN；卡片/弹窗在「免费」旁显示 76 语种条件说明，并计入「免费」快捷筛选；详见 P38
@@ -255,6 +256,17 @@
 - 测试：`tests/test_p28.py` 8/8（目录/config/LANG_LIST 一致、搜索元数据、日期注册/手动回退、UI 224 key × 71 语种、全部事件/信息/城市 75 语种译文无缺口、文字系统 sanity、体积）；`_cdp_p28_test.js` 11/11（76 选项/滚动/搜索 12 查询、de 全 UI+日期+活动弹窗+记忆、12 个代表语种移动端 390 标题/副标题/搜索/Tab/日期/星期/无中文回退/无横溢、ja 弹窗、0 JS 错）；unit 全过；旧 CDP 全套回归通过（P2/P14/P19 的旧数据阈值与时序断言更新后单跑通过：P2 19/19、P14 5/5、P19 10/10、P18 13/13、P24 8/8）。
 - 截图：`p12_audit/shots/p28_lang_panel_zh_1280.png`、`p28_lang_search_zh_1280.png`、`p28_de_page_1280.png`、`p28_de_event_1280.png`、`p28_ja_390.png`、`p28_th_390.png`、`p28_kaa_390.png`、`p28_ja_event_1280.png`；线上见 `p12_audit/shots_live/p28_live_*`。
 - 报告 `p28_audit/P28报告.md`；发布脚本 `p28_audit/publish_p28.py`；回退上一版 `1ca15e92f8`。
+
+### P64 Scrapling 抓取后端试点 + CI 阻塞修复（2026-12-31 晚）
+
+- 用户 2026-12-31 决定：“可以，按你的建议进行，修改好了自动上线”。上一轮独立 PoC 的结论：Scrapling 是“解析/选择器 + HTTP/隐身浏览器抓取库”，不是自动适配所有网站的魔法采集器；最稳妥的落地是把它作为**可选抓取传输层**，按来源开启、失败回退。本轮按此试点落地，**不改** P61 的解析、去重、LLM 判定、入库。
+- PoC（`p64_audit/poc_*.json`）：6 个可比来源 legacy / Scrapling 计数与标题 100% 一致（gck-by 13、tg-vitebsk 158、stadium-dinamo 1、ticketpro 79、artmuseum-by 60、mdrama-by 100；puppet-minsk 两法同 404，不计入）；mdrama 连续 7 次 7/7（100 条），平均 1.31s→1.10s；probe 8 个 HTTP 200（mdrama 1.42s vs 2.72s、gck 0.87s vs 1.0s）。Scrapling 0.5.4 已加入 `requirements.txt`，`scrapling-browser`（StealthyFetcher）只预留接口，CI 不装浏览器。
+- 实现：新增 `src/collector/scrapling_fetch.py`（`Fetcher.get`/`StealthyFetcher.fetch`，HTTP≥400/空内容按 `util.http_get` 契约抛 `RuntimeError`，压掉 Scrapling INFO 日志）；`src/collector/fetchers.py` 对配置了 `fetcher` 的站点源先 Scrapling、失败/空自动 `pop("fetcher")` 回退旧链（不改原配置）；`src/site.py` 的列表/搜索/详情三处分流；`config/config.json` 仅给 **mdrama-by、ticketpro、gck-by** 加 `"fetcher": "scrapling-http"`，其余 35 源不变。`scrapling-browser` 未启用。
+- CI run 429–433 失败（`p64_audit/ci_fail_433.log`）：`test_p2` 报旧闻 `военнопленн` 与 `eu` 等 **420 条缺译**。根因：P61 新数据带入 2 条旧闻；`Translator` 默认 240s 截止，只来得及译前 ~14 个语种。修：`extract.INFO_BAD` 加 `наезд…на пешеход` / `военнопленн`；`translation.max_seconds_per_run` 设 **1800**；本地重建 82.3s 内补齐新标题（缓存 95,452→98,119），`test_p2` 全过。
+- 数据/构建：EV **725**（免费 40 / 收费 570 / 未标注 115），城市 19，信息 36；quality 时间 65.0%（471）、票价 52.7%（382）、场馆 96.7%（701）、地址 84.3%（611）、来源 37/38；audit-review pending 0 / resolved 39 / hidden 7；`site/index.html` **5,642,934 B**（gzip **1,910,486 B**；P63 5,456,065/1,877,549）。`build_p64_1.log` / `build_p64_1_usage.json`：translate 17 calls / 20,029 tok（已入账 `docs/ops-costs.json`，今日 ¥0.8878、累计 ¥21.0096 左右）。
+- 测试：新增 `tests/test_p64.py` **8/8**（三源 fetcher、1800s、adapter 契约、site 分流、fetchers 回退不改配置）；`_run_unit_all.py` rc=0（`test_classify` 81 用例含 P64）；22 个旧单测 + 15 个旧 CDP 按 P64 新基线/跨午夜动态更新（无 `_cdp_p64_test.js`，本轮无新页面交互）；最终 52 套 CDP 全绿（`p64_audit/cdp_final_summary.log`、`cdp_all_results.json`）。跨午夜后 JS 隐藏 22 张 12-31 卡（721→699），`hero[0]` 随 cards、`hero[1]` 仍 721；P55/56/58/60/61/63 动态断言见报告 §6。
+- 发布：`p64_audit/publish_receipt_code.json`、`p64_audit/publish_receipt.json`（最终哈希与验证见回执）；实检 `p64_audit/live_check.log`、`verify_final.log`；CI `workflow_dispatch` 复验结果见报告 §8。回退：上一版 P63 最终提交（P63 回执）；去掉三个 `fetcher` 字段即退回纯 legacy，`scrapling_fetch.py` 未启用无副作用。
+- 报告 `p64_audit/P64报告.md`；备份 `p64_audit/backup/`、`p64_audit/pre_p64_index.html`。
 
 ### P63 首页信息架构改版 + 卡片日期显式化（2026-12-31）
 
@@ -952,7 +964,7 @@ powershell -ExecutionPolicy Bypass -File tools\push_update.ps1
 ### 已知限制
 
 - 500+ 活动仍一次性生成 DOM（`content-visibility` 已显著降低首屏/滚动开销）；后续可考虑按日分页或虚拟列表。
-- 页面约 4.24 MB / gzip 1.43 MB（内嵌 76 语言翻译）；后续可考虑翻译数据按需加载以进一步减小首屏体积。
+- 页面约 5.64 MB / gzip 1.91 MB（P64 实测；内嵌 76 语言翻译与全部活动/信息/城市译文）；后续可考虑翻译数据按需加载以进一步减小首屏体积。
 - 极少数活动标题仍是导语式（来自单行 Telegram 正文自动提题），可在审核日志/人工反馈中继续优化。
 - 主站抓取失败时 Ticketpro 兜底通常只覆盖售票场次，且区间活动会与已有单场行合并；主站恢复后自动回到完整排期。
 - `mdrama.by` 对 GitHub 运行环境偶发断连：已加浏览器请求头、重试与 `www.mdrama.by` 备用源；若仍失败，旧活动保留不丢。

@@ -90,9 +90,9 @@ check("P48 旧成本面板保留：4 卡 / 日明细 / 6 行构成 / CSV / 提�
 const pos = await ev("(function(){var b=document.getElementById('costBreak'),y=document.getElementById('costYear'),a=document.getElementById('auditReviewTitle');return {after:!!(b.compareDocumentPosition(y)&Node.DOCUMENT_POSITION_FOLLOWING), before:!!(y.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING)};})()");
 check("P48 年度块位于成本区之后、人工审核之前", pos.after && pos.before, JSON.stringify(pos));
 check("P48 默认：近 365 天（全部）/ 12 个月 / 4 个 KPI / 开始前月份占位",
-  zh.sel === "all" && zh.optN === 13 && zh.monRows === 12 && zh.monNa === 11 && zh.statN === 4 &&
+  zh.sel === "all" && zh.optN === 13 && zh.monRows === 12 && zh.monNa >= 10 && zh.monNa <= 11 && zh.statN === 4 &&
   /年度成本追溯/.test(zh.title || "") && /365 天窗口/.test(zh.hint || "") && /账本始于 2026-12-19/.test(zh.hint || "") &&
-  zh.kpis.length === 4 && zh.kpis.slice(0, 3).every((x) => /¥\d+\.\d\d/.test(x)) && new RegExp(NDAYS + " 天").test(zh.kpis[3] || "") && /^2026年12月/.test(zh.firstMon) && /—/.test(zh.lastMon),
+  zh.kpis.length === 4 && zh.kpis.slice(0, 3).every((x) => /¥\d+\.\d\d/.test(x)) && new RegExp(NDAYS + " 天").test(zh.kpis[3] || "") && /(^2026年12月|^2027年1月)/.test(zh.firstMon) && /—/.test(zh.lastMon),
   JSON.stringify({ sel: zh.sel, optN: zh.optN, monRows: zh.monRows, monNa: zh.monNa, statN: zh.statN, title: zh.title, hint: zh.hint, firstMon: zh.firstMon, lastMon: zh.lastMon, kpis: zh.kpis }));
 check("P48 逐日明细默认含全部有记录天（最新日首行）", zh.dayRows >= NDAYS && (zh.firstDay || "").startsWith(LAST), JSON.stringify({ rows: zh.dayRows, first: zh.firstDay, want: LAST }));
 

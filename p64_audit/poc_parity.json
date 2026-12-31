@@ -1,0 +1,226 @@
+{
+  "gck-by": {
+    "legacy": {
+      "ok": true,
+      "n": 13,
+      "sec": 1.4,
+      "meta": {
+        "mode": "xpath",
+        "final_url": "https://gck.by/",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "scrapling": {
+      "ok": true,
+      "n": 13,
+      "sec": 2.93,
+      "meta": {
+        "mode": "xpath",
+        "final_url": "https://gck.by/",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "same": true,
+    "same_count": true,
+    "legacy_titles": [
+      "DJ SMASH",
+      "«ЗА МОРОЖЕНОЕ!» 3+",
+      "«ЗА МОРОЖЕНОЕ!» 3+"
+    ],
+    "scrapling_titles": [
+      "DJ SMASH",
+      "«ЗА МОРОЖЕНОЕ!» 3+",
+      "«ЗА МОРОЖЕНОЕ!» 3+"
+    ]
+  },
+  "tg-vitebsk": {
+    "legacy": {
+      "ok": true,
+      "n": 158,
+      "sec": 6.04,
+      "meta": {
+        "mode": null,
+        "final_url": null,
+        "pages": null,
+        "urls": null
+      }
+    },
+    "scrapling": {
+      "ok": true,
+      "n": 158,
+      "sec": 3.35,
+      "meta": {
+        "mode": null,
+        "final_url": null,
+        "pages": null,
+        "urls": null
+      }
+    },
+    "same": true,
+    "same_count": true,
+    "legacy_titles": [
+      "",
+      "",
+      ""
+    ],
+    "scrapling_titles": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "stadium-dinamo": {
+    "legacy": {
+      "ok": true,
+      "n": 1,
+      "sec": 0.13,
+      "meta": {
+        "mode": "xpath",
+        "final_url": "https://ticketpro.by/ru/venues/nacionalnyj-olimpijskij-stadion-dinamo",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "scrapling": {
+      "ok": true,
+      "n": 1,
+      "sec": 0.12,
+      "meta": {
+        "mode": "xpath",
+        "final_url": "https://ticketpro.by/ru/venues/nacionalnyj-olimpijskij-stadion-dinamo",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "same": true,
+    "same_count": true,
+    "legacy_titles": [
+      "Akmal'"
+    ],
+    "scrapling_titles": [
+      "Akmal'"
+    ]
+  },
+  "ticketpro": {
+    "legacy": {
+      "ok": true,
+      "n": 79,
+      "sec": 1.94,
+      "meta": {
+        "mode": null,
+        "final_url": null,
+        "pages": null,
+        "urls": 12
+      }
+    },
+    "scrapling": {
+      "ok": true,
+      "n": 79,
+      "sec": 1.49,
+      "meta": {
+        "mode": null,
+        "final_url": null,
+        "pages": null,
+        "urls": 12
+      }
+    },
+    "same": true,
+    "same_count": true,
+    "legacy_titles": [
+      "Девчата",
+      "Укрощение мужчин",
+      "Невеста из Имеретии"
+    ],
+    "scrapling_titles": [
+      "Девчата",
+      "Укрощение мужчин",
+      "Невеста из Имеретии"
+    ]
+  },
+  "artmuseum-by": {
+    "legacy": {
+      "ok": true,
+      "n": 60,
+      "sec": 1.2,
+      "meta": {
+        "mode": "xpath",
+        "final_url": "https://artmuseum.by/",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "scrapling": {
+      "ok": true,
+      "n": 60,
+      "sec": 1.29,
+      "meta": {
+        "mode": "xpath",
+        "final_url": "https://artmuseum.by/",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "same": true,
+    "same_count": true,
+    "legacy_titles": [
+      "Запаведны напеў",
+      "Запаведны напеў",
+      ""
+    ],
+    "scrapling_titles": [
+      "Запаведны напеў",
+      "Запаведны напеў",
+      ""
+    ]
+  },
+  "puppet-minsk": {
+    "legacy": {
+      "ok": false,
+      "err": "RuntimeError: HTTP 404 https://puppet-minsk.by/bilety/afisha",
+      "sec": 0.33
+    },
+    "scrapling": {
+      "ok": false,
+      "err": "RuntimeError: HTTP 404 https://puppet-minsk.by/bilety/afisha",
+      "sec": 0.31
+    }
+  },
+  "mdrama-by": {
+    "legacy": {
+      "ok": true,
+      "n": 100,
+      "sec": 4.06,
+      "meta": {
+        "mode": "wpjson",
+        "final_url": "https://mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "scrapling": {
+      "ok": true,
+      "n": 100,
+      "sec": 2.92,
+      "meta": {
+        "mode": "wpjson",
+        "final_url": "https://mdrama.by/wp-json/wp/v2/class?per_page=100&orderby=date&order=desc",
+        "pages": null,
+        "urls": null
+      }
+    },
+    "same": true,
+    "same_count": true,
+    "legacy_titles": [
+      "Гастроли! Визит миллионерши",
+      "Гастроли! Острожно, Адюльтер!",
+      "Аладдин"
+    ],
+    "scrapling_titles": [
+      "Гастроли! Визит миллионерши",
+      "Гастроли! Острожно, Адюльтер!",
+      "Аладдин"
+    ]
+  }
+}

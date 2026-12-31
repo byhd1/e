@@ -91,7 +91,8 @@
       "deepseek_base_url": "https://api.deepseek.com",
       "deepseek_model": "deepseek-chat",
       "deepseek_batch": 40,
-      "fallback_provider": "mymemory"
+      "fallback_provider": "mymemory",
+      "max_seconds_per_run": 1800
     },
     "filters": {
       "block_keywords": [
@@ -175,7 +176,8 @@
           "price": ".//*[contains(@class,'poster-price')]",
           "url": "ancestor::a/@href"
         }
-      }
+      },
+      "fetcher": "scrapling-http"
     },
     {
       "id": "tg-vitebsk",
@@ -260,7 +262,8 @@
           "venue": ".//div[contains(@class,'text-gray-1')]",
           "url": "@href"
         }
-      }
+      },
+      "fetcher": "scrapling-http"
     },
     {
       "id": "tg-gomel",
@@ -753,7 +756,8 @@
       },
       "fallback": {
         "source": "mdrama-alt"
-      }
+      },
+      "fetcher": "scrapling-http"
     },
     {
       "id": "ticketpro-more",

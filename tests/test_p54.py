@@ -149,7 +149,7 @@ def test_p54_database_runs_and_manual_rejects():
 
 def test_p54_built_site_docs_and_bypass_evidence():
     ev, html = _html_ev()
-    assert len(ev) == 694
+    assert len(ev) == 725
     ids = {e["id"] for e in ev}
     # P54 LLM 找回的活动：P61 重新抽取后 ID 变化，且最后 3 条 12-27 场次也已过期；
     # 此处只守“不应再出现旧 id”和现存旧保护由 URL 维度验证（下方手动拒绝 URL 检查）。
@@ -164,17 +164,17 @@ def test_p54_built_site_docs_and_bypass_evidence():
     for url in ("lida_vesti/20952", "lida_vesti/21010", "f9e505", "18f283", "5ed752"):
         assert not any(url in (e.get("u") or "") for e in ev), url
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 694
+    assert q["events"] == 725
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 459, "price": 372, "venue": 668, "address": 586, "city": 694}
+        "time": 471, "price": 382, "venue": 701, "address": 611, "city": 725}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     for n in ("index.html", "data.json", "events.csv", "quality.json", "audit-review.json",
               "price-audit.json", "ops-costs.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 694 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 725 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 694 and pa["counts"]["audited_pre_filter"] == 700
+    assert pa["counts"]["events"] == 725 and pa["counts"]["audited_pre_filter"] == 731
     # 构建日志/证据
     for n in ("p54_audit/run_full1.log", "p54_audit/gate_v1_survey.json", "p54_audit/llm_gate_proto.py",
               "p54_audit/tools/run_collect.py", "p53_audit/add_extras.py"):

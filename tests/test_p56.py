@@ -66,7 +66,7 @@ def test_p56_extra_saturdays_and_source():
 
 def test_p56_built_site_expiry_titles_and_no_dup():
     ev, html = _html_ev()
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     ids = {e["id"] for e in ev}
     assert all(i in ids for i in VISIBLE)
     assert all(i not in ids for i in EXPIRED)
@@ -85,7 +85,7 @@ def test_p56_built_site_expiry_titles_and_no_dup():
     assert "21660#3" in u[VISIBLE[0]][0] and "21660#4" in u[VISIBLE[1]][0], u
     # 首屏计数与旧日过期一致
     assert "function syncHeroStats()" in html
-    assert len(json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', html, re.S).group(1))) == 694
+    assert len(json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', html, re.S).group(1))) == 725
 
 
 def test_p56_quality_audit_price_csv_and_ledger():
@@ -93,17 +93,17 @@ def test_p56_quality_audit_price_csv_and_ledger():
               "price-audit.json", "ops-costs.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 694
+    assert q["events"] == 725
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 459, "price": 372, "venue": 668, "address": 586, "city": 694}
+        "time": 471, "price": 382, "venue": 701, "address": 611, "city": 725}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 694 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 725 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 694 and pa["counts"]["audited_pre_filter"] == 700
+    assert pa["counts"]["events"] == 725 and pa["counts"]["audited_pre_filter"] == 731
     assert pa["counts"]["candidates"] == 48 and len(pa["cache"]) >= 82
     rows = list(csv.reader((DOCS / "events.csv").open(encoding="utf-8-sig")))
-    assert len(rows) == 695, len(rows)  # header + 694
+    assert len(rows) == 726, len(rows)  # header + 725
     oc = _j(DOCS / "ops-costs.json")
     bs = oc["budget_status"]
     assert bs["today"] == "2026-12-31"

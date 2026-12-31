@@ -89,7 +89,7 @@ def test_p38_build_helpers_and_template_contract():
 
 def test_p38_built_event_price_and_counts():
     ev, h = _site_events()
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     e = next((x for x in ev if x.get("id") == EID), None)
     # P52：2026-12-22 开幕场已过期；仅在仍于当前池时验证其展示事实。
     if e is not None:
@@ -108,9 +108,9 @@ def test_p38_built_event_price_and_counts():
         assert all(x.get("id") != EID for x in ev), "过期的 974a45 不应出现在当前池"
     from collections import Counter
     cnt = Counter("free" if x.get("f") == 1 else ("paid" if x.get("f") == 0 else "none") for x in ev)
-    assert cnt == {"free": 40, "paid": 562, "none": 92}, cnt
+    assert cnt == {"free": 40, "paid": 570, "none": 115}, cnt
     data = _data_events()
-    assert len(data) == 694
+    assert len(data) == 725
     d = next((x for x in data if x["id"] == EID), None)
     if d is not None:
         assert d["pni"] == pni and d["pn"] == e["pn"] and d["f"] == 1
@@ -124,13 +124,13 @@ def test_p38_docs_quality_review_sync():
     assert (SITE / "data.json").read_bytes() == (DOCS / "data.json").read_bytes()
     assert (SITE / "events.csv").read_bytes() == (DOCS / "events.csv").read_bytes()
     q = json.loads((DOCS / "quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 694, q.get("events")
-    assert q["coverage"]["time"]["n"] == 459 and q["coverage"]["price"]["n"] == 372
-    assert q["coverage"]["venue"]["n"] == 668 and q["coverage"]["address"]["n"] == 586
+    assert q["events"] == 725, q.get("events")
+    assert q["coverage"]["time"]["n"] == 471 and q["coverage"]["price"]["n"] == 382
+    assert q["coverage"]["venue"]["n"] == 701 and q["coverage"]["address"]["n"] == 611
     assert q["sources"]["healthy"] >= 37 and q["sources"]["total"] == 38
     a = json.loads((DOCS / "audit-review.json").read_text(encoding="utf-8"))
     s = a["summary"]
-    assert s["events_now"] == 694 and s["resolved"] == 39 and s["pending"] == 0
+    assert s["events_now"] == 725 and s["resolved"] == 39 and s["pending"] == 0
     assert s["hidden_events"] == 7 and s["decision_applied_events"] == 19
     # 文档与测试接线
     gs = (ROOT / "tools" / "github_setup.py").read_text(encoding="utf-8")

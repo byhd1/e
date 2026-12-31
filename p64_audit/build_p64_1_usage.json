@@ -1,0 +1,19 @@
+{
+  "elapsed": 82.3,
+  "translate_usage": {
+    "calls": 17,
+    "prompt_tokens": 8315,
+    "completion_tokens": 11714,
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 7931,
+    "total_tokens": 20029
+  },
+  "llm_usage": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "total_tokens": 0
+  }
+}

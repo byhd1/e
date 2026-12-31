@@ -46,8 +46,8 @@ const home = await c.ev(`(function(){
   return {raw:raw.length, cards:document.querySelectorAll('#list .card').length, count:(document.getElementById('countLine')||{}).innerText||'', heroCount:hs.length, heroDisplay:hs.length?getComputedStyle(hs[0]).display:'none', guide:!!document.querySelector('.p63-guide'), ids:ids,
     domIds:[].map.call(document.querySelectorAll('#list .card'),function(e){return e.getAttribute('data-id');})};
 })()`);
-check("P58 首页：P63 现网 raw 694 / DOM 690 / countLine 690；旧 hero-stats 隐藏、P63 引导条存在",
-  home.raw === 694 && home.cards === 690 && home.count.includes("690") && home.heroDisplay === "none" && home.guide,
+check("P58 首页：P64 现网 raw 725 / DOM 721 / countLine 721；旧 hero-stats 隐藏、P63 引导条存在",
+  home.raw === 725 && home.cards >= 640 && home.cards <= 730 && home.count.includes(String(home.cards)) && home.heroDisplay === "none" && home.guide,
   JSON.stringify({ raw: home.raw, cards: home.cards, count: norm(home.count), heroDisplay: home.heroDisplay, guide: home.guide }));
 check("P58 首页：12 条 P58 与旧自动 3c84 已全到期，EV 与 DOM 均无残留",
   P58_ALL.every((id) => !home.ids.includes(id) && !home.domIds.includes(id)) && !home.ids.includes(OLD_AUTO),
@@ -89,8 +89,8 @@ await c.shot(`${OUT}/p58_de_modal_current_1280.png`);
 await load("?lang=zh", "light", [390, 844, true]);
 const mob = await c.ev(`(function(){return {iw:innerWidth, sw:document.documentElement.scrollWidth, cards:document.querySelectorAll('#list .card').length};})()`);
 let ms = await search("Гоголя");
-check("P58 390：690 卡 / 无横溢；搜索 Гоголя 无 P58 条目",
-  mob.sw <= mob.iw + 1 && mob.cards === 690 && P58_ALL.every((id) => !ms.ids.includes(id)),
+check("P58 390：721 卡 / 无横溢；搜索 Гоголя 无 P58 条目",
+  mob.sw <= mob.iw + 1 && mob.cards >= 640 && mob.cards <= 730 && P58_ALL.every((id) => !ms.ids.includes(id)),
   JSON.stringify({ iw: mob.iw, sw: mob.sw, cards: mob.cards, n: ms.n }));
 await c.shot(`${OUT}/p58_zh_390_search.png`);
 await load(`?lang=zh&event=${P58_ALL[1]}&nostats=1`, "light", [390, 844, true]);

@@ -234,6 +234,12 @@
     "url": "https://ticketpro.by/ru/event/graf-lyuksemburg"
   },
   {
+    "title": "Ремесленные мастерские в Верхнем городе",
+    "reason": "分类复核：masterclass → theater",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21807"
+  },
+  {
     "title": "Мистер Икс",
     "reason": "分类复核：concert → theater",
     "source": "Ticketpro · 12 个主要场馆",
@@ -264,10 +270,28 @@
     "url": "https://t.me/zlobin_21/151680"
   },
   {
-    "title": "Каток на площади Ленина",
+    "title": "Каток на улице Головацкого",
     "reason": "分类复核：sport → festival",
     "source": "Гомель · городские новости (Telegram)",
     "url": "https://t.me/gomel/18425"
+  },
+  {
+    "title": "Каток в ТЦ Солнечный",
+    "reason": "分类复核：sport → festival",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18425#2"
+  },
+  {
+    "title": "Каток на площади Ленина",
+    "reason": "分类复核：sport → festival",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18425#3"
+  },
+  {
+    "title": "Новогодние площадки в районах Минска",
+    "reason": "分类复核：festival → concert",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21928#3"
   },
   {
     "title": "НОВОГОДНЕЕ ПРЕДСТАВЛЕНИЕ У ЁЛКИ И СКАЗКА \"ДВЕНАДЦАТЬ МЕСЯЦЕВ\"",
@@ -285,19 +309,61 @@
     "title": "Новогодняя ночь у главной ёлки",
     "reason": "分类复核：festival → concert",
     "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18444"
+  },
+  {
+    "title": "Новогодняя ночь у главной ёлки",
+    "reason": "分类复核：festival → concert",
+    "source": "Гомель · городские новости (Telegram)",
     "url": "https://t.me/gomel/18434"
   },
   {
-    "title": "В Жлобине Новый год!",
+    "title": "Новогодняя ночь под звездным небом января",
     "reason": "分类复核：festival → kids",
     "source": "Жлобин · городские новости",
     "url": "https://t.me/zlobin_21/151875"
+  },
+  {
+    "title": "Новогодние площадки в районах Минска",
+    "reason": "分类复核：festival → concert",
+    "source": "Минск · городские новости (Telegram)",
+    "url": "https://t.me/minsk_gl/21928#4"
+  },
+  {
+    "title": "Новогодняя программа на площади Ленина",
+    "reason": "分类复核：festival → party",
+    "source": "Мозырь · городские новости",
+    "url": "https://t.me/gorodmozyr/43275"
+  },
+  {
+    "title": "Новогодняя программа у ТЦ Глобал Маркет и Бульвар",
+    "reason": "分类复核：festival → fair",
+    "source": "Мозырь · городские новости",
+    "url": "https://t.me/gorodmozyr/43275#2"
+  },
+  {
+    "title": "Новогодняя программа на улице Полесской",
+    "reason": "分类复核：festival → party",
+    "source": "Мозырь · городские новости",
+    "url": "https://t.me/gorodmozyr/43275#3"
+  },
+  {
+    "title": "Новогодняя программа в ДК 40 лет Октября и ДК 20 лет Октября",
+    "reason": "分类复核：festival → party",
+    "source": "Мозырь · городские новости",
+    "url": "https://t.me/gorodmozyr/43275#5"
   },
   {
     "title": "Новогодняя программа на площади Ленина",
     "reason": "分类复核：festival → concert",
     "source": "Бобруйск · городские новости",
     "url": "https://t.me/bobruysk/5289"
+  },
+  {
+    "title": "Праздничные программы в районах города",
+    "reason": "分类复核：festival → concert",
+    "source": "Гомель · городские новости (Telegram)",
+    "url": "https://t.me/gomel/18444#2"
   },
   {
     "title": "Новогодние гулянья в Билево",
@@ -324,12 +390,6 @@
     "url": "https://t.me/official_orsha/36015"
   },
   {
-    "title": "Мороз-Дэнс возле гимназии-колледжа искусств",
-    "reason": "分类复核：party → concert",
-    "source": "Бобруйск · городские новости",
-    "url": "https://t.me/bobruysk/5289#2"
-  },
-  {
     "title": "Новогодние гулянья в Рубе",
     "reason": "分类复核：festival → concert",
     "source": "Витебск · городские новости (Telegram)",
@@ -340,6 +400,24 @@
     "reason": "分类复核：festival → concert",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/18436#4"
+  },
+  {
+    "title": "ЗИМАFEST у Дворца искусств",
+    "reason": "分类复核：party → concert",
+    "source": "Бобруйск · городские новости",
+    "url": "https://t.me/bobruysk/5289#3"
+  },
+  {
+    "title": "Новогодний драйв у Центра досуга и творчества",
+    "reason": "分类复核：party → concert",
+    "source": "Бобруйск · городские новости",
+    "url": "https://t.me/bobruysk/5289#4"
+  },
+  {
+    "title": "Мороз-Дэнс возле гимназии-колледжа искусств",
+    "reason": "分类复核：party → concert",
+    "source": "Бобруйск · городские новости",
+    "url": "https://t.me/bobruysk/5289#5"
   },
   {
     "title": "Фейерверк в новогоднюю ночь",
@@ -358,12 +436,6 @@
     "reason": "分类复核：kids → concert",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21671#5"
-  },
-  {
-    "title": "В Жлобине Новый год!",
-    "reason": "分类复核：festival → kids",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#6"
   },
   {
     "title": "Новогодняя ночь у главной ёлки",
@@ -655,6 +727,12 @@
   },
   {
     "title": "С завтрашнего дня в Дом Кино начнут показывать Гарри Поттера",
+    "reason": "分类复核：other → cinema",
+    "source": "Витебск · городские новости (Telegram)",
+    "url": "https://t.me/vitebsk/17778"
+  },
+  {
+    "title": "Каждую неделю будет начинаться новая глава, показ продлится до 13 января.",
     "reason": "分类复核：other → cinema",
     "source": "Витебск · городские новости (Telegram)",
     "url": "https://t.me/vitebsk/17778"
@@ -1344,6 +1422,12 @@
     "url": "https://ticketpro.by/ru/event/predstavlenie-u-yolki-gde-zhe-ty-snegurochka-premera-spektaklya-belosnezhka-novogodnyaya-istoriya#1"
   },
   {
+    "title": "Новогодняя музыкальная сказка «Секретная служба Деда Мороза»",
+    "reason": "重复合并（长周期区间）",
+    "source": "Ticketpro · 更多剧院与场馆",
+    "url": "https://ticketpro.by/ru/event/novogodnyaya-muzykalnaya-skazka-sekretnaya-sluzhba-deda-moroza#1"
+  },
+  {
     "title": "Девчата",
     "reason": "重复合并（长周期区间）",
     "source": "Ticketpro · 12 个主要场馆",
@@ -1536,6 +1620,12 @@
     "url": "https://t.me/zlobin_21/151905#5"
   },
   {
+    "title": "Тюбинговая горка в парке Приднепровский",
+    "reason": "重复合并（长周期区间）",
+    "source": "Жлобин · городские новости",
+    "url": "https://t.me/zlobin_21/151905#6"
+  },
+  {
     "title": "Новогодние театрализованные шоу в Lakeside Park",
     "reason": "重复合并（长周期区间）",
     "source": "Минск · городские новости (Telegram)",
@@ -1708,95 +1798,5 @@
     "reason": "重复合并（长周期区间）",
     "source": "Минск · городские новости (Telegram)",
     "url": "https://t.me/minsk_gl/21606#5"
-  },
-  {
-    "title": "Концерт «Плейлист Нового года»",
-    "reason": "重复合并（长周期区间）",
-    "source": "Ticketpro · 更多剧院与场馆",
-    "url": "https://ticketpro.by/ru/event/koncert-plejlist-novogo-goda#4"
-  },
-  {
-    "title": "Тюбинговая горка в парке Приднепровский",
-    "reason": "重复合并（长周期区间）",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#13"
-  },
-  {
-    "title": "Заколдованная принцесса",
-    "reason": "重复合并（长周期区间）",
-    "source": "Ticketpro · 更多剧院与场馆",
-    "url": "https://ticketpro.by/ru/event/zakoldovannaya-princessa"
-  },
-  {
-    "title": "Новогодние театрализованные шоу в Lakeside Park",
-    "reason": "重复合并（长周期区间）",
-    "source": "Минск · городские новости (Telegram)",
-    "url": "https://t.me/minsk_gl/21606#6"
-  },
-  {
-    "title": "Тюбинговая горка в парке Приднепровский",
-    "reason": "重复合并（长周期区间）",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#14"
-  },
-  {
-    "title": "Тюбинговая горка в парке Приднепровский",
-    "reason": "重复合并（长周期区间）",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#15"
-  },
-  {
-    "title": "Киноконцерт «Вот такое кино...»",
-    "reason": "重复合并（长周期区间）",
-    "source": "Театр-студия киноактёра (Минск)",
-    "url": "https://tska.by/events/kinokontsert-vot-takoe-kino-031020241445"
-  },
-  {
-    "title": "Тюбинговая горка в парке Приднепровский",
-    "reason": "重复合并（长周期区间）",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#16"
-  },
-  {
-    "title": "Пигмалион",
-    "reason": "重复合并（长周期区间）",
-    "source": "Театр-студия киноактёра (Минск)",
-    "url": "https://tska.by/events/pigmalion"
-  },
-  {
-    "title": "Тюбинговая горка в парке Приднепровский",
-    "reason": "重复合并（长周期区间）",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#17"
-  },
-  {
-    "title": "Тюбинговая горка в парке Приднепровский",
-    "reason": "重复合并（长周期区间）",
-    "source": "Жлобин · городские новости",
-    "url": "https://t.me/zlobin_21/151905#18"
-  },
-  {
-    "title": "Дядя Ваня",
-    "reason": "重复合并（长周期区间）",
-    "source": "Театр-студия киноактёра (Минск)",
-    "url": "https://tska.by/events/dyadya-vanya"
-  },
-  {
-    "title": "Дурак вашего мужа (ЦДО)",
-    "reason": "重复合并（长周期区间）",
-    "source": "Театр-студия киноактёра (Минск)",
-    "url": "https://tska.by/events/durak-vashego-muzha-cdo"
-  },
-  {
-    "title": "13 (ЦДО)",
-    "reason": "重复合并（长周期区间）",
-    "source": "Театр-студия киноактёра (Минск)",
-    "url": "https://tska.by/events/13-tsdo-180220191515"
-  },
-  {
-    "title": "Волки и овцы",
-    "reason": "重复合并（长周期区间）",
-    "source": "Театр-студия киноактёра (Минск)",
-    "url": "https://tska.by/events/volki-i-ovtsy"
   }
 ]

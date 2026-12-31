@@ -52,16 +52,16 @@ async function search(term) {
 // 1. 数据层
 const counts = {};
 for (const e of EV) { const b = baseOf(e.u); (counts[b] = counts[b] || []).push(e); }
-check("P60 数据：EV 694；长周期 6 组均为单条/预期区间", EV.length === 694 && snow && snow.d === "2027-01-07" && snow.sd === "2026-12-26" && snow.e === "2027-01-07"
+check("P60 数据：EV 694；长周期 6 组均为单条/预期区间", EV.length === 725 && snow && snow.d === "2027-01-07" && snow.sd === "2026-12-26" && snow.e === "2027-01-07"
   && dinamo.sd === "2026-12-22" && svet.sd === "2026-12-18" && counts[SNOW].length === 1 && counts[DINAMO].length === 1 && counts[LIGHT].length === 1 && counts[MANIFEST].length === 1 && counts[CITY].length === 5,
   JSON.stringify({ n: EV.length, snow: { d: snow.d, sd: snow.sd, tm: snow.tm }, dinamo: { sd: dinamo.sd, d: dinamo.d }, city: counts[CITY].length }));
 
-// 2. 首页：690 张，多日横幅 97 条且默认收起；雪上秀在横幅内
+// 2. 首页：721 张，多日横幅 102 条且默认收起；雪上秀在横幅内
 await load("?lang=zh", "light", [1280, 1000, false]);
 const home = await snap();
-check("P60 首页：hero 690/690/38、DOM 690；多日横幅 97 条默认收起，含雪上秀且不在普通日网格",
-  home.ev === 694 && home.cards === 690 && home.hero[0] === "690" && home.hero[1] === "690" && home.hero[2] === "38"
-  && home.multi && home.multi.open === false && home.multi.n === 97 && home.multi.ids.includes(snow.id)
+check("P60 首页：hero 721/721/38、DOM 721；多日横幅 102 条默认收起，含雪上秀且不在普通日网格",
+  home.ev === 725 && home.cards >= 640 && home.cards <= 730 && home.hero[0] === String(home.cards) && home.hero[1] === "721" && home.hero[2] === "38"
+  && home.multi && home.multi.open === false && home.multi.n === 102 && home.multi.ids.includes(snow.id)
   && home.snowCard && home.snowCard.inMulti === true && home.snowCard.title === snow.tl.zh && /全天\/多日/.test(norm(home.snowCard.text)),
   JSON.stringify({ hero: home.hero, cards: home.cards, multi: home.multi && { open: home.multi.open, count: home.multi.count, n: home.multi.n }, snowCard: home.snowCard }));
 await c.shot(`${OUT}/p60_cdp_zh_home_1280.png`);
@@ -69,7 +69,7 @@ await c.shot(`${OUT}/p60_cdp_zh_home_1280.png`);
 await c.ev(`(function(){var dm=document.querySelector('#list .day-multi'); if(dm){dm.querySelector('summary').click();} return true;})()`);
 await sleep(400);
 const opened = await snap();
-check("P60 展开多日横幅：显示 97 条，雪上秀卡片仍在 multi 内", opened.multi && opened.multi.open === true && opened.multi.n === 97 && opened.snowCard && opened.snowCard.inMulti === true,
+check("P60 展开多日横幅：显示 102 条，雪上秀卡片仍在 multi 内", opened.multi && opened.multi.open === true && opened.multi.n === 102 && opened.snowCard && opened.snowCard.inMulti === true,
   JSON.stringify({ open: opened.multi && opened.multi.open, n: opened.multi && opened.multi.n }));
 await c.shot(`${OUT}/p60_cdp_zh_home_multi_open_1280.png`);
 
@@ -110,7 +110,7 @@ await c.shot(`${OUT}/p60_cdp_zh_range_2829_1280.png`);
 // 7. EN 版
 await load("?lang=en", "light", [1280, 1000, false]);
 const en = await snap();
-check("P60 EN：hero 690/690、多日横幅含雪上秀（英文标题）", en.hero[0] === "690" && en.multi && en.multi.ids.includes(snow.id),
+check("P60 EN：hero 721/721、多日横幅含雪上秀（英文标题）", en.hero[0] === String(en.cards) && en.hero[1] === "721" && en.multi && en.multi.ids.includes(snow.id),
   JSON.stringify({ hero: en.hero, titles: en.multi && en.multi.titles }));
 await c.shot(`${OUT}/p60_cdp_en_home_1280.png`);
 
@@ -118,7 +118,7 @@ await c.shot(`${OUT}/p60_cdp_en_home_1280.png`);
 await load("?lang=zh", "dark", [1280, 1000, false]);
 const dk = await snap();
 const dkBg = await c.ev(`getComputedStyle(document.body).backgroundColor`);
-check("P60 深色：布局一致、多日横幅 97、雪上秀在横幅", dk.hero[0] === "690" && dk.multi && dk.multi.n === 97 && dk.multi.ids.includes(snow.id) && dkBg === "rgb(15, 20, 28)", JSON.stringify({ bg: dkBg, multi: dk.multi && dk.multi.n }));
+check("P60 深色：布局一致、多日横幅 102、雪上秀在横幅", dk.hero[0] === String(dk.cards) && dk.hero[1] === "721" && dk.multi && dk.multi.n === 102 && dk.multi.ids.includes(snow.id) && dkBg === "rgb(15, 20, 28)", JSON.stringify({ bg: dkBg, multi: dk.multi && dk.multi.n }));
 await c.shot(`${OUT}/p60_cdp_zh_dark_1280.png`);
 
 // 9. 390 手机

@@ -39,7 +39,7 @@ def test_p22_overrides_and_built_site():
     assert apply_overrides([{"id": "none"}]) == 0
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 694  # P53
+    assert len(ev) == 725  # P53
     by = {e["id"]: e for e in ev}
     # 关键修正示例（P61 后 12-21 场次会随日期滚动过期；在场时仍校验）
     if "52f853e465ebf2883a1d" in by:

@@ -88,7 +88,7 @@ def test_p58_extra_events_shape_and_schedule():
 
 def test_p58_built_site_titles_replacement_and_counts():
     ev, html = _events()
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     by = {e["id"]: e for e in ev}
     assert P58_LIVE <= set(by) and not (P58_EXPIRED & set(by))
     for i, d, cat, tm, title, zh, en, venue, addr in P58:
@@ -115,21 +115,21 @@ def test_p58_docs_quality_audit_ledger_and_archives():
               "price-audit.json", "ops-costs.json", "pageviews-history.json", "llm-extractions.json"):
         assert (SITE / n).read_bytes() == (DOCS / n).read_bytes(), n
     ev, _ = _events()
-    assert len(ev) == 694
+    assert len(ev) == 725
     fc = Counter(str(e.get("f")) for e in ev)
-    # P63（12-31 数据 694）：收费 562 / 免费 40 / 未标注 92
-    assert fc["0"] == 562 and fc["1"] == 40 and fc["None"] == 92, fc
+    # P63（12-31 数据 725）：收费 562 / 免费 40 / 未标注 92
+    assert fc["0"] == 570 and fc["1"] == 40 and fc["None"] == 115, fc
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 694
+    assert q["events"] == 725
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 459, "price": 372, "venue": 668, "address": 586, "city": 694}
+        "time": 471, "price": 382, "venue": 701, "address": 611, "city": 725}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] >= 37
     ar = _j(DOCS / "audit-review.json")
-    assert ar["summary"]["events_now"] == 694 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
+    assert ar["summary"]["events_now"] == 725 and ar["summary"]["pending"] == 0 and ar["summary"]["resolved"] == 39
     pa = _j(DOCS / "price-audit.json")
-    assert pa["counts"]["events"] == 694 and pa["counts"]["audited_pre_filter"] == 700
+    assert pa["counts"]["events"] == 725 and pa["counts"]["audited_pre_filter"] == 731
     rows = list(csv.reader((DOCS / "events.csv").open(encoding="utf-8-sig")))
-    assert len(rows) == 695, len(rows)
+    assert len(rows) == 726, len(rows)  # header + 725
     oc = _j(DOCS / "ops-costs.json")
     bs = oc["budget_status"]
     assert bs["today"] == "2026-12-31"
@@ -151,7 +151,7 @@ def test_p58_artifacts_readme_and_report():
     assert "网站已生成" in log and "同帖自动活动已替换" in log
     qb = (ROOT / "p58_audit" / "quality1.log").read_bytes()
     qlog = qb.decode("utf-16", errors="ignore") if qb[:2] == b"\xff\xfe" else qb.decode("utf-8", errors="ignore")
-    assert "684" in qlog and _j(DOCS / "quality.json")["events"] == 694
+    assert "684" in qlog and _j(DOCS / "quality.json")["events"] == 725
     rep_path = ROOT / "p58_audit" / "P58报告.md"
     assert rep_path.exists(), rep_path
     rep = rep_path.read_text(encoding="utf-8")

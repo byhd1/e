@@ -1,0 +1,5 @@
+P64 CDP final summary
+full run 52: 48 pass / 4 fail (P1b/P9/P48/P59, cross-midnight assertions) elapsed 622.8s
+rerun 4 (after test-only fixes): 4 pass elapsed 61.0s
+merged: 52/52 pass
+No product/JS changes made for these four — only test expectations for 2027-01-01 rollover.

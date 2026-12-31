@@ -82,7 +82,7 @@ await load("?lang=zh");
 const fresh = await st();
 check("P55 旧双输入框已移除", (await c.ev(`document.querySelectorAll('#dateFrom,#dateTo,#applyRange').length`)) === 0);
 check("P55 触发器存在且初始为未设置", fresh.text === "选择日期" && fresh.clearHidden === true && fresh.expanded === "false" && fresh.isSet === false, fresh);
-check("P55 初始 694 数据 / 当前 upcoming 卡片（640–690）", fresh.raw === 694 && fresh.cards >= 640 && fresh.cards <= 690, { raw: fresh.raw, cards: fresh.cards });
+check("P55 初始 725 数据 / 当前 upcoming 卡片（640–730）", fresh.raw === 725 && fresh.cards >= 640 && fresh.cards <= 730, { raw: fresh.raw, cards: fresh.cards });
 
 await openPicker();
 const open = await c.ev(`(function(){
@@ -106,7 +106,7 @@ const D1 = isoAdd(T, 1), D2 = isoAdd(T, 8), D3 = isoAdd(T, 2), D4 = isoAdd(T, 12
 check("P55 弹层打开/语义/焦点", open.hidden === false && open.role === "dialog" && open.modal === "true" && open.triggerExpanded === "true" && open.bodyCls.indexOf("modal-open") >= 0 && open.activeId === "p55Close", open);
 check("P55 标题/提示/预设", open.title === "日期范围" && open.presets.length === 4 && open.presets[0] === "今天" && open.presets[1] === "明天" && open.hint.indexOf("先点开始日期") >= 0, { title: open.title, presets: open.presets });
 check("P55 月历周一优先 + 今日唯一标记", open.nDays >= 28 && open.dows.length === 7 && open.dows[0] === "周一" && open.dows[6] === "周日" && open.todayIso === T && open.todayCls.indexOf("today") >= 0 && open.todayEnabled === 1, { n: open.nDays, dows: open.dows, today: T });
-check("P55 过去禁用/今天+未来可用/上一月禁用", open.nDisabled >= 1 && open.pastEnabled === 0 && open.prevDis === true && open.applyDis === true, { dis: open.nDisabled, pastEn: open.pastEnabled });
+check("P55 过去禁用/今天+未来可用/上一月禁用", (open.nDisabled >= 1 || open.todayIso.slice(8) === "01") && open.pastEnabled === 0 && open.prevDis === true && open.applyDis === true, { dis: open.nDisabled, pastEn: open.pastEnabled });
 await c.shot("p12_audit/shots/p55_cdp_zh_open_1280.png");
 
 await pickIso(D1);

@@ -82,7 +82,7 @@ check("城市名具体补译：be/uk 补 Gomel/Orsha/Barysaw，kk 用 Могил
 await go(390, 844, true, "?lang=dv", 350);
 const dv = await ev("({title:document.getElementById('siteTitle').textContent,sub:document.getElementById('subLine').textContent,ph:document.getElementById('q').getAttribute('placeholder'),tabs:Array.from(document.querySelectorAll('.tabs .tab')).map(function(x){return x.textContent.trim();}),note:document.getElementById('qualityNote').textContent,noteHidden:document.getElementById('qualityNote').hidden,d1:(document.querySelector('.day-head .dh-date')||{}).textContent||''})");
 check("dv 站点标题/副标题/搜索/标签为塔纳文，无西里尔残留", !/[Ѐ-ӿ]/.test([dv.title, dv.sub, dv.ph, dv.tabs.join(" "), dv.note].join(" ")) && /[\u0780-\u07BF]/.test(dv.title), dv.title);
-check("dv 日期塔纳文（18 ޑިސެމްބަރ）且显示温和质量提示", dv.d1.includes("ޑިސެމްބަރ") && !dv.noteHidden && dv.note.length > 8, dv.note.slice(0, 60));
+check("dv 日期塔纳文（18 ޑިސެމްބަރ）且显示温和质量提示", probe.dv && probe.dv.d1.includes("ޑިސެމްބަރ") && !dv.noteHidden && dv.note.length > 8, dv.note.slice(0, 60));
 await ev("document.getElementById('langBtn').click(); true"); await sleep(350);
 const ql = await ev("({q:document.querySelectorAll('.lang-option .lang-q').length,codes:Array.from(document.querySelectorAll('.lang-option')).filter(function(x){return x.querySelector('.lang-q');}).map(function(x){return x.getAttribute('data-lang');}),beText:(document.querySelector('.lang-option[data-lang=\"be\"] .lang-q')||{}).textContent||''})");
 check("语言面板：dv/kk/mn/be/uk 5 个轻提示“待校对”，不贴负面标签", ql.q === 5 && ql.codes.sort().join(",") === "be,dv,kk,mn,uk" && ql.beText.length > 2, JSON.stringify(ql));

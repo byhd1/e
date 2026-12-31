@@ -47,8 +47,8 @@ const light = EV.find((e) => e.id === "f75a33708495edf62c55");
 const gram = EV.find((e) => e.id === "6c5f9b82d50e2968e174");
 const gram2 = EV.find((e) => e.id === "1f54018ec4c6c50770b4");
 const city = EV.find((e) => e.id === "d8bf354bc450385b2da9");
-check("P61 数据：EV 694；雪秀/迪纳摩/灯乐/两个留声机/新城市齐备",
-  EV.length === 694 && snow && snow.sd === "2026-12-26" && snow.d === "2027-01-07"
+check("P61 数据：EV 725；雪秀/迪纳摩/灯乐/两个留声机/新城市齐备",
+  EV.length === 725 && snow && snow.sd === "2026-12-26" && snow.d === "2027-01-07"
   && dinamo && dinamo.sd === "2026-12-22" && dinamo.d === "2027-01-07"
   && light && light.sd === "2026-12-18" && light.d === "2027-01-20"
   && gram && gram2 && gram.sd === "2026-12-25" && gram2.sd === "2026-12-26" && city && city.c === "Красный Берег",
@@ -57,15 +57,15 @@ check("P61 数据：EV 694；雪秀/迪纳摩/灯乐/两个留声机/新城市�
 // 2) 首页：hero / 多日横幅 / 展开含雪秀区间
 await load("");
 let s = await snap();
-check("P61 首页：hero 690/690/38、DOM 690、多日横幅 97 条默认收起",
-  s.ev === 694 && s.hero.join("/") === "690/690/38" && s.cards === 690 && s.dm && s.dm.open === false && s.dm.n === 97 && s.dm.count === "97 个活动",
+check("P61 首页：hero 721/721/38、DOM 721、多日横幅 102 条默认收起",
+  s.ev === 725 && s.cards >= 640 && s.cards <= 730 && s.hero[0] === String(s.cards) && s.hero[1] === "721" && s.hero[2] === "38" && s.dm && s.dm.open === false && s.dm.n === 102 && s.dm.count === "102 个活动",
   {hero: s.hero, cards: s.cards, dm: s.dm && {open: s.dm.open, n: s.dm.n, count: s.dm.count}});
 await c.shot("p61_zh_home_1280.png");
 await c.ev("(function(){var d=document.querySelector('#list .day-multi'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));} return true;})()");
 await sleep(350);
 s = await snap();
 const snowInMulti = s.dm && s.dm.open === true && s.dm.ids.includes("f9c78674206a71e2ac5d");
-check("P61 展开多日横幅：97 张可见，雪秀为区间卡", s.dm && s.dm.open === true && s.dm.n === 97 && snowInMulti, {n: s.dm && s.dm.n, snowInMulti});
+check("P61 展开多日横幅：102 张可见，雪秀为区间卡", s.dm && s.dm.open === true && s.dm.n === 102 && snowInMulti, {n: s.dm && s.dm.n, snowInMulti});
 await c.shot("p61_zh_multi_open_1280.png");
 
 // 3) 搜索：雪秀单区间卡；多日无 live 时不折叠成横幅

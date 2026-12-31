@@ -130,16 +130,16 @@ def test_p63_guide_markup_and_css_contract():
 
 def test_p63_built_site_and_data():
     ev = _j("site/data.json")
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     # 当前池的免费/收费/未标注（P63 快照）
     assert sum(1 for e in ev if e.get("f") == 1) == 40
-    assert sum(1 for e in ev if e.get("f") == 0) == 562
-    assert sum(1 for e in ev if e.get("f") is None) == 92
+    assert sum(1 for e in ev if e.get("f") == 0) == 570
+    assert sum(1 for e in ev if e.get("f") is None) == 115
     # 区间卡（sd 开始 / d=e 结束）在数据里统一归一；卡片显式日期由 JS 用 _start/_end 渲染。
     # 模板仍兼容旧的 d=开始、e=结束、sd="" 形态（见 test_p63_guide_markup_and_css_contract 的 _start/_end 断言）。
     old = [e for e in ev if not e.get("sd") and e.get("e") and e.get("e") != e.get("d")]
     new = [e for e in ev if e.get("sd") and e.get("d") != e.get("sd")]
-    assert len(old) == 6 and len(new) == 154, (len(old), len(new))
+    assert len(old) == 9 and len(new) == 158, (len(old), len(new))
     stalin = next(e for e in ev if e["id"] == "24927674506f4f3c865b")
     assert stalin["sd"] == "" and stalin["d"] == "2026-12-25" and stalin["e"] == "2027-01-03" and stalin["tm"] == "10:00–17:00"
     snow = next(e for e in ev if e["id"] == "f9c78674206a71e2ac5d")
@@ -149,7 +149,7 @@ def test_p63_built_site_and_data():
     c = json.loads(re.search(r'<script id="cities-data" type="application/json">(.*?)</script>', _site(), re.S).group(1))
     assert len(c) == 19 and "Речица" in c and "Берёза" in c and "Слуцк" not in c
     infos = json.loads(re.search(r'<script id="infos-data" type="application/json">(.*?)</script>', _site(), re.S).group(1))
-    assert len(infos) == 36, len(infos)
+    assert len(infos) == 37, len(infos)
     # 站点与 docs 三件套一致
     for a, b in (("site/index.html", "docs/index.html"), ("site/events.csv", "docs/events.csv"), ("site/data.json", "docs/data.json")):
         assert (ROOT / a).read_bytes() == (ROOT / b).read_bytes(), (a, b)

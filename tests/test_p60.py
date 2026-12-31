@@ -56,7 +56,7 @@ def test_build_event_synthetic_snow_show_is_range():
 
 def test_site_ranges_and_counts():
     ev = _site_data()
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     by = {}
     for e in ev:
         by.setdefault(_base(e.get("u")), []).append(e)
@@ -89,7 +89,7 @@ def test_site_ranges_and_counts():
     # 免费/收费/未标注
     from collections import Counter
     c = Counter(str(e.get("f")) for e in ev)
-    assert (c.get("1", 0), c.get("0", 0), c.get("None", 0)) == (40, 562, 92), c
+    assert (c.get("1", 0), c.get("0", 0), c.get("None", 0)) == (40, 570, 115), c
 
 
 def test_site_and_docs_sync_and_quality():
@@ -98,16 +98,16 @@ def test_site_and_docs_sync_and_quality():
                 "audit-overrides.json"]:
         assert (ROOT / "site" / rel).read_bytes() == (ROOT / "docs" / rel).read_bytes(), rel
     q = json.loads((ROOT / "docs/quality.json").read_text(encoding="utf-8"))
-    assert q["events"] == 694, q["events"]
+    assert q["events"] == 725, q["events"]
     cov = q["coverage"]
-    assert cov["time"]["n"] == 459 and cov["price"]["n"] == 372 and cov["venue"]["n"] == 668 and cov["address"]["n"] == 586, (cov["time"], cov["price"], cov["venue"], cov["address"])
-    assert cov["city"]["n"] == 694, cov["city"]
+    assert cov["time"]["n"] == 471 and cov["price"]["n"] == 382 and cov["venue"]["n"] == 701 and cov["address"]["n"] == 611, (cov["time"], cov["price"], cov["venue"], cov["address"])
+    assert cov["city"]["n"] == 725, cov["city"]
     # 来源自查：mdrama 备用站仍失败，其余 37 源在线
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] == 37, q["sources"]
     ar = json.loads((ROOT / "docs/audit-review.json").read_text(encoding="utf-8"))
-    assert ar["summary"]["events_now"] == 694 and ar["summary"]["pending"] == 0
+    assert ar["summary"]["events_now"] == 725 and ar["summary"]["pending"] == 0
     pa = json.loads((ROOT / "docs/price-audit.json").read_text(encoding="utf-8"))
-    assert pa["counts"]["events"] == 694 and pa["counts"]["audited_pre_filter"] == 700
+    assert pa["counts"]["events"] == 725 and pa["counts"]["audited_pre_filter"] == 731
     assert pa["counts"]["candidates"] == 48
 
 
@@ -133,7 +133,7 @@ def test_schema_migration_and_code_wiring():
     assert by.get("https://t.me/minsk_gl/21493") == [("2026-12-19", "2027-01-17", None)]
     assert by.get("https://t.me/minsk_gl/21839") == [("2026-12-26", "2027-01-04", None)]
     assert by.get("https://t.me/brest_gl/18012") == [("2026-12-18", "2027-01-20", None)]
-    assert by.get("https://t.me/minsk_gl/21807") and len(by["https://t.me/minsk_gl/21807"]) == 5  # P63（12-31）：1 区间 + 4 单日（构建后合并为 EV 5）
+    assert by.get("https://t.me/minsk_gl/21807") and len(by["https://t.me/minsk_gl/21807"]) == 6  # P64（12-31 晚重抽）：DB 多 1 条同范围 #2，build 仍合并为 EV 5
     # P61 循环补全后 18146 共 10 行（1 条 12-27 历史 + 9 条未来）
     assert len(by.get("https://t.me/gomel/18146", [])) == 10
     assert len(by.get("https://t.me/mogilev/18328", [])) == 4

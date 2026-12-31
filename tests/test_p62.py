@@ -24,13 +24,13 @@ def _ev():
 
 def test_p62_counts_and_quality():
     ev = _ev()
-    assert len(ev) == 694, len(ev)
+    assert len(ev) == 725, len(ev)
     c = Counter("free" if e.get("f") == 1 else ("paid" if e.get("f") == 0 else "none") for e in ev)
-    assert c == {"free": 40, "paid": 562, "none": 92}, c
+    assert c == {"free": 40, "paid": 570, "none": 115}, c
     q = _j(DOCS / "quality.json")
-    assert q["events"] == 694
+    assert q["events"] == 725
     assert {k: v["n"] for k, v in q["coverage"].items()} == {
-        "time": 459, "price": 372, "venue": 668, "address": 586, "city": 694}
+        "time": 471, "price": 382, "venue": 701, "address": 611, "city": 725}
     assert q["sources"]["total"] == 38 and q["sources"]["healthy"] == 37, q["sources"]
 
 

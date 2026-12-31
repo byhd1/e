@@ -388,7 +388,7 @@ def _run_legacy_tests():
         "test_p35", "test_p36", "test_p37", "test_p38", "test_p39", "test_p40",
         "test_p41", "test_p42", "test_p43", "test_p44", "test_p45", "test_p46",
         "test_p47", "test_p48", "test_p49", "test_p52", "test_p53", "test_p54", "test_p55", "test_p56", "test_p57", "test_p58", "test_p59", "test_p60",
-    "test_p61", "test_p62", "test_p63",
+    "test_p61", "test_p62", "test_p63", "test_p64",
     ]
     ci = os.environ.get("GITHUB_ACTIONS") == "true"
     drift = []
