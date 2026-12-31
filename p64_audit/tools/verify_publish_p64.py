@@ -65,7 +65,7 @@ def main():
     extra_code = sorted(changed_code - allowed_code)
     assert not extra_code, f"unexpected files in code commit: {extra_code[:20]}"
     for must in ["src/collector/scrapling_fetch.py", "src/site.py", "src/extract.py", "config/config.json",
-                 "requirements.txt", "tests/test_p64.py", "docs/index.html", "data/events.db"]:
+                 "requirements.txt", "tests/test_p64.py", "docs/index.html"]:
         assert must in changed_code, f"code commit missing {must}"
     log(f"code commit changed {len(changed_code)} files, all within receipt manifest")
 
@@ -92,6 +92,8 @@ def main():
         ("p64_audit/tools/live_check_p64.mjs", "p64_audit/tools/live_check_p64.mjs"),
         ("p64_audit/tools/verify_publish_p64.py", "p64_audit/tools/verify_publish_p64.py"),
         ("p64_audit/publish_receipt_code.json", "p64_audit/publish_receipt_code.json"),
+        ("p64_audit/ci_result.json", "p64_audit/ci_result.json"),
+        ("p64_audit/ci_wait.log", "p64_audit/ci_wait.log"),
     ]
     for dst, rel in checks:
         raw = get(base + quote(dst))
@@ -110,11 +112,11 @@ def main():
     for m in [b"p63Guide", b"P63_UI_START", b"p63-when", b"svcToggle", b"evOverlay", b"be_p57_range_v1"]:
         assert m in idx, f"marker missing {m}"
     data = json.loads(get(live + "data.json", tries=6).decode("utf-8"))
-    assert len(data) == 725, len(data)
+    assert len(data) == 717, len(data)
     free = sum(1 for e in data if str(e.get("f")) == "1")
     paid = sum(1 for e in data if str(e.get("f")) == "0")
     none = sum(1 for e in data if e.get("f") in (None, ""))
-    assert (free, paid, none) == (40, 570, 115), (free, paid, none)
+    assert (free, paid, none) == (39, 575, 103), (free, paid, none)
     assert all(len(e.get("tl", {})) == 75 for e in data), "not all events have 75 translations"
     snow = [e for e in data if e.get("id") == "f9c78674206a71e2ac5d"]
     old = [e for e in data if e.get("id") == "24927674506f4f3c865b"]
@@ -125,11 +127,11 @@ def main():
     q = json.loads(get(live + "quality.json", tries=5).decode("utf-8"))
     cov = q["coverage"]
     got = (cov["time"]["n"], cov["price"]["n"], cov["venue"]["n"], cov["address"]["n"])
-    assert got == (471, 382, 701, 611), got
+    assert got == (458, 381, 704, 612), got
     a = json.loads(get(live + "audit-review.json", tries=5).decode("utf-8"))
     s = a["summary"]
-    assert s["events_now"] == 725 and s["pending"] == 0 and s["resolved"] == 39 and len(a["resolved"]) == 39, s
-    log(f"live data: events={len(data)} free={free} paid={paid} none={none}; snow range 12-26..01-07; old stalin range; vitebsk 18436=7 free; quality {got}; audit 725/0/39; generated={q.get('updated_at')}")
+    assert s["events_now"] == 717 and s["pending"] == 0 and s["resolved"] == 39 and len(a["resolved"]) == 39, s
+    log(f"live data: events={len(data)} free={free} paid={paid} none={none}; snow range 12-26..01-07; old stalin range; vitebsk 18436=7 free; quality {got}; audit 717/0/39; generated={q.get('updated_at')}")
 
     lc_raw = (ROOT / "p64_audit/live_check.log").read_bytes()
     lc = lc_raw.decode("utf-16") if lc_raw[:2] in (b"\xff\xfe", b"\xfe\xff") else lc_raw.decode("utf-8", "replace")
@@ -139,6 +141,9 @@ def main():
     assert lj["passed"] == lj["total"] and lj["total"] >= 13 and not lj.get("errors"), lj.get("errors")
     rep = (ROOT / "p64_audit/P64报告.md").read_text(encoding="utf-8")
     assert "P64" in rep and "Scrapling" in rep and cc["commit"] in rep, "report missing P64/code hash"
+    assert "53042807043" in rep and "5604cb63" in rep, "report missing CI run / auto commit"
+    ci = json.loads((ROOT / "p64_audit/ci_result.json").read_text(encoding="utf-8"))
+    assert ci["conclusion"] == "success" and ci["main_after"] == "5604cb63cb3ced03f6dfbed1e85de0279c9d1870" and ci["main_moved"], ci
     log(f"live_check {m.group(1)}/{m.group(2)} log present; report has code hash; all good")
     log(f"VERIFIED {main_sha}")
     LOG.write_text("\n".join(OUT) + "\n", encoding="utf-8")

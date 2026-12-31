@@ -129,6 +129,9 @@ def docs_pairs():
         "p64_audit/verify_final.log",
         "p64_audit/publish_code.log",
         "p64_audit/ci_verify.json",
+        "p64_audit/ci_result.json",
+        "p64_audit/ci_wait.log",
+        "docs/audit-review.json",
     ]
     out, seen = [], set()
     for p in base:

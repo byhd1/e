@@ -1,0 +1,87 @@
+{
+  "verified_at": "2026-12-31T22:01:32Z",
+  "run_id": 53042807043,
+  "run_url": "https://github.com/byhd1/e/actions/runs/53042807043",
+  "head_sha": "59a45913eff4d4d1d9dedfec507b794c5a194c5c",
+  "conclusion": "success",
+  "completed_at": "2026-12-31T21:56:34Z",
+  "main_after": "5604cb63cb3ced03f6dfbed1e85de0279c9d1870",
+  "main_moved": true,
+  "auto_commit": {
+    "sha": "5604cb63cb3ced03f6dfbed1e85de0279c9d1870",
+    "parent": "59a45913eff4d4d1d9dedfec507b794c5a194c5c",
+    "message": "auto: 更新活动数据 2026-12-31"
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "检出代码",
+      "conclusion": "success"
+    },
+    {
+      "name": "安装 Python",
+      "conclusion": "success"
+    },
+    {
+      "name": "安装依赖",
+      "conclusion": "success"
+    },
+    {
+      "name": "运行回归测试（价格/分类）",
+      "conclusion": "success"
+    },
+    {
+      "name": "抓取活动并生成网站",
+      "conclusion": "success"
+    },
+    {
+      "name": "同步到 docs（GitHub Pages 发布目录）",
+      "conclusion": "success"
+    },
+    {
+      "name": "提交更新",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post 安装 Python",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post 检出代码",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "snapshot": {
+    "events": 717,
+    "free": 39,
+    "paid": 575,
+    "none": 103,
+    "cities": 20,
+    "quality": {
+      "time": 458,
+      "price": 381,
+      "venue": 704,
+      "address": 612
+    },
+    "sources": 38,
+    "sources_healthy": 37,
+    "sources_failed": [
+      "mdrama-by"
+    ],
+    "audit_events_now": 717,
+    "audit_pending": 0,
+    "audit_resolved": 39
+  },
+  "notes": [
+    "CI run eventually removed 8 expired events (725 -> 717).",
+    "mdrama-by transiently failed: Scrapling HTTP/2 + legacy both failed; old data retained.",
+    "docs/audit-review.json rebuilt to events_now=717 and published in the follow-up docs commit."
+  ]
+}
