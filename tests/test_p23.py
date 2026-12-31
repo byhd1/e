@@ -16,13 +16,13 @@ def test_p23_f_type_and_buckets():
     assert rows[0]["is_free"] == 0 and isinstance(rows[0]["is_free"], int) and not isinstance(rows[0]["is_free"], bool)
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 722
+    assert len(ev) == 694
     bad = [e["id"] for e in ev if isinstance(e.get("f"), bool) or e.get("f") not in (0, 1, None)]
     assert not bad, bad[:5]
     from collections import Counter
     c = Counter(str(e.get("f")) for e in ev)
-    # P61：raw 722 = 收费595 + 免费34 + 未标注86
-    assert c["0"] == 595 and c["1"] == 34 and c["None"] == 93 and sum(c.values()) == 722, c
+    # P63（12-31 数据 694）：收费 562 + 免费 40 + 未标注 92
+    assert c["0"] == 562 and c["1"] == 40 and c["None"] == 92 and sum(c.values()) == 694, c
     # P61：原 P38 的 974a45（2026-12-22 开幕场）、52f8（12-21 场）均已过期；其他不误标
     if any(e["id"] == "974a45fde275b29cf64f" for e in ev):
         assert next(e for e in ev if e["id"] == "974a45fde275b29cf64f")["f"] == 1

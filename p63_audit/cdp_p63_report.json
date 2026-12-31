@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-31T12:38:14.411Z",
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "P63 数据：EV 694，免费40/收费562/未标注92；雪秀与旧式区间都在",
+      "ok": true,
+      "info": "{\"ev\":694,\"free\":40,\"snow\":[\"2026-12-26\",\"2027-01-07\"],\"old\":[\"\",\"2026-12-25\",\"2027-01-03\"]}"
+    },
+    {
+      "name": "P63 首页：首屏先见到活动（hero<270，指引在搜索后/tabs前，首卡 top<900 且在 1000 视口内）",
+      "ok": true,
+      "info": "{\"hero\":{\"h\":205,\"art\":false,\"stats\":false,\"quote\":false,\"h1\":\"34px\"},\"guide\":{\"t\":242,\"h\":37},\"first\":{\"t\":750,\"h\":209,\"b\":959},\"tabsY\":289}"
+    },
+    {
+      "name": "P63 极简：旧 hero 插画/数字块/引言隐藏，新年促销条隐藏，hero 标题 34px",
+      "ok": true,
+      "info": "{\"h\":205,\"art\":false,\"stats\":false,\"quote\":false,\"h1\":\"34px\"} ny=none"
+    },
+    {
+      "name": "P63 操作指引：中文 3 步 + 怎么用，顺序与文案= P63_UI.zh",
+      "ok": true,
+      "info": "💡 怎么用 1 选日期 → 2 挑活动 → 3 点开卡片看详情"
+    },
+    {
+      "name": "P63 出行工具栏：默认收起，按钮可见且 aria-expanded=false，链接隐藏",
+      "ok": true,
+      "info": "{\"cls\":\"svc-box svc-collapsed\",\"toggleVis\":true,\"txt\":\"展开\\n▴\",\"exp\":\"false\",\"linksDisp\":\"none\",\"links\":11}"
+    },
+    {
+      "name": "P63 出行工具栏：点击展开，链接可见（≥10），aria-expanded=true",
+      "ok": true,
+      "info": "{\"cls\":\"svc-box\",\"toggleVis\":true,\"txt\":\"收起\\n▴\",\"exp\":\"true\",\"linksDisp\":\"flex\",\"links\":11}"
+    },
+    {
+      "name": "P63 出行工具栏：再点收起",
+      "ok": true,
+      "info": "{\"cls\":\"svc-box svc-collapsed\",\"toggleVis\":true,\"txt\":\"展开\\n▴\",\"exp\":\"false\",\"linksDisp\":\"none\",\"links\":11}"
+    },
+    {
+      "name": "P63 首页：690 张卡（EV694 含 2 已结束 + 多日折叠），计数行=共690个活动；多日横幅 97 条、默认收起、含说明",
+      "ok": true,
+      "info": "{\"ev\":694,\"cards\":690,\"count\":\"共 690 个活动\",\"multi\":{\"open\":false,\"n\":97,\"count\":\"97 个活动\",\"note\":\"跨多天的长期活动 · 今天也能参加\",\"firstWhen\":\"12月25日 – 1月3日持续进行的多日活动\"}}"
+    },
+    {
+      "name": "P63 卡片精简：简介/来源/举报/机翻徽章全部 display:none；时间/地点/标题仍在；首卡有显式日期胶囊",
+      "ok": true,
+      "info": "{\"id\":\"cff6d427f4d5a29bc1a7\",\"t\":750,\"h\":209,\"b\":959,\"when\":\"12月31日 · 周四\",\"info\":\"12:00–18:30, 10:30–18:30 парк Горького · 明斯克\",\"title\":\"高尔基公园圣诞老人庄园\",\"descDisp\":\"none\",\"trDisp\":\"none\",\"srcDisp\":\"none\",\"repDisp\":\"none\"}"
+    },
+    {
+      "name": "P63 多日展开：雪秀显示 12月26日 – 1月7日 + 多日标签，时间=全天/多日，不再逐日误读为 12-31",
+      "ok": true,
+      "info": "{\"when\":\"12月26日 – 1月7日 持续进行的多日活动\",\"tag\":true,\"info\":\"全天/多日 Дворец спорта · 明斯克\",\"title\":\"雪秀与严寒老人节目\",\"inMulti\":true,\"tagColor\":\"rgba(255, 255, 255, 0.72)\"}"
+    },
+    {
+      "name": "P63 旧式区间：斯大林防线 12-25..01-03（sd=\"\"）也显式展示 12月25日 – 1月3日，时间行保留 10:00–17:00",
+      "ok": true,
+      "info": "{\"when\":\"12月25日 – 1月3日 持续进行的多日活动\",\"tag\":true,\"info\":\"10:00–17:00 ИКК «Линия Сталина» · 明斯克 Р28, 31-й км, 1, Лошаны\",\"title\":\"“斯大林防线”的严寒老人官邸\",\"inMulti\":true,\"tagColor\":\"rgba(255, 255, 255, 0.72)\"}"
+    },
+    {
+      "name": "P63 雪秀弹窗：标题正确；详情仍展示完整原文/简介与机翻提示",
+      "ok": true,
+      "info": "{\"open\":true,\"title\":\"雪秀与严寒老人节目\",\"note\":true,\"hasDesc\":true,\"snip\":\"演出/秀 ✕ 雪秀与严寒老人节目 译文 原文 机器翻译，仅供参考；请以原文为准 12月26日 – 1月7日 · 全天/多日 Дворец спорта · 明斯克 Яндекс Карты Google Maps OpenStreetMap 2ГИС 场馆、地址和简介保留原文。 来源 Минск · городские новости (Telegram) 俄语原文 🎄 У Дворца спорта каждый вечер будут проходить концерт\"}"
+    },
+    {
+      "name": "P63 搜索雪秀：1 张卡，卡片顶部=12月26日 – 1月7日 + 多日标签；卡片高度精简、无简介段落",
+      "ok": true,
+      "info": "{\"cards\":1,\"card\":{\"when\":\"12月26日 – 1月7日 持续进行的多日活动\",\"tag\":true,\"title\":\"雪秀与严寒老人节目\",\"info\":\"全天/多日 Дворец спорта · 明斯克\",\"desc\":\"none\",\"text\":\"12月26日 – 1月7日 持续进行的多日活动 雪秀与严寒老人节目 全天/多日 Дворец спорта · 明斯克 演出/秀 ＋ 行程\"},\"h\":183}"
+    },
+    {
+      "name": "P63 搜索旧式区间「斯大林防线」：仍能命中，顶部=12月25日 – 1月3日，时间保留 10:00–17:00",
+      "ok": true,
+      "info": "{\"found\":true,\"when\":\"12月25日 – 1月3日 持续进行的多日活动\",\"info\":\"10:00–17:00 ИКК «Линия Сталина» · 明斯克 Р28, 31-й км, 1, Лошаны\",\"cards\":2}"
+    },
+    {
+      "name": "P63 DE：指引=德语 P63_UI.de（So wird's gemacht / Datum auswählen…），无中文残留；工具栏按钮 Ausklappen 可见",
+      "ok": true,
+      "info": "{\"lang\":\"de\",\"guide\":\"💡 So wird's gemacht 1 Datum auswählen → 2 Veranstaltung auswählen → 3 Karte für Details öffnen\",\"svc\":{\"cls\":\"svc-box svc-collapsed\",\"toggleVis\":true,\"txt\":\"Ausklappen\\n▴\",\"exp\":\"false\",\"linksDisp\":\"none\",\"links\":11}}"
+    },
+    {
+      "name": "P63 DE：首卡日期胶囊为德语 31. Dezember · Do；标题本地化；首屏仍有活动",
+      "ok": true,
+      "info": "{\"when\":\"31. Dezember · Do\",\"title\":\"Residenz von Ded Moros im Gorki-Park\",\"t\":770}"
+    },
+    {
+      "name": "P63 深色：指引正文 #b7c4e2、标题 #c4d2ff、背景为深色渐变；多日/首卡仍可见",
+      "ok": true,
+      "info": "{\"color\":\"rgb(183, 196, 226)\",\"titleColor\":\"rgb(196, 210, 255)\",\"bg\":\"linear-gradient(135deg, rgb(26, 36, 57), rgb(24, 34, 54))\",\"first\":\"12月31日 · 周四\"}"
+    },
+    {
+      "name": "P63 390：无横向溢出；hero<230；指引/tabs/首卡顺序；首卡 top<844 可见；工具栏按钮可见",
+      "ok": true,
+      "info": "{\"iw\":390,\"sw\":390,\"hero\":{\"h\":191,\"art\":false,\"stats\":false,\"quote\":false,\"h1\":\"27px\"},\"guide\":{\"t\":229,\"h\":35},\"first\":{\"t\":780,\"b\":990},\"svc\":{\"cls\":\"svc-box svc-collapsed\",\"toggleVis\":true,\"txt\":\"展开\\n▴\",\"exp\":\"false\",\"linksDisp\":\"none\",\"links\":11}}"
+    },
+    {
+      "name": "P63 390：点击展开出行工具栏，链接可见且无横溢",
+      "ok": true,
+      "info": "{\"cls\":\"svc-box\",\"toggleVis\":true,\"txt\":\"收起\\n▴\",\"exp\":\"true\",\"linksDisp\":\"flex\",\"links\":11}"
+    },
+    {
+      "name": "P63 390 搜索雪秀：1 张卡，日期胶囊完整换行（含 12月26日 – 1月7日），无横溢，卡片高度紧凑",
+      "ok": true,
+      "info": "{\"cards\":1,\"when\":\"12月26日 – 1月7日 持续进行的多日活动\",\"w\":232,\"h\":184,\"sw\":390,\"iw\":390}"
+    },
+    {
+      "name": "P63 JA 390：指引=日本語（使い方 / 日付を選択 / イベントを選択 / カードを開いて詳細を確認），无横溢",
+      "ok": true,
+      "info": "{\"lang\":\"ja\",\"guide\":\"💡 使い方 1 日付を選択 2 イベントを選択 3 カードを開いて詳細を確認\",\"sw\":390,\"iw\":390}"
+    },
+    {
+      "name": "P63 无 JS 运行时错误",
+      "ok": true,
+      "info": "[]"
+    }
+  ],
+  "errors": []
+}

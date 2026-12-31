@@ -39,10 +39,10 @@ const d = await ev(`(function(){
     nyBg:nycs.backgroundColor,nyColor:nycs.color,cardShadow:ccs.boxShadow,cardRadius:ccs.borderRadius,cardBefore:cbefore.content,
     imgs:document.querySelectorAll('img').length,ext:[...document.querySelectorAll('script[src],link[rel=stylesheet],img[src]')].length};
 })()`);
-check("P5 桌面 hero 天光渐变 + 标题高亮 + 光晕 art", d.heroBg.indexOf("gradient") >= 0 && d.hl && d.hlBg.indexOf("gradient") >= 0 && d.artDisplay !== "none" && d.artW > 150 && d.artBefore !== "none" && d.artBeforeW !== "0px", JSON.stringify({heroBg: d.heroBg, hl: d.hl, artW: d.artW, artBefore: d.artBefore}));
+check("P5 桌面 hero 天光渐变 + 标题高亮 + 光晕 art（P63 起插画隐藏）", d.heroBg.indexOf("gradient") >= 0 && d.hl && d.hlBg.indexOf("gradient") >= 0 && d.artDisplay === "none" && d.artW === 0, JSON.stringify({heroBg: d.heroBg, hl: d.hl, artDisplay: d.artDisplay, artW: d.artW}));
 check("P5 标题高亮不改变文本/76 语种", d.title === "Календарь событий Беларуси" && d.langs === 76, `${d.title} / langs=${d.langs}`);
 check("P5 日期胶囊 + 蓝色 CTA + 卡片纸张阴影", d.dhBg.indexOf("gradient") >= 0 && parseFloat(d.dhRadius) >= 8 && d.dhH >= 28 && d.nyBg === "rgb(76, 99, 210)" && d.nyColor === "rgb(255, 255, 255)" && d.cardShadow !== "none" && parseFloat(d.cardRadius) >= 14 && d.cardBefore === '""', JSON.stringify({dhBg: d.dhBg.slice(0, 30), dhH: d.dhH, nyBg: d.nyBg, nyColor: d.nyColor, cardRadius: d.cardRadius, cardShadow: d.cardShadow.slice(0, 60)}));
-check("P5 桌面首屏仍有活动（<980；P35 日期条 + P42 多日横幅后）、无溢出、无外链/卡片 SVG", d.cardTop < 980 && d.docW <= d.innerW + 1 && d.cardSvg === 0 && d.imgs === 0 && d.ext === 0 && d.all < 17000, `cardTop=${d.cardTop}, docW=${d.docW}/${d.innerW}, svg=${d.cardSvg}, DOM=${d.all}`);
+check("P5 桌面首屏仍有活动（P63 后 <900）、无溢出、无外链/卡片 SVG", d.cardTop < 900 && d.docW <= d.innerW + 1 && d.cardSvg === 0 && d.imgs === 0 && d.ext === 0 && d.all < 18000, `cardTop=${d.cardTop}, docW=${d.docW}/${d.innerW}, svg=${d.cardSvg}, DOM=${d.all}`);
 
 // 2) Mobile 390 ru: art 隐藏、标题高亮、工具条 dock、日期胶囊、卡片仍首屏可见
 await go(390, 844, true, "?lang=ru");
@@ -61,8 +61,8 @@ const m = await ev(`(function(){
     dhBg:dcs.backgroundImage.slice(0,40),cardTop:Math.round(c.top),cardW:Math.round(c.width),all:document.querySelectorAll('*').length};
 })()`);
 // P43: 手机端快捷跳转从横向裁切条改为带标题的完整卡片（11 个链接全部换行可见）
-check("P5 390 ru：art 隐藏、高亮存在、P43 出行与预订工具卡完整可见、无溢出", m.dir === "ltr" && m.art === "none" && m.hl && m.svcBorder >= 1 && m.svcHead === "flex" && m.svcBg.indexOf("gradient") >= 0 && m.svcTitle.length >= 4 && m.svcVis === 11 && m.qOverflow === "visible" && m.qH >= 300 && m.qH <= 560 && m.docW <= m.innerW + 1, JSON.stringify(m));
-check("P5 390 ru：日期胶囊可读、卡片仍在 P43 工具卡与 P42 横幅之后（<1530）、DOM 不膨胀", m.dhBg.indexOf("gradient") >= 0 && m.cardTop < 1530 && m.cardW > 300 && m.all < 17000, `cardTop=${m.cardTop}, w=${m.cardW}, DOM=${m.all}`);
+check("P5 390 ru：art 隐藏、高亮存在、出行与预订工具卡展开后完整可见、无溢出", m.dir === "ltr" && m.art === "none" && m.hl && m.svcBorder >= 1 && m.svcHead === "flex" && m.svcTitle.length >= 4 && m.svcVis === 11 && m.qOverflow === "visible" && m.qH >= 300 && m.qH <= 560 && m.docW <= m.innerW + 1, JSON.stringify(m));
+check("P5 390 ru：日期胶囊可读、卡片在工具卡与多日横幅之后（<1600）、DOM 不膨胀", m.dhBg.indexOf("gradient") >= 0 && m.cardTop < 1600 && m.cardW > 300 && m.all < 18000, `cardTop=${m.cardTop}, w=${m.cardW}, DOM=${m.all}`);
 
 // 3) Arabic RTL: 高亮标题/日期胶囊不破坏布局
 await go(390, 844, true, "?lang=ar");

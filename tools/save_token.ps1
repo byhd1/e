@@ -1,4 +1,4 @@
-# 保存 GitHub 令牌（DPAPI 加密，只有本机本用户能解密）
+﻿# 保存 GitHub 令牌（DPAPI 加密，只有本机本用户能解密）
 # 用法：把令牌粘贴到提示符后回车
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot

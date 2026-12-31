@@ -71,10 +71,10 @@ def test_p42_template_and_css_contract():
         "var multiOpen = collapseMulti && multiItems.length <= 4;",
         "(multiOpen ? ' open' : '')",
         "var collapseMulti = timeToday && multiItems.length > 0 && liveItems.length > 0;",
-        "class=\"de-ico\"", "class=\"de-kick\"", "class=\"de-title\"", "class=\"de-meta\"",
+        "class=\"de-ico\"", "class=\"de-kick\"", "class=\"de-title\"", "class=\"de-meta p63-multi-note\"",
         "class=\"de-side\"", "class=\"de-count\"", "class=\"de-cta\"",
         "class=\"de-cta-open\"", "class=\"de-cta-close\"",
-        'esc(t("nowOngoing"))', 'esc(t("multiDayGroup"))', 'esc(t("multiDay"))',
+        'esc(t("nowOngoing"))', 'esc(t("multiDayGroup"))', 't("multiDay")',
         'esc(t("tripToolsExpand"))', 'esc(t("tripToolsCollapse"))',
         'DATA[LANG].unitDay(multiItems.length)',
         "</summary><div class=\"grid\">",
@@ -121,9 +121,9 @@ def test_p42_regression_contracts_updated():
     # P8 CDP 仍测试默认折叠与点击展开
     p8 = (ROOT / "tests" / "_cdp_p8_test.js").read_text(encoding="utf-8")
     assert "day-multi" in p8 and "multiFoldOk" in p8 and "multiOpen.open" in p8
-    # P9 首卡阈值已按 P42 横幅及 P43 移动工具卡后布局更新（desktop 980 / mobile 1500 / tablet 1020）
+    # P9 首卡阈值已按 P63 精简首屏重写（1280 <980 / 768 <1050 / 390 <1100）
     p9 = (ROOT / "tests" / "_cdp_p9_test.js").read_text(encoding="utf-8")
-    assert "P42" in p9 and "P43" in p9 and "D.cardTop < 980" in p9 and "M.cardTop < 1500" in p9 and "T.cardTop < 1020" in p9
+    assert "P63" in p9 and "D.cardTop < 980" in p9 and "M.cardTop < 1100" in p9 and "T.cardTop < 1050" in p9
     # P35 JS 段 key 白名单包含 P42 复用的既有 key
     p35 = (ROOT / "tests" / "test_p35.py").read_text(encoding="utf-8")
     assert "tripToolsExpand" in p35 and "multiDayGroup" in p35 and "nowOngoing" in p35

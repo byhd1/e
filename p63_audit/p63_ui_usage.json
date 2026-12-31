@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "calls": 73,
+    "prompt_tokens": 12293,
+    "completion_tokens": 5480,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 12293,
+    "total_tokens": 17773
+  },
+  "codes": 76,
+  "keys": [
+    "p63GuideTitle",
+    "p63Guide1",
+    "p63Guide2",
+    "p63Guide3",
+    "p63MultiNote"
+  ]
+}

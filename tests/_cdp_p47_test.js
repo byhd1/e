@@ -90,10 +90,12 @@ check("P47 320：默认折叠且无横溢", n3.collapsed && n3.nvis === 0 && n3.
 await expand(); const n4 = await st();
 check("P47 320：展开 11 链接无横溢", n4.nvis === 11 && n4.docW <= n4.iw + 1 && n4.h >= 450);
 
-// 9) desktop unaffected: links always shown, toggle hidden, no collapsed hiding
+// 9) P63: desktop uses the same compact collapsed bar; expand reveals 11 links
 for (const [w, h] of [[768, 1000], [1280, 1000], [1440, 900]]) {
-  await c.viewport(w, h, false); await load("zh"); const d = await st();
-  check(`P47 ${w} 桌面：11 链接可见、按钮隐藏（不受折叠默认影响）`, d.btnDisp === "none" && d.nvis === 11 && d.qlDisp === "flex" && d.h <= (w <= 800 ? 130 : 100), JSON.stringify({ h: d.h, nvis: d.nvis }));
+  await c.viewport(w, h, false); await load("zh"); const d0 = await st();
+  check(`P47 ${w} 桌面：P63 紧凑条默认折叠、按钮可见`, d0.collapsed && d0.nvis === 0 && d0.btnDisp !== "none" && d0.h <= 120, JSON.stringify({ h: d0.h, nvis: d0.nvis, btn: d0.btnDisp }));
+  await expand(); const d = await st();
+  check(`P47 ${w} 桌面：点击展开后 11 链接可见、无横溢`, !d.collapsed && d.nvis === 11 && d.qlDisp === "flex" && d.docW <= d.iw + 1, JSON.stringify({ h: d.h, nvis: d.nvis }));
 }
 await c.shot(OUT + "/p47_cdp_1280_zh_desktop.png");
 

@@ -577,7 +577,16 @@ def merge_same_url_dupes(events):
         # 明显低质量标题（日期范围、“Расписание: …”等）允许与同帖主标题合并
         if _title_rank(a.get("title")) <= -5 or _title_rank(b.get("title")) <= -5:
             return True
-        return _unique_page(_base(a.get("url")))
+        base = _base(a.get("url"))
+        # P62：Telegram 帖子可以一帖写多个不同场地/活动，甚至同日期同时间；
+        # 此时不能仅凭“同帖链接”就合并。专用活动详情页仍可按同链接合并。
+        if "t.me/" not in base and _unique_page(base):
+            return True
+        va = re.sub(r"[^a-zа-яё0-9]+", "", (a.get("venue") or "").lower())
+        vb = re.sub(r"[^a-zа-яё0-9]+", "", (b.get("venue") or "").lower())
+        if va and va == vb:
+            return True
+        return False
 
     out = []
     dupes = []
@@ -926,6 +935,10 @@ def build(cfg):
     # 标题优化（历史库 + 新增）：CTA/导语式标题提取活动名；长导语截句；清理 emoji/日期尾巴
     _title_cta = 0
     for e in events:
+        # P62：LLM/人工已复核的活动标题保留其标题，不再用旧启发式改写
+        # （否则 «Новогодние гулянья в Билево»/«Фейерверк…» 等会被换成正文片段）。
+        if ((e.get("url") or "").split("#")[0].rstrip("/")) in _verified_urls:
+            continue
         _t = (e.get("title") or "").strip()
         _new = improve_event_title(_t, e.get("description") or "", e.get("city") or "")
         if _new and _new != _t:
@@ -1458,7 +1471,14 @@ def build(cfg):
                 e["end_date"] = e["end_date"] or prim["end_date"]
             if not prim.get("time"):
                 e["time"] = None
-        if prim and prim["date"] != e.get("date"):
+        _cur0 = e.get("date") or ""
+        # P62：若当前单日日期本来就落在帖子解析出的任一日程/区间内，则保留它；
+        # 不能被 pick_primary 选到的最早日期改写（例如 18146 的 12-31 曾因此被移到 12-15 后当过期删掉）。
+        _cand_covers_cur = any(
+            (c.get("date") or "") <= _cur0 <= (c.get("end_date") or c.get("date") or "")
+            for c in cands
+        )
+        if prim and prim["date"] != e.get("date") and not _cand_covers_cur:
             _p_start = prim["date"]
             _p_end = prim.get("end_date") or prim["date"]
             _cur = e.get("date") or ""

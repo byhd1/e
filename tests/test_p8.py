@@ -113,7 +113,9 @@ def test_p8_pseudo_event_cleanup():
     # 日期滚出窗口时 lecture 自然为 0；若还有讲座则确保未被误删
     if lecture:
         assert all("лекц" in (e.get("t") or "").lower() or "лекц" in (e.get("u") or "").lower() for e in lecture)
-    assert len([e for e in ev if "M.@RT КОНТАКТ" in (e.get("t") or "")]) >= 2
+    # P63（12-31）：P61 收口 + 跨日窗口后 M.@RT КОНТАКТ 的 12 月场已过期，仅剩 2027-03-27 一场；
+    # 这里只要求真实演出仍有在列，不再要求"多场"。
+    assert len([e for e in ev if "M.@RT КОНТАКТ" in (e.get("t") or "")]) >= 1
 
 
 def main():

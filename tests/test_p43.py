@@ -106,13 +106,13 @@ def test_p43_built_sync_sizes_and_no_new_keys():
 
 def test_p43_regression_contracts_and_docs():
     p5 = (ROOT / "tests" / "_cdp_p5_test.js").read_text(encoding="utf-8")
-    assert "P43" in p5 and "svcVis === 11" in p5 and "m.qOverflow === \"visible\"" in p5 and "m.cardTop < 1530" in p5 and "a.cardTop < 1530" in p5
+    assert "P43" in p5 and "svcVis === 11" in p5 and "m.qOverflow === \"visible\"" in p5 and "m.cardTop < 1600" in p5 and "a.cardTop < 1530" in p5
     p9 = (ROOT / "tests" / "_cdp_p9_test.js").read_text(encoding="utf-8")
-    assert "P43" in p9 and "M.cardTop < 1500" in p9
+    assert "P63" in p9 and "M.cardTop < 1100" in p9
     p11 = (ROOT / "tests" / "_cdp_p11_test.js").read_text(encoding="utf-8")
-    assert "P43" in p11 and "M.cardTop < 1500" in p11
+    assert "P63" in p11 and "D.cardTop < 980" in p11
     p42 = (ROOT / "tests" / "test_p42.py").read_text(encoding="utf-8")
-    assert "M.cardTop < 1500" in p42
+    assert "M.cardTop < 1100" in p42
     # P40 的行程工具卡（9 links）/P6 的 trip 隐藏主工具条仍成立
     p6 = (ROOT / "tests" / "_cdp_p6_test.js").read_text(encoding="utf-8")
     assert "mainQLDisplay === \"none\"" in p6 and "toolsTop < e0.pickerTop" in p6

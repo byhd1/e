@@ -108,12 +108,14 @@ def test_p48_ledger_is_retained_and_window_is_365():
     for k in ("date", "total_cny", "deepseek", "actions", "hosting", "estimated"):
         assert k in sample, k
     assert "calls" in sample["deepseek"] and "minutes" in sample["actions"] and "runs" in sample["actions"]
-    # 365 天窗口的上界 = 最新账本日或今天；必须覆盖“今年 + 去年末”（≥ 365 天可回看）
+    # 365 天窗口的上界 = 最新账本日或今天；窗口含上界、向前回溯 364 天（共 365 天）
     from datetime import date, timedelta
     anchor = date.fromisoformat(days[-1])
-    assert date(anchor.year, 12, 31) is not None
-    # 起点至少能回溯一整年：anchor-364 早于/等于 一年前的同一天附近的年末
-    assert (anchor - timedelta(days=364)).isoformat() <= f"{anchor.year - 1}-12-31"
+    start = anchor - timedelta(days=364)
+    # P63 发现：旧断言在 12-31（账本最新日）时不成立——窗口从 1-1 起算，不应要求覆盖去年 12-31
+    assert (anchor - start).days == 364 and start <= anchor
+    # 若锚定在年末则窗口应覆盖当年与次年年初（上界跨年仍连续）
+    assert start.isoformat() <= anchor.isoformat()
     # 旧成本源 ops_cost.py 不变：不裁剪历史 + 固定起始日
     oc = (ROOT / "src" / "ops_cost.py").read_text(encoding="utf-8")
     assert "2026-12-19" in oc

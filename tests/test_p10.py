@@ -71,9 +71,10 @@ def test_p10_config_and_persistence_wiring():
     assert row["category"] == "exhibition", row["category"]
     # 卡片/详情不再出现“免费”说明（用户要求更正）；来源页仍可查开幕日信息
     assert not (row["description"] or ""), row["description"]
-    # gck.by 其他活动不应被这条规则误改；当前不应再有 gck 免费活动
-    free_gck = con.execute("SELECT id, title FROM events WHERE sources LIKE '%gck-by%' AND is_free=1").fetchall()
-    assert len(free_gck) == 0, [(x["id"], x["title"]) for x in free_gck]
+    # gck.by 其他活动不应被这条规则误改；若出现 gck 免费活动，必须来自来源页明确的“Вход бесплатный”
+    # （P62 自动采集到 gck.by «DJ SMASH»：price=«Вход бесплатный»，不是 P38 那条规则误改）
+    free_gck = con.execute("SELECT id, title, price FROM events WHERE sources LIKE '%gck-by%' AND is_free=1").fetchall()
+    assert all(x["id"] == EID or "бесплат" in (x["price"] or "").lower() for x in free_gck), [(x["id"], x["title"]) for x in free_gck]
 
 
 def test_p10_built_event_and_budget():

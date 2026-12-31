@@ -137,19 +137,20 @@ class Store:
         return None
 
     def _find_url_dup(self, ev):
-        """同一 Telegram/来源帖子（URL 去掉 #场次后缀）在同一天、同一时间的事件。
+        """同一来源帖子里的同一个场次（完整 URL，含 #场次 后缀）重复。
 
-        新采集器用 LLM 改写标题/分类后，同一帖旧事件在库里的标题可能与新标题
-        完全不同，按标题的近重复检测抓不到，必须优先按来源 URL 归并，否则每条
-        被重新判定的帖子都会多出一份重复活动。
+        P62：旧版按 URL 去掉 # 后的 base 匹配，且同一日期/时间相同或任一方
+        无时间就归并，会把同帖不同场地/活动（同一时间或区间）互相覆盖。
+        现在只认完整 URL 的同一场次；同帖不同活动由各自的 #n 区分。
         """
-        base = (ev.get("url") or "").split("#")[0].rstrip("/")
-        if not base:
+        url = (ev.get("url") or "").strip().rstrip("/")
+        if not url:
             return None
+        base = url.split("#")[0]
         rows = self.conn.execute(
-            "SELECT id,url,date,time FROM events WHERE url LIKE ?", (base + "%",)).fetchall()
+            "SELECT id,url,date,time,title FROM events WHERE url LIKE ?", (base + "%",)).fetchall()
         for r in rows:
-            if (r["url"] or "").split("#")[0].rstrip("/") != base:
+            if (r["url"] or "").strip().rstrip("/") != url:
                 continue
             if r["date"] != ev.get("date"):
                 continue
@@ -173,8 +174,8 @@ class Store:
                 " description=COALESCE(NULLIF(description,''), ?),"
                 " venue=COALESCE(NULLIF(venue,''), ?),"
                 " address=COALESCE(NULLIF(address,''), ?),"
-                " date=?, start_date=COALESCE(?, start_date), end_date=COALESCE(?, end_date),"
-                " time=COALESCE(NULLIF(?,''), time),"
+                " date=?, start_date=?, end_date=?,"
+                " time=?,"
                 " price=COALESCE(NULLIF(price,''), ?),"
                 " is_free=COALESCE(is_free, ?),"
                 " url=COALESCE(NULLIF(url,''), ?),"
@@ -207,7 +208,7 @@ class Store:
         now = util.iso_now()
         row = self.conn.execute("SELECT id FROM events WHERE id=?", (eid,)).fetchone()
         if row:
-            self._merge_into(eid, ev, source)
+            self._merge_into(eid, ev, source, replace=bool(ev.get("_llm_gate")))
             return eid, False
         near = self._find_url_dup(ev)
         if near:

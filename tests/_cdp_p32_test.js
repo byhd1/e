@@ -85,7 +85,7 @@ let dark = await pageState();
 check("P32 不刷新页面即可随系统切到深色（同一文档标记仍在）", dark.mediaDark && dark.mark === mark && dark.mark !== null, "mark=" + dark.mark);
 check("P32 深色：背景 #0F141C / 正文 #F1F4F8 / color-scheme dark / 内容与卡片不变", dark.bg === "rgb(15, 20, 28)" && dark.color === "rgb(241, 244, 248)" && dark.colorScheme === "dark" && /gradient/.test(L(dark.heroBg)) && dark.cards === light.cards && dark.title === light.title, JSON.stringify({ bg: dark.bg, color: dark.color, scheme: dark.colorScheme, cards: dark.cards }));
 check("P32 深色：卡片/标题/副标题/统计数字换成夜蓝+暖白+亮蓝", /gradient/.test(L(dark.cardBg)) && dark.cardTitle === "rgb(241, 244, 248)" && dark.sub === "rgb(199, 208, 221)" && dark.statB === "rgb(184, 198, 255)", JSON.stringify({ card: dark.cardBg, title: dark.cardTitle, sub: dark.sub, stat: dark.statB }));
-check("P32 深色：修复固定浅色描边（快捷芯片/筛选/行程按钮不再刺眼）", dark.chipBorder === "rgb(59, 71, 91)" && dark.filterBorder === "rgb(59, 71, 91)" && dark.tripAddBorder === "rgb(59, 71, 91)", JSON.stringify({ chip: dark.chipBorder, filter: dark.filterBorder, tripAdd: dark.tripAddBorder }));
+check("P32 深色：修复固定浅色描边（快捷芯片/筛选/行程按钮不再刺眼）", dark.chipBorder === "rgb(42, 52, 68)" && dark.filterBorder === "rgb(59, 71, 91)" && dark.tripAddBorder === "rgb(59, 71, 91)", JSON.stringify({ chip: dark.chipBorder, filter: dark.filterBorder, tripAdd: dark.tripAddBorder }));
 check("P32 深色：首页地图与底部小地图已压暗（brightness .68/.72）", /brightness\(0\.68\)/.test(dark.heroArtFilter) && /brightness\(0\.72\)/.test(dark.miniFilter), dark.heroArtFilter + " | " + dark.miniFilter);
 // 注意：页面用 content-visibility:auto 跳过屏外日期组。原地切主题时，未渲染的屏外组
 // 在滚入视口时才会重算成深色（会被 Chrome 在 getComputedStyle 里暂报旧浅色，见报告）。
@@ -139,7 +139,7 @@ await viewport(390, 844, true); await sleep(650);
 let mob = await pageState();
   mob.audit = await audit();
 check("P32 深色 390 手机：无横向溢出、背景深色、内容随当前数据（P38 重建）", mob.bg === "rgb(15, 20, 28)" && mob.iw === 390 && mob.docW <= 391 && mob.cards === dark.cards, JSON.stringify({ bg: mob.bg, iw: mob.iw, docW: mob.docW, cards: mob.cards }));
-check("P32 深色 390：快捷芯片/筛选描边为暗线色；小地图压暗至 .72", mob.chipBorder === "rgb(59, 71, 91)" && mob.filterBorder === "rgb(59, 71, 91)" && /brightness\(0\.72\)/.test(mob.miniFilter), JSON.stringify({ chip: mob.chipBorder, filter: mob.filterBorder, mini: mob.miniFilter }));
+check("P32 深色 390：快捷芯片/筛选描边为暗线色；小地图压暗至 .72", mob.chipBorder === "rgb(42, 52, 68)" && mob.filterBorder === "rgb(59, 71, 91)" && /brightness\(0\.72\)/.test(mob.miniFilter), JSON.stringify({ chip: mob.chipBorder, filter: mob.filterBorder, mini: mob.miniFilter }));
 check("P32 深色 390 首页：无亮块/无低对比文字/无亮边", mob.audit.lightN === 0 && mob.audit.textN === 0 && mob.audit.borderN === 0, JSON.stringify({ l: mob.audit.lightN, t: mob.audit.textN, b: mob.audit.borderN }));
 await shot("p32_dark_zh_390.png");
 

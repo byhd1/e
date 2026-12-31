@@ -55,8 +55,9 @@ const titleExp = async (lang) => UI[lang] ? UI[lang].strings.tripTools : (BASE_T
 await c.nav(url("lang=zh")); await c.waitReady(); await sleep(250);
 await c.ev("try{localStorage.removeItem('be_trips_v1');localStorage.removeItem('be_lang_v2');}catch(e){}; true");
 await c.viewport(1280, 1000, false); await c.media("light"); await load("zh");
+await expandSvc(); // P63：所有屏统一为可展开的紧凑条
 const d0 = await state("zh");
-check("P43 桌面 1280：保持原内联条（无卡头/透明无边框/2 行 11 链接）", d0.has && d0.head.disp === "none" && d0.box.bg === "rgba(0, 0, 0, 0)" && d0.box.bw === "0px" && d0.box.img === "none" && d0.n === 11 && d0.links.every(l => l.disp !== "none"), JSON.stringify({ head: d0.head.disp, bg: d0.box.bg, bw: d0.box.bw, n: d0.n, h: d0.rr.h }));
+check("P43 桌面 1280：P63 紧凑卡头 + 展开后 11 链接（细边框/圆角/无渐变）", d0.has && d0.head.disp === "flex" && d0.box.bw === "1px" && d0.box.img === "none" && d0.n === 11 && d0.links.every(l => l.disp !== "none"), JSON.stringify({ head: d0.head.disp, bg: d0.box.bg, bw: d0.box.bw, n: d0.n, h: d0.rr.h }));
 check("P43 桌面：链接全部可见、不横溢、顺序仍在筛选条之前", d0.links.every(l => l.h > 0 && l.w > 0) && d0.over.length === 0 && d0.docW <= d0.iw + 1 && d0.lrBefore === true, JSON.stringify({ over: d0.over, docW: d0.docW, iw: d0.iw, lrBefore: d0.lrBefore }));
 await c.shot(OUT + "/p43_cdp_1280_zh_desktop.png");
 
@@ -65,7 +66,7 @@ await c.viewport(390, 844, true); await load("zh");
 await expandSvc(); // P47：默认折叠；展开后再核对 P43 完整卡片/11 链接
 const m = await state("zh");
 const exp1 = { kicker: P40.zh.tripToolsKicker, title: await titleExp("zh"), sub: P40.zh.tripToolsSub };
-check("P43 390：卡片+头部出现，位于筛选条之前（首屏内）", m.has && m.boxVis && m.head.disp === "flex" && m.box.img.indexOf("gradient") >= 0 && m.box.bw === "1px" && m.lrBefore === true && m.rr.y + m.rr.h <= 1000, JSON.stringify({ y: m.rr.y, h: m.rr.h, head: m.head.disp }));
+check("P43 390：卡片+头部出现，位于筛选条之前（展开后完整高度仍在首屏内）", m.has && m.boxVis && m.head.disp === "flex" && m.box.bw === "1px" && m.lrBefore === true && m.rr.y + m.rr.h <= 1000, JSON.stringify({ y: m.rr.y, h: m.rr.h, head: m.head.disp }));
 check("P43 390：完整标题/说明复用 P40 文案，11 个链接全部可见", m.kick === exp1.kicker && m.title === exp1.title && m.sub === exp1.sub && m.n === 11 && m.links.every(l => l.h >= 44 && l.w > 0 && l.right <= m.iw + 1), JSON.stringify({ kick: m.kick, title: m.title, n: m.n, minH: Math.min(...m.links.map(l => l.h)) }));
 check("P43 390：不再横向裁切（overflow visible / scrollWidth≤clientWidth / 无越界元素）", m.ql.overflowX === "visible" && m.ql.wrap === "wrap" && m.qlScroll.sw <= m.qlScroll.cw + 1 && m.over.length === 0 && m.docW <= m.iw + 1, JSON.stringify({ ox: m.ql.overflowX, sw: m.qlScroll, over: m.over, docW: m.docW }));
 check("P43 390：11 个原始链接目标都保留（火车票…反馈）", m.links[0].href.indexOf("pass.rw.by") >= 0 && m.links[1].href.indexOf("ventusky") >= 0 && m.links[10].href.indexOf("mailto:") === 0, JSON.stringify({ first: m.links[0].href, last: m.links[10].href }));
@@ -96,15 +97,16 @@ await c.ev("['tabEventsBtn'].forEach(function(id){var b=document.getElementById(
 
 // 4) 768 平板：仍桌面内联（head none），无横溢
 await c.viewport(768, 1024, false); await load("zh");
+await expandSvc();
 const t = await state("zh");
-check("P43 768 平板：不套用手机卡（head none），11 链接全可见且无横溢", t.has && t.head.disp === "none" && t.n === 11 && t.docW <= t.iw + 1 && t.over.length === 0, JSON.stringify({ head: t.head.disp, h: t.rr.h, n: t.n, docW: t.docW }));
+check("P43 768 平板：与桌面同一紧凑条（head flex），展开后 11 链接全可见且无横溢", t.has && t.head.disp === "flex" && t.n === 11 && t.links.every(l => l.h > 0 && l.w > 0) && t.docW <= t.iw + 1 && t.over.length === 0, JSON.stringify({ head: t.head.disp, h: t.rr.h, n: t.n, docW: t.docW }));
 await c.shot(OUT + "/p43_cdp_768_zh.png");
 
 // 5) 390 dark
 await c.viewport(390, 844, true); await c.media("dark"); await load("zh");
 await expandSvc();
 const k = await state("zh");
-check("P43 390 深色：卡片深色渐变/浅字/11 链接可见/无横溢", k.boxVis && k.box.img.indexOf("gradient") >= 0 && k.box.border !== "rgb(196, 208, 243)" && k.links.every(l => l.h >= 44) && k.n === 11 && k.over.length === 0 && k.docW <= k.iw + 1, JSON.stringify({ img: k.box.img.slice(0, 90), border: k.box.border, title: k.head.t.slice(0, 22) }));
+check("P43 390 深色：卡片深色表面/浅字/11 链接可见/无横溢", k.boxVis && k.dark === true && k.box.img === "none" && k.box.border !== "rgb(196, 208, 243)" && k.links.every(l => l.h >= 44) && k.n === 11 && k.over.length === 0 && k.docW <= k.iw + 1, JSON.stringify({ img: k.box.img.slice(0, 90), border: k.box.border, title: k.head.t.slice(0, 22) }));
 await c.ev("window.scrollTo(0, document.getElementById('svcBox').getBoundingClientRect().top + scrollY - 8); true"); await sleep(250);
 await c.shot(OUT + "/p43_cdp_390_zh_dark.png");
 await c.media("light");

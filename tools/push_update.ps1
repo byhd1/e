@@ -1,4 +1,4 @@
-# 把本地最新代码/配置推到 GitHub，并触发一次自动构建
+﻿# 把本地最新代码/配置推到 GitHub，并触发一次自动构建
 # 令牌用 Windows DPAPI 加密保存在 config\.token.secure，只有本机本用户能解密
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8

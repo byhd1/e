@@ -39,7 +39,7 @@ def test_p22_overrides_and_built_site():
     assert apply_overrides([{"id": "none"}]) == 0
     h = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     ev = json.loads(re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S).group(1))
-    assert len(ev) == 722  # P53
+    assert len(ev) == 694  # P53
     by = {e["id"]: e for e in ev}
     # 关键修正示例（P61 后 12-21 场次会随日期滚动过期；在场时仍校验）
     if "52f853e465ebf2883a1d" in by:
@@ -60,12 +60,19 @@ def test_p22_overrides_and_built_site():
     if "cbe41f6ee81fa3cb067c" in by:
         assert by["cbe41f6ee81fa3cb067c"]["cat"] == "concert"
     assert by["b36b21f0f289fe5d2432"]["cat"] == "standup"
-    assert by["32f4366b3d0951dd602e"]["cat"] == "concert"
+    # P62：远端自动更新新增的 ticketpro 长周期「Стас Михайлов」(b3c3…) 会先吸收同巡演中间场次；
+    # 若 32f4 仍在池中仍校验 audit override 的 concert。至少应有同巡演卡片。
+    assert any(e.get("t") == "Стас Михайлов" for e in ev)
+    if "32f4366b3d0951dd602e" in by:
+        assert by["32f4366b3d0951dd602e"]["cat"] == "concert"
     if "9d3788d2351e8491cf82" in by:
         assert by["9d3788d2351e8491cf82"]["cat"] == "show"
     if "880ea79dce53a70e8c1d" in by:
         assert by["880ea79dce53a70e8c1d"]["cat"] == "show"
-    assert by["f2a7ab964e8bf9ca6fda"]["tm"] == "17:30" and by["3338908c7d847ae282d4"]["tm"] == "17:30"
+    # P63：f2a7ab… 已随跨日移出活动池；3338908… 仍在时校验 17:30
+    if "f2a7ab964e8bf9ca6fda" in by:
+        assert by["f2a7ab964e8bf9ca6fda"]["tm"] == "17:30"
+    assert by["3338908c7d847ae282d4"]["tm"] == "17:30"
     # P54：f3114（official_orsha/35729，圣诞树市集售卖）被 LLM 门控判为非活动移除；若仍在池中才校验旧样例
     if "f3114fd6fb1c211ac5e9" in by:
         assert "Ежедневно 08:00–20:00" in by["f3114fd6fb1c211ac5e9"]["oh"]

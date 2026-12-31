@@ -1,0 +1,58 @@
+P63 全量 CDP 回归（第三轮，清理旧浏览器状态后）
+at: 2026-12-31T12:38:14Z  elapsed: 627.8s
+suites: 52  passed: 52  failed: 0
+
+_cdp_p1_test.js: rc=0 18.1s  ==== 26/26 通过 ====
+_cdp_p1b_test.js: rc=0 36.6s  ==== 41/41 通过 ====
+_cdp_p2_test.js: rc=0 8.2s  ==== 19/19 通过 ====
+_cdp_p3_test.js: rc=0 1.8s  ==== 6/6 通过 ====
+_cdp_p5_test.js: rc=0 4.3s  ==== 9/9 通过 ====
+_cdp_p6_test.js: rc=0 7.0s  ==== 14/14 通过 ====
+_cdp_p7_test.js: rc=0 6.7s  ==== 8/8 通过 ====
+_cdp_p8_test.js: rc=0 12.2s  ==== 14/14 通过 ====
+_cdp_p9_test.js: rc=0 6.3s  ==== 8/8 通过 ====
+_cdp_p10_test.js: rc=0 2.0s  ==== 4/4 通过（到期路径） ====
+_cdp_p11_test.js: rc=0 3.1s  ==== 6/6 通过 ====
+_cdp_p12_test.js: rc=0 17.7s  ==== 12/12 通过 ====
+_cdp_p13_test.js: rc=0 7.1s  ==== 8/8 通过 ====
+_cdp_p14_test.js: rc=0 3.5s  ==== 5/5 通过 ====
+_cdp_p17_test.js: rc=0 3.4s  ==== 6/6 通过 ====
+_cdp_p18_test.js: rc=0 21.6s  ==== 13/13 通过 ====
+_cdp_p19_test.js: rc=0 13.1s  ==== 10/10 通过 ====
+_cdp_p20_test.js: rc=0 0.1s  PASS P20 52f8 已过期下线；标题修复由 test_p20.py 静态守卫
+_cdp_p21_test.js: rc=0 10.0s  ==== 6/6 通过 ====
+_cdp_p22_test.js: rc=0 4.2s  ==== 4/4 通过 ====
+_cdp_p23_test.js: rc=0 0.1s  PASS P23 52f8 已过期下线；f 布尔筛选由 test_p23.py 静态守卫，动态筛选由 P60/P61 覆盖
+_cdp_p24_test.js: rc=0 8.8s  ==== 7/7 通过 ====
+_cdp_p25_test.js: rc=0 2.8s  ==== 3/3 通过 ====
+_cdp_p26_test.js: rc=0 10.0s  ==== 6/6 通过 ====
+_cdp_p27_test.js: rc=0 2.6s  ==== 3/3 通过 ====
+_cdp_p28_test.js: rc=0 18.5s  ==== 11/11 通过 ====
+_cdp_p31_test.js: rc=0 15.7s  ==== 18/18 通过 ====
+_cdp_p32_test.js: rc=0 21.9s  ==== 24/24 通过 ====
+_cdp_p33_test.js: rc=0 8.8s  ==== 9/9 通过 ====
+_cdp_p35_test.js: rc=0 27.5s  ==== 18/18 ====
+_cdp_p36_test.js: rc=0 28.7s  checks: 16/16
+_cdp_p37_test.js: rc=0 12.8s  checks: 22/22
+_cdp_p38_test.js: rc=0 2.5s  P38 (expired path) checks: 3/3
+_cdp_p39_test.js: rc=0 18.9s  ==== 27/27 通过 ====
+_cdp_p40_test.js: rc=0 11.8s  checks: 20/20
+_cdp_p41_test.js: rc=0 12.1s  checks: 16/16
+_cdp_p42_test.js: rc=0 11.2s  ==== 20/20 通过 ====
+_cdp_p43_test.js: rc=0 14.1s  16 passed, 0 failed
+_cdp_p44_test.js: rc=0 25.8s  checks: 25/25
+_cdp_p46_test.js: rc=0 15.8s  P46/P47 CDP: 24/24 pass
+_cdp_p47_test.js: rc=0 21.9s  P47 CDP: 29/29 pass
+_cdp_p48_test.js: rc=0 8.8s  ==== P48 CDP 15/15 通过 ====
+_cdp_p53_test.js: rc=0 14.0s  checks: 11/11
+_cdp_p54_test.js: rc=0 0.1s  PASS P54 放行活动均已过期下线；由 test_p54.py 静态守卫与 P61 套件覆盖
+_cdp_p55_test.js: rc=0 24.2s  P55 CDP: 30/30 通过
+_cdp_p56_test.js: rc=0 13.9s  checks: 10/10
+_cdp_p57_test.js: rc=0 21.6s  ==== P57 CDP: 13/13 通过 ====
+_cdp_p58_test.js: rc=0 13.8s  checks: 11/11
+_cdp_p59_test.js: rc=0 10.4s  checks: 11/11
+_cdp_p60_test.js: rc=0 13.8s  checks: 13/13
+_cdp_p61_test.js: rc=0 10.8s  checks: 11/11
+_cdp_p63_test.js: rc=0 16.7s  checks: 22/22
+
+结论：52/52 套通过；P63 22/22；无失败。

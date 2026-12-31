@@ -9,6 +9,7 @@ const BASE = "http://127.0.0.1:8765/index.html";
 const SITE = fs.readFileSync("site/index.html", "utf8");
 const uiM = SITE.match(/id="ui-data"[^>]*>([\s\S]*?)<\/script>/);
 const UI = JSON.parse(uiM[1]);
+const P63_UI = JSON.parse(SITE.match(/^\s*var P63_UI = (.+);$/m)[1]);
 const BASE_STR = {
   zh: { nowOngoing: "正在进行", multiDayGroup: "持续进行的多日活动", multiDay: "全天/多日", tripToolsExpand: "展开", tripToolsCollapse: "收起" },
   en: { nowOngoing: "Happening now", multiDayGroup: "Multi-day events", multiDay: "All day / multi-day", tripToolsExpand: "Expand", tripToolsCollapse: "Collapse" },
@@ -21,7 +22,7 @@ const fails = [];
 const check = (name, ok, extra = "") => { if (ok) { pass++; console.log("PASS", name, extra); } else { fail++; fails.push(name); console.log("FAIL", name, extra); } };
 const c = await connect();
 // P55：用固定时钟（明斯克 10:00）消除“临近午夜当日单日活动全结束后 P42 横幅按规则消失”的时点抖动。
-const P42_FROZEN = Date.parse("2026-12-28T07:00:00Z"); // 明斯克 10:00：对齐 P61 2026-12-28 数据，今日多日 + live 同时存在
+const P42_FROZEN = Date.parse("2026-12-31T07:00:00Z"); // 明斯克 10:00：对齐 P63 2026-12-31 数据，今日多日 + live 同时存在
 const p42Inj = await c.send("Page.addScriptToEvaluateOnNewDocument", { source: "(() => { const R=Date; const F=" + P42_FROZEN + "; class D extends R { constructor(...a){ if(a.length===0) super(F); else super(...a); } static now(){ return F; } } window.Date = D; })();" });
 process.on("exit", () => { try { c.ws.send(JSON.stringify({ id: 999999, method: "Page.removeScriptToEvaluateOnNewDocument", params: { identifier: p42Inj.result.identifier } })); } catch (e) {} });
 const errs0 = c.errs.length;
@@ -61,7 +62,7 @@ await c.viewport(1280, 1000, false); await c.media("light"); await load("zh");
 const zh = S("zh"), z = await state();
 check("P42 今日默认：醒目多日横幅存在且默认收起（>4 条）", !z.none && z.open === false && z.multiCards > 4, JSON.stringify({ open: z.open, multiCards: z.multiCards, gridCards: z.gridCards, total: z.total }));
 check("P42 横幅位于今日日期头之后、主 grid 之前", z.order === true && z.gridCards > 0, JSON.stringify({ order: z.order, gridCards: z.gridCards, r: z.r }));
-check("P42 既有四件套复用：正在进行 / 多日活动 / 全天多日 / 数量 / 展开", z.kick.indexOf(zh.nowOngoing) >= 0 && z.title === zh.multiDayGroup && z.meta === zh.multiDay && z.count === `${z.multiCards} 个活动` && z.ctaOpenText === zh.tripToolsExpand && z.ctaClose === "none", JSON.stringify({ kick: z.kick, title: z.title, meta: z.meta, count: z.count }));
+check("P42 既有四件套复用：正在进行 / 多日活动 / P63 说明 / 数量 / 展开", z.kick.indexOf(zh.nowOngoing) >= 0 && z.title === zh.multiDayGroup && z.meta === P63_UI.zh.p63MultiNote && z.count === `${z.multiCards} 个活动` && z.ctaOpenText === zh.tripToolsExpand && z.ctaClose === "none", JSON.stringify({ kick: z.kick, title: z.title, meta: z.meta, count: z.count }));
 check("P42 默认仍折叠且高度仅头部（≥74px、不含 61 张卡）", z.r.h >= 74 && z.r.h < 140, JSON.stringify(z.r));
 check("P42 琥珀卡浅色样式生效（米金渐变/金边/18px 粗标题）", /linear-gradient/.test(z.css.img) && z.css.border !== "" && z.titleCss.font === "18px", JSON.stringify({ img: z.css.img, border: z.css.border, title: z.titleCss }));
 check("P42 桌面无横向溢出", z.docW <= z.iw + 1, JSON.stringify({ docW: z.docW, iw: z.iw }));

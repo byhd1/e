@@ -1,0 +1,534 @@
+{
+  "ru": {
+    "p63GuideTitle": "Как пользоваться",
+    "p63Guide1": "Выберите дату",
+    "p63Guide2": "Выберите событие",
+    "p63Guide3": "Откройте карточку, чтобы узнать подробности",
+    "p63MultiNote": "Длительные события — доступны и в этот день"
+  },
+  "be": {
+    "p63GuideTitle": "Як карыстацца",
+    "p63Guide1": "Выберыце дату",
+    "p63Guide2": "Выберыце падзею",
+    "p63Guide3": "Адкрыйце картку для падрабязнасцей",
+    "p63MultiNote": "Працяглыя шматдзённыя падзеі · таксама даступныя сёння"
+  },
+  "en": {
+    "p63GuideTitle": "How to use",
+    "p63Guide1": "Pick a date",
+    "p63Guide2": "Choose an event",
+    "p63Guide3": "Open the card for details",
+    "p63MultiNote": "Ongoing multi-day events · also available today"
+  },
+  "hi": {
+    "p63GuideTitle": "उपयोग कैसे करें",
+    "p63Guide1": "तारीख चुनें",
+    "p63Guide2": "इवेंट चुनें",
+    "p63Guide3": "विवरण के लिए कार्ड खोलें",
+    "p63MultiNote": "चल रहे बहु-दिवसीय इवेंट · आज भी उपलब्ध"
+  },
+  "zh": {
+    "p63GuideTitle": "怎么用",
+    "p63Guide1": "选日期",
+    "p63Guide2": "挑活动",
+    "p63Guide3": "点开卡片看详情",
+    "p63MultiNote": "跨多天的长期活动 · 今天也能参加"
+  },
+  "si": {
+    "p63GuideTitle": "භාවිතා කරන ආකාරය",
+    "p63Guide1": "දිනයක් තෝරන්න",
+    "p63Guide2": "සිදුවීමක් තෝරන්න",
+    "p63Guide3": "විස්තර සඳහා කාඩ්පත විවෘත කරන්න",
+    "p63MultiNote": "දින කිහිපයක් පවතින සිදුවීම් · අද ද ලබා ගත හැක"
+  },
+  "ta": {
+    "p63GuideTitle": "எப்படிப் பயன்படுத்துவது",
+    "p63Guide1": "தேதியைத் தேர்ந்தெடுக்கவும்",
+    "p63Guide2": "நிகழ்வைத் தேர்ந்தெடுக்கவும்",
+    "p63Guide3": "விவரங்களுக்கு அட்டையைத் திறக்கவும்",
+    "p63MultiNote": "தொடர்ச்சியான பல நாள் நிகழ்வுகள் · இன்றும் கிடைக்கும்"
+  },
+  "bn": {
+    "p63GuideTitle": "কীভাবে ব্যবহার করবেন",
+    "p63Guide1": "একটি তারিখ বেছে নিন",
+    "p63Guide2": "একটি ইভেন্ট বেছে নিন",
+    "p63Guide3": "বিস্তারিত দেখতে কার্ডটি খুলুন",
+    "p63MultiNote": "চলমান বহুদিনের ইভেন্ট · আজও উপলব্ধ"
+  },
+  "ar": {
+    "p63GuideTitle": "كيفية الاستخدام",
+    "p63Guide1": "اختر تاريخًا",
+    "p63Guide2": "اختر فعالية",
+    "p63Guide3": "افتح البطاقة لعرض التفاصيل",
+    "p63MultiNote": "فعاليات متعددة الأيام مستمرة · متاحة أيضًا اليوم"
+  },
+  "fr": {
+    "p63GuideTitle": "Comment utiliser",
+    "p63Guide1": "Choisir une date",
+    "p63Guide2": "Choisir un événement",
+    "p63Guide3": "Ouvrir la carte pour plus de détails",
+    "p63MultiNote": "Événements multi-jours en cours · également disponibles aujourd'hui"
+  },
+  "he": {
+    "p63GuideTitle": "איך להשתמש",
+    "p63Guide1": "בחר תאריך",
+    "p63Guide2": "בחר אירוע",
+    "p63Guide3": "פתח את הכרטיס לפרטים",
+    "p63MultiNote": "אירועים מתמשכים של כמה ימים · זמינים גם היום"
+  },
+  "fa": {
+    "p63GuideTitle": "نحوه استفاده",
+    "p63Guide1": "یک تاریخ انتخاب کنید",
+    "p63Guide2": "یک رویداد انتخاب کنید",
+    "p63Guide3": "برای جزئیات، کارت را باز کنید",
+    "p63MultiNote": "رویدادهای چندروزه در حال برگزاری · امروز نیز در دسترس"
+  },
+  "kk": {
+    "p63GuideTitle": "Қалай пайдалану керек",
+    "p63Guide1": "Күнді таңдаңыз",
+    "p63Guide2": "Іс-шараны таңдаңыз",
+    "p63Guide3": "Толығырақ білу үшін картаны ашыңыз",
+    "p63MultiNote": "Жалғасып жатқан көпкүндік іс-шаралар · бүгін де қолжетімді"
+  },
+  "ko": {
+    "p63GuideTitle": "사용 방법",
+    "p63Guide1": "날짜 선택",
+    "p63Guide2": "이벤트 선택",
+    "p63Guide3": "카드를 열어 자세히 보기",
+    "p63MultiNote": "진행 중인 여러 날 이벤트 · 오늘도 이용 가능"
+  },
+  "lt": {
+    "p63GuideTitle": "Kaip naudotis",
+    "p63Guide1": "Pasirinkite datą",
+    "p63Guide2": "Pasirinkite renginį",
+    "p63Guide3": "Atidarykite kortelę, kad pamatytumėte išsamią informaciją",
+    "p63MultiNote": "Vykstantys kelių dienų renginiai · taip pat galimi šiandien"
+  },
+  "dv": {
+    "p63GuideTitle": "ބޭނުންކުރާނެ ގޮތް",
+    "p63Guide1": "ތާރީޚެއް ނަގާ",
+    "p63Guide2": "ހަރަކާތެއް ނަގާ",
+    "p63Guide3": "ތަފްސީލަށް ކާޑު ހުޅުވާ",
+    "p63MultiNote": "ދުވަސްތަކެއް ދެމިގެންދާ ހަރަކާތްތައް · މިއަދުވެސް ލިބެންހުރޭ"
+  },
+  "mn": {
+    "p63GuideTitle": "Хэрхэн ашиглах",
+    "p63Guide1": "Огноо сонгох",
+    "p63Guide2": "Арга хэмжээ сонгох",
+    "p63Guide3": "Дэлгэрэнгүй мэдээллийг картаас үзэх",
+    "p63MultiNote": "Олон өдрийн үргэлжилсэн арга хэмжээ · өнөөдөр ч боломжтой"
+  },
+  "ur": {
+    "p63GuideTitle": "استعمال کرنے کا طریقہ",
+    "p63Guide1": "تاریخ منتخب کریں",
+    "p63Guide2": "ایک ایونٹ منتخب کریں",
+    "p63Guide3": "تفصیلات کے لیے کارڈ کھولیں",
+    "p63MultiNote": "جاری کثیر روزہ ایونٹس · آج بھی دستیاب"
+  },
+  "tk": {
+    "p63GuideTitle": "Nähili ulanmaly",
+    "p63Guide1": "Sene saýlaň",
+    "p63Guide2": "Çäräni saýlaň",
+    "p63Guide3": "Jikme-jiklikler üçin karty açyň",
+    "p63MultiNote": "Dowam edýän köp günlük çäreler · şu gün hem elýeterli"
+  },
+  "tr": {
+    "p63GuideTitle": "Nasıl kullanılır",
+    "p63Guide1": "Bir tarih seçin",
+    "p63Guide2": "Bir etkinlik seçin",
+    "p63Guide3": "Ayrıntılar için kartı açın",
+    "p63MultiNote": "Devam eden çok günlük etkinlikler · bugün de mevcut"
+  },
+  "uz": {
+    "p63GuideTitle": "Qanday foydalanish kerak",
+    "p63Guide1": "Sanani tanlang",
+    "p63Guide2": "Tadbirni tanlang",
+    "p63Guide3": "Tafsilotlar uchun kartani oching",
+    "p63MultiNote": "Davom etayotgan ko‘p kunlik tadbirlar · bugun ham mavjud"
+  },
+  "uk": {
+    "p63GuideTitle": "Як користуватися",
+    "p63Guide1": "Виберіть дату",
+    "p63Guide2": "Виберіть подію",
+    "p63Guide3": "Відкрийте картку для деталей",
+    "p63MultiNote": "Тривалі багатоденні події · також доступні сьогодні"
+  },
+  "sq": {
+    "p63GuideTitle": "Si të përdoret",
+    "p63Guide1": "Zgjidh një datë",
+    "p63Guide2": "Zgjidh një event",
+    "p63Guide3": "Hap kartën për detaje",
+    "p63MultiNote": "Evente shumëditore në vazhdim · të disponueshme edhe sot"
+  },
+  "hy": {
+    "p63GuideTitle": "Ինչպես օգտվել",
+    "p63Guide1": "Ընտրեք ամսաթիվ",
+    "p63Guide2": "Ընտրեք միջոցառում",
+    "p63Guide3": "Բացեք քարտը մանրամասների համար",
+    "p63MultiNote": "Ընթացիկ բազմօրյա միջոցառումներ · հասանելի են նաև այսօր"
+  },
+  "az": {
+    "p63GuideTitle": "Necə istifadə etməli",
+    "p63Guide1": "Tarix seçin",
+    "p63Guide2": "Tədbir seçin",
+    "p63Guide3": "Təfərrüatlar üçün kartı açın",
+    "p63MultiNote": "Davam edən çoxgünlük tədbirlər · bu gün də mövcuddur"
+  },
+  "bs": {
+    "p63GuideTitle": "Kako koristiti",
+    "p63Guide1": "Odaberite datum",
+    "p63Guide2": "Odaberite događaj",
+    "p63Guide3": "Otvorite karticu za detalje",
+    "p63MultiNote": "Višednevni događaji u toku · dostupni i danas"
+  },
+  "bg": {
+    "p63GuideTitle": "Как да използвате",
+    "p63Guide1": "Изберете дата",
+    "p63Guide2": "Изберете събитие",
+    "p63Guide3": "Отворете картата за подробности",
+    "p63MultiNote": "Продължаващи многодневни събития · налични и днес"
+  },
+  "ca": {
+    "p63GuideTitle": "Com utilitzar-ho",
+    "p63Guide1": "Tria una data",
+    "p63Guide2": "Tria un esdeveniment",
+    "p63Guide3": "Obre la fitxa per veure'n els detalls",
+    "p63MultiNote": "Esdeveniments de diversos dies en curs · també disponibles avui"
+  },
+  "hr": {
+    "p63GuideTitle": "Kako koristiti",
+    "p63Guide1": "Odaberite datum",
+    "p63Guide2": "Odaberite događaj",
+    "p63Guide3": "Otvorite karticu za detalje",
+    "p63MultiNote": "Višednevni događaji u tijeku · dostupni i danas"
+  },
+  "cs": {
+    "p63GuideTitle": "Jak používat",
+    "p63Guide1": "Vyberte datum",
+    "p63Guide2": "Vyberte událost",
+    "p63Guide3": "Otevřete kartu pro podrobnosti",
+    "p63MultiNote": "Probíhající vícedenní události · k dispozici také dnes"
+  },
+  "da": {
+    "p63GuideTitle": "Sådan bruges det",
+    "p63Guide1": "Vælg en dato",
+    "p63Guide2": "Vælg en begivenhed",
+    "p63Guide3": "Åbn kortet for detaljer",
+    "p63MultiNote": "Løbende flerdagesbegivenheder · også tilgængelige i dag"
+  },
+  "nl": {
+    "p63GuideTitle": "Hoe te gebruiken",
+    "p63Guide1": "Kies een datum",
+    "p63Guide2": "Kies een evenement",
+    "p63Guide3": "Open de kaart voor details",
+    "p63MultiNote": "Doorlopende meerdaagse evenementen · ook vandaag beschikbaar"
+  },
+  "et": {
+    "p63GuideTitle": "Kuidas kasutada",
+    "p63Guide1": "Vali kuupäev",
+    "p63Guide2": "Vali sündmus",
+    "p63Guide3": "Ava kaart üksikasjade vaatamiseks",
+    "p63MultiNote": "Mitmepäevased sündmused · saadaval ka täna"
+  },
+  "fo": {
+    "p63GuideTitle": "Hvussu at brúka",
+    "p63Guide1": "Vel ein dag",
+    "p63Guide2": "Vel ein tiltøk",
+    "p63Guide3": "Lat kortið upp fyri at síggja smálutir",
+    "p63MultiNote": "Yvirgangandi fleir-daga tiltøk · eisini tøkt í dag"
+  },
+  "fi": {
+    "p63GuideTitle": "Käyttöohje",
+    "p63Guide1": "Valitse päivämäärä",
+    "p63Guide2": "Valitse tapahtuma",
+    "p63Guide3": "Avaa kortti nähdäksesi tiedot",
+    "p63MultiNote": "Käynnissä olevat monipäiväiset tapahtumat · saatavilla myös tänään"
+  },
+  "gl": {
+    "p63GuideTitle": "Como usar",
+    "p63Guide1": "Escolle unha data",
+    "p63Guide2": "Escolle un evento",
+    "p63Guide3": "Abre a tarxeta para ver os detalles",
+    "p63MultiNote": "Eventos de varios días en curso · tamén dispoñibles hoxe"
+  },
+  "ka": {
+    "p63GuideTitle": "როგორ გამოვიყენოთ",
+    "p63Guide1": "აირჩიეთ თარიღი",
+    "p63Guide2": "აირჩიეთ ღონისძიება",
+    "p63Guide3": "დეტალებისთვის გახსენით ბარათი",
+    "p63MultiNote": "მიმდინარე მრავალდღიანი ღონისძიებები · ასევე ხელმისაწვდომია დღეს"
+  },
+  "de": {
+    "p63GuideTitle": "So wird's gemacht",
+    "p63Guide1": "Datum auswählen",
+    "p63Guide2": "Veranstaltung auswählen",
+    "p63Guide3": "Karte für Details öffnen",
+    "p63MultiNote": "Laufende mehrtägige Veranstaltungen · auch heute verfügbar"
+  },
+  "el": {
+    "p63GuideTitle": "Πώς να το χρησιμοποιήσετε",
+    "p63Guide1": "Επιλέξτε ημερομηνία",
+    "p63Guide2": "Επιλέξτε εκδήλωση",
+    "p63Guide3": "Ανοίξτε την κάρτα για λεπτομέρειες",
+    "p63MultiNote": "Πολυήμερες εκδηλώσεις σε εξέλιξη · διαθέσιμες και σήμερα"
+  },
+  "kl": {
+    "p63GuideTitle": "Atuisoq",
+    "p63Guide1": "Ulloq toqqaruk",
+    "p63Guide2": "Nalunaarsuut toqqaruk",
+    "p63Guide3": "Korti ammaruk paasissutissanik",
+    "p63MultiNote": "Ullut arlallit ingerlanneqartut · ullumikkut atorneqarsinnaasut"
+  },
+  "hu": {
+    "p63GuideTitle": "Használat",
+    "p63Guide1": "Válasszon dátumot",
+    "p63Guide2": "Válasszon eseményt",
+    "p63Guide3": "Nyissa meg a kártyát a részletekért",
+    "p63MultiNote": "Folyamatban lévő többnapos események · ma is elérhetők"
+  },
+  "is": {
+    "p63GuideTitle": "Hvernig á að nota",
+    "p63Guide1": "Veldu dagsetningu",
+    "p63Guide2": "Veldu viðburð",
+    "p63Guide3": "Opnaðu spjaldið fyrir nánari upplýsingar",
+    "p63MultiNote": "Viðburðir sem standa yfir í marga daga · einnig í boði í dag"
+  },
+  "ga": {
+    "p63GuideTitle": "Conas é a úsáid",
+    "p63Guide1": "Roghnaigh dáta",
+    "p63Guide2": "Roghnaigh imeacht",
+    "p63Guide3": "Oscail an cárta le haghaidh sonraí",
+    "p63MultiNote": "Imeachtaí il-lae ar siúl · ar fáil inniu freisin"
+  },
+  "it": {
+    "p63GuideTitle": "Come usare",
+    "p63Guide1": "Scegli una data",
+    "p63Guide2": "Scegli un evento",
+    "p63Guide3": "Apri la scheda per i dettagli",
+    "p63MultiNote": "Eventi plurigiornalieri in corso · disponibili anche oggi"
+  },
+  "lv": {
+    "p63GuideTitle": "Kā lietot",
+    "p63Guide1": "Izvēlieties datumu",
+    "p63Guide2": "Izvēlieties pasākumu",
+    "p63Guide3": "Atveriet karti, lai skatītu detaļas",
+    "p63MultiNote": "Notiekoši vairāku dienu pasākumi · pieejami arī šodien"
+  },
+  "lb": {
+    "p63GuideTitle": "Wéi een et benotzt",
+    "p63Guide1": "Wielt en Datum",
+    "p63Guide2": "Wielt eng Veranstaltung",
+    "p63Guide3": "Maacht d'Kaart op fir Detailer",
+    "p63MultiNote": "Lafend méi-Dag Veranstaltungen · och haut verfügbar"
+  },
+  "mk": {
+    "p63GuideTitle": "Како да се користи",
+    "p63Guide1": "Изберете датум",
+    "p63Guide2": "Изберете настан",
+    "p63Guide3": "Отворете ја картичката за детали",
+    "p63MultiNote": "Тековни повеќедневни настани · достапни и денес"
+  },
+  "mt": {
+    "p63GuideTitle": "Kif tuża",
+    "p63Guide1": "Agħżel data",
+    "p63Guide2": "Agħżel avveniment",
+    "p63Guide3": "Iftaħ il-karta għad-dettalji",
+    "p63MultiNote": "Avvenimenti ta' bosta ġranet għaddejjin · disponibbli wkoll illum"
+  },
+  "cnr": {
+    "p63GuideTitle": "Kako koristiti",
+    "p63Guide1": "Izaberite datum",
+    "p63Guide2": "Izaberite događaj",
+    "p63Guide3": "Otvorite karticu za detalje",
+    "p63MultiNote": "Višednevni događaji u toku · dostupni i danas"
+  },
+  "se": {
+    "p63GuideTitle": "Mo dosahallat",
+    "p63Guide1": "Vállje beaivvi",
+    "p63Guide2": "Vállje dáhpáhusa",
+    "p63Guide3": "Raba koartta dieđuide",
+    "p63MultiNote": "Jođus máŋggabeaivásaš dáhpáhusat · oažžumis maiddái odne"
+  },
+  "no": {
+    "p63GuideTitle": "Slik bruker du",
+    "p63Guide1": "Velg en dato",
+    "p63Guide2": "Velg et arrangement",
+    "p63Guide3": "Åpne kortet for detaljer",
+    "p63MultiNote": "Pågående flerdagersarrangementer · også tilgjengelig i dag"
+  },
+  "pl": {
+    "p63GuideTitle": "Jak używać",
+    "p63Guide1": "Wybierz datę",
+    "p63Guide2": "Wybierz wydarzenie",
+    "p63Guide3": "Otwórz kartę, aby zobaczyć szczegóły",
+    "p63MultiNote": "Trwające wydarzenia wielodniowe · dostępne również dziś"
+  },
+  "pt": {
+    "p63GuideTitle": "Como usar",
+    "p63Guide1": "Escolha uma data",
+    "p63Guide2": "Escolha um evento",
+    "p63Guide3": "Abra o cartão para ver os detalhes",
+    "p63MultiNote": "Eventos de vários dias em andamento · também disponíveis hoje"
+  },
+  "ro": {
+    "p63GuideTitle": "Cum se utilizează",
+    "p63Guide1": "Alege o dată",
+    "p63Guide2": "Alege un eveniment",
+    "p63Guide3": "Deschide cardul pentru detalii",
+    "p63MultiNote": "Evenimente cu durată de mai multe zile în curs · disponibile și astăzi"
+  },
+  "rm": {
+    "p63GuideTitle": "Co utilisar",
+    "p63Guide1": "Tscherna ina data",
+    "p63Guide2": "Tscherna in eveniment",
+    "p63Guide3": "Avra la carta per ils detagls",
+    "p63MultiNote": "Eveniments da plirs dis en curs · disponibels er oz"
+  },
+  "gd": {
+    "p63GuideTitle": "Mar a chleachdas tu",
+    "p63Guide1": "Tagh ceann-latha",
+    "p63Guide2": "Tagh tachartas",
+    "p63Guide3": "Fosgail a' chairt airson mion-fhiosrachadh",
+    "p63MultiNote": "Tachartasan ioma-latha leantainneach · rim faighinn an-diugh cuideachd"
+  },
+  "sr": {
+    "p63GuideTitle": "Kako koristiti",
+    "p63Guide1": "Izaberite datum",
+    "p63Guide2": "Izaberite događaj",
+    "p63Guide3": "Otvorite karticu za detalje",
+    "p63MultiNote": "Višednevni događaji u toku · dostupni i danas"
+  },
+  "sk": {
+    "p63GuideTitle": "Ako používať",
+    "p63Guide1": "Vyberte dátum",
+    "p63Guide2": "Vyberte udalosť",
+    "p63Guide3": "Otvorte kartu pre podrobnosti",
+    "p63MultiNote": "Prebiehajúce viacdňové udalosti · dostupné aj dnes"
+  },
+  "sl": {
+    "p63GuideTitle": "Kako uporabljati",
+    "p63Guide1": "Izberite datum",
+    "p63Guide2": "Izberite dogodek",
+    "p63Guide3": "Odprite kartico za podrobnosti",
+    "p63MultiNote": "Večdnevni dogodki v teku · na voljo tudi danes"
+  },
+  "es": {
+    "p63GuideTitle": "Cómo usar",
+    "p63Guide1": "Elige una fecha",
+    "p63Guide2": "Elige un evento",
+    "p63Guide3": "Abre la tarjeta para ver los detalles",
+    "p63MultiNote": "Eventos de varios días en curso · también disponibles hoy"
+  },
+  "sv": {
+    "p63GuideTitle": "Hur man använder",
+    "p63Guide1": "Välj ett datum",
+    "p63Guide2": "Välj en händelse",
+    "p63Guide3": "Öppna kortet för detaljer",
+    "p63MultiNote": "Pågående flerdagarsevenemang · även tillgängliga idag"
+  },
+  "cy": {
+    "p63GuideTitle": "Sut i ddefnyddio",
+    "p63Guide1": "Dewiswch ddyddiad",
+    "p63Guide2": "Dewiswch ddigwyddiad",
+    "p63Guide3": "Agorwch y cerdyn am fanylion",
+    "p63MultiNote": "Digwyddiadau aml-ddiwrnod parhaus · ar gael heddiw hefyd"
+  },
+  "eu": {
+    "p63GuideTitle": "Nola erabili",
+    "p63Guide1": "Aukeratu data bat",
+    "p63Guide2": "Aukeratu ekitaldi bat",
+    "p63Guide3": "Ireki txartela xehetasunak ikusteko",
+    "p63MultiNote": "Egun anitzeko ekitaldiak · gaur ere eskuragarri"
+  },
+  "ky": {
+    "p63GuideTitle": "Кантип колдонуу керек",
+    "p63Guide1": "Күндү тандаңыз",
+    "p63Guide2": "Иш-чараны тандаңыз",
+    "p63Guide3": "Чоо-жайын көрүү үчүн картаны ачыңыз",
+    "p63MultiNote": "Уланып жаткан көп күндүк иш-чаралар · бүгүн да жеткиликтүү"
+  },
+  "tg": {
+    "p63GuideTitle": "Чӣ тавр истифода бурдан",
+    "p63Guide1": "Санаро интихоб кунед",
+    "p63Guide2": "Чорабиниро интихоб кунед",
+    "p63Guide3": "Барои тафсилот кортро кушоед",
+    "p63MultiNote": "Чорабиниҳои чандрӯзаи ҷорӣ · имрӯз низ дастрасанд"
+  },
+  "kaa": {
+    "p63GuideTitle": "Qanday paydalanıw kerek",
+    "p63Guide1": "Sáneni saylań",
+    "p63Guide2": "Ilajdı saylań",
+    "p63Guide3": "Tolıq maǵlıwmat ushın kartanı ashıń",
+    "p63MultiNote": "Dawam etip atırǵan kóp kúnlik ilajlar · búgin de bar"
+  },
+  "ms": {
+    "p63GuideTitle": "Cara guna",
+    "p63Guide1": "Pilih tarikh",
+    "p63Guide2": "Pilih acara",
+    "p63Guide3": "Buka kad untuk butiran",
+    "p63MultiNote": "Acara berbilang hari yang sedang berlangsung · juga tersedia hari ini"
+  },
+  "id": {
+    "p63GuideTitle": "Cara menggunakan",
+    "p63Guide1": "Pilih tanggal",
+    "p63Guide2": "Pilih acara",
+    "p63Guide3": "Buka kartu untuk detail",
+    "p63MultiNote": "Acara multi-hari yang sedang berlangsung · juga tersedia hari ini"
+  },
+  "th": {
+    "p63GuideTitle": "วิธีใช้งาน",
+    "p63Guide1": "เลือกวันที่",
+    "p63Guide2": "เลือกกิจกรรม",
+    "p63Guide3": "เปิดการ์ดเพื่อดูรายละเอียด",
+    "p63MultiNote": "กิจกรรมหลายวันที่กำลังดำเนินอยู่ · มีให้เลือกในวันนี้ด้วย"
+  },
+  "vi": {
+    "p63GuideTitle": "Cách sử dụng",
+    "p63Guide1": "Chọn ngày",
+    "p63Guide2": "Chọn sự kiện",
+    "p63Guide3": "Mở thẻ để xem chi tiết",
+    "p63MultiNote": "Sự kiện nhiều ngày đang diễn ra · cũng có sẵn hôm nay"
+  },
+  "km": {
+    "p63GuideTitle": "របៀបប្រើប្រាស់",
+    "p63Guide1": "ជ្រើសរើសកាលបរិច្ឆេទ",
+    "p63Guide2": "ជ្រើសរើសព្រឹត្តិការណ៍",
+    "p63Guide3": "បើកកាតដើម្បីមើលព័ត៌មានលម្អិត",
+    "p63MultiNote": "ព្រឹត្តិការណ៍ច្រើនថ្ងៃកំពុងបន្ត · ក៏មាននៅថ្ងៃនេះដែរ"
+  },
+  "lo": {
+    "p63GuideTitle": "ວິທີການນຳໃຊ້",
+    "p63Guide1": "ເລືອກວັນທີ",
+    "p63Guide2": "ເລືອກເຫດການ",
+    "p63Guide3": "ເປີດບັດເພື່ອເບິ່ງລາຍລະອຽດ",
+    "p63MultiNote": "ເຫດການຫຼາຍມື້ທີ່ກຳລັງດຳເນີນຢູ່ · ມີໃຫ້ເບິ່ງໃນມື້ນີ້ນຳ"
+  },
+  "my": {
+    "p63GuideTitle": "အသုံးပြုနည်း",
+    "p63Guide1": "ရက်စွဲရွေးပါ",
+    "p63Guide2": "ပွဲတစ်ခုရွေးပါ",
+    "p63Guide3": "အသေးစိတ်ကြည့်ရန် ကတ်ကိုဖွင့်ပါ",
+    "p63MultiNote": "ဆက်လက်ကျင်းပနေသော ရက်ပေါင်းများစွာပွဲများ · ယနေ့လည်း ရရှိနိုင်သည်"
+  },
+  "fil": {
+    "p63GuideTitle": "Paano gamitin",
+    "p63Guide1": "Pumili ng petsa",
+    "p63Guide2": "Pumili ng event",
+    "p63Guide3": "Buksan ang card para sa mga detalye",
+    "p63MultiNote": "Nagpapatuloy na multi-day na mga event · available din ngayon"
+  },
+  "tet": {
+    "p63GuideTitle": "Oinsá atu uza",
+    "p63Guide1": "Hili data",
+    "p63Guide2": "Hili eventu",
+    "p63Guide3": "Loke karta atu haree detallu",
+    "p63MultiNote": "Eventu multi-loron ne'ebé la'o hela · mós disponível ohin"
+  },
+  "ja": {
+    "p63GuideTitle": "使い方",
+    "p63Guide1": "日付を選択",
+    "p63Guide2": "イベントを選択",
+    "p63Guide3": "カードを開いて詳細を確認",
+    "p63MultiNote": "開催中の複数日イベント・本日も利用可能"
+  }
+}

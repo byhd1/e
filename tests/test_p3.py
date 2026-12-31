@@ -24,7 +24,8 @@ def test_card_icons_use_css_masks_not_svg():
     assert ".card-info .copy-btn .ico{width:12px" in TPL
     # 图标仅装饰，仍 aria-hidden；时间/场馆/地址文本不变
     assert seg.count('class="ico ico-') >= 3
-    assert 'aria-hidden="true"' in seg and "esc(timeTxt)" in seg and "esc(place)" in seg and "esc(e.a)" in seg
+    # P63：卡片时间行改为 p63TimeTxt（多日卡只显示时间/全天多日，日期移到 .p63-when 日期徽标）
+    assert 'aria-hidden="true"' in seg and ("esc(p63TimeTxt)" in seg or "esc(timeTxt)" in seg) and "esc(place)" in seg and "esc(e.a)" in seg
 
 
 def test_single_file_offline_and_size_budget():

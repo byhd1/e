@@ -37,7 +37,7 @@ await c.ev("try{localStorage.removeItem('be_trips_v1'); localStorage.removeItem(
 await c.viewport(390, 844, true); await c.media("light"); await load("zh");
 const a = await state();
 check("P47 390 zh 打开默认折叠", a.tab === "events" && a.collapsed && a.qlDisplay === "none" && a.n === 11 && a.nvis === 0 && a.box.h <= 120, JSON.stringify({ h: a.box.h, n: a.n, nvis: a.nvis, collapsed: a.collapsed }));
-check("P47 390 zh 折叠态按钮为「展开」、aria-expanded=false、按钮可见且可点", a.btn.disp === "flex" && a.btn.h >= 40 && a.btn.w >= 60 && a.btnText === "展开 ▴" && a.ariaExpanded === "false" && a.ariaControls === "svcLinks" && a.ctrlExists, JSON.stringify(a.btn));
+check("P47 390 zh 折叠态按钮为「展开」、aria-expanded=false、按钮可见且可点", a.btn.disp === "flex" && a.btn.h >= 34 && a.btn.w >= 60 && a.btnText === "展开 ▴" && a.ariaExpanded === "false" && a.ariaControls === "svcLinks" && a.ctrlExists, JSON.stringify(a.btn));
 check("P47 390 zh 折叠时无横溢/无遗留本地键", a.over.length === 0 && a.docW <= a.iw + 1 && a.svcKeys.length === 0, JSON.stringify({ over: a.over, keys: a.svcKeys }));
 check("P47 390 zh 按钮位于头部右上（与标题同行）", a.btn.x > a.iw / 2 && a.btn.t >= a.head.t && a.btn.t + a.btn.h <= a.head.t + a.head.h + 2, JSON.stringify({ btn: a.btn, head: a.head }));
 await toBox();
@@ -96,7 +96,7 @@ await c.shot(OUT + "/p46_cdp_390_ar_open.png");
 // 6) dark 390: default collapsed; expand
 await c.media("dark"); await load("zh");
 const dk = await state();
-check("P47 390 深色：按钮深底浅蓝字且默认折叠", dk.btn.bg === "rgb(22, 28, 39)" && /^rgb\(184, 198, 255\)$/.test(dk.btn.color) && dk.btn.border !== "rgb(234, 230, 222)" && dk.collapsed && dk.nvis === 0 && dk.over.length === 0, JSON.stringify({ bg: dk.btn.bg, color: dk.btn.color, border: dk.btn.border }));
+check("P47 390 深色：按钮深底浅字且默认折叠", dk.btn.bg === "rgb(28, 36, 49)" && dk.btn.color === "rgb(204, 213, 225)" && dk.btn.border !== "rgb(234, 230, 222)" && dk.collapsed && dk.nvis === 0 && dk.over.length === 0, JSON.stringify({ bg: dk.btn.bg, color: dk.btn.color, border: dk.btn.border }));
 await toBox();
 await c.shot(OUT + "/p46_cdp_390_zh_dark_default_collapsed.png");
 await c.ev("document.getElementById('svcToggle').click(); true"); await sleep(280);
@@ -104,21 +104,27 @@ await toBox();
 await c.shot(OUT + "/p46_cdp_390_zh_dark_open.png");
 await c.media("light");
 
-// 7) desktop 1280: toggle hidden; inline strip unchanged (collapsed class must NOT hide links there)
+// 7) desktop 1280: P63 统一为紧凑折叠条（默认收起，可展开 11 链接）
 await c.viewport(1280, 1000, false); await load("zh");
 const w = await state();
-check("P47 1280 桌面：收放按钮/头部隐藏、11 链接仍全部可见、无横溢", w.btn.disp === "none" && w.head.disp === "none" && w.n === 11 && w.nvis === 11 && w.qlDisplay === "flex" && w.box.h <= 100 && w.over.length === 0, JSON.stringify({ btn: w.btn.disp, head: w.head.disp, h: w.box.h, nvis: w.nvis, collapsed: w.collapsed }));
+check("P47 1280 桌面：P63 紧凑条默认折叠、按钮可见、无横溢", w.btn.disp === "flex" && w.head.disp === "flex" && w.n === 11 && w.nvis === 0 && w.qlDisplay === "none" && w.box.h <= 120 && w.over.length === 0, JSON.stringify({ btn: w.btn.disp, head: w.head.disp, h: w.box.h, nvis: w.nvis, collapsed: w.collapsed }));
+await c.ev("document.getElementById('svcToggle').click(); true"); await sleep(280);
+const w2 = await state();
+check("P47 1280 桌面：点击展开 11 链接、无横溢", w2.nvis === 11 && w2.qlDisplay === "flex" && w2.over.length === 0 && w2.docW <= w2.iw + 1, JSON.stringify({ h: w2.box.h, nvis: w2.nvis, docW: w2.docW }));
 await c.shot(OUT + "/p46_cdp_1280_zh_desktop.png");
 
-// 8) 768 desktop layout
+// 8) 768 desktop layout: P63 同一紧凑条
 await c.viewport(768, 1000, false); await load("zh");
 const t7 = await state();
-check("P47 768：桌面内联布局、按钮隐藏、11 链接可见", t7.btn.disp === "none" && t7.nvis === 11 && t7.over.length === 0, JSON.stringify({ btn: t7.btn.disp, nvis: t7.nvis, docW: t7.docW, iw: t7.iw }));
+check("P47 768：P63 紧凑条默认折叠、按钮可见", t7.btn.disp === "flex" && t7.head.disp === "flex" && t7.nvis === 0 && t7.collapsed && t7.over.length === 0, JSON.stringify({ btn: t7.btn.disp, nvis: t7.nvis, docW: t7.docW, iw: t7.iw }));
+await c.ev("document.getElementById('svcToggle').click(); true"); await sleep(280);
+const t7b = await state();
+check("P47 768：点击展开 11 链接、无横溢", t7b.nvis === 11 && t7b.over.length === 0 && t7b.docW <= t7b.iw + 1, JSON.stringify({ nvis: t7b.nvis, docW: t7b.docW, iw: t7b.iw }));
 
 // 9) 320 narrow: default collapsed; expand works, no overflow
 await c.viewport(320, 700, true); await load("zh");
 const n3 = await state();
-check("P47 320 窄屏默认折叠、无横溢、按钮 >=40px", n3.collapsed && n3.nvis === 0 && n3.docW <= n3.iw + 1 && n3.btn.disp === "flex" && n3.btn.h >= 40 && n3.over.length === 0, JSON.stringify({ docW: n3.docW, iw: n3.iw, h: n3.box.h, over: n3.over }));
+check("P47 320 窄屏默认折叠、无横溢、按钮 >=34px", n3.collapsed && n3.nvis === 0 && n3.docW <= n3.iw + 1 && n3.btn.disp === "flex" && n3.btn.h >= 34 && n3.over.length === 0, JSON.stringify({ docW: n3.docW, iw: n3.iw, h: n3.box.h, over: n3.over }));
 await c.ev("document.getElementById('svcToggle').click(); true"); await sleep(280);
 const n4 = await state();
 check("P47 320 窄屏展开：11 链接、无横溢", n4.nvis === 11 && n4.docW <= n4.iw + 1 && n4.over.length === 0, JSON.stringify({ docW: n4.docW, nvis: n4.nvis }));

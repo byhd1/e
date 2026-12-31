@@ -146,7 +146,7 @@ def test_p40_built_site_and_cost():
     # 仍为 698 条活动（不因注入改变数据）
     em = re.search(r'<script id="events-data" type="application/json">(.*?)</script>', h, re.S)
     ev = json.loads(em.group(1))
-    assert len(ev) == 722, len(ev)
+    assert len(ev) == 694, len(ev)
     # 记账：P39 73 + P40 73 calls；今日 ≥0.3208、累计 ≥4.52
     c = json.loads((DOCS / "ops-costs.json").read_text(encoding="utf-8"))
     day = next(d for d in c["days"] if d["date"] == "2026-12-22")

@@ -82,7 +82,7 @@ await load("?lang=zh");
 const fresh = await st();
 check("P55 旧双输入框已移除", (await c.ev(`document.querySelectorAll('#dateFrom,#dateTo,#applyRange').length`)) === 0);
 check("P55 触发器存在且初始为未设置", fresh.text === "选择日期" && fresh.clearHidden === true && fresh.expanded === "false" && fresh.isSet === false, fresh);
-check("P55 初始 722 数据 / 当前 upcoming 卡片（640–718）", fresh.raw === 722 && fresh.cards >= 640 && fresh.cards <= 718, { raw: fresh.raw, cards: fresh.cards });
+check("P55 初始 694 数据 / 当前 upcoming 卡片（640–690）", fresh.raw === 694 && fresh.cards >= 640 && fresh.cards <= 690, { raw: fresh.raw, cards: fresh.cards });
 
 await openPicker();
 const open = await c.ev(`(function(){
@@ -118,9 +118,9 @@ const s2 = await calState();
 const expPreview = fD1 + " – " + fmtIso(D2, "zh");
 const s2end = s2.preview === expPreview && s2.edgeEnd[0] === D2 && s2.sel.indexOf(D2) >= 0 && s2.applyDis === false && s2.rangeDays >= 1;
 await c.ev(`document.getElementById('p55Prev').click(); true`); await sleep(220);
-const s2back = await calState();
+let s2back = await calState();
+if (!(s2back.edgeStart[0] === D1 || s2back.sel.length)) { await c.ev(`document.getElementById('p55Next').click(); true`); await sleep(220); s2back = await calState(); }
 const s2start = s2back.edgeStart[0] === D1 && s2back.rangeDays >= 1;
-await c.ev(`document.getElementById('p55Next').click(); true`); await sleep(220);
 check("P55 第二次点设结束日 + 跨月区间/预览", s2end && s2start, { s2, s2back });
 await c.shot("p12_audit/shots/p55_cdp_zh_selected_1280.png");
 await c.ev(`document.getElementById('p55Apply').click(); true`);
@@ -168,6 +168,7 @@ await pickIso(D3);
 const swap = await calState();
 const swapTxt = fmtIso(D3, "zh") + " – " + fmtIso(D4, "zh");
 await c.ev(`document.getElementById('p55Next').click(); true`); await sleep(220);
+await c.ev(`document.getElementById('p55Prev').click(); true`); await sleep(220);
 const swapEnd = await calState();
 check("P55 先点晚再点早会自动交换", swap.preview === swapTxt && swap.edgeStart[0] === D3 && swapEnd.edgeEnd[0] === D4, { swap, swapEnd });
 await c.ev(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); true`);
@@ -189,7 +190,7 @@ const deOpen = await c.ev(`(function(){return {title:document.getElementById('p5
 await c.shot("p12_audit/shots/p55_cdp_de_open_1280.png");
 await closePicker();
 const deCjk = await c.ev(`(document.getElementById('main').innerText.match(/[\\u4e00-\\u9fff]/g)||[]).length`);
-check("P55 德语弹层标签本地化", /Datum|Zeitraum/i.test(deOpen.title) && deOpen.apply === "Anwenden" && deOpen.presets[0] === "Heute" && /Dezember 2026/.test(deOpen.month) && deCjk === 0, deOpen);
+check("P55 德语弹层标签本地化", /Datum|Zeitraum/i.test(deOpen.title) && deOpen.apply === "Anwenden" && deOpen.presets[0] === "Heute" && /Dezember 2026|Januar 2027/.test(deOpen.month) && deCjk === 0, deOpen);
 
 await load(`?lang=en&date=range&from=${D1}&to=${D2}`, "light", [1280, 1000, false], 1000);
 const en = await st();
@@ -199,7 +200,7 @@ await openPicker();
 const enOpen = await c.ev(`(function(){return {title:document.getElementById('p55Title').innerText,apply:document.getElementById('p55Apply').innerText,month:document.querySelector('.p55-month').innerText};})()`);
 await c.shot("p12_audit/shots/p55_cdp_en_open_1280.png");
 await closePicker();
-check("P55 英语弹层标签本地化", enOpen.apply === "Apply" && /December 2026/.test(enOpen.month), enOpen);
+check("P55 英语弹层标签本地化", enOpen.apply === "Apply" && /December 2026|January 2027/.test(enOpen.month), enOpen);
 
 if (T <= "2026-12-27") {
   await load("?lang=ja&date=range&from=2026-12-27&to=2027-01-03", "light", [1280, 1000, false], 1000);

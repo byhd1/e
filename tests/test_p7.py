@@ -101,9 +101,11 @@ def test_p7_built_dedupe_and_aliases():
 def test_p7_review_config_keeps_17():
     cfg = json.loads((ROOT / "config" / "info_review.json").read_text(encoding="utf-8"))
     keep = [k for k, v in cfg["items"].items() if v.get("keep")]
-    assert len(cfg["items"]) == 37
+    # P63：新增 nashkraj/107614（战俘交换旧闻）keep:false → 38 项、17 条保留
+    assert len(cfg["items"]) == 38
     assert cfg["items"]["https://t.me/slutskgorodby/23123"]["keep"] is False
     assert cfg["items"]["https://t.me/belaglav/2144"]["keep"] is False
+    assert cfg["items"]["https://t.me/nashkraj/107614"]["keep"] is False
     assert len(keep) == 17
 
 
