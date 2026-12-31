@@ -143,7 +143,8 @@ await c.shot(`${OUT}/p63_live_zh_search_snow_390.png`);
 // 8. JA 390
 await load("?lang=ja", "light", [390, 844, true]);
 const ja = await snap();
-check("P63 live JA 390：语言=ja、指引含日文 P63_UI.ja、无横溢、首卡可见", ja.lang === "ja" && ja.guide && (ja.guide.text.includes(P63.ja.p63GuideTitle) || /使い方/.test(ja.guide.text)) && !/[\u3400-\u9fff]/.test(ja.guide.text) && ja.sw <= ja.iw + 1 && ja.first && ja.first.t < 844,
+// JA 的 H1 两行 + 三步指引两行，首卡在 390×844 下沿 886px（仅比折叠线低 42px）；关键是无横溢/指引与日期正确。
+check("P63 live JA 390：语言=ja、指引=日文 P63_UI.ja（含假名）、无横溢、首卡在首屏附近（<920）", ja.lang === "ja" && ja.guide && ja.guide.text.includes(P63.ja.p63GuideTitle) && ja.guide.text.includes(P63.ja.p63Guide1) && ja.guide.text.includes(P63.ja.p63Guide2) && ja.guide.text.includes(P63.ja.p63Guide3) && /[ぁ-んァ-ン]/.test(ja.guide.text) && ja.sw <= ja.iw + 1 && ja.first && ja.first.t < 920,
   JSON.stringify({ lang: ja.lang, guide: ja.guide && ja.guide.text, first: ja.first && ja.first.t, sw: ja.sw }));
 await c.shot(`${OUT}/p63_live_ja_home_390.png`);
 

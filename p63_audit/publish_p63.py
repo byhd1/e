@@ -87,8 +87,6 @@ DOCS_PAIRS = [
     ("p63_audit/cdp_all_values.json", "p63_audit/cdp_all_values.json"),
     ("p63_audit/publish_p63.py", "p63_audit/publish_p63.py"),
     ("p63_audit/publish_code.log", "p63_audit/publish_code.log"),
-    ("p63_audit/publish_code2.log", "p63_audit/publish_code2.log"),
-    ("p63_audit/publish_docs.log", "p63_audit/publish_docs.log"),
 ]
 for _p in sorted((ROOT / "p12_audit" / "shots_live").glob("p63_live_*.png")):
     DOCS_PAIRS.append(("p12_audit/shots_live/" + _p.name, "p12_audit/shots_live/" + _p.name))

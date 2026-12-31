@@ -265,6 +265,7 @@
 - 构建/数据：同步线上并重采后 EV **694**（免费 40 / 收费 562 / 未标注 92），DOM/当前卡 **690**、城市 19、信息 36；quality 时间 459(66.1%)、票价 372(53.6%)、场馆 668(96.3%)、地址 586(84.4%)；audit-review 694/pending0/resolved39；price-audit 已刷新。`site/index.html` **5,456,065 B**（gzip **1,877,549 B**；改版前 5,363,953/1,841,543，+92,112/+36,006）。`site/index.html`、`events.csv`、`data.json` 与 `docs/` 同步。
 - 测试：`tests/test_p63.py` **4/4**（P63_UI 76 语种一致/索引；引导与卡片 CSS 合约；EV694/free40/paid562/none92/旧6新154/雪秀/斯大林防线；体积+README/报告）；`tests/_cdp_p63_test.js` **22/22**；全量单测通过（test_classify 81 用例 + price/schedule/dates 子测试）；52 套 CDP 按 P63 新契约重写并全部通过（P42 20/20、P58 11/11、P9 8/8、P11 6/6、P43 16/16、P46 24/24、P47 29/29、P33 9/9、P63 22/22 等；首轮 24 套失败均为旧设计/跨日/旧快照，逐项修复）。测试登记：`tests/test_classify.py`、`tools/github_setup.py`。
 - 截图：`p63_audit/shots/p63_zh_home_1280.png`、`p63_zh_home_list_1280.png`、`p63_zh_home_multi_open_1280.png`、`p63_zh_search_snow_1280.png`、`p63_zh_home_dark_1280.png`、`p63_de_home_1280.png`、`p63_zh_home_390.png`、`p63_ja_home_390.png`；线上 `p12_audit/shots_live/p63_live_*`。报告 `p63_audit/P63报告.md`。
+- 上线（2026-12-31）：代码/数据 `b4b94db053ca2019e9b106ace3572b94561dedb8`（父 `8122373ac4…` 为回退点）；随后 docs/验收提交见 `p63_audit/publish_receipt.json`、`verify_final.log`。线上实检 `16/16`、52/52 套 CDP（`cdp_final_summary.log`）、单测全过；`VERIFIED`。
 
 ### P61 采集器全面重写（LLM 结构化抽取 + 多活动/循环/法规）（2026-12-28）
 

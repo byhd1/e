@@ -1,0 +1,321 @@
+{
+  "at": "2026-12-31T12:38:14Z",
+  "elapsed": 627.8,
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "_cdp_p1_test.js",
+      "rc": 0,
+      "sec": 18.1,
+      "last": "==== 26/26 通过 ===="
+    },
+    {
+      "name": "_cdp_p1b_test.js",
+      "rc": 0,
+      "sec": 36.6,
+      "last": "==== 41/41 通过 ===="
+    },
+    {
+      "name": "_cdp_p2_test.js",
+      "rc": 0,
+      "sec": 8.2,
+      "last": "==== 19/19 通过 ===="
+    },
+    {
+      "name": "_cdp_p3_test.js",
+      "rc": 0,
+      "sec": 1.8,
+      "last": "==== 6/6 通过 ===="
+    },
+    {
+      "name": "_cdp_p5_test.js",
+      "rc": 0,
+      "sec": 4.3,
+      "last": "==== 9/9 通过 ===="
+    },
+    {
+      "name": "_cdp_p6_test.js",
+      "rc": 0,
+      "sec": 7.0,
+      "last": "==== 14/14 通过 ===="
+    },
+    {
+      "name": "_cdp_p7_test.js",
+      "rc": 0,
+      "sec": 6.7,
+      "last": "==== 8/8 通过 ===="
+    },
+    {
+      "name": "_cdp_p8_test.js",
+      "rc": 0,
+      "sec": 12.2,
+      "last": "==== 14/14 通过 ===="
+    },
+    {
+      "name": "_cdp_p9_test.js",
+      "rc": 0,
+      "sec": 6.3,
+      "last": "==== 8/8 通过 ===="
+    },
+    {
+      "name": "_cdp_p10_test.js",
+      "rc": 0,
+      "sec": 2.0,
+      "last": "==== 4/4 通过（到期路径） ===="
+    },
+    {
+      "name": "_cdp_p11_test.js",
+      "rc": 0,
+      "sec": 3.1,
+      "last": "==== 6/6 通过 ===="
+    },
+    {
+      "name": "_cdp_p12_test.js",
+      "rc": 0,
+      "sec": 17.7,
+      "last": "==== 12/12 通过 ===="
+    },
+    {
+      "name": "_cdp_p13_test.js",
+      "rc": 0,
+      "sec": 7.1,
+      "last": "==== 8/8 通过 ===="
+    },
+    {
+      "name": "_cdp_p14_test.js",
+      "rc": 0,
+      "sec": 3.5,
+      "last": "==== 5/5 通过 ===="
+    },
+    {
+      "name": "_cdp_p17_test.js",
+      "rc": 0,
+      "sec": 3.4,
+      "last": "==== 6/6 通过 ===="
+    },
+    {
+      "name": "_cdp_p18_test.js",
+      "rc": 0,
+      "sec": 21.6,
+      "last": "==== 13/13 通过 ===="
+    },
+    {
+      "name": "_cdp_p19_test.js",
+      "rc": 0,
+      "sec": 13.1,
+      "last": "==== 10/10 通过 ===="
+    },
+    {
+      "name": "_cdp_p20_test.js",
+      "rc": 0,
+      "sec": 0.1,
+      "last": "PASS P20 52f8 已过期下线；标题修复由 test_p20.py 静态守卫"
+    },
+    {
+      "name": "_cdp_p21_test.js",
+      "rc": 0,
+      "sec": 10.0,
+      "last": "==== 6/6 通过 ===="
+    },
+    {
+      "name": "_cdp_p22_test.js",
+      "rc": 0,
+      "sec": 4.2,
+      "last": "==== 4/4 通过 ===="
+    },
+    {
+      "name": "_cdp_p23_test.js",
+      "rc": 0,
+      "sec": 0.1,
+      "last": "PASS P23 52f8 已过期下线；f 布尔筛选由 test_p23.py 静态守卫，动态筛选由 P60/P61 覆盖"
+    },
+    {
+      "name": "_cdp_p24_test.js",
+      "rc": 0,
+      "sec": 8.8,
+      "last": "==== 7/7 通过 ===="
+    },
+    {
+      "name": "_cdp_p25_test.js",
+      "rc": 0,
+      "sec": 2.8,
+      "last": "==== 3/3 通过 ===="
+    },
+    {
+      "name": "_cdp_p26_test.js",
+      "rc": 0,
+      "sec": 10.0,
+      "last": "==== 6/6 通过 ===="
+    },
+    {
+      "name": "_cdp_p27_test.js",
+      "rc": 0,
+      "sec": 2.6,
+      "last": "==== 3/3 通过 ===="
+    },
+    {
+      "name": "_cdp_p28_test.js",
+      "rc": 0,
+      "sec": 18.5,
+      "last": "==== 11/11 通过 ===="
+    },
+    {
+      "name": "_cdp_p31_test.js",
+      "rc": 0,
+      "sec": 15.7,
+      "last": "==== 18/18 通过 ===="
+    },
+    {
+      "name": "_cdp_p32_test.js",
+      "rc": 0,
+      "sec": 21.9,
+      "last": "==== 24/24 通过 ===="
+    },
+    {
+      "name": "_cdp_p33_test.js",
+      "rc": 0,
+      "sec": 8.8,
+      "last": "==== 9/9 通过 ===="
+    },
+    {
+      "name": "_cdp_p35_test.js",
+      "rc": 0,
+      "sec": 27.5,
+      "last": "==== 18/18 ===="
+    },
+    {
+      "name": "_cdp_p36_test.js",
+      "rc": 0,
+      "sec": 28.7,
+      "last": "checks: 16/16"
+    },
+    {
+      "name": "_cdp_p37_test.js",
+      "rc": 0,
+      "sec": 12.8,
+      "last": "checks: 22/22"
+    },
+    {
+      "name": "_cdp_p38_test.js",
+      "rc": 0,
+      "sec": 2.5,
+      "last": "P38 (expired path) checks: 3/3"
+    },
+    {
+      "name": "_cdp_p39_test.js",
+      "rc": 0,
+      "sec": 18.9,
+      "last": "==== 27/27 通过 ===="
+    },
+    {
+      "name": "_cdp_p40_test.js",
+      "rc": 0,
+      "sec": 11.8,
+      "last": "checks: 20/20"
+    },
+    {
+      "name": "_cdp_p41_test.js",
+      "rc": 0,
+      "sec": 12.1,
+      "last": "checks: 16/16"
+    },
+    {
+      "name": "_cdp_p42_test.js",
+      "rc": 0,
+      "sec": 11.2,
+      "last": "==== 20/20 通过 ===="
+    },
+    {
+      "name": "_cdp_p43_test.js",
+      "rc": 0,
+      "sec": 14.1,
+      "last": "16 passed, 0 failed"
+    },
+    {
+      "name": "_cdp_p44_test.js",
+      "rc": 0,
+      "sec": 25.8,
+      "last": "checks: 25/25"
+    },
+    {
+      "name": "_cdp_p46_test.js",
+      "rc": 0,
+      "sec": 15.8,
+      "last": "P46/P47 CDP: 24/24 pass"
+    },
+    {
+      "name": "_cdp_p47_test.js",
+      "rc": 0,
+      "sec": 21.9,
+      "last": "P47 CDP: 29/29 pass"
+    },
+    {
+      "name": "_cdp_p48_test.js",
+      "rc": 0,
+      "sec": 8.8,
+      "last": "==== P48 CDP 15/15 通过 ===="
+    },
+    {
+      "name": "_cdp_p53_test.js",
+      "rc": 0,
+      "sec": 14.0,
+      "last": "checks: 11/11"
+    },
+    {
+      "name": "_cdp_p54_test.js",
+      "rc": 0,
+      "sec": 0.1,
+      "last": "PASS P54 放行活动均已过期下线；由 test_p54.py 静态守卫与 P61 套件覆盖"
+    },
+    {
+      "name": "_cdp_p55_test.js",
+      "rc": 0,
+      "sec": 24.2,
+      "last": "P55 CDP: 30/30 通过"
+    },
+    {
+      "name": "_cdp_p56_test.js",
+      "rc": 0,
+      "sec": 13.9,
+      "last": "checks: 10/10"
+    },
+    {
+      "name": "_cdp_p57_test.js",
+      "rc": 0,
+      "sec": 21.6,
+      "last": "==== P57 CDP: 13/13 通过 ===="
+    },
+    {
+      "name": "_cdp_p58_test.js",
+      "rc": 0,
+      "sec": 13.8,
+      "last": "checks: 11/11"
+    },
+    {
+      "name": "_cdp_p59_test.js",
+      "rc": 0,
+      "sec": 10.4,
+      "last": "checks: 11/11"
+    },
+    {
+      "name": "_cdp_p60_test.js",
+      "rc": 0,
+      "sec": 13.8,
+      "last": "checks: 13/13"
+    },
+    {
+      "name": "_cdp_p61_test.js",
+      "rc": 0,
+      "sec": 10.8,
+      "last": "checks: 11/11"
+    },
+    {
+      "name": "_cdp_p63_test.js",
+      "rc": 0,
+      "sec": 16.7,
+      "last": "checks: 22/22"
+    }
+  ]
+}

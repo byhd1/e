@@ -1,0 +1,88 @@
+{
+  "at": "2026-12-31T12:44:08.916Z",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "name": "P63 live 数据：EV=694，免费40/收费562/未标注92；雪秀/旧式区间仍在",
+      "ok": true,
+      "info": "{\"ev\":694,\"f\":[40,562,92]}"
+    },
+    {
+      "name": "P63 live 首页：EV694/卡690/多日97 默认收起；首卡在 1000 视口内；旧插画/数字块/引言/新年条隐藏；hero<270",
+      "ok": true,
+      "info": "{\"ev\":694,\"cards\":690,\"multi\":{\"open\":false,\"n\":97},\"first\":{\"t\":750,\"b\":959},\"hero\":{\"h\":205,\"art\":false,\"stats\":false,\"quote\":false,\"h1\":\"34px\"}}"
+    },
+    {
+      "name": "P63 live 指引：三步中文 = P63_UI.zh，位于搜索下、tabs 上，高 <62",
+      "ok": true,
+      "info": "{\"t\":242,\"h\":37,\"text\":\"💡 怎么用 1 选日期 → 2 挑活动 → 3 点开卡片看详情\"}"
+    },
+    {
+      "name": "P63 live 出行工具条：桌面默认折叠、按钮可见、链接隐藏；点开展示 11 链接",
+      "ok": true,
+      "info": "{\"cls\":\"svc-box svc-collapsed\",\"toggleVis\":true,\"txt\":\"展开\\n▴\",\"exp\":\"false\",\"linksDisp\":\"none\",\"links\":11}"
+    },
+    {
+      "name": "P63 live 出行工具条：点击展开后 11 链接可见",
+      "ok": true,
+      "info": "{\"cls\":\"svc-box\",\"toggleVis\":true,\"txt\":\"收起\\n▴\",\"exp\":\"true\",\"linksDisp\":\"flex\",\"links\":11}"
+    },
+    {
+      "name": "P63 live 首卡：显式日期「12月31日 · 周四」，简介隐藏；标题/时间/地点仍在",
+      "ok": true,
+      "info": "{\"id\":\"cff6d427f4d5a29bc1a7\",\"t\":750,\"h\":209,\"b\":959,\"when\":\"12月31日 · 周四\",\"title\":\"高尔基公园圣诞老人庄园\",\"descDisp\":\"none\"}"
+    },
+    {
+      "name": "P63 live 多日展开：雪秀=12月26日 – 1月7日 + 多日标签 + 全天/多日；旧式斯大林防线=12月25日 – 1月3日 + 10:00–17:00",
+      "ok": true,
+      "info": "{\"n\":97,\"snow\":{\"when\":\"12月26日 – 1月7日 持续进行的多日活动\",\"tag\":true,\"info\":\"全天/多日 Дворец спорта · 明斯克\",\"inMulti\":true},\"old\":{\"when\":\"12月25日 – 1月3日 持续进行的多日活动\",\"tag\":true,\"info\":\"10:00–17:00 ИКК «Линия Сталина» · 明斯克 Р28, 31-й км, 1, Лошаны\",\"inMulti\":true}}"
+    },
+    {
+      "name": "P63 live 雪秀弹窗：标题正确，完整原文/简介与机翻提示仍在详情中",
+      "ok": true,
+      "info": "{\"open\":true,\"title\":\"雪秀与严寒老人节目\",\"note\":true}"
+    },
+    {
+      "name": "P63 live 搜索雪上秀：1 张卡，卡顶 12月26日 – 1月7日 + 多日标签，精简后无简介段落",
+      "ok": true,
+      "info": "{\"cards\":1,\"card\":{\"when\":\"12月26日 – 1月7日 持续进行的多日活动\",\"tag\":true,\"text\":\"12月26日 – 1月7日 持续进行的多日活动 雪秀与严寒老人节目 全天/多日 Дворец спорта · 明斯克 演出/秀 ＋ 行程\"}}"
+    },
+    {
+      "name": "P63 live DE：指引=德语 P63_UI.de、卡片日期=31. Dezember · Do、工具条按钮 Ausklappen 可见",
+      "ok": true,
+      "info": "{\"lang\":\"de\",\"guide\":\"💡 So wird's gemacht 1 Datum auswählen → 2 Veranstaltung auswählen → 3 Karte für Details öffnen\",\"svc\":\"Ausklappen\\n▴\",\"when\":\"31. Dezember · Do\",\"t\":770}"
+    },
+    {
+      "name": "P63 live 深色：指引 #b7c4e2 / 标题 #c4d2ff / 深色渐变；首卡日期正确且可见",
+      "ok": true,
+      "info": "{\"color\":\"rgb(183, 196, 226)\",\"title\":\"rgb(196, 210, 255)\",\"when\":\"12月31日 · 周四\"}"
+    },
+    {
+      "name": "P63 live 390：无横溢，hero<230，首卡 top<844，指引/折叠工具条正常",
+      "ok": true,
+      "info": "{\"iw\":390,\"sw\":390,\"hero\":191,\"first\":{\"t\":780,\"b\":990},\"guideH\":35}"
+    },
+    {
+      "name": "P63 live 390：展开工具条后 11 链接可见、仍无横溢",
+      "ok": true,
+      "info": "{\"links\":11,\"sw\":390}"
+    },
+    {
+      "name": "P63 live 390：搜索雪上秀 1 张精简区间卡，无横溢",
+      "ok": true,
+      "info": "{\"cards\":1,\"when\":\"12月26日 – 1月7日 持续进行的多日活动\",\"sw\":390}"
+    },
+    {
+      "name": "P63 live JA 390：语言=ja、指引=日文 P63_UI.ja（含假名）、无横溢、首卡在首屏附近（<920）",
+      "ok": true,
+      "info": "{\"lang\":\"ja\",\"guide\":\"💡 使い方 1 日付を選択 2 イベントを選択 3 カードを開いて詳細を確認\",\"first\":886,\"sw\":390}"
+    },
+    {
+      "name": "P63 live 无 JS 运行时错误",
+      "ok": true,
+      "info": "[]"
+    }
+  ],
+  "errors": []
+}
